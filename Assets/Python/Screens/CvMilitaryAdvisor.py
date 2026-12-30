@@ -37,6 +37,8 @@ class CvMilitaryAdvisor:
 		self.UNIT_LIST_ID = "MilitaryAdvisorUnitList"
 		self.GREAT_GENERAL_BAR_ID = "MilitaryAdvisorGreatGeneralBar"
 		self.GREAT_GENERAL_LABEL_ID = "MilitaryAdvisorGreatGeneralLabel"
+		self.SPREAD_TACTIC_ID = "MilitaryAdvisorSpreadTactic"	# added by Trait Workshop
+		self.GENERAL_LEVEL_ID = "MilitaryAdvisorGeneralLevel"	# added by Trait Workshop
 
 		self.Z_BACKGROUND = -2.1
 		self.Z_CONTROLS = self.Z_BACKGROUND - 0.2
@@ -148,6 +150,8 @@ class CvMilitaryAdvisor:
 		self.selectedPlayerList.append(self.iActivePlayer)
 
 		self.drawCombatExperience()
+		self.drawCommanderTactics()	# added by Trait Workshop
+		self.drawGeneralLevel()	# added by Trait Workshop
 
 		self.refresh(true)
 		
@@ -167,6 +171,32 @@ class CvMilitaryAdvisor:
 			screen.setLabel(self.GREAT_GENERAL_LABEL_ID, "", localText.getText("TXT_KEY_MISC_COMBAT_EXPERIENCE", ()), CvUtil.FONT_CENTER_JUSTIFY, self.X_GREAT_GENERAL_BAR + self.W_GREAT_GENERAL_BAR/2, self.Y_GREAT_GENERAL_BAR + 6, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_HELP_GREAT_GENERAL, -1, -1)
 					
 																									
+	# Commander of the traits (added by Trait Workshop): next to the great general bar, the rights to spread a tactic
+	def drawCommanderTactics(self):
+		pPlayer = gc.getPlayer(self.iActivePlayer)
+		if not pPlayer.isCommanderPlayer() or pPlayer.getCommanderRights() <= 0:
+			return
+
+		screen = self.getScreen()
+		iX = self.X_GREAT_GENERAL_BAR + self.W_GREAT_GENERAL_BAR + 10
+		if pPlayer.countCommanderTacticsReady() > 0:
+			screen.setButtonGFC(self.SPREAD_TACTIC_ID, localText.getText("TXT_KEY_COMMANDER_SPREAD_BUTTON", (pPlayer.getCommanderRights(), )), "", iX, self.Y_GREAT_GENERAL_BAR, 260, self.H_GREAT_GENERAL_BAR, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_STANDARD)
+		else:
+			# nothing learned yet
+			screen.setLabel(self.SPREAD_TACTIC_ID, "", localText.getText("TXT_KEY_COMMANDER_SPREAD_WAITING", (pPlayer.getCommanderRights(), )), CvUtil.FONT_LEFT_JUSTIFY, iX, self.Y_GREAT_GENERAL_BAR + 6, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+
+	# GreatGeneralLevel of the traits (added by Trait Workshop): after the great general bar and the button of the commander
+	def drawGeneralLevel(self):
+		pPlayer = gc.getPlayer(self.iActivePlayer)
+		if pPlayer.getGreatGeneralLevel() <= 0:
+			return
+
+		iX = self.X_GREAT_GENERAL_BAR + self.W_GREAT_GENERAL_BAR + 10
+		if pPlayer.isCommanderPlayer() and pPlayer.getCommanderRights() > 0:
+			iX += 270
+		screen = self.getScreen()
+		screen.setLabel(self.GENERAL_LEVEL_ID, "", localText.getText("TXT_KEY_GENERAL_LEVEL_LABEL", (pPlayer.getGreatGeneralLevel(), pPlayer.getGreatGeneralLevelCombatPercent())), CvUtil.FONT_LEFT_JUSTIFY, iX, self.Y_GREAT_GENERAL_BAR + 6, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+
 	# returns a unique ID for a widget in this screen
 	def getNextWidgetName(self):
 		szName = self.WIDGET_ID + str(self.nWidgetCount)
@@ -184,6 +214,10 @@ class CvMilitaryAdvisor:
 		if ( inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED and inputClass.getFunctionName() == self.UNIT_BUTTON_ID) :
 			self.bUnitDetails = not self.bUnitDetails
 			self.refreshUnitSelection(True)
+		elif ( inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED and inputClass.getFunctionName() == self.SPREAD_TACTIC_ID) :
+			# added by Trait Workshop: the popup of the DLL, after this screen is closed
+			self.hideScreen()
+			gc.getPlayer(self.iActivePlayer).showCommanderPopup()
 		elif (inputClass.getNotifyCode() == NotifyCode.NOTIFY_CHARACTER):
 			if (inputClass.getData() == int(InputTypes.KB_LSHIFT) or inputClass.getData() == int(InputTypes.KB_RSHIFT)):
 				self.iShiftKeyDown = inputClass.getID() 

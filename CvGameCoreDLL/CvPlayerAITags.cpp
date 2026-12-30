@@ -29,6 +29,7 @@
 #include "CvDLLFAStarIFaceBase.h"
 #include "FAStarNode.h"
 #include "CvEventReporter.h"
+#include "CvUnitAI.h"
 
 // The value for the AI of one more religion in one of its cities by the traits that give something for each religion in
 // a city (added by Trait Workshop): HappinessPerReligion, CommercePerReligion, CommercePercentPerReligion, ExperiencePerReligion,
@@ -714,4 +715,35 @@ int CvPlayerAI::AI_traitFoundValue(CvPlot* pPlot, int iX, bool bStartingLoc) con
 	}
 
 	return iValue;
+}
+
+
+// StackPromotions of the traits (added by Trait Workshop): at the start of the turn of an AI, before its units move
+void CvPlayerAI::AI_joinEscorts()
+{
+	CvUnit* pLoopUnit;
+	int iLoop;
+
+	for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		static_cast<CvUnitAI*>(pLoopUnit)->AI_joinArmy();
+	}
+}
+
+
+// StackPromotions of the traits (added by Trait Workshop): at the end of the turn of an AI, when all its units have moved
+void CvPlayerAI::AI_moveEscorts()
+{
+	CvUnit* pLoopUnit;
+	int iLoop;
+
+	if (isHuman())
+	{
+		return;
+	}
+
+	for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
+	{
+		static_cast<CvUnitAI*>(pLoopUnit)->AI_followArmy();
+	}
 }

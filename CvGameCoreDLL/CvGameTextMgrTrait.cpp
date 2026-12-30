@@ -2480,6 +2480,54 @@ void CvGameTextMgr::parseTraitRevealAndStartEffects(CvWStringBuffer& szHelpStrin
 		{
 			szLine += gDLL->getText("TXT_KEY_TRAIT_STACK_PROMOTION_UNITS_TOO", szClasses.GetCString());
 		}
+		// bStackHeldOnly: " (only what the source has)"
+		if (kSet.bStackHeldOnly)
+		{
+			szLine += gDLL->getText("TXT_KEY_TRAIT_STACK_PROMOTION_HELD_ONLY", szClasses.GetCString());
+		}
+		appendTraitLine(szHelpString, szLine);
+	}
+
+	// Commander: the unit, the tactics that a great general becomes, and the share of the experience
+	if (kTrait.isCommander())
+	{
+		CvWString szTactics;
+		const wchar* szUnit = GC.getUnitClassInfo((UnitClassTypes)kTrait.getCommanderUnitClass()).getDescription();
+
+		for (iI = 0; iI < kTrait.getNumCommanderTactics(); iI++)
+		{
+			szTactics += (szTactics.empty() ? L"" : L", ");
+			szTactics += getLinkText(GC.getTraitInfo((TraitTypes)kTrait.getCommanderTactic(iI)).getDescription());
+		}
+
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_COMMANDER", szUnit, szTactics.GetCString()));
+		if (kTrait.getCommanderExperiencePerCombat() < 0)
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_COMMANDER_EXPERIENCE", szUnit));
+		}
+		else if (kTrait.getCommanderExperiencePerCombat() > 0)
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_COMMANDER_EXPERIENCE_CAP", szUnit, kTrait.getCommanderExperiencePerCombat()));
+		}
+	}
+
+	// GreatGeneralLevel: "+5 % combat strength of all units for each great general", with its conditions
+	if (kTrait.getGeneralLevelCombatPercent() != 0)
+	{
+		CvWString szLine = gDLL->getText("TXT_KEY_TRAIT_GENERAL_LEVEL", kTrait.getGeneralLevelCombatPercent());
+
+		if (kTrait.isGeneralLevelAfterTactics())
+		{
+			szLine += gDLL->getText("TXT_KEY_TRAIT_GENERAL_LEVEL_AFTER_TACTICS");
+		}
+		if (kTrait.isNoGeneralUnit())
+		{
+			szLine += gDLL->getText("TXT_KEY_TRAIT_GENERAL_LEVEL_NO_UNIT");
+		}
+		if (kTrait.getMaxGeneralLevel() >= 0)
+		{
+			szLine += gDLL->getText("TXT_KEY_TRAIT_GENERAL_LEVEL_MAX", kTrait.getMaxGeneralLevel());
+		}
 		appendTraitLine(szHelpString, szLine);
 	}
 
@@ -3693,6 +3741,12 @@ void CvGameTextMgr::parseTraitsWithTurns(CvWStringBuffer &szHelpString, TraitTyp
 				if (!bAllDomains)
 				{
 					szTempBuffer.Format(L"\n        %s", gDLL->getText("TXT_KEY_TRAIT_FREE_PROMOTION_DOMAINS", szDomains.GetCString()).GetCString());
+					szHelpString.append(szTempBuffer);
+				}
+				// bFreePromotionExistingUnits (added by Trait Workshop)
+				if (GC.getTraitInfo(eTrait).isFreePromotionSetExistingUnits(iSet))
+				{
+					szTempBuffer.Format(L"\n        %s", gDLL->getText("TXT_KEY_TRAIT_FREE_PROMOTION_EXISTING_UNITS").GetCString());
 					szHelpString.append(szTempBuffer);
 				}
 			}

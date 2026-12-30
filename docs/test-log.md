@@ -340,3 +340,4 @@
   - 難破（`Shipwreck`）を項目にした: 沿岸で沈むと、積んだ兵が 1 タイル先の陸に体力 50% で漂着し、外洋では全員沈む
   - 嵐の体力バーの長さと、選べるタイルの色は、`civ-design` の写真で確認
 - 2026-12-30: 志向の `Borders/Follow`（森・道をたどる国境。V4 の段階 1 の試作、`TRAIT_TEST_FOLLOW_BORDERS`・`_RANGE`）を自動テストで確認（`followBorders` 30 件と `textsFollowBorders`）。全 55 項目と AI だけの 30 ターンも合格。AI がこの志向を持ったゲームは見ていない
+- 2026-12-30: 志向の `Commander`（指揮官と戦術の普及）・`GreatGeneralLevel`（大将軍で全ユニットの戦闘力）・AI が大将軍と指揮官を主力に同行させる処理を自動テストで確認（`commander` 30 件、`generalLevel` 6 件、`escort` 7 件、`textsCommander` 9 件、`greatPeoplePool` 15 件、続けて AI だけの 30 ターン。軍事アドバイザー（F5）の表示は写真で確認）。上限なしの指揮官の経験値（`-1`）は未確認

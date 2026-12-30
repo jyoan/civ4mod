@@ -4305,4 +4305,130 @@
 		<Spanish>Test Civic (Following Borders)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#22269;&#22659;&#12398;&#20280;&#12403;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNITCOMBAT_TEST_COMMANDER</Tag>
+		<English>Test Commander</English>
+		<French>Test Commander</French>
+		<German>Test Commander</German>
+		<Italian>Test Commander</Italian>
+		<Spanish>Test Commander</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25351;&#25582;&#23448;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_TEST_COMMANDER</Tag>
+		<English>Test Commander</English>
+		<French>Test Commander</French>
+		<German>Test Commander</German>
+		<Italian>Test Commander</Italian>
+		<Spanish>Test Commander</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25351;&#25582;&#23448;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_TACTIC_CITY</Tag>
+		<English>Test Tactic (City)</English>
+		<French>Test Tactic (City)</French>
+		<German>Test Tactic (City)</German>
+		<Italian>Test Tactic (City)</Italian>
+		<Spanish>Test Tactic (City)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25126;&#34899;&#65288;&#22478;&#25915;&#12417;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_TACTIC_HOME</Tag>
+		<English>Test Tactic (Home)</English>
+		<French>Test Tactic (Home)</French>
+		<German>Test Tactic (Home)</German>
+		<Italian>Test Tactic (Home)</Italian>
+		<Spanish>Test Tactic (Home)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#25126;&#34899;&#65288;&#37111;&#22303;&#38450;&#34907;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TACTIC_CITY</Tag>
+		<English>Test Tactic (City)</English>
+		<French>Test Tactic (City)</French>
+		<German>Test Tactic (City)</German>
+		<Italian>Test Tactic (City)</Italian>
+		<Spanish>Test Tactic (City)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#22478;&#25915;&#12417;&#12398;&#26222;&#21450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TACTIC_CITY_SHORT</Tag>
+		<English>T.City</English>
+		<French>T.City</French>
+		<German>T.City</German>
+		<Italian>T.City</Italian>
+		<Spanish>T.City</Spanish>
+		<Japanese>&#22478;&#25915;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TACTIC_HOME</Tag>
+		<English>Test Tactic (Home)</English>
+		<French>Test Tactic (Home)</French>
+		<German>Test Tactic (Home)</German>
+		<Italian>Test Tactic (Home)</Italian>
+		<Spanish>Test Tactic (Home)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#37111;&#22303;&#38450;&#34907;&#12398;&#26222;&#21450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TACTIC_HOME_SHORT</Tag>
+		<English>T.Home</English>
+		<French>T.Home</French>
+		<German>T.Home</German>
+		<Italian>T.Home</Italian>
+		<Spanish>T.Home</Spanish>
+		<Japanese>&#37111;&#22303;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_COMMANDER</Tag>
+		<English>Test Commander</English>
+		<French>Test Commander</French>
+		<German>Test Commander</German>
+		<Italian>Test Commander</Italian>
+		<Spanish>Test Commander</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#25351;&#25582;&#23448;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_COMMANDER_SHORT</Tag>
+		<English>Cmdr</English>
+		<French>Cmdr</French>
+		<German>Cmdr</German>
+		<Italian>Cmdr</Italian>
+		<Spanish>Cmdr</Spanish>
+		<Japanese>&#25351;&#25582;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_COMMANDER</Tag>
+		<English>Test Civic (Commander)</English>
+		<French>Test Civic (Commander)</French>
+		<German>Test Civic (Commander)</German>
+		<Italian>Test Civic (Commander)</Italian>
+		<Spanish>Test Civic (Commander)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#25351;&#25582;&#23448;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_GENERAL_LEVEL</Tag>
+		<English>Test Combat Level</English>
+		<French>Test Combat Level</French>
+		<German>Test Combat Level</German>
+		<Italian>Test Combat Level</Italian>
+		<Spanish>Test Combat Level</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#25126;&#38360;&#12524;&#12505;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_GENERAL_LEVEL_SHORT</Tag>
+		<English>Lv</English>
+		<French>Lv</French>
+		<German>Lv</German>
+		<Italian>Lv</Italian>
+		<Spanish>Lv</Spanish>
+		<Japanese>&#25126;&#20301;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_GENERAL_LEVEL</Tag>
+		<English>Test Civic (Combat Level)</English>
+		<French>Test Civic (Combat Level)</French>
+		<German>Test Civic (Combat Level)</German>
+		<Italian>Test Civic (Combat Level)</Italian>
+		<Spanish>Test Civic (Combat Level)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#25126;&#38360;&#12524;&#12505;&#12523;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

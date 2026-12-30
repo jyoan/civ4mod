@@ -56,5 +56,10 @@
 			<Description>TXT_KEY_UNITCOMBAT_AIR</Description>
 			<Button>,Art/Interface/Buttons/Promotions/Naval_Units.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,6,15</Button>
 		</UnitCombatInfo>
+		<UnitCombatInfo>
+			<Type>UNITCOMBAT_TEST_COMMANDER</Type>
+			<Description>TXT_KEY_UNITCOMBAT_TEST_COMMANDER</Description>
+			<Button>,Art/Interface/Buttons/Units/Warlord.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,1,1</Button>
+		</UnitCombatInfo>
 	</UnitCombatInfos>
 </Civ4UnitCombatInfos>

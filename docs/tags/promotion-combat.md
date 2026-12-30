@@ -63,7 +63,7 @@
 - ファイル: `CIV4PromotionInfos.xml`
 - 2026-12-24。スー族の「クーを数える」のため。戦闘力ではなく、撤退率（ゲーム内の表示は「退却のチャンス」）を変える。
 - **攻撃するとき**だけ、攻撃されたタイルが平地（`iFlatland` と同じ `CvPlot::isOpenFlatland`。平地の都市も入る）なら、撤退率に足す %。BtS の `iWithdrawalChange` は地形を選べず、いつも足される。
-- 足した合計は `MAX_WITHDRAWAL_PROBABILITY`（90）まで。ほかの理由ですでに 90 を超えているユニットは、その値のまま。負の値も書ける（0 で止まる）。
+- 足した合計は `MAX_WITHDRAWAL_PROBABILITY`（90）まで。元の撤退率も 90 で切り捨てる（2026-12-30）。負の値も書ける（0 で止まる）。
 - 水上（船）から攻撃する陸のユニットは、BtS と同じく撤退できない。
 - `CvUnit::getWithdrawalProbabilityAgainst(pAttackedPlot)` が `withdrawalProbability()` に足す。使うのは `resolveCombat`（撤退の判定と、側面攻撃の巻き添えの計算）、AI の `AI_attackOdds`（攻撃するかどうかの勝率）と `AI_sacrificeValue`（先に攻撃するユニット選び）、戦闘の勝率の説明の「退却」の行。
 - ユニットの説明の「退却のチャンス」は、攻撃先が決まっていないので変わらない（昇進の説明に出る）。`isPromotionValid` の上限の判定にも入れない。

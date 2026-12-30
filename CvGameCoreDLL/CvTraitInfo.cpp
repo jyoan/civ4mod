@@ -269,6 +269,12 @@ m_iOccupationKeepTurns(0),
 m_iOccupationUnheldTurns(0),
 m_bOccupationRetakeOnEnter(false),
 m_iFollowBorderRange(0),
+m_iCommanderUnitClass(NO_UNITCLASS),
+m_iCommanderExperiencePerCombat(-1),
+m_iGeneralLevelCombatPercent(0),
+m_iMaxGeneralLevel(-1),
+m_bNoGeneralUnit(false),
+m_bGeneralLevelAfterTactics(false),
 m_bSiege(false),
 m_iSiegeMaxGap(0),
 m_iSiegeFoodPercent(0),
@@ -1941,6 +1947,43 @@ bool CvTraitInfo::isStackPromotionSetStackUnitsToo(int i) const
 	return getStackPromotionSet(i).bStackUnitsToo;
 }
 
+bool CvTraitInfo::isStackPromotionSetHeldOnly(int i) const
+{
+	return getStackPromotionSet(i).bStackHeldOnly;
+}
+
+bool CvTraitInfo::isFreePromotionSetExistingUnits(int iSet) const
+{
+	return (iSet > -1 && iSet < (int)m_abFreePromotionSetExistingUnits.size()) ? m_abFreePromotionSetExistingUnits[iSet] : false;
+}
+
+// Commander (added by Trait Workshop, CvCommander.cpp)
+bool CvTraitInfo::isCommander() const
+{
+	return (m_iCommanderUnitClass != NO_UNITCLASS);
+}
+
+int CvTraitInfo::getCommanderUnitClass() const
+{
+	return m_iCommanderUnitClass;
+}
+
+int CvTraitInfo::getCommanderExperiencePerCombat() const
+{
+	return m_iCommanderExperiencePerCombat;
+}
+
+int CvTraitInfo::getNumCommanderTactics() const
+{
+	return (int)m_aiCommanderTactics.size();
+}
+
+int CvTraitInfo::getCommanderTactic(int i) const
+{
+	FAssertMsg(i >= 0 && i < getNumCommanderTactics(), "Index out of bounds");
+	return m_aiCommanderTactics[i];
+}
+
 int CvTraitInfo::getStackPromotionSetNumPromotions(int i) const
 {
 	return (int)getStackPromotionSet(i).aiPromotions.size();
@@ -1977,6 +2020,7 @@ static void readStackPromotions(CvXMLLoadUtility* pXML, std::vector<StackPromoti
 				readTypeList(pXML, "StackPromotionTypes", kSet.aiPromotions);
 				readTypeList(pXML, "StackUnitCombats", kSet.aiUnitCombats);
 				pXML->GetChildXmlValByName(&kSet.bStackUnitsToo, "bStackUnitsToo");
+				pXML->GetChildXmlValByName(&kSet.bStackHeldOnly, "bStackHeldOnly");
 				if (!kSet.aiUnitClasses.empty() && !kSet.aiPromotions.empty())
 				{
 					aSets.push_back(kSet);
@@ -2416,6 +2460,27 @@ bool CvTraitInfo::isFollowedBorderRoute(int iRoute) const
 int CvTraitInfo::getFollowBorderRange() const
 {
 	return m_iFollowBorderRange;
+}
+
+// GreatGeneralLevel (added by Trait Workshop, CvCommander.cpp)
+int CvTraitInfo::getGeneralLevelCombatPercent() const
+{
+	return m_iGeneralLevelCombatPercent;
+}
+
+int CvTraitInfo::getMaxGeneralLevel() const
+{
+	return m_iMaxGeneralLevel;
+}
+
+bool CvTraitInfo::isNoGeneralUnit() const
+{
+	return m_bNoGeneralUnit;
+}
+
+bool CvTraitInfo::isGeneralLevelAfterTactics() const
+{
+	return m_bGeneralLevelAfterTactics;
 }
 
 // Siege (added by Trait Workshop): the units of the player starve an enemy city out when they close the plots around it, but for gaps
@@ -5956,6 +6021,7 @@ void CvTraitInfo::readFreePromotionSets(CvXMLLoadUtility* pXML)
 	m_abFreePromotionSetNoUnitCombat.clear();
 	m_abFreePromotionSetAllUnitCombats.clear();
 	m_aaiFreePromotionSetDomains.clear();
+	m_abFreePromotionSetExistingUnits.clear();
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FreePromotionSets"))
 	{
 		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FreePromotionSet"))
@@ -5987,6 +6053,11 @@ void CvTraitInfo::readFreePromotionSets(CvXMLLoadUtility* pXML)
 				m_abFreePromotionSetNoUnitCombat.push_back(bSetNoUnitCombat);
 				m_abFreePromotionSetAllUnitCombats.push_back(bSetAllUnitCombats);
 				m_aaiFreePromotionSetDomains.push_back(aiSetDomains);
+
+				// The units we have get the promotions too when the trait is gained (added by Trait Workshop)
+				bool bSetExistingUnits = false;
+				pXML->GetChildXmlValByName(&bSetExistingUnits, "bFreePromotionExistingUnits");
+				m_abFreePromotionSetExistingUnits.push_back(bSetExistingUnits);
 			}
 			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "FreePromotionSet"));
 
@@ -6588,6 +6659,28 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
+	// Commander (added by Trait Workshop): the unit class is loaded before the traits, the tactics are traits (readPass3())
+	m_aszCommanderTacticTypes.clear();
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Commander"))
+	{
+		CvString szUnitClass;
+		pXML->GetChildXmlValByName(szUnitClass, "CommanderUnitClass");
+		m_iCommanderUnitClass = pXML->FindInInfoClass(szUnitClass);
+		pXML->GetChildXmlValByName(&m_iCommanderExperiencePerCombat, "iCommanderExperiencePerCombat", -1);
+		readTypeList(pXML, "CommanderTactics", m_aszCommanderTacticTypes);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	// GreatGeneralLevel (added by Trait Workshop)
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "GreatGeneralLevel"))
+	{
+		pXML->GetChildXmlValByName(&m_iGeneralLevelCombatPercent, "iGeneralLevelCombatPercent");
+		pXML->GetChildXmlValByName(&m_iMaxGeneralLevel, "iMaxGeneralLevel", -1);
+		pXML->GetChildXmlValByName(&m_bNoGeneralUnit, "bNoGeneralUnit");
+		pXML->GetChildXmlValByName(&m_bGeneralLevelAfterTactics, "bAfterTactics");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
 	// Siege: the numbers that are left out are those of the manual
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Siege"))
 	{
@@ -6891,6 +6984,22 @@ bool CvTraitInfo::readPass3()
 	char szMessage[1024];
 	int iRoute;
 	int i;
+
+	// Commander/CommanderTactics (added by Trait Workshop): traits, also those after this one
+	m_aiCommanderTactics.clear();
+	for (i = 0; i < (int)m_aszCommanderTacticTypes.size(); i++)
+	{
+		int iTactic = GC.getInfoTypeForString(m_aszCommanderTacticTypes[i].GetCString());
+		if (iTactic > -1)
+		{
+			m_aiCommanderTactics.push_back(iTactic);
+		}
+		else
+		{
+			sprintf(szMessage, "Tag: %s in Commander/CommanderTactics of CIV4TraitInfos.xml was incorrect", m_aszCommanderTacticTypes[i].GetCString());
+			gDLL->MessageBox(szMessage, "XML Error");
+		}
+	}
 
 	// StartBias/BonusBiases (added by Trait Workshop)
 	SAFE_DELETE_ARRAY(m_piStartBiasBonuses);

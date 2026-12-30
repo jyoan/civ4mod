@@ -78,6 +78,12 @@ protected:
 	void AI_artistMove();
 	void AI_scientistMove();
 	void AI_generalMove();
+	bool AI_isEscort() const;	// added by Trait Workshop (CvUnitAITags.cpp): the one of its class that stays with the army
+	bool AI_escortMove();		// added by Trait Workshop (CvUnitAITags.cpp)
+public:
+	void AI_joinArmy();			// added by Trait Workshop (CvUnitAITags.cpp)
+	void AI_followArmy();		// added by Trait Workshop (CvUnitAITags.cpp)
+protected:
 	void AI_merchantMove();
 	void AI_engineerMove();
 	void AI_spyMove();

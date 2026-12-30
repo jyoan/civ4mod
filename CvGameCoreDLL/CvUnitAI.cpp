@@ -3644,6 +3644,12 @@ void CvUnitAI::AI_generalMove()
 {
 	PROFILE_FUNC();
 
+	// StackPromotions of the traits (added by Trait Workshop): one of the class goes with the army instead of being spent
+	if (AI_escortMove())
+	{
+		return;
+	}
+
 	std::vector<UnitAITypes> aeUnitAITypes;
 	int iDanger = GET_PLAYER(getOwnerINLINE()).AI_getPlotDanger(plot(), 2);
 	

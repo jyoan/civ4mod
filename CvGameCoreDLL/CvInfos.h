@@ -5476,8 +5476,9 @@ struct StackPromotionSet
 	std::vector<int> aiPromotions;		// the promotions the other units get
 	std::vector<int> aiUnitCombats;		// the units that get them; all units with a unit combat when empty
 	bool bStackUnitsToo;				// the units of aiUnitClasses get them too while a unit that gets them is on the plot
+	bool bStackHeldOnly;				// only the promotions that the unit of aiUnitClasses has itself, which keeps them
 
-	StackPromotionSet() : bStackUnitsToo(false) {}
+	StackPromotionSet() : bStackUnitsToo(false), bStackHeldOnly(false) {}
 };
 
 // CityCondition of a CityEffect or a CityFoundedUnit (added by Trait Workshop): a city meets it when it meets every condition that
@@ -5891,6 +5892,15 @@ public:
 	bool isFollowedBorderFeature(int iFeature) const;	// added by Trait Workshop: Borders/Follow/FollowedFeatures
 	bool isFollowedBorderRoute(int iRoute) const;		// added by Trait Workshop: Borders/Follow/FollowedRoutes
 	int getFollowBorderRange() const;			// added by Trait Workshop: Borders/Follow/iRange, 0 the culture range of the city
+	bool isCommander() const;					// Exposed to Python (added by Trait Workshop): Commander has a unit class
+	int getCommanderUnitClass() const;			// Exposed to Python: Commander/CommanderUnitClass
+	int getCommanderExperiencePerCombat() const;	// Exposed to Python: Commander/iCommanderExperiencePerCombat, -1 without a cap
+	int getNumCommanderTactics() const;			// Exposed to Python: Commander/CommanderTactics
+	int getCommanderTactic(int i) const;		// Exposed to Python: a trait
+	int getGeneralLevelCombatPercent() const;	// Exposed to Python (added by Trait Workshop): GreatGeneralLevel/iGeneralLevelCombatPercent
+	int getMaxGeneralLevel() const;				// Exposed to Python: GreatGeneralLevel/iMaxGeneralLevel, -1 without a cap
+	bool isNoGeneralUnit() const;				// Exposed to Python: GreatGeneralLevel/bNoGeneralUnit
+	bool isGeneralLevelAfterTactics() const;	// Exposed to Python: GreatGeneralLevel/bAfterTactics
 	bool isSiege() const;						// Exposed to Python (added by Trait Workshop): Siege is there
 	int getSiegeMaxGap() const;					// Exposed to Python: Siege/iMaxGap
 	int getSiegeFoodPercent() const;			// Exposed to Python: Siege/iFoodPercent
@@ -6222,6 +6232,8 @@ public:
 	bool isFreePromotionSetAllUnitCombats(int iSet) const;				// added by Trait Workshop. Exposed to Python
 	bool isFreePromotionSetDomain(int iSet, int iDomain) const;			// added by Trait Workshop: true for every domain without FreePromotionDomains. Exposed to Python
 	bool isFreePromotionSetUnit(int iSet, int iUnit) const;				// added by Trait Workshop. Exposed to Python
+	bool isFreePromotionSetExistingUnits(int iSet) const;				// Exposed to Python (added by Trait Workshop): bFreePromotionExistingUnits
+	bool isStackPromotionSetHeldOnly(int i) const;				// Exposed to Python (added by Trait Workshop): bStackHeldOnly
 	bool isUnitFreePromotion(int iUnit, int iPromotion) const;			// added by Trait Workshop: any set. Exposed to Python
 
 	bool read(CvXMLLoadUtility* pXML);
@@ -6545,6 +6557,14 @@ protected:
 	std::vector<int> m_aiFollowedBorderRoutes;	// added by Trait Workshop
 	std::vector<CvString> m_aszFollowedBorderRouteTypes;	// added by Trait Workshop: the routes until readPass3()
 	int m_iFollowBorderRange;	// added by Trait Workshop
+	int m_iCommanderUnitClass;	// added by Trait Workshop: Commander
+	int m_iGeneralLevelCombatPercent;	// GreatGeneralLevel (added by Trait Workshop)
+	int m_iMaxGeneralLevel;
+	bool m_bNoGeneralUnit;
+	bool m_bGeneralLevelAfterTactics;
+	int m_iCommanderExperiencePerCombat;	// added by Trait Workshop
+	std::vector<CvString> m_aszCommanderTacticTypes;	// added by Trait Workshop: the traits until readPass3()
+	std::vector<int> m_aiCommanderTactics;	// added by Trait Workshop
 	bool m_bSiege;	// Siege (added by Trait Workshop)
 	int m_iSiegeMaxGap;
 	int m_iSiegeFoodPercent;
@@ -6837,6 +6857,7 @@ protected:
 	std::vector<bool> m_abFreePromotionSetNoUnitCombat;				// [set] bFreePromotionNoUnitCombat
 	std::vector<bool> m_abFreePromotionSetAllUnitCombats;			// [set] bFreePromotionAllUnitCombats (added by Trait Workshop)
 	std::vector< std::vector<int> > m_aaiFreePromotionSetDomains;		// [set] FreePromotionDomains (empty: any)
+	std::vector<bool> m_abFreePromotionSetExistingUnits;	// [set] bFreePromotionExistingUnits (added by Trait Workshop)
 
 };
 

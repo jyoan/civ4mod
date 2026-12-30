@@ -929,6 +929,12 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 			{
 				szString.append(gDLL->getText("TXT_KEY_UNIT_ATTITUDE_COMBAT_NOW", pUnit->getAttitudeCombatPercent()));
 			}
+
+			// GreatGeneralLevel of the traits (added by Trait Workshop)
+			if (GET_PLAYER(pUnit->getOwnerINLINE()).getGreatGeneralLevelCombatPercent() != 0)
+			{
+				szString.append(gDLL->getText("TXT_KEY_UNIT_GENERAL_LEVEL_COMBAT_NOW", GET_PLAYER(pUnit->getOwnerINLINE()).getGreatGeneralLevelCombatPercent()));
+			}
 		}
 
 		// BonusAffinities (added by Trait Workshop): per copy, and what the owner has now
@@ -1837,7 +1843,8 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			szString.append(L' ');//XXX
 
 			// AttitudeCombatPercents, iAnarchy and iGoldenAge of the promotions (added by Trait Workshop): shown on their own lines
-			iModifier = pAttacker->getExtraCombatPercent() - pAttacker->getAttitudeCombatPercent() - pAttacker->getAnarchyCombatModifier() - pAttacker->getGoldenAgeCombatModifier();
+			iModifier = pAttacker->getExtraCombatPercent() - pAttacker->getAttitudeCombatPercent() - pAttacker->getAnarchyCombatModifier() - pAttacker->getGoldenAgeCombatModifier()
+				- GET_PLAYER(pAttacker->getOwnerINLINE()).getGreatGeneralLevelCombatPercent();
 
 			if (iModifier != 0)
 			{
@@ -2036,7 +2043,8 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 			}
 
 			// AttitudeCombatPercents, iAnarchy and iGoldenAge of the promotions (added by Trait Workshop): shown on their own lines
-			iModifier = pDefender->getExtraCombatPercent() - pDefender->getAttitudeCombatPercent() - pDefender->getAnarchyCombatModifier() - pDefender->getGoldenAgeCombatModifier();
+			iModifier = pDefender->getExtraCombatPercent() - pDefender->getAttitudeCombatPercent() - pDefender->getAnarchyCombatModifier() - pDefender->getGoldenAgeCombatModifier()
+				- GET_PLAYER(pDefender->getOwnerINLINE()).getGreatGeneralLevelCombatPercent();
 
 			if (iModifier != 0)
 			{

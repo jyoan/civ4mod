@@ -1376,6 +1376,7 @@
 	<ElementType name="FreePromotionDomains" content="eltOnly">
 		<element type="DomainType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="bFreePromotionExistingUnits" content="textOnly" dt:type="boolean"/>
 	<ElementType name="FreePromotionSet" content="eltOnly">
 		<element type="FreePromotions"/>
 		<element type="FreePromotionUnitCombats" minOccurs="0"/>
@@ -1383,6 +1384,7 @@
 		<element type="bFreePromotionAllUnitCombats" minOccurs="0"/>
 		<element type="bFreePromotionNoUnitCombat" minOccurs="0"/>
 		<element type="FreePromotionDomains" minOccurs="0"/>
+		<element type="bFreePromotionExistingUnits" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="FreePromotionSets" content="eltOnly">
 		<element type="FreePromotionSet" minOccurs="0" maxOccurs="*"/>
@@ -1397,14 +1399,36 @@
 		<element type="UnitCombatType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="bStackUnitsToo" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bStackHeldOnly" content="textOnly" dt:type="boolean"/>
 	<ElementType name="StackPromotion" content="eltOnly">
 		<element type="StackUnitClasses"/>
 		<element type="StackPromotionTypes"/>
 		<element type="StackUnitCombats" minOccurs="0"/>
 		<element type="bStackUnitsToo" minOccurs="0"/>
+		<element type="bStackHeldOnly" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="StackPromotions" content="eltOnly">
 		<element type="StackPromotion" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="iGeneralLevelCombatPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iMaxGeneralLevel" content="textOnly" dt:type="int"/>
+	<ElementType name="bNoGeneralUnit" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bAfterTactics" content="textOnly" dt:type="boolean"/>
+	<ElementType name="GreatGeneralLevel" content="eltOnly">
+		<element type="iGeneralLevelCombatPercent"/>
+		<element type="iMaxGeneralLevel" minOccurs="0"/>
+		<element type="bNoGeneralUnit" minOccurs="0"/>
+		<element type="bAfterTactics" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="CommanderUnitClass" content="textOnly"/>
+	<ElementType name="iCommanderExperiencePerCombat" content="textOnly" dt:type="int"/>
+	<ElementType name="CommanderTactics" content="eltOnly">
+		<element type="TraitType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Commander" content="eltOnly">
+		<element type="CommanderUnitClass"/>
+		<element type="iCommanderExperiencePerCombat" minOccurs="0"/>
+		<element type="CommanderTactics"/>
 	</ElementType>
 	<ElementType name="iSummonDuration" content="textOnly" dt:type="int"/>
 	<!-- Trait tags: Combat, war and movement -->
@@ -2407,6 +2431,8 @@
 		<element type="FreePromotionUnitCombats" minOccurs="0"/>
 		<element type="FreePromotionSets" minOccurs="0"/>
 		<element type="StackPromotions" minOccurs="0"/>
+		<element type="Commander" minOccurs="0"/>
+		<element type="GreatGeneralLevel" minOccurs="0"/>
 		<element type="iSummonDuration" minOccurs="0"/>
 		<!-- Combat, war and movement -->
 		<element type="iAllCityDefense" minOccurs="0"/>

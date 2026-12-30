@@ -74,6 +74,9 @@ void CvPlayer::destructTraitWorkshop()
 // constructor, as in BtS
 void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 {
+	m_iCommanderRights = 0;
+	m_iGreatGeneralLevel = 0;
+	m_iGreatGeneralLevelNoRight = 0;
 	int iI;
 
 	m_iPeaceAngerTimes100 = 0;
@@ -296,7 +299,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 16;
+	uint uiFlag = 18;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -451,6 +454,13 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 
 	// The sea zones of TimeZones (uiFlag 16)
 	pStream->Write(m_iSeaZonesVisited);
+
+	// The rights of Commander of the traits (uiFlag 17)
+	pStream->Write(m_iCommanderRights);
+
+	// The level of GreatGeneralLevel (uiFlag 18)
+	pStream->Write(m_iGreatGeneralLevel);
+	pStream->Write(m_iGreatGeneralLevelNoRight);
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -684,6 +694,19 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 	if (uiFlag > 15)
 	{
 		pStream->Read(&m_iSeaZonesVisited);
+	}
+
+	// The rights of Commander of the traits
+	if (uiFlag > 16)
+	{
+		pStream->Read(&m_iCommanderRights);
+	}
+
+	// The level of GreatGeneralLevel
+	if (uiFlag > 17)
+	{
+		pStream->Read(&m_iGreatGeneralLevel);
+		pStream->Read(&m_iGreatGeneralLevelNoRight);
 	}
 
 	// Not saved: the traits held and the time zones with a city are counted again

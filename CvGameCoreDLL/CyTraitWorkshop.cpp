@@ -2291,3 +2291,45 @@ std::wstring CyGameTextMgr::parseTraits(int /*TraitTypes*/ iTrait, int /*Civiliz
 	}
 	return szBuffer.getCString();
 }
+
+
+// Commander of the traits (added by Trait Workshop)
+bool CyPlayer::isCommanderPlayer()
+{
+	return m_pPlayer && m_pPlayer->getCommanderTrait() != NULL;
+}
+
+int CyPlayer::getCommanderRights()
+{
+	return m_pPlayer ? m_pPlayer->getCommanderRights() : 0;
+}
+
+int CyPlayer::countCommanderTacticsLeft()
+{
+	return m_pPlayer ? m_pPlayer->countCommanderTacticsLeft() : 0;
+}
+
+int CyPlayer::countCommanderTacticsReady()
+{
+	return m_pPlayer ? m_pPlayer->countCommanderTacticsReady() : 0;
+}
+
+// Only the interface: the popup of the player of this computer
+void CyPlayer::showCommanderPopup()
+{
+	if (m_pPlayer && m_pPlayer->getID() == GC.getGameINLINE().getActivePlayer())
+	{
+		m_pPlayer->showCommanderPopup();
+	}
+}
+
+// GreatGeneralLevel of the traits (added by Trait Workshop)
+int CyPlayer::getGreatGeneralLevel()
+{
+	return m_pPlayer ? m_pPlayer->getGreatGeneralLevel() : 0;
+}
+
+int CyPlayer::getGreatGeneralLevelCombatPercent()
+{
+	return m_pPlayer ? m_pPlayer->getGreatGeneralLevelCombatPercent() : 0;
+}

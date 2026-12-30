@@ -9175,7 +9175,8 @@ int CvUnit::withdrawalProbability() const
 		return 0;
 	}
 
-	return std::max(0, (m_pUnitInfo->getWithdrawalProbability() + getExtraWithdrawal()));
+	// Not over the cap, also with promotions that the unit did not choose (changed by Trait Workshop)
+	return range(m_pUnitInfo->getWithdrawalProbability() + getExtraWithdrawal(), 0, getRuleValue(TRAIT_RULE_MAX_WITHDRAWAL_PROBABILITY));
 }
 
 
@@ -10420,7 +10421,15 @@ void CvUnit::changeExperience(int iChange, int iMax, bool bFromCombat, bool bInB
 		}
 	}
 
+	int iOldExperience = getExperience();	// added by Trait Workshop
+
 	setExperience((getExperience() + iUnitExperience), iMax);
+
+	// Commander of the traits (added by Trait Workshop): the experience gained in a battle, also for the commander
+	if (bFromCombat)
+	{
+		shareCommanderExperience(getExperience() - iOldExperience);
+	}
 }
 
 int CvUnit::getLevel() const
@@ -10886,6 +10895,7 @@ int CvUnit::getExtraCombatPercent() const
 	}
 
 	iPercent += getConditionalCombatPercent();	// the conditions of the promotions (added by Trait Workshop)
+	iPercent += GET_PLAYER(getOwnerINLINE()).getGreatGeneralLevelCombatPercent();	// GreatGeneralLevel of the traits (added by Trait Workshop)
 
 	return iPercent;
 }
@@ -11953,6 +11963,9 @@ void CvUnit::setHasPromotion(PromotionTypes eIndex, bool bNewValue, bool bEvent)
 		{
 			doPromotedEvent(eIndex);
 		}
+
+		// bStackHeldOnly and Commander of the traits (added by Trait Workshop)
+		doStackSourcePromotion(bNewValue);
 	}
 }
 

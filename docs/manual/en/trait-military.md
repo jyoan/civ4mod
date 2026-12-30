@@ -72,6 +72,27 @@ Several nodes are shared with other chapters: `Conquest` and `Borders` have more
 ```
 
 - Python: `CvTraitInfo.getNumStackPromotionSets()`, `getStackPromotionSetNumUnitClasses(i)`, `getStackPromotionSetUnitClass(i, j)`, `getStackPromotionSetNumPromotions(i)`, `getStackPromotionSetPromotion(i, j)`, `getStackPromotionSetNumUnitCombats(i)`, `getStackPromotionSetUnitCombat(i, j)`, `isStackPromotionSetStackUnitsToo(i)`.
+- The AI keeps one great general or commander (a unit that does not fight) of each class in `StackUnitClasses` with its main attacking army, instead of spending it.
+
+### TraitInfo/GreatGeneralLevel
+
+- Value: a node. Optional. Each great general raises a level, and all your units have more combat strength.
+
+| Tag | Meaning |
+|---|---|
+| `iGeneralLevelCombatPercent` | Needed. +X% combat strength of all units for each level. |
+| `iMaxGeneralLevel` | The highest level. Left out or -1: no cap. |
+| `bNoGeneralUnit` | If 1, no great general appears when the level goes up. |
+| `bAfterTactics` | If 1, only the great generals that do not become a right of `Commander` to spread a tactic count. |
+
+```xml
+<GreatGeneralLevel>
+	<iGeneralLevelCombatPercent>5</iGeneralLevelCombatPercent>
+	<bNoGeneralUnit>1</bNoGeneralUnit>
+</GreatGeneralLevel>
+```
+
+- Python: `CyPlayer.getGreatGeneralLevel()`, `getGreatGeneralLevelCombatPercent()`, `CvTraitInfo.getGeneralLevelCombatPercent()`, `getMaxGeneralLevel()`, `isNoGeneralUnit()`, `isGeneralLevelAfterTactics()`.
 
 ## Experience, production and upgrades by unit type
 

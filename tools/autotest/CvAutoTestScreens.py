@@ -174,4 +174,31 @@ def screenMessages(t):
 	yield t.picture('messages_4_tribute', 0.3)
 
 
-SCREENS = [screenFoodProduction, screenRuleChanges, screenCongress, screenMessages]
+def screenCommander(t):
+	"""Commander of the traits. 1. the button beside the great general bar on the military advisor, with 1 right and 2 learned tactics, and the combat level
+	2. after a click on it: the popup with the tactics"""
+	import CvScreensInterface
+	t.adopt(HUMAN, 'CIVIC_TEST_COMMANDER')
+	yield 1
+	pPlayer = gc.getPlayer(HUMAN)
+	eUnit = findType('UNIT_TEST_COMMANDER')
+	(pUnit, iIter) = pPlayer.firstUnit(False)
+	while pUnit:
+		if pUnit.getUnitType() == eUnit:
+			for szPromotion in ('PROMOTION_TEST_TACTIC_CITY', 'PROMOTION_TEST_TACTIC_HOME'):
+				pUnit.setHasPromotion(findType(szPromotion), True)
+		(pUnit, iIter) = pPlayer.nextUnit(iIter, False)
+	# the label of the combat level stands after the button
+	pPlayer.changeFreeTraitCount(findType('TRAIT_TEST_GENERAL_LEVEL'), 1)
+	pPlayer.changeCombatExperience(pPlayer.greatPeopleThreshold(True) - pPlayer.getCombatExperience())
+	t.note('rights %d, ready %d' % (pPlayer.getCommanderRights(), pPlayer.countCommanderTacticsReady()))
+	CvScreensInterface.showMilitaryAdvisor()
+	yield t.picture('commander_1_advisor', 1.5)
+	yield t.click(588, 761)
+	t.runner.holdPopups(False)
+	yield t.picture('commander_2_popup', 1.5)
+	yield t.click(1062, 209)		# "later"; once more for the popup of the right itself
+	yield t.click(1062, 209)
+
+
+SCREENS = [screenFoodProduction, screenRuleChanges, screenCongress, screenMessages, screenCommander]

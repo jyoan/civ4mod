@@ -15,6 +15,7 @@
   - 志向の説明文に `TXT_KEY_TRAIT_FREE_PROMOTION_ALL_UNIT_COMBATS`（「兵科のあるユニットすべて」）
   - 戦闘力の効果を志向から全戦闘ユニットに配るときに使う（ブーディカ・フリードリッヒ）
 - 組の中の全昇進を対象に付与する。
+- `<bFreePromotionExistingUnits>`（2026-12-30）: ゲームの途中でその志向を得たとき、**今いるユニット**にも組の昇進を付ける（`CvPlayer::applyTraitPromotionsToUnits`。志向の説明文に「（すでにいるユニットにも）」）。書かなければ、これから生産するユニットだけ。志向を失っても外さない。指揮官の戦術の普及のために足した（[Commander](#traitinfocommander)）。
 - 既存の `FreePromotions` / `FreePromotionUnitCombats` と併用可。
 - 付与はユニット生成時（既存のセーブでも新しいユニットには効く）。
 - その兵科が本来取れる昇進かはチェックしない
@@ -392,9 +393,14 @@
 - ユニットがタイルに出入りするたびに、元のタイルと先のタイルを計算し直す（`CvUnit::setXY`。生成・死亡も含む）。志向を得た・失ったときは全ユニットを計算し直す（`CvPlayer::processTrait`）。
 - スタックで動くとき（`CvSelectionGroup::groupMove`）は、全員が動き終わってから元のタイルと先のタイルを計算し直す（`CvPlayer::setStackPromotionsDeferred`。2026-11-26）。ユニットは 1 体ずつ動くので、組のユニット（大将軍など）が先に動くと、残った仲間が昇進を失い、昇進の移動力で動いていたユニットが「動けない」とされてスタックから外れていたため。
 - 移動のコストは移る前に引くので、組のユニットのタイルから出る 1 歩は昇進の効果（移動力・`bEnemyRoute`・`iMoveDiscountChange`）が効き、着いた時点で外れる。組のユニットのタイルに入る 1 歩は効かず、着いてから付く。
-- 昇進はどう得たかを見ずに外すので、この用途だけの状態の昇進（`UnitCombats` が空）を使う。
+- 昇進はどう得たかを見ずに外すので、この用途だけの状態の昇進（`UnitCombats` が空）を使う。ただし、持っている志向がそのユニットに常に配る昇進（`FreePromotions`・`FreePromotionSets`）は外さない（2026-12-30）。
+  - `<bStackHeldOnly>`（省略可。2026-12-30）: `1` なら、組のユニットクラスのユニットが**自分で持っている昇進だけ**を同じタイルのユニットに付け、組のユニットクラスのユニット自身の昇進は変えない（レベルアップで取った昇進がそのまま効く）。説明文の行の後ろに `TXT_KEY_TRAIT_STACK_PROMOTION_HELD_ONLY`（「（指揮官が持つものだけ）」）。そのユニットの昇進が増減すると、そのタイルを計算し直す（`CvUnit::doStackSourcePromotion`）。Python は `CvTraitInfo` に公開していない。
 - 説明文は組ごとに 1 行 `TXT_KEY_TRAIT_STACK_PROMOTION`（「検証用学派Bと同じタイルにいる白兵戦ユニット: 検証用随行」。ユニットクラスは `TXT_KEY_OR` でつなぐ。兵科の省略時は `TXT_KEY_TRAIT_STACK_PROMOTION_UNITS`「ユニット」）。
 - Python: `CvTraitInfo.getNumStackPromotionSets()`、`getStackPromotionSetNumUnitClasses(i)`・`getStackPromotionSetUnitClass(i, j)`、`getStackPromotionSetNumPromotions(i)`・`getStackPromotionSetPromotion(i, j)`、`getStackPromotionSetNumUnitCombats(i)`・`getStackPromotionSetUnitCombat(i, j)`
+- **AI の同行**（2026-12-30。`CvUnitAITags.cpp` の `AI_joinArmy`・`AI_followArmy`）: 組のユニットクラスのうち、戦わない大将軍・指揮官（`UNITAI_GENERAL`）は、クラスごとに一番古い 1 体を、使い切らずに主力の攻撃部隊に同行させる。2 体目以降は BtS どおり。学者系などほかの `UNITAI` の供給元は対象外。
+  - ターン開始時（`CvPlayerAI::AI_doTurnUnitsPre`）: 同じタイルの部隊に加わる。移動力の昇進は組のユニットのタイルを出た時点で外れるので、一緒に歩くために部隊に入る。
+  - ターン終了時（`CvGame::updateMoves`、全ユニットが動いたあと）: 本隊（タイルごとの攻撃系ユニットの重みの合計 ÷ 距離で選ぶ。都市の守備兵は数えない）と違うタイルにいれば部隊を抜け、そこへ向かう。AI は組み直すたびに部隊の先頭だけを抜くので、置いていかれても追いつける。本隊のタイル以外では、敵の領土にも敵の 2 タイル以内にも止まらない。
+  - BtS の経路探索は AI の非戦闘ユニットを敵の近いタイルに入れないので、`MOVE_IGNORE_DANGER` を付ける。
 
 ## `TraitInfo/bUpgradeKeepMoves`、`bUpgradeWithoutMoves`
 
@@ -410,3 +416,34 @@
 - AI のアップグレード（`CvUnitAI::AI_upgrade`）も同じ判定を通るので効く。
 - 説明文 `TXT_KEY_TRAIT_UPGRADE_KEEP_MOVES`・`TXT_KEY_TRAIT_UPGRADE_WITHOUT_MOVES`。
 - Python: `CvTraitInfo.isUpgradeKeepMoves()`・`isUpgradeWithoutMoves()`
+
+## `TraitInfo/Commander`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-30。指揮官（徴姉妹の徴弐のための試作。実在の文明はまだ使わない）。
+- 大将軍の代わりに、指揮官が習得した戦術を全軍に普及する。指揮官は `CommanderUnitClass` のユニットで、戦術はレベルアップで取る昇進。
+  - `<CommanderUnitClass>`（省略不可）
+  - `<iCommanderExperiencePerCombat>`: 指揮官と同じタイルの自分の陸上ユニットが戦闘で経験値を得たとき、指揮官もその分を得る。ここは 1 回の戦闘で得る上限。**省略か `-1` で上限なし**、`0` で得ない。
+  - `<CommanderTactics>`（省略不可）: `TraitType` を何個でも。1 つの戦術 = 1 つの「普及の志向」で、その志向の `FreePromotionSets` の昇進が戦術の昇進。
+- **指揮下（近くにいる間だけ）**: 同じ志向の `StackPromotions` に、組のユニットクラス = 指揮官、昇進 = 戦術の昇進、`bStackHeldOnly` を書く。指揮官が取った昇進が、同じタイルにいる間だけ付く。
+- **普及（永続）**: 普及の志向の `FreePromotionSets` で同じ昇進を配り、`bFreePromotionExistingUnits` を付ける。指揮下と普及は同じ昇進なので、重ならない。
+- **習得**: 指揮官のユニットが、普及の志向の `FreePromotionSets` の昇進をすべて持っていること。指揮官しか取れないようにするには、指揮官だけの兵科（`UnitCombatType`）を作り、昇進の `UnitCombats` をその兵科にする。
+- **大将軍**: 大将軍が生まれる場面（`CvPlayer::createGreatPeople` の、指揮ユニット = `iLeaderExperience` か `LeaderPromotion` のあるユニット）で、まだ普及していない戦術の数が持っている「普及の権利」より多いあいだは、大将軍の代わりに権利が 1 つ増える（必要な戦闘経験値は大将軍と同じように上がる）。普及できる戦術がなくなったら、大将軍は通常どおり生まれる。そのあとの大将軍を戦闘力に変えるには `GreatGeneralLevel` の `bAfterTactics`。
+- **普及**: 権利があり、習得した未普及の戦術があるとき、人間は選択画面（「あとで決める」もできる。軍事アドバイザー（F5）の戦闘経験のバーの隣のボタンから、いつでも開き直せる）、AI は `CommanderTactics` の先頭からすぐに普及する。普及は志向の付与（`changeFreeTraitCount`）で、セーブに増えるのは権利の数だけ（`CvPlayer` のブロックの `uiFlag` 17）。
+- **AI の指揮官**: 戦闘経験を受けてレベルアップできるようになったら、`CommanderTactics` の先頭から取れる戦術を取る（`CvUnit::takeTactic`）。指揮官は主力の攻撃部隊に同行する（`StackPromotions` の「AI の同行」）。
+- 指揮官のユニットは自分で作る（`iCombat` 0、`iCost -1`、指揮ユニットにしない）。与え方は志向の `Actions`（`OnGained` の `Units`）など。死亡すると戻らない（復活はまだない）。
+- 撤退率は、昇進を自分で選ばずに得た場合も上限（`MAX_WITHDRAWAL_PROBABILITY`）を超えないようにした（全ユニット共通。`CvUnit::withdrawalProbability`）。
+- 実装: `CvCommander.cpp`。選択の送信は ModNetMessage `-20261230`。説明文 `TXT_KEY_TRAIT_COMMANDER`・`_COMMANDER_EXPERIENCE`・`_COMMANDER_EXPERIENCE_CAP`。Python は `CyPlayer.isCommanderPlayer()`・`getCommanderRights()`・`countCommanderTacticsLeft()`・`countCommanderTacticsReady()`・`showCommanderPopup()`
+
+## `TraitInfo/GreatGeneralLevel`
+
+- ファイル: `CIV4TraitInfos.xml`
+- 2026-12-30。大将軍が生まれるたびに、全ユニットの戦闘力が上がる（FFH2 の「文明の戦闘レベル」が元）。指揮官（`Commander`）がなくても使える。実在の文明はまだ使わない。
+  - `<iGeneralLevelCombatPercent>`（省略不可）: レベル 1 につき全ユニットの戦闘力 +X%。
+  - `<iMaxGeneralLevel>`: レベルの上限。省略か `-1` で上限なし。上限に達したあとの大将軍は、このタグがないのと同じように生まれる。
+  - `<bNoGeneralUnit>`: `1` なら、レベルが上がるときは大将軍が現れない（必要な戦闘経験値は大将軍と同じように上がる）。
+  - `<bAfterTactics>`: `1` なら、指揮官の「普及の権利」にならなかった大将軍だけを数える（戦術を配り終えたあと）。指揮官がなければすべて数える。
+- レベルは `CvPlayer` に 2 つ持つ（数えた大将軍の数と、そのうち権利にならなかった数。ブロックの `uiFlag` 18）。複数の志向が持っていれば、それぞれの条件と上限で計算して % を合計する。
+- 戦闘力は `CvUnit::getExtraCombatPercent` に足す（陸・海・空のすべてのユニット。防御も含む）。閾値は BtS のまま（30、60、90…）。
+- 表示: ユニットのマウスオーバー、戦闘の予測、軍事アドバイザー（F5）の戦闘経験のバーの隣。説明文 `TXT_KEY_TRAIT_GENERAL_LEVEL`・`_AFTER_TACTICS`・`_NO_UNIT`・`_MAX`。
+- Python: `CyPlayer.getGreatGeneralLevel()`・`getGreatGeneralLevelCombatPercent()`、`CvTraitInfo.getGeneralLevelCombatPercent()`・`getMaxGeneralLevel()`・`isNoGeneralUnit()`・`isGeneralLevelAfterTactics()`

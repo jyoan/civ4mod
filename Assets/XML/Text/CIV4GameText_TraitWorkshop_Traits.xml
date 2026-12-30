@@ -4637,4 +4637,85 @@
 		<Spanish>[ICON_BULLET]Borders go on %d2 [NUM2:plot:plots] beyond the culture range along %s1 joined to the city</Spanish>
 		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12392;&#12388;&#12394;&#12364;&#12427;%s1&#12434;&#12383;&#12393;&#12387;&#12390;&#12289;&#22269;&#22659;&#12364;%d2&#12510;&#12473;&#20808;&#12414;&#12391;&#20280;&#12403;&#12427;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_STACK_PROMOTION_HELD_ONLY</Tag>
+		<English> (only those %s1 has)</English>
+		<French> (only those %s1 has)</French>
+		<German> (only those %s1 has)</German>
+		<Italian> (only those %s1 has)</Italian>
+		<Spanish> (only those %s1 has)</Spanish>
+		<Japanese>&#65288;%s1&#12364;&#25345;&#12388;&#12418;&#12398;&#12384;&#12369;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_FREE_PROMOTION_EXISTING_UNITS</Tag>
+		<English>(units already built too)</English>
+		<French>(units already built too)</French>
+		<German>(units already built too)</German>
+		<Italian>(units already built too)</Italian>
+		<Spanish>(units already built too)</Spanish>
+		<Japanese>&#65288;&#12377;&#12391;&#12395;&#12356;&#12427;&#12518;&#12491;&#12483;&#12488;&#12395;&#12418;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_COMMANDER</Tag>
+		<English>[ICON_BULLET]Instead of a great general, a tactic that the %s1 has learned is spread: %s2</English>
+		<French>[ICON_BULLET]Instead of a great general, a tactic that the %s1 has learned is spread: %s2</French>
+		<German>[ICON_BULLET]Instead of a great general, a tactic that the %s1 has learned is spread: %s2</German>
+		<Italian>[ICON_BULLET]Instead of a great general, a tactic that the %s1 has learned is spread: %s2</Italian>
+		<Spanish>[ICON_BULLET]Instead of a great general, a tactic that the %s1 has learned is spread: %s2</Spanish>
+		<Japanese>[ICON_BULLET]&#22823;&#23558;&#36557;&#12398;&#20195;&#12431;&#12426;&#12395;&#12289;%s1&#12364;&#32722;&#24471;&#12375;&#12383;&#25126;&#34899;&#12434;&#20840;&#36557;&#12395;&#26222;&#21450;&#12377;&#12427;&#65306;%s2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_COMMANDER_EXPERIENCE</Tag>
+		<English>[ICON_BULLET]The %s1 gains the experience of the battles of the units on its plot</English>
+		<French>[ICON_BULLET]The %s1 gains the experience of the battles of the units on its plot</French>
+		<German>[ICON_BULLET]The %s1 gains the experience of the battles of the units on its plot</German>
+		<Italian>[ICON_BULLET]The %s1 gains the experience of the battles of the units on its plot</Italian>
+		<Spanish>[ICON_BULLET]The %s1 gains the experience of the battles of the units on its plot</Spanish>
+		<Japanese>[ICON_BULLET]%s1&#12399;&#12289;&#21516;&#12376;&#12479;&#12452;&#12523;&#12398;&#12518;&#12491;&#12483;&#12488;&#12364;&#25126;&#38360;&#12391;&#24471;&#12383;&#32076;&#39443;&#20516;&#12434;&#24471;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_COMMANDER_EXPERIENCE_CAP</Tag>
+		<English>[ICON_BULLET]The %s1 gains the experience of the battles of the units on its plot (at most %d2 a battle)</English>
+		<French>[ICON_BULLET]The %s1 gains the experience of the battles of the units on its plot (at most %d2 a battle)</French>
+		<German>[ICON_BULLET]The %s1 gains the experience of the battles of the units on its plot (at most %d2 a battle)</German>
+		<Italian>[ICON_BULLET]The %s1 gains the experience of the battles of the units on its plot (at most %d2 a battle)</Italian>
+		<Spanish>[ICON_BULLET]The %s1 gains the experience of the battles of the units on its plot (at most %d2 a battle)</Spanish>
+		<Japanese>[ICON_BULLET]%s1&#12399;&#12289;&#21516;&#12376;&#12479;&#12452;&#12523;&#12398;&#12518;&#12491;&#12483;&#12488;&#12364;&#25126;&#38360;&#12391;&#24471;&#12383;&#32076;&#39443;&#20516;&#12434;&#24471;&#12427;&#65288;&#25126;&#38360; 1 &#22238;&#12395;&#12388;&#12365; %d2 &#12414;&#12391;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_GENERAL_LEVEL</Tag>
+		<English>[ICON_BULLET]%D1%% strength of all units for each great general</English>
+		<French>[ICON_BULLET]%D1%% strength of all units for each great general</French>
+		<German>[ICON_BULLET]%D1%% strength of all units for each great general</German>
+		<Italian>[ICON_BULLET]%D1%% strength of all units for each great general</Italian>
+		<Spanish>[ICON_BULLET]%D1%% strength of all units for each great general</Spanish>
+		<Japanese>[ICON_BULLET]&#22823;&#23558;&#36557;&#12364;&#29983;&#12414;&#12428;&#12427;&#12383;&#12403;&#12395;&#12289;&#20840;&#12518;&#12491;&#12483;&#12488;&#12398;&#25126;&#38360;&#21147; %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_GENERAL_LEVEL_AFTER_TACTICS</Tag>
+		<English> (once all the tactics are spread)</English>
+		<French> (once all the tactics are spread)</French>
+		<German> (once all the tactics are spread)</German>
+		<Italian> (once all the tactics are spread)</Italian>
+		<Spanish> (once all the tactics are spread)</Spanish>
+		<Japanese>&#65288;&#25126;&#34899;&#12434;&#37197;&#12426;&#32066;&#12360;&#12383;&#12354;&#12392;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_GENERAL_LEVEL_NO_UNIT</Tag>
+		<English> (no great general appears)</English>
+		<French> (no great general appears)</French>
+		<German> (no great general appears)</German>
+		<Italian> (no great general appears)</Italian>
+		<Spanish> (no great general appears)</Spanish>
+		<Japanese>&#65288;&#22823;&#23558;&#36557;&#12399;&#29694;&#12428;&#12394;&#12356;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_GENERAL_LEVEL_MAX</Tag>
+		<English> (up to %d1 times)</English>
+		<French> (up to %d1 times)</French>
+		<German> (up to %d1 times)</German>
+		<Italian> (up to %d1 times)</Italian>
+		<Spanish> (up to %d1 times)</Spanish>
+		<Japanese>&#65288;%d1 &#22238;&#12414;&#12391;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

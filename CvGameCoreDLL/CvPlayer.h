@@ -470,6 +470,26 @@ public:
 	void receiveConquestKnowledge(TechTypes eTech, PlayerTypes eOldOwner, int iResearch);
 	bool launchConquestTechPopup(CvPopup* pPopup, const CvPopupInfo& kInfo) const;
 	void sendConquestTech(const CvPopupInfo& kInfo, TechTypes eTech) const;
+
+	// Commander of the traits (added by Trait Workshop, CvCommander.cpp)
+	const CvTraitInfo* getCommanderTrait() const;
+	int getCommanderRights() const;					// Exposed to Python
+	int countCommanderTacticsLeft() const;			// Exposed to Python
+	int countCommanderTacticsReady() const;			// Exposed to Python
+	bool isCommanderTacticReady(TraitTypes eTactic) const;
+	bool takeGreatGeneral(UnitTypes eGreatPerson, bool bIncrementExperience);
+	bool countGreatGeneralLevel(bool bRight);		// GreatGeneralLevel
+	int getTraitGeneralLevel(TraitTypes eTrait) const;
+	int getGreatGeneralLevel() const;				// Exposed to Python
+	int getGreatGeneralLevelCombatPercent() const;	// Exposed to Python
+	void checkCommanderRights();
+	void showCommanderPopup();						// Exposed to Python
+	bool launchCommanderPopup(CvPopup* pPopup) const;
+	void sendSpreadTactic(int iTactic) const;
+	void spreadCommanderTactic(TraitTypes eTactic);
+	void applyTraitPromotionsToUnits(TraitTypes eTrait);
+	bool isTraitPromotion(const CvUnit* pUnit, PromotionTypes ePromotion) const;
+	bool isStackSourceUnitClass(UnitClassTypes eUnitClass, bool bHeldOnly = true) const;
 	int getStartBiasFeature(FeatureTypes eFeature) const;	// added by Trait Workshop: StartBiasFeatures of the civilization and the traits
 	int getStartBiasTerrain(TerrainTypes eTerrain) const;	// added by Trait Workshop: StartBiasTerrains of the civilization and the traits
 	bool hasStartBias() const;	// Exposed to Python (added by Trait Workshop)
@@ -1925,6 +1945,9 @@ protected:
 	bool m_bExtendedGame;
 	bool m_bFoundedFirstCity;
 	bool m_bStackPromotionsDeferred;	// StackPromotions are not updated while a group moves (not saved, added by Trait Workshop)
+	int m_iCommanderRights;	// Commander of the traits: the rights to spread a tactic (added by Trait Workshop)
+	int m_iGreatGeneralLevel;	// GreatGeneralLevel of the traits: the great generals that have counted (added by Trait Workshop)
+	int m_iGreatGeneralLevelNoRight;	// and those of them that did not become a right of Commander, for bAfterTactics
 	bool m_bDebt;	// the treasury went below 0 by iDebtTurns of the traits and is not paid back yet (added by Trait Workshop)
 	bool m_bFoundingVassalDone;	// FoundingVassal of the traits was tried (added by Trait Workshop)
 	bool m_bFoundingVassal;		// this player joined the team of another one by FoundingVassal (added by Trait Workshop)
