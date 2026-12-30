@@ -496,3 +496,4 @@
 - 2026-12-30: `Trait_Workshop_Civs_3.0_ja-steam.zip` を、日本語化パッチ入りの Steam 版（`Civ4BeyondSword_japan.exe`）で確認（ユーザーの確認）。3.0 の配布版の起動確認はこれで終わり。
 - 2026-12-30: 志向の `Borders/Follow`（森・道をたどる国境。V4 の段階 1 の試作、`TRAIT_TEST_FOLLOW_BORDERS`・`_RANGE`）を自動テストで確認（`followBorders` 30 件と `textsFollowBorders`）。全 55 項目と AI だけの 30 ターンも合格。AI がこの志向を持ったゲームは見ていない
 - 2026-12-30: 志向の `Commander`（指揮官と戦術の普及）・`GreatGeneralLevel`（大将軍で全ユニットの戦闘力）・AI が大将軍と指揮官を主力に同行させる処理を自動テストで確認（`commander` 30 件、`generalLevel` 6 件、`escort` 7 件、`textsCommander` 9 件、`greatPeoplePool` 15 件、続けて AI だけの 30 ターン。軍事アドバイザー（F5）の表示は写真で確認）。上限なしの指揮官の経験値（`-1`）は未確認
+- 2026-12-30: `civ-design` に `master` をマージしたあと、自動テストの全 90 ケースを確認（失敗 0）。AI のナポレオン（`TRAIT_GRANDE_ARMEE`）が大将軍を軍に同行させ、移動力 +1 で 1 ターンに 2 タイル進むことを、使い捨てのケースで確認
