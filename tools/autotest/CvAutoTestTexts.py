@@ -156,5 +156,18 @@ def textsTechs(t):
 	yield 0
 
 
-TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsBuyCity, textsTechs]
+def textsFollowBorders(t):
+	'Borders/Follow: the help of a trait names the features and routes, and iRange when it has one'
+	def name(pInfo):
+		return pInfo.getDescription()
+	for szTrait, szKey, tArgs in (
+			('TRAIT_TEST_FOLLOW_BORDERS', 'TXT_KEY_TRAIT_FOLLOW_BORDERS', (u', '.join([name(gc.getFeatureInfo(findType('FEATURE_FOREST'))),
+				name(gc.getRouteInfo(findType('ROUTE_ROAD'))), name(gc.getRouteInfo(findType('ROUTE_RAILROAD')))]), )),
+			('TRAIT_TEST_FOLLOW_RANGE', 'TXT_KEY_TRAIT_FOLLOW_BORDERS_RANGE', (name(gc.getFeatureInfo(findType('FEATURE_JUNGLE'))), 4))):
+		szHelp = re.sub(u'<[^>]*>', u'', texts.parseTraits(findType(szTrait), -1, False))
+		says(t, 'the help of ' + szTrait, szHelp, szKey, tArgs)
+	yield 0
+
+
+TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsBuyCity, textsTechs, textsFollowBorders]
 CASES = CASES + TEXTS

@@ -3022,6 +3022,12 @@ bool CvPlot::isWithinCultureRange(PlayerTypes ePlayer) const
 		return true;
 	}
 
+	// Borders/Follow of the traits (added by Trait Workshop)
+	if (isFollowedBorder(ePlayer))
+	{
+		return true;
+	}
+
 	return false;
 }
 
@@ -5414,6 +5420,8 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 				}
 			}
 		}
+
+		doBorderElementChanged(eOldFeature, getRouteType());	// Borders/Follow of the traits (added by Trait Workshop)
 	}
 }
 
@@ -5727,6 +5735,7 @@ void CvPlot::setRouteType(RouteTypes eNewValue, bool bUpdatePlotGroups)
 	if (getRouteType() != eNewValue)
 	{
 		bOldRoute = isRoute(); // XXX is this right???
+		RouteTypes eOldRoute = getRouteType();	// added by Trait Workshop
 
 		updatePlotGroupBonus(false);
 		m_eRouteType = eNewValue;
@@ -5762,6 +5771,8 @@ void CvPlot::setRouteType(RouteTypes eNewValue, bool bUpdatePlotGroups)
 		{
 			CvEventReporter::getInstance().routeBuilt(getRouteType(), getX_INLINE(), getY_INLINE());
 		}
+
+		doBorderElementChanged(getFeatureType(), eOldRoute);	// Borders/Follow of the traits (added by Trait Workshop)
 	}
 }
 

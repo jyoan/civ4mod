@@ -246,6 +246,23 @@
 - Python: `CvTraitInfo.isOccupation()`・`getOccupationKeepTurns()`、`CyPlot.getOccupier()`（なければ -1）・`getOccupationTurns()`
 - 検証: `TRAIT_TEST_OCCUPATION`
 
+## `TraitInfo/Borders/Follow`（`FollowedFeatures`・`FollowedRoutes`・`iRange`）
+
+- ファイル: `CIV4TraitInfos.xml`（`Borders` の中、`Occupation` の後）
+- 2026-12-30（V4 の段階 1 の試作。使う文明は未定）。コードは `CvBorderFollow.cpp`。
+- 都市の国境が、文化圏の外へ、指定した地形の特徴と道に沿って伸びる。都市から、そのタイルが 8 方向につながっている必要がある（文化圏の中の区間も含む）。混ぜてたどれる（道 → 森 → 道）。
+- 伸びる長さは、文化圏の外へ数えて `iRange` マス。省略時と 0 は、その都市の文化圏の広がりと同じマス数。文化圏の中のマスは数えない。伸びたタイルから先へは連鎖しない。
+- `FollowedRoutes` は、並べた道だけをたどる（鉄道も使うなら `ROUTE_ROAD` と `ROUTE_RAILROAD` の両方を書く）。道はだれが作ったものでもよい。
+- 複数の志向が持つときは、特徴と道は合わせたもの、長さは一番長いもの。
+- 持ち主は、ふつうの国境と同じく文化で決まる。伸びた先のタイルは文化圏の中と同じ扱いになり、都市は毎ターン、文化圏の一番外のマスと同じ量の文化を置く。ほかの文明の土地へは、文化が上回るまで入らない。
+- 伸びるのは次のターン（都市が文化を置くとき）。一度文化を置いたタイルは、つながり直すとすぐ戻る。森を切る・道を壊す・都市がなくなる・志向を失うと、その先はすぐに失う。
+- 反乱中や建てた直後の都市（文化圏の広がりが 0）は伸びない。
+- データ: `CvPlot::m_iFollowedBorders`（届いているプレイヤーのビット。`CvPlot` のブロックの `uiFlag` 4）。`CvMap::updateFollowedBorders` が、特徴・道・文化圏・志向・都市の移動の変化と、毎ターン（`CvMap::doTurn`）に計算し直す。乱数は使わない。
+- AI: 特別な考え方はない（伸びた土地はふつうの領土として使う。伸ばすために森を残す・道を作ることはしない）。
+- 説明文: `TXT_KEY_TRAIT_FOLLOW_BORDERS`（`iRange` があるときは `_RANGE`）。
+- Python: なし
+- 検証: `TRAIT_TEST_FOLLOW_BORDERS`・`TRAIT_TEST_FOLLOW_RANGE`
+
 ## `TraitInfo/FeatureEffects/HealChanges`
 
 - ファイル: `CIV4TraitInfos.xml`

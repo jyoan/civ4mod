@@ -1481,6 +1481,17 @@
 		<element type="iUnheldTurns" minOccurs="0"/>
 		<element type="bRetakeOnEnter" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="FollowedFeatures" content="eltOnly">
+		<element type="FeatureType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="FollowedRoutes" content="eltOnly">
+		<element type="RouteType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="Follow" content="eltOnly">
+		<element type="FollowedFeatures" minOccurs="0"/>
+		<element type="FollowedRoutes" minOccurs="0"/>
+		<element type="iRange" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="Borders" content="eltOnly">
 		<element type="iEnemyMoveCost" minOccurs="0"/>
 		<element type="iRouteMovementModifier" minOccurs="0"/>
@@ -1491,6 +1502,7 @@
 		<element type="Wall" minOccurs="0"/>
 		<element type="Occupation" minOccurs="0"/>
 		<element type="EnemyAttrition" minOccurs="0"/>
+		<element type="Follow" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iMaxGap" content="textOnly" dt:type="int"/>
 	<ElementType name="iFoodPercent" content="textOnly" dt:type="int"/>

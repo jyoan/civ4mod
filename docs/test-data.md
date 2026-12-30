@@ -1355,6 +1355,12 @@
   - 相手の経験値がそのまま足され、昇進が全部付く（戦闘術Ⅰ → Ⅱ → Ⅲ の順のメッセージ）。弓兵は 1 個だけ（系統の一番手前）。
   - 昇進の説明に 4 種類の行が出る。
 
+## `TRAIT_TEST_FOLLOW_BORDERS`（検証用志向（国境の伸び））・`TRAIT_TEST_FOLLOW_RANGE`・`CIVIC_TEST_FOLLOW_BORDERS`
+
+- 2026-12-30。`Borders/Follow` の確認用。`TRAIT_TEST_FOLLOW_BORDERS` は森林・道路・鉄道、長さは文化圏と同じ。`TRAIT_TEST_FOLLOW_RANGE` はジャングル、`iRange` 4（社会制度なし。自動テストだけで使う）。`CIVIC_TEST_FOLLOW_BORDERS`（労働の区分）は、手で確かめるために前者を与える。
+- 自動テスト: `followBorders`（伸び・切断・ロード・インドとの取り合い・都市の破壊・志向を失う）と `textsFollowBorders`（説明文）。
+- 手で見るとき: 社会制度を採用 → 首都から森林か道路を文化圏の外まで並べる → 次のターンに国境が伸びる。森を切ると、その先がすぐ戻る。
+
 ## シナリオ `Claude_Test_V3`（2026-12-22〜24 に足した機能をまとめて確認）
 
 - `tools\make_v3_test_map.py` が書く。シングルプレイ → シナリオをプレイ。1 つの地図・10 ターン足らずで、次の機能を見る: `iAIWeight`・`iAIValue`・指導者の好き嫌い・`iNonMilitaryProductionModifier`・`ImprovementSpecialistThresholds`・`SpecialistGreatPeoplePoints`・`IgnoreTechPrereqs/Techs`・`RivalTechCosts`・`SmuggleBonuses`。それぞれの細かい確認は各項目を見る。

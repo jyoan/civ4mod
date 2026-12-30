@@ -840,6 +840,7 @@ void CvPlayer::updateTraitDependents(std::vector<bool>& abObsoleteBuilding)
 		pLoopCity->updatePlotRadius();
 		pLoopCity->updateCultureRange(true);
 	}
+	GC.getMapINLINE().updateFollowedBorders();	// Borders/Follow of the traits
 
 	// Water/LongAqueduct, bFreshWater and bAddsFreshWater of the CityEffects
 	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))

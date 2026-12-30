@@ -757,6 +757,8 @@ public:
 	void updateCultureRange(bool bUpdatePlotGroups);										// added by Trait Workshop
 	void initWiderBorderCulture(bool bBumpUnits);										// iCultureRangeChange of the traits at the founding (added by Trait Workshop)
 	void changeCultureRangeCitiesAround(const CvPlot* pCenter, int iChange);				// added by Trait Workshop: the culture range counted around pCenter
+	void getFollowedBorderPlots(std::vector<CvPlot*>& apPlots) const;						// added by Trait Workshop: Borders/Follow of the traits
+	void doFollowedBorderCulture(bool bUpdate, PlayerTypes ePlayer, int iCultureRate);	// added by Trait Workshop
 	int getCultureThreshold() const;																	// Exposed to Python
 	static int getCultureThreshold(CultureLevelTypes eLevel);
 	void setCultureLevel(CultureLevelTypes eNewValue, bool bUpdatePlotGroups);

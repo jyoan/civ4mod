@@ -4260,4 +4260,49 @@
 		<Spanish>Test unit.</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#12398;&#12518;&#12491;&#12483;&#12488;&#12290;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FOLLOW_BORDERS</Tag>
+		<English>Following Borders (test)</English>
+		<French>Following Borders (test)</French>
+		<German>Following Borders (test)</German>
+		<Italian>Following Borders (test)</Italian>
+		<Spanish>Following Borders (test)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#22269;&#22659;&#12398;&#20280;&#12403;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FOLLOW_BORDERS_SHORT</Tag>
+		<English>Follow</English>
+		<French>Follow</French>
+		<German>Follow</German>
+		<Italian>Follow</Italian>
+		<Spanish>Follow</Spanish>
+		<Japanese>&#20280;&#12403;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FOLLOW_RANGE</Tag>
+		<English>Following Borders 4 (test)</English>
+		<French>Following Borders 4 (test)</French>
+		<German>Following Borders 4 (test)</German>
+		<Italian>Following Borders 4 (test)</Italian>
+		<Spanish>Following Borders 4 (test)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24535;&#21521;&#65288;&#22269;&#22659;&#12398;&#20280;&#12403;4&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_FOLLOW_RANGE_SHORT</Tag>
+		<English>Follow 4</English>
+		<French>Follow 4</French>
+		<German>Follow 4</German>
+		<Italian>Follow 4</Italian>
+		<Spanish>Follow 4</Spanish>
+		<Japanese>&#20280;&#12403;4</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_FOLLOW_BORDERS</Tag>
+		<English>Test Civic (Following Borders)</English>
+		<French>Test Civic (Following Borders)</French>
+		<German>Test Civic (Following Borders)</German>
+		<Italian>Test Civic (Following Borders)</Italian>
+		<Spanish>Test Civic (Following Borders)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#22269;&#22659;&#12398;&#20280;&#12403;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

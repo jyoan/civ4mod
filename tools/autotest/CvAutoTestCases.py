@@ -1772,9 +1772,115 @@ def settlerShip(t):
 	t.check('a city in the ocean after %d turns' % iTurns, len(aOcean), 1)
 
 
+def followBorders(t):
+	"""Borders/Follow: the borders of a city go on along the forests and roads joined to it, as far again as its culture range (iRange:
+	so many plots), and who owns the plots there is decided by the culture as everywhere"""
+	(eForest, eJungle) = (findType('FEATURE_FOREST'), findType('FEATURE_JUNGLE'))
+	(eRoad, eRail) = (findType('ROUTE_ROAD'), findType('ROUTE_RAILROAD'))
+	def plot(x, y):
+		return CyMap().plot(x, y)
+	def owners(aPlots):
+		return [plot(x, y).getOwner() for x, y in aPlots]
+	def capital():
+		return gc.getPlayer(HUMAN).getCapitalCity()
+	def setCultureRange(iRange):
+		capital().setCulture(HUMAN, gc.getGame().getCultureThreshold(iRange), True)
+		t.check('culture range of the capital', capital().getCultureRange(), iRange)
+	# The capital is at (5, 7). North: forest. West: a road, at (1, 7) a railroad. North-east: forest, diagonally. South-east: road and forest
+	# in turn. South: jungle, which only the second trait follows
+	setCultureRange(2)
+	for y in range(8, 14):
+		plot(5, y).setFeatureType(eForest, 0)
+	for x in (3, 2, 0):
+		plot(x, 7).setRouteType(eRoad)
+	plot(1, 7).setRouteType(eRail)
+	for x, y in ((6, 8), (7, 9), (8, 10), (9, 11), (7, 5), (9, 3)):
+		plot(x, y).setFeatureType(eForest, 0)
+	for x, y in ((6, 6), (8, 4)):
+		plot(x, y).setRouteType(eRoad)
+	for y in range(0, 7):
+		plot(5, y).setFeatureType(eJungle, 0)
+	aNorth = [(5, 10), (5, 11)]
+	aWest = [(2, 7), (1, 7)]
+	aReached = aNorth + aWest + [(7, 9), (8, 10), (7, 5), (8, 4)]
+	aBeyond = [(5, 12), (0, 7), (9, 11), (9, 3)]
+	aJungle = [(5, 4), (5, 3), (5, 2), (5, 1)]
+	yield 1
+	t.check('without the trait, plots beyond the culture range', owners(aReached + aBeyond + aJungle), [-1] * 16)
+
+	giveTrait(HUMAN, 'TRAIT_TEST_FOLLOW_BORDERS')
+	yield 1
+	t.check('along forest, road, railroad, diagonally, and road and forest in turn', owners(aReached), [HUMAN] * len(aReached))
+	t.check('more plots beyond the culture range than it has', owners(aBeyond), [-1] * 4)
+	t.check('not along jungle', owners(aJungle), [-1] * 4)
+	yield 2
+	t.check('two turns later: not on from the plots reached this way', owners(aBeyond), [-1] * 4)
+
+	plot(5, 9).setFeatureType(-1, -1)
+	t.check('the forest cut at (5, 9): at once, the plot and those beyond it', owners([(5, 9)] + aNorth), [HUMAN, -1, -1])
+	plot(5, 9).setFeatureType(eForest, 0)
+	t.check('the forest there again', owners(aNorth), [HUMAN] * 2)
+	plot(3, 7).setRouteType(-1)
+	t.check('the road pillaged at (3, 7)', owners(aWest), [-1] * 2)
+	plot(3, 7).setRouteType(eRail)
+	t.check('a railroad there', owners(aWest), [HUMAN] * 2)
+
+	yield RELOAD
+	t.check('after a load', owners(aReached), [HUMAN] * len(aReached))
+	plot(5, 9).setFeatureType(-1, -1)
+	t.check('after a load, the forest cut', owners(aNorth), [-1] * 2)
+	plot(5, 9).setFeatureType(eForest, 0)
+
+	setCultureRange(3)
+	yield 1
+	t.check('culture range 3: 3 plots beyond it', owners([(5, 11), (5, 12), (5, 13), (0, 7), (9, 11)]), [HUMAN] * 5)
+	setCultureRange(2)
+	t.check('culture range 2 again: at once', owners([(5, 12), (5, 13), (0, 7), (9, 11)]), [-1] * 4)
+
+	# The second trait: jungle, 4 plots. With both traits their features and routes, and the longer reach
+	giveTrait(HUMAN, 'TRAIT_TEST_FOLLOW_RANGE')
+	yield 1
+	t.check('iRange 4: the jungle', owners(aJungle), [HUMAN] * 4)
+	t.check('iRange 4: the fifth plot', owners([(5, 0)]), [-1])
+	t.check('iRange 4: the forests and roads of the other trait too', owners(aBeyond), [HUMAN] * 4)
+
+	# A road into the land of India: who has the plot is decided by the culture
+	eIndia = INDIA
+	pTheirs = plot(11, 7)
+	t.check('(11, 7) before the road', pTheirs.getOwner(), eIndia)
+	for x in range(7, 12):
+		plot(x, 7).setRouteType(eRoad)
+	yield 1
+	t.note('culture at (11, 7): own %d, India %d' % (pTheirs.getCulture(HUMAN), pTheirs.getCulture(INDIA)))
+	t.check('the culture of the capital reaches it', pTheirs.getCulture(HUMAN) > 0, True)
+	t.check('less culture than India: still theirs', pTheirs.getOwner(), eIndia)
+	pTheirs.setCulture(HUMAN, pTheirs.getCulture(INDIA) + 1000, True)
+	t.check('more culture than India', pTheirs.getOwner(), HUMAN)
+	plot(10, 7).setRouteType(-1)
+	t.check('the road cut at (10, 7): theirs at once', pTheirs.getOwner(), eIndia)
+	plot(10, 7).setRouteType(eRoad)
+	t.check('the road there again', pTheirs.getOwner(), HUMAN)
+
+	# A second city with a forest to the east, away from everyone: gone with the city
+	pNew = gc.getPlayer(HUMAN).initCity(10, 1)
+	pNew.setCulture(HUMAN, gc.getGame().getCultureThreshold(2), True)
+	for x in range(11, 15):
+		plot(x, 1).setFeatureType(eForest, 0)
+	yield 1
+	t.check('a second city reaches along its forest', owners([(13, 1), (14, 1)]), [HUMAN] * 2)
+	pNew.kill()
+	t.check('the city is gone: at once', owners([(13, 1), (14, 1)]), [-1] * 2)
+	t.check('the capital keeps its own', owners(aReached), [HUMAN] * len(aReached))
+
+	gc.getPlayer(HUMAN).changeFreeTraitCount(findType('TRAIT_TEST_FOLLOW_RANGE'), -1)
+	gc.getPlayer(HUMAN).changeFreeTraitCount(findType('TRAIT_TEST_FOLLOW_BORDERS'), -1)
+	t.check('without the traits: at once', owners(aReached + aBeyond + aJungle), [-1] * 16)
+	t.check('and the land of India', pTheirs.getOwner(), eIndia)
+
+
 CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProduction, improvementSpecialists,
 	settledScientist, improvementWeight, ruleChanges, foodProduction, techShare, techShareFriends, freshWater, freeCitizens,
 	greatPeoplePool, timeZones, seaZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
 	provokeWar, nonAggression, submission, buyCity, submissionDemand, learnUniques, stackUniques, stackBuildings, vassalState,
 	pythonApi, coastalCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
-	settlerShip]
+	settlerShip, followBorders]

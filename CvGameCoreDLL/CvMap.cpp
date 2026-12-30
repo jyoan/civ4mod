@@ -338,6 +338,7 @@ void CvMap::doTurn()
 
 	int iI;
 
+	updateFollowedBorders();	// Borders/Follow of the traits (added by Trait Workshop)
 	doOccupation();	// Borders/Occupation of the traits (added by Trait Workshop)
 
 	for (iI = 0; iI < numPlotsINLINE(); iI++)

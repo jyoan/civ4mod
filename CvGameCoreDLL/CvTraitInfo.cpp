@@ -268,6 +268,7 @@ m_bOccupation(false),
 m_iOccupationKeepTurns(0),
 m_iOccupationUnheldTurns(0),
 m_bOccupationRetakeOnEnter(false),
+m_iFollowBorderRange(0),
 m_bSiege(false),
 m_iSiegeMaxGap(0),
 m_iSiegeFoodPercent(0),
@@ -2393,6 +2394,28 @@ int CvTraitInfo::getOccupationUnheldTurns() const
 bool CvTraitInfo::isOccupationRetakeOnEnter() const
 {
 	return m_bOccupationRetakeOnEnter;
+}
+
+// Borders/Follow (added by Trait Workshop): the borders go on beyond the culture range along these features and routes
+// (CvBorderFollow.cpp). iRange: so many plots, 0 as many as the culture range of the city
+bool CvTraitInfo::isFollowBorders() const
+{
+	return (!m_aiFollowedBorderFeatures.empty() || !m_aiFollowedBorderRoutes.empty());
+}
+
+bool CvTraitInfo::isFollowedBorderFeature(int iFeature) const
+{
+	return (std::find(m_aiFollowedBorderFeatures.begin(), m_aiFollowedBorderFeatures.end(), iFeature) != m_aiFollowedBorderFeatures.end());
+}
+
+bool CvTraitInfo::isFollowedBorderRoute(int iRoute) const
+{
+	return (std::find(m_aiFollowedBorderRoutes.begin(), m_aiFollowedBorderRoutes.end(), iRoute) != m_aiFollowedBorderRoutes.end());
+}
+
+int CvTraitInfo::getFollowBorderRange() const
+{
+	return m_iFollowBorderRange;
 }
 
 // Siege (added by Trait Workshop): the units of the player starve an enemy city out when they close the plots around it, but for gaps
@@ -6552,6 +6575,16 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 			pXML->GetChildXmlValByName(&m_iEnemyAttritionLimit, "iLimit", 100);
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
+
+		// Follow: FollowedFeatures, FollowedRoutes (the route types are loaded after the traits: readPass3()), iRange
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Follow"))
+		{
+			readTypeList(pXML, "FollowedFeatures", m_aiFollowedBorderFeatures);
+			readTypeList(pXML, "FollowedRoutes", m_aszFollowedBorderRouteTypes);
+			pXML->GetChildXmlValByName(&m_iFollowBorderRange, "iRange");
+			m_iFollowBorderRange = std::max(0, m_iFollowBorderRange);
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
@@ -6936,6 +6969,26 @@ bool CvTraitInfo::readPass3()
 		}
 		m_aiTerritoryRouteTerrains.clear();
 		m_aszTerritoryRouteTypes.clear();
+	}
+
+	// Borders/Follow (added by Trait Workshop)
+	if (!m_aszFollowedBorderRouteTypes.empty())
+	{
+		m_aiFollowedBorderRoutes.clear();
+		for (i = 0; i < (int)m_aszFollowedBorderRouteTypes.size(); i++)
+		{
+			iRoute = GC.getInfoTypeForString(m_aszFollowedBorderRouteTypes[i].GetCString(), true);
+			if (iRoute >= 0)
+			{
+				m_aiFollowedBorderRoutes.push_back(iRoute);
+			}
+			else if (!m_aszFollowedBorderRouteTypes[i].empty() && m_aszFollowedBorderRouteTypes[i] != "NONE")
+			{
+				sprintf(szMessage, "Tag: %s in Borders/Follow of CIV4TraitInfos.xml was incorrect", m_aszFollowedBorderRouteTypes[i].GetCString());
+				gDLL->MessageBox(szMessage, "XML Error");
+			}
+		}
+		m_aszFollowedBorderRouteTypes.clear();
 	}
 
 	m_iCityRadiusCultureLevel = NO_CULTURELEVEL;

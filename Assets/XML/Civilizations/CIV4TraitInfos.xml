@@ -3461,6 +3461,35 @@
 				</UniqueUnit>
 			</UniqueUnits>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_FOLLOW_BORDERS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_FOLLOW_BORDERS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_FOLLOW_BORDERS_SHORT</ShortDescription>
+			<Borders>
+				<Follow>
+					<FollowedFeatures>
+						<FeatureType>FEATURE_FOREST</FeatureType>
+					</FollowedFeatures>
+					<FollowedRoutes>
+						<RouteType>ROUTE_ROAD</RouteType>
+						<RouteType>ROUTE_RAILROAD</RouteType>
+					</FollowedRoutes>
+				</Follow>
+			</Borders>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_FOLLOW_RANGE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_FOLLOW_RANGE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_FOLLOW_RANGE_SHORT</ShortDescription>
+			<Borders>
+				<Follow>
+					<FollowedFeatures>
+						<FeatureType>FEATURE_JUNGLE</FeatureType>
+					</FollowedFeatures>
+					<iRange>4</iRange>
+				</Follow>
+			</Borders>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

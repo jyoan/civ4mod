@@ -5887,6 +5887,10 @@ public:
 	int getOccupationKeepTurns() const;			// Exposed to Python (added by Trait Workshop): Borders/Occupation/iKeepTurns
 	int getOccupationUnheldTurns() const;		// Exposed to Python (added by Trait Workshop): Borders/Occupation/iUnheldTurns
 	bool isOccupationRetakeOnEnter() const;		// Exposed to Python (added by Trait Workshop): Borders/Occupation/bRetakeOnEnter
+	bool isFollowBorders() const;				// added by Trait Workshop: Borders/Follow has a feature or a route
+	bool isFollowedBorderFeature(int iFeature) const;	// added by Trait Workshop: Borders/Follow/FollowedFeatures
+	bool isFollowedBorderRoute(int iRoute) const;		// added by Trait Workshop: Borders/Follow/FollowedRoutes
+	int getFollowBorderRange() const;			// added by Trait Workshop: Borders/Follow/iRange, 0 the culture range of the city
 	bool isSiege() const;						// Exposed to Python (added by Trait Workshop): Siege is there
 	int getSiegeMaxGap() const;					// Exposed to Python: Siege/iMaxGap
 	int getSiegeFoodPercent() const;			// Exposed to Python: Siege/iFoodPercent
@@ -6537,6 +6541,10 @@ protected:
 	int m_iOccupationKeepTurns;
 	int m_iOccupationUnheldTurns;	// added by Trait Workshop
 	bool m_bOccupationRetakeOnEnter;	// added by Trait Workshop
+	std::vector<int> m_aiFollowedBorderFeatures;	// added by Trait Workshop: Borders/Follow
+	std::vector<int> m_aiFollowedBorderRoutes;	// added by Trait Workshop
+	std::vector<CvString> m_aszFollowedBorderRouteTypes;	// added by Trait Workshop: the routes until readPass3()
+	int m_iFollowBorderRange;	// added by Trait Workshop
 	bool m_bSiege;	// Siege (added by Trait Workshop)
 	int m_iSiegeMaxGap;
 	int m_iSiegeFoodPercent;

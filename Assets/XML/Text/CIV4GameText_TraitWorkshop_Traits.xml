@@ -4619,4 +4619,22 @@
 		<Spanish>%D1 free [NUM1:specialist:specialists]</Spanish>
 		<Japanese>&#28961;&#20767;&#12398;&#23554;&#38272;&#23478;%D1</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_FOLLOW_BORDERS</Tag>
+		<English>[ICON_BULLET]Borders go on beyond the culture range, as far again, along %s1 joined to the city</English>
+		<French>[ICON_BULLET]Borders go on beyond the culture range, as far again, along %s1 joined to the city</French>
+		<German>[ICON_BULLET]Borders go on beyond the culture range, as far again, along %s1 joined to the city</German>
+		<Italian>[ICON_BULLET]Borders go on beyond the culture range, as far again, along %s1 joined to the city</Italian>
+		<Spanish>[ICON_BULLET]Borders go on beyond the culture range, as far again, along %s1 joined to the city</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12392;&#12388;&#12394;&#12364;&#12427;%s1&#12434;&#12383;&#12393;&#12387;&#12390;&#12289;&#22269;&#22659;&#12364;&#25991;&#21270;&#22287;&#12398;&#24195;&#12364;&#12426;&#12392;&#21516;&#12376;&#12510;&#12473;&#25968;&#12384;&#12369;&#20808;&#12414;&#12391;&#20280;&#12403;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_FOLLOW_BORDERS_RANGE</Tag>
+		<English>[ICON_BULLET]Borders go on %d2 [NUM2:plot:plots] beyond the culture range along %s1 joined to the city</English>
+		<French>[ICON_BULLET]Borders go on %d2 [NUM2:plot:plots] beyond the culture range along %s1 joined to the city</French>
+		<German>[ICON_BULLET]Borders go on %d2 [NUM2:plot:plots] beyond the culture range along %s1 joined to the city</German>
+		<Italian>[ICON_BULLET]Borders go on %d2 [NUM2:plot:plots] beyond the culture range along %s1 joined to the city</Italian>
+		<Spanish>[ICON_BULLET]Borders go on %d2 [NUM2:plot:plots] beyond the culture range along %s1 joined to the city</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12392;&#12388;&#12394;&#12364;&#12427;%s1&#12434;&#12383;&#12393;&#12387;&#12390;&#12289;&#22269;&#22659;&#12364;%d2&#12510;&#12473;&#20808;&#12414;&#12391;&#20280;&#12403;&#12427;</Japanese>
+	</TEXT>
 </Civ4GameText>

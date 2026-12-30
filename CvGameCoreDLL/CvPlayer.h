@@ -453,6 +453,9 @@ public:
 	int getOccupationKeepTurns() const;	// added by Trait Workshop: Borders/Occupation/iKeepTurns, -1 for ever, 0 without it
 	int getOccupationUnheldTurns() const;	// added by Trait Workshop: Borders/Occupation/iUnheldTurns, 0 never
 	bool isOccupationRetakeOnEnter() const;	// added by Trait Workshop: Borders/Occupation/bRetakeOnEnter
+	bool isBorderFollower() const;	// added by Trait Workshop: Borders/Follow of the traits (CvBorderFollow.cpp)
+	bool isFollowedByBorders(FeatureTypes eFeature, RouteTypes eRoute) const;	// added by Trait Workshop
+	int getFollowBorderSteps(int iCultureRange) const;	// added by Trait Workshop: the plots beyond the culture range
 	// Siege of the traits (added by Trait Workshop): see CvSiege.cpp
 	const CvTraitInfo* getSiegeTrait() const;
 	bool isTakingSurrenderedCity() const;

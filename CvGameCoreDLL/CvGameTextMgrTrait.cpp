@@ -806,6 +806,38 @@ void CvGameTextMgr::parseTraitCityFoundingEffects(CvWStringBuffer& szHelpString,
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_OCCUPATION") + szReturn);
 	}
 
+	// Borders/Follow (added by Trait Workshop)
+	if (kTrait.isFollowBorders())
+	{
+		CvWString szNames;
+		int iK;
+
+		for (iK = 0; iK < GC.getNumFeatureInfos(); ++iK)
+		{
+			if (kTrait.isFollowedBorderFeature(iK))
+			{
+				szNames += (szNames.empty() ? L"" : L", ") + getLinkText(GC.getFeatureInfo((FeatureTypes)iK).getDescription());
+			}
+		}
+
+		for (iK = 0; iK < GC.getNumRouteInfos(); ++iK)
+		{
+			if (kTrait.isFollowedBorderRoute(iK))
+			{
+				szNames += (szNames.empty() ? L"" : L", ") + CvWString(GC.getRouteInfo((RouteTypes)iK).getDescription());
+			}
+		}
+
+		if (kTrait.getFollowBorderRange() > 0)
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_FOLLOW_BORDERS_RANGE", szNames.GetCString(), kTrait.getFollowBorderRange()));
+		}
+		else
+		{
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_FOLLOW_BORDERS", szNames.GetCString()));
+		}
+	}
+
 	if (kTrait.getKnownTechCostModifier() != 0)
 	{
 		if (kTrait.getKnownTechCostLimit() != 0)
