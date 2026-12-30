@@ -264,7 +264,7 @@ A node with tags about your territory. `iEnemyMoveCost` and `EnemyAttrition` are
 - The edges of the map. On a normal map (a cylinder) the east and west edges are connected for everyone from the start, and the north and south edges are not. On a flat map neither is.
 - `bWrapX`, `bWrapY`: connect the east and west edges, or the north and south edges, **for everyone in the game**. When a new map is made, the traits of the leaders and civilizations that take part decide it. A trait gained during the game connects them while a player who has it is alive. Movement, sight, city tiles, borders, trade routes and distances all cross the edge.
 - `bMeltIce`: while `bWrapX` or `bWrapY` connects an edge during the game, all the ice of the map melts. When the edge is disconnected the ice comes back, and ships that it would shut in move to the open sea.
-- `bUnitsWrapX`, `bUnitsWrapY`: **only the units, borders, city tiles and trade network of this player** cross the east and west edges, or the north and south edges.
+- `bUnitsWrapX`, `bUnitsWrapY`: **only this player** crosses the east and west edges, or the north and south edges. The names say units, but it is not only the units: the borders, city tiles and trade network cross too.
   - What crosses: the movement of the units, attacks and landings across the edge, and the sight of the units. The city tiles and the culture (borders) of the cities of this player. The trade network of this player (roads, railways, coast and sea). The edges look connected on the screen of this player.
   - The maintenance for the distance to the capital takes the shorter way across the edge.
   - What does not: trade connections by rivers, the sight of cities, the distance for the profit of trade routes, the continents (colony maintenance), and the range of aircraft.
@@ -275,7 +275,7 @@ A node with tags about your territory. `iEnemyMoveCost` and `EnemyAttrition` are
   - When a new map is made and a leader who has the trait takes part, the map is made without the connection from the start. For slots with a random leader and for scenarios, the edges are cut when the game starts (a continent that lies across the edge is split). An edge that was cut stays cut, also after the holder dies.
   - On the first turn a human player who cannot cross is told that the edges of the map are not connected, and by which leader and trait (a message in the event log and a popup with "OK").
   - A trait with `bWrapX` or `bWrapY` in the same game connects the edges again.
-  - The map does not wrap, so there is no circumnavigation bonus.
+  - On a map that is connected neither east and west nor north and south, there is no circumnavigation bonus (not even after every tile is revealed, and not for a holder of `bUnitsWrapX` or `bUnitsWrapY` either). While one direction is still connected, that direction decides it.
 - To change `bWrapX` and `bWrapY` from Python, use `CyMap.setExtraWrap` ([python-api.md](python-api.md)).
 
 ```xml
