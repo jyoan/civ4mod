@@ -13,6 +13,7 @@
 - 文明の志向 `TRAIT_TEST`、首都に `BUILDING_TEST` が無料、開始ユニットに `UNIT_TEST_A`。
 - 初期の社会制度は他の文明と同じ（専制政治など）で、`CIVIC_TEST` は革命で採用する（無政府 1 ターン）。
 - 開始位置の好み: 沿岸 +200%（`iStartBiasCoastal`）、都市圏の湖 1 タイルごとに +20%（`iStartBiasLake`。2026-12-25）
+- 南が上の地図（`Assets\Python\CvSouthUp.py`。2026-12-31）の確認用に、`SOUTH_UP_CIVILIZATIONS` に入れてある（首都を南半球に建てると地図が 180 度回る）。
 
 ## `LEADER_TEST`（検証用指導者）
 
