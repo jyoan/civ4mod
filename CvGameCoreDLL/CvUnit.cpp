@@ -1311,7 +1311,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 			if (isDead())
 			{
 				int iExperience = defenseXPValue();
-				iExperience = ((iExperience * iAttackerStrength) / iDefenderStrength);
+				iExperience = ((iExperience * iAttackerStrength) / std::max(1, iDefenderStrength));	// the strength of a badly hurt unit can round down to 0 (changed by Trait Workshop)
 				iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), pDefender->getRuleValue(TRAIT_RULE_MAX_EXPERIENCE_PER_COMBAT));	// RuleChanges of the traits (changed by Trait Workshop)
 				pDefender->changeExperience(iExperience, pDefender->maxXPValueAgainst(this), true, pPlot->getOwnerINLINE() == pDefender->getOwnerINLINE(), pDefender->isGreatGeneralCombatAgainst(this));	// BarbarianExperience (changed by Trait Workshop)
 			}
@@ -1320,7 +1320,7 @@ void CvUnit::resolveCombat(CvUnit* pDefender, CvPlot* pPlot, CvBattleDefinition&
 				flankingStrikeCombat(pPlot, iAttackerStrength, iAttackerFirepower, iAttackerKillOdds, iDefenderDamage, pDefender);
 
 				int iExperience = pDefender->attackXPValue();
-				iExperience = ((iExperience * iDefenderStrength) / iAttackerStrength);
+				iExperience = ((iExperience * iDefenderStrength) / std::max(1, iAttackerStrength));	// can be 0 as well (changed by Trait Workshop)
 				iExperience = range(iExperience, GC.getDefineINT("MIN_EXPERIENCE_PER_COMBAT"), getRuleValue(TRAIT_RULE_MAX_EXPERIENCE_PER_COMBAT));	// RuleChanges of the traits (changed by Trait Workshop)
 				changeExperience(iExperience, maxXPValueAgainst(pDefender), true, pPlot->getOwnerINLINE() == getOwnerINLINE(), isGreatGeneralCombatAgainst(pDefender));	// BarbarianExperience (changed by Trait Workshop)
 			}
@@ -13103,7 +13103,7 @@ void CvUnit::getDefenderCombatValues(CvUnit& kDefender, const CvPlot* pPlot, int
 	FAssert((iOurStrength + iTheirStrength) > 0);
 	FAssert((iOurFirepower + iTheirFirepower) > 0);
 
-	iTheirOdds = ((GC.getDefineINT("COMBAT_DIE_SIDES") * iTheirStrength) / (iOurStrength + iTheirStrength));
+	iTheirOdds = ((GC.getDefineINT("COMBAT_DIE_SIDES") * iTheirStrength) / std::max(1, iOurStrength + iTheirStrength));	// both strengths can be 0 (changed by Trait Workshop)
 
 	if (kDefender.isBarbarian())
 	{
