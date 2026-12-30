@@ -1,253 +1,353 @@
-For Civilization IV: Beyond the Sword 3.19.
+**Requires Civilization IV: Beyond the Sword 3.19.**　[日本語のリリースノートは後半にあります。](#japanese)
 
-| File | Mod | Edition |
-|---|---|---|
-| `Trait_Workshop_Civs_3.0_en.zip` | Trait Workshop: Civilizations (new traits for all civilizations and leaders) | English (Steam / disc) |
-| `Trait_Workshop_Civs_3.0_ja.zip` | Trait Workshop: Civilizations | Japanese (CyberFront) |
-| `Trait_Workshop_3.0_en.zip` | Trait Workshop (the framework for modders) | English (Steam / disc) |
-| `Trait_Workshop_3.0_ja.zip` | Trait Workshop | Japanese (CyberFront) |
-| `Trait_Workshop_Civs_3.0_ja-steam.zip` | Trait Workshop: Civilizations | Japanese (English Steam + unofficial Japanese patch from civ4multi.info; start with Civ4BeyondSword_japan.exe) |
+Version 3.0 adds **10 civilizations and 29 leaders** to **Trait Workshop: Civilizations**. The roster grows from 38 civilizations and 61 leaders in 2.0 to **48 civilizations and 90 leaders**. Rule Spain and the Holy Roman Empire together, play through the reigns of Rome’s Five Good Emperors, or fish an island out of the ocean as Maui.
 
-Players: take Trait Workshop: Civilizations (it includes the framework). Modders: take Trait Workshop, and read the `Manual` folder.
+**Trait Workshop** introduces `Actions`. You can now use XML alone to define what happens when a unit wins a battle, a city is founded, or a civilization discovers a technology.
 
-Delete the folder of 2.0 before you extract 3.0, and start a new game: saved games of 2.0 and older cannot be used.
+## Which file should I download?
+
+- **To play**, choose **Trait Workshop: Civilizations**. It includes the framework and gives every civilization and leader unique traits.
+- **To build your own mod**, choose **Trait Workshop** for the framework alone. Start with `first-trait.md` in the `Manual` folder.
+
+| Your game edition | Civilizations | Framework only |
+| --- | --- | --- |
+| English (Steam or disc) | `Trait_Workshop_Civs_3.0_en.zip` | `Trait_Workshop_3.0_en.zip` |
+| Japanese (CyberFront) | `Trait_Workshop_Civs_3.0_ja.zip` | `Trait_Workshop_3.0_ja.zip` |
+| English Steam version with the unofficial Japanese patch from civ4multi.info | `Trait_Workshop_Civs_3.0_ja-steam.zip` | — |
+
+If you use the unofficial Japanese patch, launch the game with `Civ4BeyondSword_japan.exe`.
+
+> **Upgrading from 2.0?** Delete the 2.0 mod folder before extracting 3.0. **Start a new game.** Saves from version 2.0 or earlier are incompatible with 3.0.
 
 ## Trait Workshop: Civilizations
 
-There are now 48 civilizations and 90 leaders (38 and 61 in 2.0).
+### 10 new civilizations and their 11 leaders
 
-### Ten new civilizations
+Each new civilization has a unique unit and either a unique building or a unique improvement. Assyria has two leaders to choose from.
 
-Each of them also has a unique unit and a unique building or improvement.
+| Civilization and trait | Leader and trait | Highlights |
+| --- | --- | --- |
+| **Mapuche**<br>Arauco Resistance | **Lautaro**<br>Learn from the Enemy | The further you fall behind in technology, the stronger your units become. Winning a battle grants research and lets the victor inherit the defeated unit’s experience and promotions. |
+| **Iroquois**<br>People of the Forest | **Hiawatha**<br>Keeper of the Forest | Forests act as roads and continue to spread. Building improvements preserves the forest. |
+| **Brazil**<br>People of the Jungle | **Pedro II**<br>Carnival | Jungle becomes your most valuable terrain. Large, happy, healthy cities celebrate every turn and pay no city maintenance. |
+| **Venice**<br>Rialto | **Enrico Dandolo**<br>Fourth Crusade | Resell imported resources and found corporations without spending a Great Person. Pay an AI rival to go to war, and the first coastal city it captures becomes yours. |
+| **Austria**<br>Tu Felix Austria Nube | **Maria Theresa**<br>Mother of the Realm | Inherit a city when a royal marriage reaches the end of its term. Maria Theresa can also learn traits from friendly civilizations. |
+| **Minoans**<br>Stores of the Palace | **Minos**<br>The Labyrinth and the Tribute | Large cities share surplus food with smaller ones. Invaders get lost in the labyrinth. Make peace while you have the upper hand, and the enemy pays you tribute. |
+| **Hittites**<br>Secret of Iron | **Hattusili III**<br>Treaty of Kadesh | Research Iron Working without its prerequisites. Other civilizations pay twice the usual research cost for Iron Working. Sign defensive pacts from the start. |
+| **Indonesia**<br>Nusantara | **Gajah Mada**<br>Spice Islands | Move units between coastal cities without transport ships. Only Indonesia can see the special spice resources. |
+| **Assyria**<br>Spoils of Clay | **Tiglath-Pileser III**<br>Provinces of the Empire<br><br>**Ashurbanipal**<br>Siege of Babylon | Gain technologies by capturing cities. Tiglath-Pileser III occupies enemy territory one tile at a time. Ashurbanipal can starve besieged cities into surrender. |
+| **Ryukyu**<br>Bridge of Nations | **Sho Shin**<br>The Aji of Shuri | Become a vassal of several civilizations at once. Each additional master brings further benefits. Castles across the realm help the capital grow. |
 
-| Civilization | Civilization trait | Leader and unique trait | In short |
-|---|---|---|---|
-| Mapuche | Arauco Resistance | Lautaro: Learn from the Enemy | The further behind in technology, the stronger. A victory brings research, and the experience and promotions of the loser. |
-| Iroquois | People of the Forest | Hiawatha: Keeper of the Forest | Forests are roads, stay under the improvements and spread. |
-| Brazil | People of the Jungle | Pedro II: Carnival | The jungle is the best land. Big cities that are happy and healthy celebrate every turn and cost no maintenance. |
-| Venice | Rialto | Enrico Dandolo: Fourth Crusade | Sells on what it imports, and founds corporations without a great person. Pays an AI to go to war and gets a coastal city. |
-| Austria | Tu Felix Austria Nube | Maria Theresa: Mother of the Realm | Marriages with other countries, and a city as the inheritance. Friends teach her their traits. |
-| Minoans | Stores of the Palace | Minos: The Labyrinth and the Tribute | The surplus food of the big cities feeds the small ones. Attackers walk into a labyrinth and pay a tribute after the war. |
-| Hittites | Secret of Iron | Hattusili III: Treaty of Kadesh | Iron Working without the technologies before it, and at twice the price for everybody else. Defensive pacts from the start. |
-| Indonesia | Nusantara | Gajah Mada: Spice Islands | Units cross from one coastal city to another without a ship. Spices that only Indonesia can see. |
-| Assyria | Spoils of Clay | Tiglath-Pileser III: Provinces of the Empire<br>Ashurbanipal: Siege of Babylon | Conquered cities bring technologies. One king occupies the land of the enemy tile by tile, the other starves the cities out. |
-| Ryukyu | Bridge of Nations | Sho Shin: The Aji of Shuri | The vassal of several masters at once, and better off with each of them. The castles in the country make the capital grow. |
+### 18 new leaders for existing civilizations
 
-### Eighteen new leaders of the other civilizations
+| Leader | Civilization | Unique trait | Highlights |
+| --- | --- | --- | --- |
+| **Itzcoatl** | Aztec | City on the Lake | Work lake tiles from the start. Build Chinampas there for extra food and production, and your land units can walk across them. |
+| **Dido** | Carthage | Oxhide | Found cities inside another civilization’s borders. |
+| **Medb** | Celtia | Cattle Raid of Cooley | Complete Medb’s unique project to freeze time for every other civilization for a few turns. |
+| **Duke of Zhou** | China | Enfeoffment | Grant distant cities to local lords who rule them as your vassals. |
+| **William III** | England | Bank of England | Let your treasury run into debt, up to 20 turns’ worth of expenses. |
+| **Philip of Macedon** | Greece | Golden Donkey | Spend espionage points to buy enemy cities. Spearmen and Pikemen defend well against frontal attacks but are vulnerable from behind. |
+| **Charles V** | Holy Rome | Personal Union | Rule both the Holy Roman Empire and Spain, starting on the imperial side of the union. |
+| **Hojo Tokimune** | Japan | Divine Wind | A typhoon strikes the invading fleet. |
+| **Oda Nobunaga** | Japan | Burning of Mount Hiei | Capture a Holy City to gain the option of wiping out its religion worldwide. |
+| **Sejong the Great** | Korea | Hall of Worthies | Settling Great People helps the city produce more of them. |
+| **Hugo Grotius** | Netherlands | Law of War and Peace | Gain a combat bonus in just wars. As chair of the International Congress, choose from nine global laws to put to a vote. |
+| **Henry the Navigator** | Portugal | Beyond the Cape | Unlock new abilities as your ships venture farther from your capital. |
+| **Nerva** | Rome | Alimenta | Play through the reigns of the Five Good Emperors. Trajan, Hadrian, Antoninus Pius, and Marcus Aurelius succeed Nerva in turn, each with a unique trait. |
+| **Charles I** | Spain | Personal Union | Rule both Spain and the Holy Roman Empire, starting on the Spanish side of the union. |
+| **Philip II** | Spain | The World Is Not Enough | The map spans 12 time zones. Each zone where you have a city boosts your capital. |
+| **Ziusudra** | Sumeria | Shore of Dilmun | Only your civilization can cross the edges of the map. |
+| **Erik the Red** | Vikings | Greenland | Founding a city turns nearby tundra into grassland. All your units can cross ice. |
+| **Maui** | Hawaii | Fishhook of the Gods | Fish an island out of the ocean and settle it. |
 
-| Leader | Civilization | Unique trait | In short |
-|---|---|---|---|
-| Itzcoatl | Aztec | City on the Lake | Works the lakes from the start, and turns them into fields and roads with the Chinampa. |
-| Dido | Carthage | Oxhide | Founds cities in the territory of others. |
-| Medb | Celtia | Cattle Raid of Cooley | Her project stops the rest of the world for a few turns. |
-| Duke of Zhou | China | Enfeoffment | Makes his distant cities independent, as vassals under their own lords. |
-| William III | England | Bank of England | The treasury can go into debt, up to 20 turns of expenses. |
-| Philip of Macedon | Greece | Golden Donkey | Buys cities of the enemy with espionage points. His pikes are strong in front and weak behind. |
-| Charles V | Holy Rome | Personal Union | The same union as that of Charles I, seen from the Empire. |
-| Hojo Tokimune | Japan | Divine Wind | A typhoon strikes the fleet of an invader. |
-| Oda Nobunaga | Japan | Burning of Mount Hiei | When he takes a holy city, he can erase its religion from the world. |
-| Sejong the Great | Korea | Hall of Worthies | Settled great people bring more great people. |
-| Hugo Grotius | Netherlands | Law of War and Peace | Stronger in a just war. An International Congress votes on nine laws for the whole world. |
-| Henry the Navigator | Portugal | Beyond the Cape | The farther his ships have sailed, the more abilities he gains. |
-| Nerva | Rome | Alimenta | The first of the Five Good Emperors. Trajan, Hadrian, Antoninus Pius and Marcus Aurelius follow him during the game, each with a trait of his own. |
-| Charles I | Spain | Personal Union | One player for two civilizations, Spain and the Holy Roman Empire. |
-| Philip II | Spain | The World Is Not Enough | The capital grows with every one of the 12 time zones that has a city. |
-| Ziusudra | Sumeria | Shore of Dilmun | The edges of the map are closed for everybody but him. |
-| Erik the Red | Vikings | Greenland | A new city turns the tundra around it into grassland, and all units can cross ice. |
-| Maui | Hawaii | Fishhook of the Gods | Pulls an island out of the ocean and founds a city on it. |
+### New and replacement traits for existing civilizations
 
-### New traits of the civilizations of 2.0
+- **Babylon** — *Astronomical Diaries* replaces *Hanging Gardens*. Each library gains +2 research every time you advance to a new era after building it.
+- **Khmer** — *People of the Jungle* moves to Brazil. Its replacement, *Hydraulic City*, gives the capital access to fresh water and every city an extra citizen who consumes no food. Suryavarman II trades *Great Temple* for *Works of the God-King*, which lets him put surplus food toward World Wonders.
+- **Sioux** — Formerly Native America. The previous traits move to the Iroquois. With *Counting Coup*, cavalry attacking on flat terrain has a better chance to withdraw. Sitting Bull’s *Defense of the Black Hills* grants +20% combat strength within your own borders.
+- **Byzantium** — A second trait, *Theme System*, adds forts that guard the frontier and generate commerce from adjacent farms. It also gives Byzantium a worker capable of defending itself.
+- **Germany** — A second trait, *Ruhr Industrial Region*, lets one city transfer production to another.
+- **Japan** — A second trait, *Kokudaka*, lets cities train troops with surplus food and exempts certain units from upkeep. *Bushido* now lets only melee and gunpowder units fight at full strength while injured.
 
-- Babylon: Astronomical Diaries takes the place of Hanging Gardens. A library gives +2 research for each new era since it was built.
-- Khmer: Hydraulic City takes the place of People of the Jungle, which went to Brazil. The capital has fresh water, and each city has one more citizen who needs no food. Suryavarman II has Works of the God-King in place of Great Temple: surplus food helps to build world wonders.
-- Native America is now the **Sioux**. Counting Coup: cavalry that strikes on flat land and rides away. Sitting Bull has Defense of the Black Hills: +20% strength in your own territory. The old traits went to the Iroquois.
-- Byzantium gets a second trait, Theme System: forts that protect the border and earn commerce from the farms beside them, and a worker unit that can defend itself.
-- Germany gets a second trait, Ruhr Industrial Region: a city can send its production to another city.
-- Japan gets a second trait, Kokudaka: surplus food becomes soldiers, and some units cost no upkeep. Bushido now keeps only melee and gunpowder units at full strength when they are damaged.
+### Changes to existing traits
 
-### Changes to the traits of 2.0
+- **Holy Rome** (*Imperial Estates*) — The prince now starts as your vassal instead of joining your team.
+- **Genghis Khan** (*Unity of the Steppe*) — Genghis Khan loses his peace with the barbarians but gains +25% combat strength against them. Each defeated barbarian unit has a 50% chance of joining his army. After researching Feudalism, he can demand an AI rival’s capitulation before war breaks out.
+- **Alexander** (*Cosmopolitanism*, formerly *Orientalism*) — Alexander can now train his vassals’ unique units and construct their unique buildings. He can use several variants of the same unit or building class side by side.
+- **Lincoln** (*Emancipation*) — Lincoln can adopt Emancipation on turn one. Slavery is unavailable to him throughout the game.
+- **Qin Shi Huang** (*Corvee*) — Qin can build replicas of World Wonders belonging to civilizations he has defeated.
+- **Louis XIV** (*Sun King*) — Every city now contributes its Great Person points to the capital.
+- **Churchill** (*Never Surrender*) — The +15% production bonus now also applies when the enemy has greater military strength. Enemy land units inside your borders grant an additional +15% production while they remain there.
+- **Bismarck** (*Blood and Iron*) — Sign 20-turn non-aggression pacts or use the Ems Dispatch to provoke an AI rival into declaring war on you.
+- **Byzantium** (*Taxis*) — Spies can smuggle resources unlocked by Calendar, such as Silk and Spices, into the capital.
+- **Portugal** (*Age of Discovery*) — Islands now count as overseas even if only shallow water separates them from your territory.
+- **Aztec** (*Human Sacrifice*) — The Aztecs now start near a lake.
+- **Stalin** — *Cheka* has been renamed *NKVD*.
 
-- Holy Rome (Imperial Estates): the prince starts as your vassal, no longer as a member of your team.
-- Genghis Khan (Unity of the Steppe): no longer at peace with the barbarians. He has +25% strength against them, and those he defeats join him with a chance of 50%. With Feudalism he can demand that an AI capitulates before there is a war.
-- Alexander (Cosmopolitanism, Orientalism in 2.0): learns the unique units and buildings of his vassals too, and uses several of the same kind side by side.
-- Lincoln (Emancipation): can adopt Emancipation from the start, but never Slavery.
-- Qin Shi Huang (Corvee): can build copies of the world wonders of the civilizations he has defeated.
-- Louis XIV (Sun King): the great people points of all cities go to the capital.
-- Churchill (Never Surrender): the +15% production also comes when the enemies are stronger than you, and another +15% comes while their land units are in your territory.
-- Bismarck (Blood and Iron): non-aggression pacts of 20 turns, and the Ems Dispatch, which makes an AI declare war on you.
-- Byzantium (Taxis): a spy can smuggle silk, spices and other calendar resources to the capital.
-- Portugal (Age of Discovery): islands count as overseas even when only shallow sea lies between them and your land.
-- Aztec (Human Sacrifice): starts near a lake.
-- Stalin: the trait Cheka is now called NKVD.
-- Some leaders have likes and dislikes when the AI plays them. Lincoln dislikes players with Slavery, and Genghis Khan pays more for horses. The Civilopedia lists them.
+### AI leader preferences
 
-## The framework (in both mods)
+Some AI leaders now have individual preferences. Lincoln disapproves of civilizations that adopt Slavery, while Genghis Khan offers more for Horses. Each leader’s Civilopedia entry lists these preferences.
 
-### New
+## Framework updates for both mods
 
-- **Actions**: say in XML what happens at an event, without Python. `When` is the event (a city is founded, a unit wins a combat, a technology is learned), `If` the conditions, and `Do` the effects (gold, research, culture, units, experience, promotions, terrain and more). They work in ten kinds of Infos: traits, units, promotions, buildings, technologies, civics, religions, corporations, projects and improvements. The same ten can have Python hooks (`PyOn...`).
-- Cities: cities on the ocean, terrain that changes when a city is founded, surplus food that goes to other cities or becomes production, buildings that yield more after each era, yields for each time zone with a city.
-- War: sieges that starve a city out, enemy land occupied tile by tile, technologies from conquered cities, just wars, a tribute after the peace.
-- Diplomacy: hired and provoked wars, non-aggression pacts, royal marriages, vassals of several masters, demands to capitulate, colonies made from any of your cities, a player with two civilizations, an International Congress with laws.
-- Economy: a treasury in debt, corporations that do not compete, copies of world wonders, technologies that cost the others more, or that come to you when enough others know them.
-- Units and promotions: strength by era, attacks only inside the own borders, strength by the direction of the attack, by coast and flat land, more experience from barbarians.
-- Espionage missions that buy a city or smuggle a resource.
-- `RuleChanges`: other values of `GlobalDefines` for one civilization.
-- `MapWrap` (experimental in 2.0) is finished. A trait can also cut the edges of the map.
-- The AI: `iAIValue` and `iAIWeight` tell it how much to want something, and leaders can have likes and dislikes.
+### Actions and Python hooks
 
-### The manual
+Use `Actions` to define event-driven effects entirely in XML.
 
-Five new chapters: your first trait step by step (`first-trait.md`), ten samples to copy (`samples.md`), `Actions` (`actions.md`), the Python functions that start the mechanisms of the mod (`python-api.md`), and how to take the C++ into another DLL mod (`porting.md`).
+| Element | What it specifies | Examples |
+| --- | --- | --- |
+| `When` | Trigger | Founding a city, winning a battle, discovering a technology |
+| `If` | Conditions | Check whether the effect should apply when the event occurs |
+| `Do` | The effect to apply | Award gold, research, culture, units, experience, or promotions. Change terrain. |
 
-### Other changes
+Both `Actions` and Python hooks (`PyOn...`) work with **10 Info types** — traits, units, promotions, buildings, technologies, civics, religions, corporations, projects, and improvements.
 
-- All Python expressions of the XML are checked when a game starts. A mistake is shown on the screen, with the name of the Info and the tag.
-- The civics screen scrolls when an option has more than eight civics.
-- The Civilopedia shows where a civilization tends to start.
-- Messages about what you do in your own turn (a unique unit learned, a great person kidnapped, survivors of a shipwreck) come at once.
-- In Trait Workshop: Civilizations, the labyrinth of Minos and the wall of Hadrian are drawn with the art of the Great Wall (`ModularLoading = 1` in the `.ini`). In the framework mod such walls are still orange lines. `labyrinth-walls.md` in the manual explains how to switch.
-- AI workers improve the tiles that a trait makes rich.
-- Fixed: when a city moved inland, its ships went along and could not leave it again (Huns).
-- Fixed: the tiles to choose for a tunnel (Inca) were not colored right after the button was pressed.
-- Fixed: the advanced start listed the unique improvements of other civilizations.
+### New options for modders
 
-## For modders
+- **Cities** — Allow ocean settlements, change terrain when a city is founded, share surplus food between cities, or convert it to production. Increase building output with each passing era or award yields based on the number of time zones settled.
+- **Warfare** — Starve a city into surrender, occupy individual tiles, capture technologies, define just wars, or collect tribute after peace is signed.
+- **Diplomacy** — Hire a civilization to fight, provoke a declaration of war, sign non-aggression pacts, arrange royal marriages, serve multiple masters, or demand capitulation. You can also turn any city into a colony, put two civilizations under one player’s control, or pass global laws through an International Congress.
+- **Economy and research** — Allow debt, let corporations coexist without competing, or enable replicas of World Wonders. Raise a technology’s research cost for other civilizations, or automatically gain technologies that enough of the civilizations you have met already know.
+- **Units and promotions** — Restrict attacks to home territory, grant extra experience against barbarians, or vary combat strength by era, attack direction, proximity to the coast, or flat terrain.
+- **Espionage** — Add missions to purchase cities or smuggle resources.
+- **Rules and maps** — Override `GlobalDefines` for a single civilization with `RuleChanges`. Support for `MapWrap`, experimental in 2.0, is now complete. Traits can also disable wrapping at map edges.
+- **AI** — Use `iAIValue` and `iAIWeight` to adjust how the AI evaluates options. You can also define preferences for individual leaders.
 
-### Removed tags
+### Five new chapters in the manual
 
-3.0 no longer reads the old tags that 2.0 announced: `CapitalYieldModifiers`, `CapitalCommerceModifiers`, `CapitalTerrainYieldPercents`, `FormerCapitalBuildingProductionModifiers`, `NearbyCityCommerce/bDoubleInCapital`, `CityFoundedUnit/bCoastalOnly` and `ForbiddenCivics` of a trait. A file that still has one does not load. The notes of 2.0 have a table of what to write instead.
+| File in `Manual` | What it covers |
+| --- | --- |
+| `first-trait.md` | A walkthrough for creating your first trait |
+| `samples.md` | 10 examples you can copy and adapt |
+| `actions.md` | Defining event-driven effects with `Actions` |
+| `python-api.md` | Calling framework features from Python |
+| `porting.md` | Integrating the C++ code into another DLL mod |
 
-### Python
+### Interface, graphics, and AI
 
-- One function reads all the hooks now: `getPythonHookByTag('PyOnBuilt')`. It replaces `getPyOnBuilt` and `getPyOnBeginTurn` (buildings), `getPyOnDiscovered` (technologies), `getPyOnAdopt` and `getPyOnRevoke` (civics), `getPyOnBeginTurn`, `getPyOnCombatWin` and `getPyOnCombatLoss` (promotions), and `getPyOnCreated` and `getPyOnDeath` (units).
-- In `EntryPoints\CvHookInterface.py`, `onInfoHook` and `onUnitHook` replace the functions for the single hooks (`onBuildingBuilt`, `onUnitDeath` and so on).
+- All Python expressions embedded in XML are checked whenever you start or load a game. Error messages identify the affected Info and tag.
+- The Civics screen now scrolls if a category contains more than eight civics.
+- The Civilopedia now lists each civilization’s starting location preferences.
+- Notifications for events on your turn now appear immediately. These include learning to train a unique unit, kidnapping a Great Person, and finding shipwreck survivors.
+- **Civilizations** uses the Great Wall graphics for Minos’s Labyrinth and Hadrian’s Wall (`ModularLoading = 1` in the mod’s `.ini` file). The standalone framework still draws orange lines. See `labyrinth-walls.md` for instructions on switching between the two styles.
+- AI workers now build improvements on tiles that benefit from trait bonuses.
 
-### Files
+### Bug fixes
 
-- The text files `CIV4GameText_ClaudeSample*.xml` are now `CIV4GameText_TraitWorkshop*.xml`.
-- Most of the C++ of the mod is in files of its own now. In the files of BtS, comments with the words "Trait Workshop" mark the changes.
+- **Huns** — Moving a city inland no longer strands ships in the relocated city.
+- **Inca** — Eligible tunnel tiles now light up as soon as you press the button.
+- **Advanced Start** — The improvements list no longer includes unique improvements belonging to other civilizations.
+
+## Migrating your mod to 3.0
+
+### Replace deprecated XML tags
+
+**XML files containing any of the following tags will fail to load in 3.0.** See the migration table in the 2.0 release notes for replacements.
+
+- `CapitalYieldModifiers`
+- `CapitalCommerceModifiers`
+- `CapitalTerrainYieldPercents`
+- `FormerCapitalBuildingProductionModifiers`
+- `NearbyCityCommerce/bDoubleInCapital`
+- `CityFoundedUnit/bCoastalOnly`
+- `ForbiddenCivics` (on traits)
+
+### Update Python hook lookups
+
+Use `getPythonHookByTag` with the appropriate tag name in place of each dedicated getter. For example, replace `getPyOnBuilt()` on a building with `getPythonHookByTag('PyOnBuilt')`.
+
+| Info type | Getters to replace |
+| --- | --- |
+| Buildings | `getPyOnBuilt`, `getPyOnBeginTurn` |
+| Technologies | `getPyOnDiscovered` |
+| Civics | `getPyOnAdopt`, `getPyOnRevoke` |
+| Promotions | `getPyOnBeginTurn`, `getPyOnCombatWin`, `getPyOnCombatLoss` |
+| Units | `getPyOnCreated`, `getPyOnDeath` |
+
+In `EntryPoints\CvHookInterface.py`, the two handlers `onInfoHook` and `onUnitHook` now handle events previously dispatched to individual functions such as `onBuildingBuilt` and `onUnitDeath`.
+
+### File names and source layout
+
+- The game text files have been renamed from `CIV4GameText_ClaudeSample*.xml` to `CIV4GameText_TraitWorkshop*.xml`.
+- Most of the framework’s C++ code now lives in dedicated files. To find changes in the original BtS source files, search the comments for `Trait Workshop`.
 
 ---
 
-Beyond the Sword 3.19 用です。
+<a name="japanese"></a>
 
-遊ぶ人は Trait Workshop: Civilizations を（枠組みも入っています）、Mod 作者は Trait Workshop を選んでください。日本語版（サイバーフロント版）は `_ja.zip` です。Steam 英語版に非公式日本語化パッチ（civ4multi.info）を入れて遊ぶ場合は `_ja-steam.zip` を使い、`Civ4BeyondSword_japan.exe` から起動してください。
+## 日本語
 
-2.0 のフォルダを削除してから 3.0 を展開し、新しいゲームで始めてください（2.0 以前のセーブは使えません）。
+**対応バージョンは『Civilization IV: Beyond the Sword』3.19 です。**
 
-## Trait Workshop: Civilizations
+**Trait Workshop: Civilizations** に **10文明と29人の指導者** を追加しました。2.0 の38文明・61人から、**全48文明・指導者90人**になりました。スペインと神聖ローマを一人で統治するもよし、ローマの五賢帝を順にプレイするもよし。ハワイのマウイなら、外洋から島を釣り上げて都市を建てられます。
 
-48 文明、90 人の指導者になりました（2.0 は 38 文明、61 人）。
+**Trait Workshop** には、新機能 `Actions` を追加しました。戦闘での勝利や都市の建設、技術の獲得をきっかけに起こる効果を、XML だけで設定できます。
 
-### 新しい 10 文明
+### ダウンロードと導入
 
-どの文明にも、固有のユニットと、固有の建造物か施設があります。
+- **プレイする方**は **Trait Workshop: Civilizations** を選んでください。すべての文明と指導者に固有の志向があり、フレームワークも含まれています。
+- **自作Modのベースにする方**は、フレームワーク単体の **Trait Workshop** を選んでください。まずは `Manual` フォルダの `first-trait.md` をご覧ください。
 
-| 文明 | 文明の志向 | 指導者と固有の志向 | ひとことで |
-|---|---|---|---|
-| マプチェ | アラウコの抵抗 | ラウタロ「敵に学ぶ」 | 技術で遅れているほど強い。戦闘に勝つと、研究と、相手の経験値・昇進を得る |
-| イロコイ | 森の民 | ハイアワサ「森を育む」 | 森が道路の代わりになり、施設を造っても残り、広がっていく |
-| ブラジル | 密林の民 | ペドロ2世「カーニバル」 | ジャングルが最良の土地になる。幸福と衛生の足りた大都市は毎ターン祭りを開き、維持費がかからない |
-| ヴェネツィア | リアルト | エンリコ・ダンドロ「第四回十字軍」 | 輸入した資源をほかへ売り、偉人なしで企業の本社を建てる。AI を雇って戦争をさせ、海沿いの都市をもらう |
-| オーストリア | 汝は結婚せよ | マリア・テレジア「国母」 | 婚姻を結び、満期になると都市を継承する。仲の良い国から志向も学ぶ |
-| ミノア | 宮殿の倉 | ミノス「迷宮と貢ぎ物」 | 大都市の余った食料が小さな都市を育てる。攻め込んだ敵は迷宮に迷い、講和のあとに貢ぎ物を納める |
-| ヒッタイト | 鉄の秘密 | ハットゥシリ3世「カデシュ条約」 | 前提技術なしで鉄器を研究でき、ほかの文明の研究費は 2 倍。防衛協定を最初から結べる |
-| インドネシア | ヌサンタラ | ガジャ・マダ「香料諸島」 | 船がなくても、海沿いの都市から都市へユニットを移せる。自分だけに見える香料が採れる |
-| アッシリア | 粘土板の戦利品 | ティグラト・ピレセル3世「帝国の属州」<br>アッシュールバニパル「バビロンの包囲」 | 征服した都市から技術を持ち帰る。敵の土地を 1 タイルずつ占領する王と、都市を囲んで開城させる王 |
-| 琉球 | 万国津梁 | 尚真王「首里に集う按司」 | 同時に何か国もの属国になり、宗主国が増えるほど得をする。地方のグスクが首都を育てる |
+| お使いのゲーム | Civilizations | フレームワーク単体 |
+| --- | --- | --- |
+| 日本語版（サイバーフロント版） | `Trait_Workshop_Civs_3.0_ja.zip` | `Trait_Workshop_3.0_ja.zip` |
+| Steam英語版＋非公式日本語化パッチ（civ4multi.info） | `Trait_Workshop_Civs_3.0_ja-steam.zip` | — |
+| 英語版（Steam版・パッケージ版） | `Trait_Workshop_Civs_3.0_en.zip` | `Trait_Workshop_3.0_en.zip` |
 
-### ほかの文明の新しい指導者 18 人
+非公式日本語化パッチをお使いの場合は、`Civ4BeyondSword_japan.exe` から起動してください。
 
-| 指導者 | 文明 | 固有の志向 | ひとことで |
-|---|---|---|---|
-| イツコアトル | アステカ | 湖上の都 | 最初から湖で働け、チナンパで湖を畑と道に変える |
-| ディードー | カルタゴ | 牛の皮 | ほかの文明の領土の中に都市を建てる |
-| メイヴ | ケルト | クアルンゲの牛捕り | 固有のプロジェクトで、ほかの文明を数ターン止める |
-| 周公旦 | 中国 | 封建 | 遠い都市を、諸侯の治める属国として独立させる |
-| ウィリアム3世 | イギリス | イングランド銀行 | 国庫が、支出 20 ターン分まで赤字になれる |
-| フィリッポス2世 | ギリシャ | 黄金のロバ | 敵の都市を諜報ポイントで買収する。長槍兵は正面に強く、背後に弱い |
-| カール5世 | 神聖ローマ | 同君連合 | カルロス1世と同じ同君連合を、神聖ローマの側から遊ぶ |
-| 北条時宗 | 日本 | 神風 | 攻めてきた敵の船団を台風が襲う |
-| 織田信長 | 日本 | 比叡山焼き討ち | 聖都を征服すると、その宗教を世界から消せる |
-| 世宗大王 | 朝鮮 | 集賢殿 | 定住させた偉人が、次の偉人を呼ぶ |
-| グロティウス | オランダ | 戦争と平和の法 | 大義のある戦争で強くなる。国際会議で、世界を縛る 9 つの法を提案できる |
-| エンリケ航海王子 | ポルトガル | 岬の向こう | 船が首都から遠くへ行くほど、能力が増える |
-| ネルウァ | ローマ | アリメンタ | 五賢帝の 1 人目。ゲーム中に、トラヤヌス・ハドリアヌス・アントニヌス・ピウス・マルクス・アウレリウスへ替わり、それぞれ固有の志向を持つ |
-| カルロス1世 | スペイン | 同君連合 | スペインと神聖ローマの 2 文明を、1 人で動かす |
-| フェリペ2世 | スペイン | 世界では足りない | 12 の時間帯のうち、都市のある時間帯が増えるほど首都が伸びる |
-| ジウスドラ | シュメール | ディルムンの岸 | 地図の端が、自分以外のすべての文明に対して閉じる |
-| 赤毛のエイリーク | ヴァイキング | 緑の島 | 都市を建てると周りのツンドラが草原に変わり、ユニットは氷の上も通れる |
-| マウイ | ハワイ | 神の釣り針 | 外洋から島を釣り上げて、都市を建てる |
+> **2.0 から更新する場合**は、旧版のModフォルダを削除してから 3.0 を展開してください。**2.0 以前のセーブデータは使えません。** 新しくゲームを始めてください。
 
-### 2.0 からある文明の新しい志向
+## Trait Workshop: Civilizations の変更点
 
-- バビロニア: 「空中庭園」に替わって「天文日誌」。図書館が、建ててから時代が進むごとに研究 +2。
-- クメール: 「密林の民」（ブラジルへ移りました）に替わって「水利都市」。首都が淡水になり、どの都市でも、食料のいらない市民が 1 人多く働きます。スーリヤヴァルマン2世は「大寺院」に替わって「神王の造営」。余った食料で世界遺産を建てます。
-- アメリカ先住民は**スー族**になりました。文明の志向は「クーを数える」（平地で攻めては引く騎兵）、シッティング・ブルは「ブラックヒルズの守り」（自国の領土で戦闘力 +20%）です。前の志向はイロコイへ移りました。
-- ビザンチン: 2 つ目の志向「テマ制」。国境を守り、隣の農場から商業を得る砦と、身を守れる労働者。
-- ドイツ: 2 つ目の志向「ルール工業地帯」。都市の生産力を、別の都市へ送れます。
-- 日本: 2 つ目の志向「石高制」。余った食料で兵を作り、一部のユニットは維持費がかかりません。「武士道」で傷ついても戦闘力が落ちないのは、白兵戦と火器のユニットだけになりました。
+### 新たに加わった10文明と11人の指導者
 
-### 2.0 からある志向の変更
+各文明に固有ユニットと、固有建造物または固有施設を用意しました。アッシリアには2人の指導者がいます。
 
-- 神聖ローマ（帝国諸侯）: 諸侯は、同じチームではなく属国として始まります。
-- チンギス・ハーン（草原の統一）: 蛮族との平和はなくなりました。蛮族との戦闘力 +25%、倒した蛮族を 50% で配下にします。封建制度を得ると、宣戦の前に AI へ降伏を求められます。
-- アレクサンドロス（コスモポリタニズム。2.0 の「オリエンタリズム」）: 属国の固有ユニットと固有建造物も作れるようになり、同じ種類の固有を並べて使えます。
-- リンカーン（奴隷解放）: 社会制度の「奴隷解放」を最初から採用できます。「奴隷制」は採用できません。
-- 始皇帝（賦役）: 破った文明の世界遺産の写しを、自国に建てられます。
-- ルイ14世（太陽王）: 全都市の偉人ポイントが首都に集まります。
-- チャーチル（ネバーサレンダー）: 生産 +15% が、敵の軍事力が自国より上のときにも付きます。敵の陸上部隊が領土にいる間は、さらに +15%。
-- ビスマルク（鉄と血）: 20 ターンの相互不可侵条約を結べます。「エムス電報」で、AI にこちらへ宣戦させます。
-- ビザンチン（位階）: スパイが、絹や香辛料など暦の資源を首都へ密輸できます。
-- ポルトガル（大航海時代）: 浅い海でつながった島も、海外に数えます。
-- アステカ（人身供犠）: 湖の近くから始まります。
-- スターリン: 志向の名前が「チェカ」から「NKVD」になりました。
-- 一部の指導者に、AI が操作するときの好き嫌いが付きました。リンカーンは奴隷制の国を嫌い、チンギス・ハーンは馬を高く買います。ペディアの指導者のページに出ます。
+| 文明と志向 | 指導者と志向 | 主な効果 |
+| --- | --- | --- |
+| **マプチェ**<br>アラウコの抵抗 | **ラウタロ**<br>「敵に学ぶ」 | 技術で後れを取るほどユニットが強くなる。戦闘に勝つと研究が進み、勝者は倒した敵の経験値と昇進を引き継ぐ。 |
+| **イロコイ**<br>森の民 | **ハイアワサ**<br>「森を育む」 | 森林は道路の役割を果たす。施設を建設しても森林は残り、さらに広がっていく。 |
+| **ブラジル**<br>密林の民 | **ペドロ2世**<br>「カーニバル」 | ジャングルが豊かな土地に変わる。幸福と衛生の条件を満たす大都市では毎ターン祝祭が開かれ、都市維持費がゼロになる。 |
+| **ヴェネツィア**<br>リアルト | **エンリコ・ダンドロ**<br>「第四回十字軍」 | 輸入資源を転売でき、偉人を使わずに企業を創設できる。AI文明に資金を渡して参戦を依頼すると、そのAIが最初に奪った沿岸都市が手に入る。 |
+| **オーストリア**<br>汝は結婚せよ | **マリア・テレジア**<br>「国母」 | 他国と政略結婚をし、期間が満了すると都市を継承する。マリア・テレジアは友好国の志向も習得できる。 |
+| **ミノア**<br>宮殿の倉 | **ミノス**<br>「迷宮と貢ぎ物」 | 大都市の余剰食料で小都市の成長を促す。侵略者は迷宮で道に迷う。優勢のまま講和すると、相手が貢ぎ物を納める。 |
+| **ヒッタイト**<br>鉄の秘密 | **ハットゥシリ3世**<br>「カデシュ条約」 | 前提技術を持たずに「鉄器」を研究できる。他文明は「鉄器」の研究コストが2倍になる。ゲーム開始時から防衛協定を結べる。 |
+| **インドネシア**<br>ヌサンタラ | **ガジャ・マダ**<br>「香料諸島」 | 船を使わずに沿岸都市間でユニットを移動できる。インドネシアにしか見えない香料資源を利用できる。 |
+| **アッシリア**<br>粘土板の戦利品 | **ティグラト・ピレセル3世**<br>「帝国の属州」<br><br>**アッシュールバニパル**<br>「バビロンの包囲」 | 都市を征服すると技術を獲得する。ティグラト・ピレセル3世は敵地を1タイルずつ占領し、アッシュールバニパルは兵糧攻めで敵都市を開城に追い込む。 |
+| **琉球**<br>万国津梁 | **尚真王**<br>「首里に集う按司」 | 複数の宗主国を同時に持てる。宗主国が増えるほど恩恵も大きくなる。各地のグスクが首都の成長を促す。 |
 
-## 枠組み（両方の Mod）
+### 既存文明に加わった指導者18人
 
-### 新しいもの
+| 指導者 | 文明 | 固有の志向 | 主な効果 |
+| --- | --- | --- | --- |
+| **イツコアトル** | アステカ | 湖上の都 | ゲーム開始時から市民を湖に配置できる。チナンパを建設すると、湖の食料と生産力が増え、陸上ユニットが湖の上を歩ける。 |
+| **ディードー** | カルタゴ | 牛の皮 | 他文明の領内に都市を建設できる。 |
+| **メイヴ** | ケルト | クアルンゲの牛捕り | 固有プロジェクトを完成させると、数ターンの間、自国以外の文明の時間が止まる。 |
+| **周公旦** | 中国 | 封建 | 遠方の都市を独立させ、諸侯が治める属国にできる。 |
+| **ウィリアム3世** | イギリス | イングランド銀行 | 支出20ターン分まで、国庫を赤字にできる。 |
+| **フィリッポス2世** | ギリシャ | 黄金のロバ | 諜報ポイントを使って敵都市を買収できる。槍兵と長槍兵は、正面からの攻撃に強く、背後からの攻撃に弱い。 |
+| **カール5世** | 神聖ローマ | 同君連合 | 神聖ローマを選んで開始し、スペインも同時に統治する。 |
+| **北条時宗** | 日本 | 神風 | 侵攻してきた敵艦隊を台風が襲う。 |
+| **織田信長** | 日本 | 比叡山焼き討ち | 聖都を占領すると、その宗教を世界から消し去ることができる。 |
+| **世宗大王** | 朝鮮 | 集賢殿 | 都市に定住した偉人が、次の偉人の誕生を早める。 |
+| **グロティウス** | オランダ | 戦争と平和の法 | 大義のある戦争で戦闘力が上がる。国際会議の議長になると、全世界に適用される9つの法から選んで提案し、採決にかけられる。 |
+| **エンリケ航海王子** | ポルトガル | 岬の向こう | 船が首都から遠くへ航海するほど、新たな能力が解禁される。 |
+| **ネルウァ** | ローマ | アリメンタ | ネルウァから始まり、トラヤヌス、ハドリアヌス、アントニヌス・ピウス、マルクス・アウレリウスの順に皇帝が交代する。五賢帝はそれぞれ異なる志向を持つ。 |
+| **カルロス1世** | スペイン | 同君連合 | スペインを選んで開始し、神聖ローマも同時に統治する。 |
+| **フェリペ2世** | スペイン | 世界では足りない | 世界を12の時間帯に分け、自国の都市がある時間帯の数に応じて首都が強化される。 |
+| **ジウスドラ** | シュメール | ディルムンの岸 | マップの端を越えて反対側へ移動できるのは自文明だけになる。 |
+| **赤毛のエイリーク** | ヴァイキング | 緑の島 | 都市を建設すると、周囲のツンドラが草原に変わる。すべての自軍ユニットが氷上を移動できる。 |
+| **マウイ** | ハワイ | 神の釣り針 | 外洋から島を釣り上げ、そこに都市を建設する。 |
 
-- **Actions**: 出来事が起きたときの効果を、Python なしで、XML だけで書けます。`When` に出来事（都市の建設、戦闘の勝利、技術の獲得など）、`If` に条件、`Do` に効果（金・研究・文化・ユニット・経験値・昇進・地形など）を書きます。志向・ユニット・昇進・建物・技術・社会制度・宗教・企業・プロジェクト・施設の 10 種類の Info で使えます。同じ 10 種類で、Python のフック（`PyOn...`）も使えます。
-- 都市: 外洋に建てる都市、都市を建てると変わる地形、余った食料をほかの都市や生産力に回す仕組み、時代が進むと伸びる建物、都市のある時間帯の数による産出
-- 戦争: 都市を囲んで開城させる包囲、敵の土地の占領、征服した都市から得る技術、大義のある戦争、講和のあとの貢ぎ物
-- 外交: AI を雇う戦争と挑発、相互不可侵条約、婚姻、何か国もの属国、降伏の勧告、好きな都市の独立、2 つの文明を動かすプレイヤー、国際会議の法
-- 経済: 国庫の赤字、競合しない企業、世界遺産の写し、ほかの文明の研究費を上げる技術、知っている国が増えると手に入る技術
-- ユニットと昇進: 時代で変わる戦闘力、自国の領土だけでの攻撃、攻撃の向き・海岸・平地による戦闘力、蛮族から得る経験値
-- 諜報任務: 都市の買収、資源の密輸
-- `RuleChanges`: `GlobalDefines` の値を、1 つの文明だけ変えます。
-- `MapWrap`（2.0 では実験版）が完成しました。地図の端を切ることもできます。
-- AI: `iAIValue` と `iAIWeight` で、AI がどれだけ欲しがるかを書けます。指導者には好き嫌いを付けられます。
+### 既存文明の志向の追加・入れ替え
 
-### マニュアル
+- **バビロニア** — 「空中庭園」を「天文日誌」に変更。図書館を建設した後、時代が進むたびに、その図書館の研究出力が2ずつ増えます。
+- **クメール** — 「密林の民」をブラジルに移し、「水利都市」を追加しました。首都は淡水を利用でき、各都市で食料を消費しない市民が1人余分に働きます。スーリヤヴァルマン2世の志向も「大寺院」から「神王の造営」に変わり、余剰食料を世界遺産の建設に充てられます。
+- **スー族** — 「アメリカ先住民」から名称を変更し、従来の志向をイロコイに移しました。新しい文明志向「クーを数える」により、騎兵が平地で攻撃するとき、退却に成功しやすくなります。シッティング・ブルの「ブラックヒルズの守り」により、自国領内で戦闘力が20%上昇します。
+- **ビザンチン** — 第2の志向「テマ制」を追加。砦は国境を守りながら、隣接する農場から商業を得ます。自衛できる労働者も登場します。
+- **ドイツ** — 第2の志向「ルール工業地帯」を追加。ある都市の生産力を別の都市に送れます。
+- **日本** — 第2の志向「石高制」を追加。余剰食料で兵を訓練でき、一部のユニットは維持費がかかりません。「武士道」で負傷時にも本来の戦闘力を維持できるのは、白兵戦ユニットと火器ユニットに限られます。
 
-新しい章が 5 つあります。最初の志向を順番に作る `first-trait.md`、コピーして使える見本 10 個の `samples.md`、`Actions` の `actions.md`、Mod の仕組みを動かす Python の関数の `python-api.md`、C++ をほかの DLL Mod に組み込む `porting.md` です。
+### 既存の志向の変更
 
-### そのほかの変更
+- **神聖ローマ「帝国諸侯」** — ゲーム開始時の諸侯の立場を、同一チームの一員から神聖ローマの属国に変更しました。
+- **チンギス・ハーン「草原の統一」** — 蛮族との和平がなくなり、対蛮族の戦闘力が25%上昇します。倒した蛮族ユニットは50%の確率で自軍に加わります。「封建制度」の獲得後は、開戦前にAI文明に降伏を要求できます。
+- **アレクサンドロス「コスモポリタニズム」**（旧「オリエンタリズム」）— 属国の固有ユニットや固有建造物も生産できます。同じ基本ユニットを置き換える複数の固有ユニットを併用でき、建造物についても同様です。
+- **リンカーン「奴隷解放」** — ゲーム開始時から社会制度「奴隷解放」を採用できます。「奴隷制」は採用できません。
+- **始皇帝「賦役」** — 打ち破った文明が所有する世界遺産の複製を自国に建設できます。
+- **ルイ14世「太陽王」** — 全都市で生み出した偉人ポイントを首都に集めます。
+- **チャーチル「ネバーサレンダー」** — 敵の軍事力が自国を上回る場合にも、生産力が15%上昇するようになりました。敵の陸上ユニットが自国領内にいる間は、さらに15%上昇します。
+- **ビスマルク「鉄と血」** — 20ターンの相互不可侵条約を結べます。「エムス電報」でAI文明を挑発し、自国に宣戦布告させることもできます。
+- **ビザンチン「位階」** — スパイが絹や香辛料など、「暦」で解禁される資源を首都に密輸できます。
+- **ポルトガル「大航海時代」** — 自国領との間に浅瀬しかない島も海外として扱います。
+- **アステカ「人身供犠」** — ゲーム開始位置が湖の近くになります。
+- **スターリン** — 志向の名称を「チェカ」から「NKVD」に変更しました。
 
-- XML に書いた Python の式を、ゲームを始めるときにすべて検査します。間違いは、Info とタグの名前を付けて画面に出します。
-- 社会制度の画面は、1 つの区分に 8 つより多いとスクロールします。
-- ペディアの文明のページに、開始位置の好みが出ます。
-- 自分のターンにしたこと（固有ユニットを学んだ、偉人を誘拐した、難破の生存者など）のメッセージが、その場で出ます。
-- Trait Workshop: Civilizations では、ミノスの迷宮とハドリアヌスの長城の壁を、万里の長城の絵で描きます（`.ini` の `ModularLoading = 1`）。枠組みの Mod の壁は、これまでどおりオレンジの線です。切り替え方は、マニュアルの `labyrinth-walls.md` にあります。
-- AI の労働者が、志向で豊かになるタイルにも施設を造ります。
-- 修正: 都市が内陸へ動くと、港の船も一緒に動いて出られなくなっていました（フン）。
-- 修正: トンネル（インカ）で選べるタイルの色が、ボタンを押してもすぐに出ませんでした。
-- 修正: 事前開始の施設の一覧に、ほかの文明の固有の施設が出ていました。
+### AI指導者の好み
 
-## Mod 作者の方へ
+一部の指導者に、AIが操作する場合の好みを設定しました。たとえば、リンカーンは「奴隷制」を採用する文明を嫌い、チンギス・ハーンは馬に高い値をつけます。各指導者の好みは、シヴィロペディアの指導者の項目で確認できます。
 
-### 削除したタグ
+## フレームワークの変更点（両Mod共通）
 
-2.0 で予告した古いタグは、読まなくなりました: `CapitalYieldModifiers`・`CapitalCommerceModifiers`・`CapitalTerrainYieldPercents`・`FormerCapitalBuildingProductionModifiers`・`NearbyCityCommerce/bDoubleInCapital`・`CityFoundedUnit/bCoastalOnly`・志向の `ForbiddenCivics`。残っている XML は読み込めません。書き換え方は 2.0 のリリースノートの表にあります。
+### Actions と Python フック
 
-### Python
+新機能 `Actions` を使うと、イベントが起きたときの処理を Python を書かずに XML だけで定義できます。
 
-- フックの式を読む関数は、`getPythonHookByTag('PyOnBuilt')` の 1 つになりました。これに替わったもの: 建物の `getPyOnBuilt`・`getPyOnBeginTurn`、技術の `getPyOnDiscovered`、社会制度の `getPyOnAdopt`・`getPyOnRevoke`、昇進の `getPyOnBeginTurn`・`getPyOnCombatWin`・`getPyOnCombatLoss`、ユニットの `getPyOnCreated`・`getPyOnDeath`。
-- `EntryPoints\CvHookInterface.py` の、フックごとの関数（`onBuildingBuilt`・`onUnitDeath` など）は、`onInfoHook` と `onUnitHook` に替わりました。
+| 要素 | 設定する内容 | 設定例・役割 |
+| --- | --- | --- |
+| `When` | 処理のきっかけ | 都市の建設、戦闘での勝利、技術の獲得など |
+| `If` | 発動条件 | イベント発生時に、効果を適用するかどうかを判定 |
+| `Do` | 発動時の効果 | ゴールド・研究・文化・ユニット・経験値・昇進の付与、地形の変更など |
 
-### ファイル
+`Actions` と Python フック（`PyOn...`）は、志向、ユニット、昇進、建造物、技術、社会制度、宗教、企業、プロジェクト、施設の **10種類のInfo** で使えます。
 
-- テキストのファイル `CIV4GameText_ClaudeSample*.xml` は `CIV4GameText_TraitWorkshop*.xml` に変わりました。
-- Mod の C++ の多くを、専用のファイルに分けました。BtS のファイルに残る変更には、「Trait Workshop」の語を含むコメントが付いています。
+### 新たに設定できるルール
+
+- **都市** — 外洋での建設や建設時の地形変更、都市間での余剰食料の融通、余剰食料の生産力への変換が可能です。時代が進むたびに建造物の産出量を増やしたり、都市がある時間帯の数に応じて産出にボーナスを与えたりできます。
+- **戦争** — 兵糧攻めによる開城、タイル単位の占領、征服した都市からの技術獲得、戦争の大義、講和後の貢ぎ物を設定できます。
+- **外交** — 参戦の依頼や挑発、相互不可侵条約、政略結婚、複数の宗主国への臣従、降伏勧告が可能です。任意の都市を植民地として独立させる、1人で2文明を統治する、国際会議で世界共通の法を定めるといったルールも作れます。
+- **経済・研究** — 国庫の赤字、企業間の競合の無効化、世界遺産の複製に対応しました。特定の技術について他文明の研究コストを引き上げたり、出会った文明のうち一定数が持つ技術を自動的に獲得できるようにしたりできます。
+- **ユニット・昇進** — 攻撃を自国領内に限定したり、対蛮族戦で得る経験値を増やしたりできます。時代、攻撃方向、海岸や平地といった地形に応じて戦闘力を変えることもできます。
+- **諜報** — 都市の買収や資源の密輸を諜報任務に追加できます。
+- **ルール・マップ** — `RuleChanges` で、特定の文明に限って `GlobalDefines` の値を変更できます。2.0 で試験導入した `MapWrap` が正式機能になり、志向によってマップの端と反対側とのつながりを断つこともできます。
+- **AI** — `iAIValue` と `iAIWeight` で、AIが各選択肢をどの程度重視するかを調整できます。指導者ごとの好みも設定できます。
+
+### マニュアルに追加した5章
+
+| `Manual` 内のファイル | 内容 |
+| --- | --- |
+| `first-trait.md` | 初めて志向を作るときの手順 |
+| `samples.md` | コピーして使える10の作例 |
+| `actions.md` | `Actions` によるイベント処理の定義 |
+| `python-api.md` | Python からフレームワークの機能を呼び出す方法 |
+| `porting.md` | C++ コードをほかのDLL Modに組み込む方法 |
+
+### 画面表示・グラフィック・AIの改善
+
+- ゲームの開始時とロード時に、XML内のすべての Python 式を検査します。エラーがあれば、該当するInfo名とタグ名を画面に表示します。
+- 社会制度の画面で、1つの区分に9つ以上の制度がある場合はスクロールできるようになりました。
+- シヴィロペディアの文明の項目に、開始位置の傾向を表示します。
+- 自分のターン中に起きた出来事を、その場で通知します。固有ユニットの生産方法の習得、偉人の誘拐、難破船の生存者の発見などが対象です。
+- **Civilizations** では、ミノスの迷宮とハドリアヌスの長城に、万里の長城のグラフィックを使います（`.ini` の `ModularLoading = 1`）。フレームワーク単体では従来どおりオレンジ色の線で表示します。切り替え方法は `labyrinth-walls.md` をご覧ください。
+- AIの労働者が、志向によって産出量が増えるタイルにも施設を建設するようになりました。
+
+### 不具合の修正
+
+- **フン** — 都市を内陸に移転した際、停泊中の船も一緒に移動して出航できなくなる問題を修正しました。
+- **インカ** — トンネルのボタンを押すと、選択可能なタイルがすぐに強調表示されるようになりました。
+- **事前開始** — 施設の一覧に他文明の固有施設が表示される問題を修正しました。
+
+## Mod作者向けの移行手順
+
+### 廃止されたXMLタグを置き換えてください
+
+**次のタグが残っているXMLファイルは、3.0 では読み込めません。** 2.0 のリリースノートにある対応表に従って置き換えてください。
+
+- `CapitalYieldModifiers`
+- `CapitalCommerceModifiers`
+- `CapitalTerrainYieldPercents`
+- `FormerCapitalBuildingProductionModifiers`
+- `NearbyCityCommerce/bDoubleInCapital`
+- `CityFoundedUnit/bCoastalOnly`
+- `ForbiddenCivics`（志向で使用しているもの）
+
+### Python フックの取得方法を変更してください
+
+従来の個別の取得関数を、タグ名を引数に取る `getPythonHookByTag` に統一しました。たとえば、建造物の `getPyOnBuilt()` は `getPythonHookByTag('PyOnBuilt')` に置き換えます。
+
+| 対象 | 旧関数 |
+| --- | --- |
+| 建造物 | `getPyOnBuilt`、`getPyOnBeginTurn` |
+| 技術 | `getPyOnDiscovered` |
+| 社会制度 | `getPyOnAdopt`、`getPyOnRevoke` |
+| 昇進 | `getPyOnBeginTurn`、`getPyOnCombatWin`、`getPyOnCombatLoss` |
+| ユニット | `getPyOnCreated`、`getPyOnDeath` |
+
+また、`EntryPoints\CvHookInterface.py` の個別の処理関数（`onBuildingBuilt` や `onUnitDeath` など）は、`onInfoHook` と `onUnitHook` に統合しました。
+
+### ファイル名とソースコードの構成
+
+- テキストファイル名を `CIV4GameText_ClaudeSample*.xml` から `CIV4GameText_TraitWorkshop*.xml` に変更しました。
+- Mod独自の C++ コードの大半を専用ファイルに移しました。BtS 本体のソースファイルに残した変更箇所は、コメント内の `Trait Workshop` を検索すると見つかります。
