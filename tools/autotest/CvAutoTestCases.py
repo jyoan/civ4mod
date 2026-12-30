@@ -1772,9 +1772,398 @@ def settlerShip(t):
 	t.check('a city in the ocean after %d turns' % iTurns, len(aOcean), 1)
 
 
+def followBorders(t):
+	"""Borders/Follow: the borders of a city go on along the forests and roads joined to it, as far again as its culture range (iRange:
+	so many plots), and who owns the plots there is decided by the culture as everywhere"""
+	(eForest, eJungle) = (findType('FEATURE_FOREST'), findType('FEATURE_JUNGLE'))
+	(eRoad, eRail) = (findType('ROUTE_ROAD'), findType('ROUTE_RAILROAD'))
+	def plot(x, y):
+		return CyMap().plot(x, y)
+	def owners(aPlots):
+		return [plot(x, y).getOwner() for x, y in aPlots]
+	def capital():
+		return gc.getPlayer(HUMAN).getCapitalCity()
+	def setCultureRange(iRange):
+		capital().setCulture(HUMAN, gc.getGame().getCultureThreshold(iRange), True)
+		t.check('culture range of the capital', capital().getCultureRange(), iRange)
+	# The capital is at (5, 7). North: forest. West: a road, at (1, 7) a railroad. North-east: forest, diagonally. South-east: road and forest
+	# in turn. South: jungle, which only the second trait follows
+	setCultureRange(2)
+	for y in range(8, 14):
+		plot(5, y).setFeatureType(eForest, 0)
+	for x in (3, 2, 0):
+		plot(x, 7).setRouteType(eRoad)
+	plot(1, 7).setRouteType(eRail)
+	for x, y in ((6, 8), (7, 9), (8, 10), (9, 11), (7, 5), (9, 3)):
+		plot(x, y).setFeatureType(eForest, 0)
+	for x, y in ((6, 6), (8, 4)):
+		plot(x, y).setRouteType(eRoad)
+	for y in range(0, 7):
+		plot(5, y).setFeatureType(eJungle, 0)
+	aNorth = [(5, 10), (5, 11)]
+	aWest = [(2, 7), (1, 7)]
+	aReached = aNorth + aWest + [(7, 9), (8, 10), (7, 5), (8, 4)]
+	aBeyond = [(5, 12), (0, 7), (9, 11), (9, 3)]
+	aJungle = [(5, 4), (5, 3), (5, 2), (5, 1)]
+	yield 1
+	t.check('without the trait, plots beyond the culture range', owners(aReached + aBeyond + aJungle), [-1] * 16)
+
+	giveTrait(HUMAN, 'TRAIT_TEST_FOLLOW_BORDERS')
+	yield 1
+	t.check('along forest, road, railroad, diagonally, and road and forest in turn', owners(aReached), [HUMAN] * len(aReached))
+	t.check('more plots beyond the culture range than it has', owners(aBeyond), [-1] * 4)
+	t.check('not along jungle', owners(aJungle), [-1] * 4)
+	yield 2
+	t.check('two turns later: not on from the plots reached this way', owners(aBeyond), [-1] * 4)
+
+	plot(5, 9).setFeatureType(-1, -1)
+	t.check('the forest cut at (5, 9): at once, the plot and those beyond it', owners([(5, 9)] + aNorth), [HUMAN, -1, -1])
+	plot(5, 9).setFeatureType(eForest, 0)
+	t.check('the forest there again', owners(aNorth), [HUMAN] * 2)
+	plot(3, 7).setRouteType(-1)
+	t.check('the road pillaged at (3, 7)', owners(aWest), [-1] * 2)
+	plot(3, 7).setRouteType(eRail)
+	t.check('a railroad there', owners(aWest), [HUMAN] * 2)
+
+	yield RELOAD
+	t.check('after a load', owners(aReached), [HUMAN] * len(aReached))
+	plot(5, 9).setFeatureType(-1, -1)
+	t.check('after a load, the forest cut', owners(aNorth), [-1] * 2)
+	plot(5, 9).setFeatureType(eForest, 0)
+
+	setCultureRange(3)
+	yield 1
+	t.check('culture range 3: 3 plots beyond it', owners([(5, 11), (5, 12), (5, 13), (0, 7), (9, 11)]), [HUMAN] * 5)
+	setCultureRange(2)
+	t.check('culture range 2 again: at once', owners([(5, 12), (5, 13), (0, 7), (9, 11)]), [-1] * 4)
+
+	# The second trait: jungle, 4 plots. With both traits their features and routes, and the longer reach
+	giveTrait(HUMAN, 'TRAIT_TEST_FOLLOW_RANGE')
+	yield 1
+	t.check('iRange 4: the jungle', owners(aJungle), [HUMAN] * 4)
+	t.check('iRange 4: the fifth plot', owners([(5, 0)]), [-1])
+	t.check('iRange 4: the forests and roads of the other trait too', owners(aBeyond), [HUMAN] * 4)
+
+	# A road into the land of India: who has the plot is decided by the culture
+	eIndia = INDIA
+	pTheirs = plot(11, 7)
+	t.check('(11, 7) before the road', pTheirs.getOwner(), eIndia)
+	for x in range(7, 12):
+		plot(x, 7).setRouteType(eRoad)
+	yield 1
+	t.note('culture at (11, 7): own %d, India %d' % (pTheirs.getCulture(HUMAN), pTheirs.getCulture(INDIA)))
+	t.check('the culture of the capital reaches it', pTheirs.getCulture(HUMAN) > 0, True)
+	t.check('less culture than India: still theirs', pTheirs.getOwner(), eIndia)
+	pTheirs.setCulture(HUMAN, pTheirs.getCulture(INDIA) + 1000, True)
+	t.check('more culture than India', pTheirs.getOwner(), HUMAN)
+	plot(10, 7).setRouteType(-1)
+	t.check('the road cut at (10, 7): theirs at once', pTheirs.getOwner(), eIndia)
+	plot(10, 7).setRouteType(eRoad)
+	t.check('the road there again', pTheirs.getOwner(), HUMAN)
+
+	# A second city with a forest to the east, away from everyone: gone with the city
+	pNew = gc.getPlayer(HUMAN).initCity(10, 1)
+	pNew.setCulture(HUMAN, gc.getGame().getCultureThreshold(2), True)
+	for x in range(11, 15):
+		plot(x, 1).setFeatureType(eForest, 0)
+	yield 1
+	t.check('a second city reaches along its forest', owners([(13, 1), (14, 1)]), [HUMAN] * 2)
+	pNew.kill()
+	t.check('the city is gone: at once', owners([(13, 1), (14, 1)]), [-1] * 2)
+	t.check('the capital keeps its own', owners(aReached), [HUMAN] * len(aReached))
+
+	gc.getPlayer(HUMAN).changeFreeTraitCount(findType('TRAIT_TEST_FOLLOW_RANGE'), -1)
+	gc.getPlayer(HUMAN).changeFreeTraitCount(findType('TRAIT_TEST_FOLLOW_BORDERS'), -1)
+	t.check('without the traits: at once', owners(aReached + aBeyond + aJungle), [-1] * 16)
+	t.check('and the land of India', pTheirs.getOwner(), eIndia)
+
+
+def commander(t):
+	"""Commander of the traits: a unit that learns tactics on its level-ups, has them only around it (StackPromotions/bStackHeldOnly),
+	gets the experience of the battles on its plot (iCommanderExperiencePerCombat), and a great general who would be born spreads a
+	learned tactic to the whole army (bFreePromotionExistingUnits)"""
+	quickFights()
+	(eCity, eHome) = (findType('PROMOTION_TEST_TACTIC_CITY'), findType('PROMOTION_TEST_TACTIC_HOME'))
+	(eCityTrait, eHomeTrait) = (findType('TRAIT_TEST_TACTIC_CITY'), findType('TRAIT_TEST_TACTIC_HOME'))
+	eUnit = findType('UNIT_TEST_COMMANDER')
+	pHuman = gc.getPlayer(HUMAN)
+	def plot(x, y):
+		return CyMap().plot(x, y)
+	def clearPlot(x, y):
+		pPlot = plot(x, y)
+		for pUnit in [pPlot.getUnit(i) for i in range(pPlot.getNumUnits())]:
+			pUnit.kill(False, -1)
+	def commanders(iPlayer):
+		aUnits = []
+		(pUnit, iIter) = gc.getPlayer(iPlayer).firstUnit(False)
+		while pUnit:
+			if pUnit.getUnitType() == eUnit:
+				aUnits.append(pUnit)
+			(pUnit, iIter) = gc.getPlayer(iPlayer).nextUnit(iIter, False)
+		return aUnits
+	def her(iPlayer = HUMAN):
+		return commanders(iPlayer)[0]
+	def tactics(pUnit):
+		return (pUnit.isHasPromotion(eCity), pUnit.isHasPromotion(eHome))
+	def move(iID, x, y):
+		pHuman.getUnit(iID).setXY(x, y, False, True, True)
+	def of(iID):
+		return tactics(pHuman.getUnit(iID))
+	def greatGeneral(iPlayer):
+		'So much combat experience that a great general is born'
+		pPlayer = gc.getPlayer(iPlayer)
+		pPlayer.changeCombatExperience(pPlayer.greatPeopleThreshold(True) - pPlayer.getCombatExperience())
+	def choose(eTrait):
+		CyMessageControl().sendModNetMessage(-20261230, HUMAN, eTrait, 0, 0)
+
+	t.adopt(HUMAN, 'CIVIC_TEST_COMMANDER')
+	yield 1
+	t.check('the civic gives the trait: a commander in the capital', [(p.getX(), p.getY()) for p in commanders(HUMAN)], [(5, 7)])
+
+	clearPlot(9, 2)
+	clearPlot(10, 2)
+	her().setXY(9, 2, False, True, True)
+	iOnPlot = addUnit(HUMAN, 'UNIT_WARRIOR', 9, 2).getID()
+	iAway = addUnit(HUMAN, 'UNIT_WARRIOR', 8, 1).getID()
+	t.check('no tactic yet', (tactics(her()), of(iOnPlot)), ((False, False), (False, False)))
+	t.check('only she can choose a tactic: she, a warrior',
+		(bool(her().isPromotionValid(eCity)), bool(pHuman.getUnit(iOnPlot).isPromotionValid(eCity))), (True, False))
+
+	# The experience of the battles of the units on her plot, at most 1 a battle
+	declareWar(HUMAN, INDIA)
+	pHuman.getUnit(iOnPlot).kill(False, -1)
+	aWins = []
+	for iI in range(40):
+		if len(aWins) >= 2:
+			break
+		clearPlot(10, 2)
+		addUnit(INDIA, 'UNIT_WARRIOR', 10, 2)
+		pAttacker = addUnit(HUMAN, 'UNIT_WARRIOR', 9, 2)
+		(iID, iBefore) = (pAttacker.getID(), her().getExperience())
+		attack(pAttacker, plot(10, 2))
+		if livingUnits(HUMAN, [iID]):
+			iGained = pHuman.getUnit(iID).getExperience()
+			if iGained > 0:
+				aWins.append((iGained, her().getExperience() - iBefore))
+			pHuman.getUnit(iID).kill(False, -1)
+		yield 0
+	t.note('won attacks: (experience of the warrior, of the commander) %s' % aWins)
+	t.check('2 won attacks: she gets 1 each', [iHers for iTheirs, iHers in aWins], [1, 1])
+	t.check('the warriors got more than 1', min([iTheirs for iTheirs, iHers in aWins]) > 1, True)
+	makePeace(HUMAN, INDIA)
+	clearPlot(10, 2)
+	pHuman.changeCombatExperience(-pHuman.getCombatExperience())
+
+	# She learns the first tactic: the units on her plot have it, and only there
+	iOnPlot = addUnit(HUMAN, 'UNIT_WARRIOR', 9, 2).getID()
+	t.check('2 experience: her level-up is ready', bool(her().canPromote(eCity, -1)), True)
+	her().promote(eCity, -1)
+	t.check('learned: she, a warrior on her plot, one away', (tactics(her()), of(iOnPlot), of(iAway)),
+		((True, False), (True, False), (False, False)))
+	move(iOnPlot, 8, 1)
+	t.check('off her plot: the warrior loses it, she keeps it', (of(iOnPlot), tactics(her())), ((False, False), (True, False)))
+	move(iOnPlot, 9, 2)
+	t.check('back', of(iOnPlot), (True, False))
+	t.check('tactics left, ready to spread, rights',
+		(pHuman.countCommanderTacticsLeft(), pHuman.countCommanderTacticsReady(), pHuman.getCommanderRights()), (2, 1, 0))
+
+	# A great general who would be born: a right to spread instead
+	(iUnits, iGenerals, iThreshold) = (pHuman.getNumUnits(), pHuman.getGreatGeneralsCreated(), pHuman.greatPeopleThreshold(True))
+	greatGeneral(HUMAN)
+	t.check('no great general, a right', (pHuman.getNumUnits() - iUnits, pHuman.getCommanderRights()), (0, 1))
+	t.check('the threshold goes up as for a great general', (pHuman.getGreatGeneralsCreated() - iGenerals,
+		pHuman.greatPeopleThreshold(True) > iThreshold, pHuman.getCombatExperience()), (1, True, 0))
+
+	yield RELOAD
+	pHuman = gc.getPlayer(HUMAN)
+	t.check('after a load: the right, her tactic, the warrior', (pHuman.getCommanderRights(), tactics(her()), of(iOnPlot)),
+		(1, (True, False), (True, False)))
+
+	choose(eHomeTrait)
+	yield 1
+	t.check('a tactic that she has not learned cannot be spread', (pHuman.getCommanderRights(), bool(pHuman.hasTrait(eHomeTrait))), (1, False))
+	choose(eCityTrait)
+	yield 1
+	t.check('spread: the trait, no right left', (bool(pHuman.hasTrait(eCityTrait)), pHuman.getCommanderRights()), (True, 0))
+	iNew = addUnit(HUMAN, 'UNIT_WARRIOR', 8, 1).getID()
+	t.check('the warrior away, and a new one', (of(iAway), of(iNew)), ((True, False), (True, False)))
+	move(iOnPlot, 8, 1)
+	t.check('the warrior who leaves her keeps it, she too', (of(iOnPlot), tactics(her())), ((True, False), (True, False)))
+	move(iOnPlot, 9, 2)
+
+	# The second tactic
+	her().setHasPromotion(eHome, True)
+	t.check('the second tactic on her plot', (of(iOnPlot), of(iAway)), ((True, True), (True, False)))
+	move(iOnPlot, 8, 1)
+	t.check('off her plot: only the spread one stays', of(iOnPlot), (True, False))
+	move(iOnPlot, 9, 2)
+	greatGeneral(HUMAN)
+	t.check('a right again', pHuman.getCommanderRights(), 1)
+	choose(eHomeTrait)
+	yield 1
+	move(iOnPlot, 8, 1)
+	t.check('both spread: away from her, both', (of(iOnPlot), of(iAway), pHuman.getCommanderRights()), ((True, True), (True, True), 0))
+
+	# Nothing left to spread: GreatGeneralLevel/bAfterTactics, a level of 5 % instead of a great general
+	t.check('no level while there was a tactic to spread', (pHuman.getGreatGeneralLevel(), pHuman.getGreatGeneralLevelCombatPercent()), (0, 0))
+	(iUnits, iGenerals) = (pHuman.getNumUnits(), pHuman.getGreatGeneralsCreated())
+	iBefore = pHuman.getUnit(iOnPlot).getExtraCombatPercent()
+	greatGeneral(HUMAN)
+	t.check('all spread: no great general, no right, the level', (pHuman.getNumUnits() - iUnits, pHuman.getCommanderRights(),
+		pHuman.getGreatGeneralsCreated() - iGenerals, pHuman.getGreatGeneralLevel(), pHuman.getGreatGeneralLevelCombatPercent()), (0, 0, 1, 1, 5))
+	t.check('the warrior has 5 % more', pHuman.getUnit(iOnPlot).getExtraCombatPercent() - iBefore, 5)
+
+	# The AI: takes the tactic on its level-up, and spreads at once
+	pMansa = gc.getPlayer(MANSA)
+	giveTrait(MANSA, 'TRAIT_TEST_COMMANDER')
+	yield 1
+	t.check('a commander for the AI', len(commanders(MANSA)), 1)
+	declareWar(HUMAN, MANSA)
+	clearPlot(9, 2)
+	clearPlot(10, 2)
+	her(MANSA).setXY(10, 2, False, True, True)
+	eWarrior = findType('UNIT_WARRIOR')
+	for iI in range(60):
+		if len(commanders(MANSA)) == 0 or her(MANSA).isHasPromotion(eCity):
+			break
+		# 3 fresh defenders, so that the attacker never takes the plot and her with it
+		pPlot = plot(10, 2)
+		for pUnit in [pPlot.getUnit(i) for i in range(pPlot.getNumUnits())]:
+			if pUnit.getUnitType() == eWarrior:
+				pUnit.kill(False, -1)
+		for iJ in range(3):
+			addUnit(MANSA, 'UNIT_WARRIOR', 10, 2)
+		clearPlot(9, 2)
+		attack(addUnit(HUMAN, 'UNIT_WARRIOR', 9, 2), plot(10, 2))
+		yield 0
+	t.check('the AI commander has learned the first tactic', tactics(her(MANSA)), (True, False))
+	iTheirs = addUnit(MANSA, 'UNIT_WARRIOR', 21, 2).getID()
+	greatGeneral(MANSA)
+	t.check('the AI has spread it at once', (bool(pMansa.hasTrait(eCityTrait)), pMansa.getCommanderRights(),
+		pMansa.getUnit(iTheirs).isHasPromotion(eCity)), (True, 0, True))
+	makePeace(HUMAN, MANSA)
+
+	# The withdrawal % has its cap also with a promotion that was not chosen
+	pUnit = addUnit(HUMAN, 'UNIT_WARRIOR', 8, 1)
+	pUnit.setHasPromotion(findType('PROMOTION_TEST'), True)
+	t.check('withdrawal % with a promotion of +100', pUnit.withdrawalProbability(), 90)
+
+	# StackPromotions without bStackHeldOnly as before: a unit of the class gives the promotion to the units on its plot
+	giveTrait(HUMAN, 'TRAIT_TEST_CALENDAR')
+	eStack = findType('PROMOTION_TEST_STACK')
+	clearPlot(9, 2)
+	iSchool = addUnit(HUMAN, 'UNIT_TEST_SCHOOL_A', 9, 2).getID()
+	iID = addUnit(HUMAN, 'UNIT_WARRIOR', 9, 2).getID()
+	t.check('StackPromotions of another trait: beside the source', bool(pHuman.getUnit(iID).isHasPromotion(eStack)), True)
+	move(iID, 8, 1)
+	t.check('StackPromotions of another trait: away from it', bool(pHuman.getUnit(iID).isHasPromotion(eStack)), False)
+
+
+def generalLevel(t):
+	"""GreatGeneralLevel without a commander: a level and the combat % of all units for each great general, who appears as normally,
+	up to iMaxGeneralLevel"""
+	pHuman = gc.getPlayer(HUMAN)
+	def greatGeneral():
+		pHuman.changeCombatExperience(pHuman.greatPeopleThreshold(True) - pHuman.getCombatExperience())
+
+	t.adopt(HUMAN, 'CIVIC_TEST_GENERAL_LEVEL')
+	yield 1
+	pWarrior = addUnit(HUMAN, 'UNIT_WARRIOR', 8, 1)
+	iBefore = pWarrior.getExtraCombatPercent()
+	t.check('no great general yet', (pHuman.getGreatGeneralLevel(), pHuman.getGreatGeneralLevelCombatPercent()), (0, 0))
+	aSeen = []
+	for iI in range(3):
+		iUnits = pHuman.getNumUnits()
+		greatGeneral()
+		aSeen.append((pHuman.getNumUnits() - iUnits, pHuman.getGreatGeneralLevel(), pWarrior.getExtraCombatPercent() - iBefore))
+	t.check('3 great generals: (units born, level, % of a warrior)', aSeen, [(1, 1, 10), (1, 2, 20), (1, 2, 20)])
+	t.check('a new warrior too', addUnit(HUMAN, 'UNIT_WARRIOR', 8, 1).getExtraCombatPercent() - iBefore, 20)
+	pRome = gc.getPlayer(MANSA)
+	t.check('nothing for another player', (pRome.getGreatGeneralLevel(), pRome.getGreatGeneralLevelCombatPercent()), (0, 0))
+
+	# with the commander too: bAfterTactics does not count a great general that becomes a right of Commander
+	giveTrait(MANSA, 'TRAIT_TEST_COMMANDER')
+	giveTrait(MANSA, 'TRAIT_TEST_GENERAL_LEVEL')
+	yield 1
+	pRome.changeCombatExperience(pRome.greatPeopleThreshold(True) - pRome.getCombatExperience())
+	t.check('two traits, a great general that becomes a right: only the 10 %', (pRome.countCommanderTacticsLeft() > 0,
+		pRome.getGreatGeneralLevel(), pRome.getGreatGeneralLevelCombatPercent()), (True, 1, 10))
+
+	yield RELOAD
+	pHuman = gc.getPlayer(HUMAN)
+	t.check('after a load', (pHuman.getGreatGeneralLevel(), pHuman.getGreatGeneralLevelCombatPercent()), (2, 20))
+
+
+def escort(t):
+	"""AI: one great general and one commander (the sources of StackPromotions) go with an army of the AI instead of being spent; a second
+	great general is used as normally"""
+	quickFights()
+	eGeneral = findType('UNIT_GREAT_GENERAL')
+	eCommander = findType('UNIT_TEST_COMMANDER')
+	pMansa = gc.getPlayer(MANSA)
+	def unitsOfType(eUnit):
+		aUnits = []
+		(pUnit, iIter) = pMansa.firstUnit(False)
+		while pUnit:
+			if pUnit.getUnitType() == eUnit:
+				aUnits.append(pUnit)
+			(pUnit, iIter) = pMansa.nextUnit(iIter, False)
+		return aUnits
+	def fighting(pPlot):
+		return [p for p in [pPlot.getUnit(i) for i in range(pPlot.getNumUnits())] if p.getOwner() == MANSA and p.canFight()]
+	def served(eUnit):
+		'The units of the type that are on a plot with fighting units of the player'
+		return [p for p in unitsOfType(eUnit) if len(fighting(p.plot()))]
+
+	noOtherWars((INDIA, MANSA))
+	giveTrait(MANSA, 'TRAIT_TEST_GENERAL_LEVEL')
+	giveTrait(MANSA, 'TRAIT_TEST_COMMANDER')
+	yield 1
+	pCapital = pMansa.getCapitalCity()
+	(iX, iY) = (pCapital.getX(), pCapital.getY())
+	aiArmy = []
+	for iI in range(6):
+		aiArmy.append(pMansa.initUnit(findType('UNIT_WARRIOR'), iX, iY, UnitAITypes.UNITAI_ATTACK, DirectionTypes.DIRECTION_SOUTH).getID())
+	for iI in range(2):
+		pMansa.initUnit(eGeneral, iX, iY, UnitAITypes.UNITAI_GENERAL, DirectionTypes.DIRECTION_SOUTH)
+	aSeen = []
+	for iI in range(8):
+		yield 1
+		aSeen.append((len(unitsOfType(eGeneral)), len(served(eGeneral)), len(served(eCommander))))
+	t.note('each turn: (great generals, those on a plot with fighting units, commanders so) %s' % aSeen)
+	t.check('one great general is left, with fighting units', (len(unitsOfType(eGeneral)), len(served(eGeneral))), (1, 1))
+	t.check('the commander is with fighting units', len(served(eCommander)), 1)
+	if served(eGeneral):
+		pGeneral = served(eGeneral)[0]
+		pPlot = pGeneral.plot()
+		eStack = findType('PROMOTION_TEST_STACK')
+		aWith = fighting(pPlot)
+		t.check('the fighting units on its plot have the promotion', (len(aWith) > 0, min([int(p.isHasPromotion(eStack)) for p in aWith] + [1])), (True, 1))
+
+	# at war the army marches, and they go with it
+	declareWar(MANSA, INDIA)
+	for iI in range(8):
+		pMansa.initUnit(findType('UNIT_AXEMAN'), iX, iY, UnitAITypes.UNITAI_ATTACK_CITY, DirectionTypes.DIRECTION_SOUTH)
+	aSeen = []
+	for iI in range(10):
+		yield 1
+		aSeen.append([(p.getX(), p.getY(), len(fighting(p.plot()))) for p in unitsOfType(eGeneral) + unitsOfType(eCommander)])
+	t.note('each turn of the war: (x, y, fighting units on the plot) of the general and the commander %s' % aSeen)
+	aAll = [tUnit for aTurn in aSeen for tUnit in aTurn]
+	t.check('both lived', [len(aTurn) for aTurn in aSeen], [2] * 10)
+	# PROMOTION_TEST_STACK has +1 movement: in the group of the general, the army walks 2 plots in a turn
+	aiSteps = [max(abs(aSeen[i + 1][0][0] - aSeen[i][0][0]), abs(aSeen[i + 1][0][1] - aSeen[i][0][1])) for i in range(9)]
+	t.note('plots that the general has walked in each turn: %s' % aiSteps)
+	t.check('the army marches with the general: at least one turn of 2 plots with fighting units', len([1 for i in range(9) if aiSteps[i] >= 2 and aSeen[i + 1][0][2] >= 8]) > 0, True)
+	t.check('left the capital', len([1 for tUnit in aAll if (tUnit[0], tUnit[1]) != (iX, iY)]) > 0, True)
+	# the first turns the army leaves the capital, and they catch up
+	t.check('from the 3rd turn on, both with fighting units on their plot', [min([tUnit[2] for tUnit in aTurn] + [99]) > 0 for aTurn in aSeen[2:]], [True] * 8)
+
+
 CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProduction, improvementSpecialists,
 	settledScientist, improvementWeight, ruleChanges, foodProduction, techShare, techShareFriends, freshWater, freeCitizens,
 	greatPeoplePool, timeZones, seaZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
 	provokeWar, nonAggression, submission, buyCity, submissionDemand, learnUniques, stackUniques, stackBuildings, vassalState,
 	pythonApi, coastalCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
-	settlerShip]
+	settlerShip, followBorders, commander,
+	generalLevel, escort]

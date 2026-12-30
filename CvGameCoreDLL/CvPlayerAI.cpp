@@ -398,6 +398,8 @@ void CvPlayerAI::AI_doTurnUnitsPre()
 		return;
 	}
 	
+	AI_joinEscorts();	// StackPromotions of the traits (added by Trait Workshop)
+
 //	if (AI_isDoStrategy(AI_STRATEGY_CRUSH))
 //	{
 //		AI_convertUnitAITypesForCrush();		

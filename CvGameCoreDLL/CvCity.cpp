@@ -11906,6 +11906,8 @@ void CvCity::doPlotCulture(bool bUpdate, PlayerTypes ePlayer, int iCultureRate)
 			}
 		}
 	}
+
+	doFollowedBorderCulture(bUpdate, ePlayer, iCultureRate);	// Borders/Follow of the traits (added by Trait Workshop)
 }
 
 bool CvCity::doCheckProduction()

@@ -75,6 +75,8 @@ OBJS = \
 	$(INTDIR)\CvArea.obj \
 	$(INTDIR)\CvArtFileMgr.obj \
 	$(INTDIR)\CvBarbarianAllies.obj \
+	$(INTDIR)\CvBorderFollow.obj \
+	$(INTDIR)\CvCommander.obj \
 	$(INTDIR)\CvBuyCity.obj \
 	$(INTDIR)\CvConquestKnowledge.obj \
 	$(INTDIR)\CvCity.obj \

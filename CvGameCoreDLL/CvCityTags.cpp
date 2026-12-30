@@ -1740,6 +1740,8 @@ void CvCity::updateCultureRange(bool bUpdatePlotGroups)
 			}
 		}
 	}
+
+	GC.getMapINLINE().updateFollowedBorders();	// Borders/Follow of the traits: they go on from the culture range
 }
 
 // iCultureRangeChange of the traits (added by Trait Workshop): the plots in the wider borders get the free culture of the

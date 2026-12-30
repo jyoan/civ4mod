@@ -16845,6 +16845,12 @@ void CvPlayer::write(FDataStreamBase* pStream)
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)
 {
+	// Commander and GreatGeneralLevel of the traits (added by Trait Workshop): the great general may not appear
+	if (takeGreatGeneral(eGreatPersonUnit, bIncrementExperience))
+	{
+		return;
+	}
+
 	CvUnit* pGreatPeopleUnit = initUnit(eGreatPersonUnit, iX, iY);
 	if (NULL == pGreatPeopleUnit)
 	{

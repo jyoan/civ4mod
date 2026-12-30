@@ -352,3 +352,219 @@ bool CvUnitAI::AI_isPassableWaterValid(const CvPlot* pPlot) const
 
 	return (pPlot->getNearestLandArea() == iLandArea);
 }
+
+
+// How much an attacking unit counts as the army, for the escort below (added by Trait Workshop): the guards of the cities do not
+static int armyWeight(UnitAITypes eUnitAI)
+{
+	switch (eUnitAI)
+	{
+	case UNITAI_ATTACK_CITY:
+		return 4;
+	case UNITAI_ATTACK:
+	case UNITAI_COLLATERAL:
+		return 2;
+	case UNITAI_PILLAGE:
+	case UNITAI_COUNTER:
+	case UNITAI_RESERVE:
+		return 1;
+	default:
+		return 0;
+	}
+}
+
+
+// The army of a player on a plot
+static int armyValue(const CvPlot* pPlot, PlayerTypes ePlayer)
+{
+	CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+	int iValue = 0;
+
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = pPlot->nextUnitNode(pUnitNode);
+
+		if (pLoopUnit->getOwnerINLINE() == ePlayer && pLoopUnit->canFight())
+		{
+			iValue += armyWeight(pLoopUnit->AI_getUnitAIType());
+		}
+	}
+
+	return iValue;
+}
+
+
+// StackPromotions of the traits (added by Trait Workshop): a unit that does not fight and gives promotions to the units on its
+// plot (a great general, a commander). The AI keeps one of each such class, the oldest, with its main attacking army instead of
+// spending it. It joins the group of the army at the start of a turn, so that both march with the promotions. As the AI takes the
+// head unit out of a group when it regroups, at the end of a turn the unit goes after the army again.
+// Only the units of UNITAI_GENERAL: the other great people with such promotions are settled or spent by the AI as usual.
+bool CvUnitAI::AI_isEscort() const
+{
+	CvUnit* pLoopUnit;
+	int iLoop;
+
+	if (isHuman() || isCargo() || AI_getUnitAIType() != UNITAI_GENERAL || !isStackPromotionSource())
+	{
+		return false;
+	}
+
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+
+	for (pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getUnitClassType() == getUnitClassType() && !pLoopUnit->canFight() && pLoopUnit->getID() < getID())
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+
+
+// The escort in the turn of the units (AI_generalMove): it waits, as the army may not have moved yet (a unit with a mission of
+// more than a turn moves after all the others). Returns false for every other unit, which moves as usual
+bool CvUnitAI::AI_escortMove()
+{
+	if (!AI_isEscort())
+	{
+		return false;
+	}
+
+	if (getGroup()->getNumUnits() > 1)
+	{
+		joinGroup(NULL);
+		return true;
+	}
+
+	// it keeps its moves for AI_followArmy, also when the army has left it
+	getGroup()->pushMission(MISSION_SKIP);
+	return true;
+}
+
+
+// The escort at the start of the turn: into the group of the army on its plot, so that they march together. A promotion for
+// movement would be lost by the units that walk off the plot of an escort that does not move with them
+void CvUnitAI::AI_joinArmy()
+{
+	CLLNode<IDInfo>* pUnitNode;
+	CvSelectionGroup* pBestGroup = NULL;
+	int iBestValue = 0;
+
+	if (!AI_isEscort() || getGroup()->canFight())
+	{
+		return;
+	}
+
+	pUnitNode = plot()->headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = plot()->nextUnitNode(pUnitNode);
+
+		if (pLoopUnit->getOwnerINLINE() == getOwnerINLINE() && pLoopUnit->canFight() && pLoopUnit->getDomainType() == getDomainType())
+		{
+			int iValue = armyWeight(pLoopUnit->AI_getUnitAIType()) * pLoopUnit->getGroup()->getNumUnits();
+
+			if (iValue > iBestValue)
+			{
+				iBestValue = iValue;
+				pBestGroup = pLoopUnit->getGroup();
+			}
+		}
+	}
+
+	if (pBestGroup != NULL)
+	{
+		joinGroup(pBestGroup);
+	}
+}
+
+
+// The escort at the end of the turn: to the plot of the army, or a turn towards it
+void CvUnitAI::AI_followArmy()
+{
+	CvSelectionGroup* pLoopGroup;
+	CvUnit* pLoopUnit;
+	CvPlot* pBestPlot = NULL;
+	CvPlot* pMovePlot;
+	int iBestValue = 0;
+	int iValue;
+	int iPathTurns;
+	int iLoop;
+
+	if (!canMove() || !AI_isEscort())
+	{
+		return;
+	}
+
+	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+
+	// the army: the larger, the better, and the nearer. MOVE_IGNORE_DANGER: the pathfinder of the AI keeps a unit that does not
+	// fight away from every plot with an enemy near it, so also from an army at the front
+	for (pLoopGroup = kPlayer.firstSelectionGroup(&iLoop); pLoopGroup != NULL; pLoopGroup = kPlayer.nextSelectionGroup(&iLoop))
+	{
+		pLoopUnit = pLoopGroup->getHeadUnit();
+
+		if (pLoopUnit == NULL || !pLoopUnit->canFight() || pLoopUnit->getDomainType() != getDomainType() || pLoopUnit->area() != area())
+		{
+			continue;
+		}
+
+		iValue = armyValue(pLoopUnit->plot(), getOwnerINLINE()) * 100;
+
+		// no path to find when it cannot be the best from here
+		if (iValue / 4 <= iBestValue)
+		{
+			continue;
+		}
+
+		iPathTurns = 0;
+		if (!atPlot(pLoopUnit->plot()) && !generatePath(pLoopUnit->plot(), MOVE_IGNORE_DANGER, true, &iPathTurns))
+		{
+			continue;
+		}
+
+		iValue /= (iPathTurns + 4);
+		if (iValue > iBestValue)
+		{
+			iBestValue = iValue;
+			pBestPlot = pLoopUnit->plot();
+		}
+	}
+
+	if (pBestPlot != NULL && atPlot(pBestPlot))
+	{
+		return;
+	}
+
+	// not with that army: out of the group that it marched with
+	if (getGroup()->getNumUnits() > 1)
+	{
+		joinGroup(NULL);
+	}
+
+	if (pBestPlot != NULL)
+	{
+		if (generatePath(pBestPlot, MOVE_IGNORE_DANGER, true))
+		{
+			pMovePlot = getPathEndTurnPlot();
+
+			// alone it does not end its move in the land of an enemy or near one
+			if (pMovePlot != NULL && !atPlot(pMovePlot) && (pMovePlot == pBestPlot
+				|| ((!pMovePlot->isOwned() || !GET_TEAM(getTeam()).isAtWar(pMovePlot->getTeam())) && kPlayer.AI_getPlotDanger(pMovePlot, 2) == 0)))
+			{
+				getGroup()->pushMission(MISSION_MOVE_TO, pMovePlot->getX_INLINE(), pMovePlot->getY_INLINE(), MOVE_IGNORE_DANGER, false, false, MISSIONAI_GROUP, pBestPlot);
+				return;
+			}
+		}
+	}
+
+	// it cannot get closer to an army: it waits where it is, but not alone near an enemy
+	if (!plot()->isCity() && armyValue(plot(), getOwnerINLINE()) == 0 && (pBestPlot == NULL || kPlayer.AI_getPlotDanger(plot(), 2) > 0))
+	{
+		AI_retreatToCity();
+	}
+}

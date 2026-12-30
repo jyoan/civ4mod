@@ -5007,6 +5007,32 @@
 			</BarbarianExperience>
 			<Button>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_TACTIC_CITY</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_TACTIC_CITY</Description>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_TEST_COMMANDER</UnitCombatType>
+					<bUnitCombat>1</bUnitCombat>
+				</UnitCombat>
+			</UnitCombats>
+			<iCityAttack>20</iCityAttack>
+			<Button>,Art/Interface/Buttons/Promotions/CityRaider1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,2</Button>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_TACTIC_HOME</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_TACTIC_HOME</Description>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_TEST_COMMANDER</UnitCombatType>
+					<bUnitCombat>1</bUnitCombat>
+				</UnitCombat>
+			</UnitCombats>
+			<ConditionalCombat>
+				<iInBorders>20</iInBorders>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Promotions/CityGarrison1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,2,2</Button>
+		</PromotionInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<PromotionInfo>
 			<Type>PROMOTION_BUSHIDO</Type>

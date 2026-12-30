@@ -471,6 +471,11 @@ public:
 	int getJustWarCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/iJustWar of the promotions (CvJustWar.cpp). Exposed to Python
 	int getTechGapCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/TechGap of the promotions. Exposed to Python
 	int getRuleValue(TraitRuleTypes eRule) const;	// added by Trait Workshop: RuleChanges of the traits of the owner (CvRuleChanges.cpp)
+	bool isTacticLearned(TraitTypes eTactic) const;	// added by Trait Workshop: Commander of the traits (CvCommander.cpp)
+	void doStackSourcePromotion(bool bNewValue);	// added by Trait Workshop: bStackHeldOnly and Commander
+	void shareCommanderExperience(int iGain);		// added by Trait Workshop: Commander
+	void takeTactic();								// added by Trait Workshop: an AI commander on its level-up
+	bool isStackPromotionSource() const;			// added by Trait Workshop: a unit that does not fight and gives promotions to its stack
 	int getFlatlandCombatModifier(const CvPlot* pPlot) const;	// added by Trait Workshop: ConditionalCombat/iFlatland of the promotions, for a battle on pPlot
 	int getWithdrawalProbabilityAgainst(const CvPlot* pAttackedPlot) const;	// added by Trait Workshop: withdrawalProbability with ConditionalCombat/iFlatlandWithdrawal, for an attack on pAttackedPlot
 	int getBarbarianCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/iBarbarian of the promotions

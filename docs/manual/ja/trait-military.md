@@ -72,6 +72,27 @@
 ```
 
 - Python: `CvTraitInfo.getNumStackPromotionSets()`、`getStackPromotionSetNumUnitClasses(i)`、`getStackPromotionSetUnitClass(i, j)`、`getStackPromotionSetNumPromotions(i)`、`getStackPromotionSetPromotion(i, j)`、`getStackPromotionSetNumUnitCombats(i)`、`getStackPromotionSetUnitCombat(i, j)`、`isStackPromotionSetStackUnitsToo(i)`。
+- AI は、組のユニットクラスのうち大将軍・指揮官（戦わないユニット）を、クラスごとに 1 体だけ主力の攻撃部隊に同行させる（使い切らない）。
+
+### TraitInfo/GreatGeneralLevel
+
+- 値: ノード。省略できる。大将軍が生まれるたびにレベルが上がり、全ユニットの戦闘力が上がる。
+
+| タグ | 意味 |
+|---|---|
+| `iGeneralLevelCombatPercent` | 必須。レベル 1 につき全ユニットの戦闘力 +X%。 |
+| `iMaxGeneralLevel` | レベルの上限。省略か -1 で上限なし。 |
+| `bNoGeneralUnit` | 1 なら、レベルが上がるときは大将軍が現れない。 |
+| `bAfterTactics` | 1 なら、`Commander` の普及の権利にならなかった大将軍だけを数える。 |
+
+```xml
+<GreatGeneralLevel>
+	<iGeneralLevelCombatPercent>5</iGeneralLevelCombatPercent>
+	<bNoGeneralUnit>1</bNoGeneralUnit>
+</GreatGeneralLevel>
+```
+
+- Python: `CyPlayer.getGreatGeneralLevel()`、`getGreatGeneralLevelCombatPercent()`、`CvTraitInfo.getGeneralLevelCombatPercent()`、`getMaxGeneralLevel()`、`isNoGeneralUnit()`、`isGeneralLevelAfterTactics()`。
 
 ## ユニットの種類ごとの経験値・生産・アップグレード
 

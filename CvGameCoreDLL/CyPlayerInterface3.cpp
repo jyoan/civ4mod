@@ -89,5 +89,12 @@ void CyPlayerPythonInterface3(python::class_<CyPlayer>& x)
 		.def("getMasterHappiness", &CyPlayer::getMasterHappiness, "int () - the happiness of every city from the masters (MultipleMasters of the traits, added by Trait Workshop)")
 		.def("getMasterHealth", &CyPlayer::getMasterHealth, "int () - the health of every city from the masters (MultipleMasters of the traits, added by Trait Workshop)")
 		.def("getMasterTradeCommerce", &CyPlayer::getMasterTradeCommerce, "int () - the commerce of the capital from the foreign trade of the masters (MultipleMasters of the traits, added by Trait Workshop)")
+		.def("isCommanderPlayer", &CyPlayer::isCommanderPlayer, "bool () - a trait of the player has a commander (Commander, added by Trait Workshop)")
+		.def("getCommanderRights", &CyPlayer::getCommanderRights, "int () - the rights to spread a tactic of the commander")
+		.def("countCommanderTacticsLeft", &CyPlayer::countCommanderTacticsLeft, "int () - the tactics not spread yet")
+		.def("countCommanderTacticsReady", &CyPlayer::countCommanderTacticsReady, "int () - the tactics learned and not spread")
+		.def("showCommanderPopup", &CyPlayer::showCommanderPopup, "void () - the popup to spread a tactic, for the player of this computer")
+		.def("getGreatGeneralLevel", &CyPlayer::getGreatGeneralLevel, "int () - the great generals that have counted for GreatGeneralLevel of the traits")
+		.def("getGreatGeneralLevelCombatPercent", &CyPlayer::getGreatGeneralLevelCombatPercent, "int () - the combat % of all the units from that level")
 		;
 }

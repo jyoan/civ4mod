@@ -5409,4 +5409,94 @@
 		<Spanish>[ICON_BULLET]Dar entre %d1 [ICON_GOLD] y %d2 [ICON_GOLD] a %s3_playerName</Spanish>
 		<Japanese>[ICON_BULLET]%s3_playerName&#12395;%d1[ICON_GOLD]&#65374;%d2[ICON_GOLD]&#12434;&#36104;&#19982;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_COMMANDER_RIGHT</Tag>
+		<English>A great general inspires the army: a tactic of the commander can be spread. (%d1 to use)</English>
+		<French>A great general inspires the army: a tactic of the commander can be spread. (%d1 to use)</French>
+		<German>A great general inspires the army: a tactic of the commander can be spread. (%d1 to use)</German>
+		<Italian>A great general inspires the army: a tactic of the commander can be spread. (%d1 to use)</Italian>
+		<Spanish>A great general inspires the army: a tactic of the commander can be spread. (%d1 to use)</Spanish>
+		<Japanese>&#22823;&#23558;&#36557;&#12398;&#21147;&#12364;&#36557;&#12395;&#24195;&#12364;&#12387;&#12383;&#65306;&#25351;&#25582;&#23448;&#12398;&#25126;&#34899;&#12434; 1 &#12388;&#20840;&#36557;&#12395;&#26222;&#21450;&#12391;&#12365;&#12427;&#12290;&#65288;&#27531;&#12426; %d1 &#22238;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_COMMANDER_SPREAD</Tag>
+		<English>%s1 has been spread to the whole army.</English>
+		<French>%s1 has been spread to the whole army.</French>
+		<German>%s1 has been spread to the whole army.</German>
+		<Italian>%s1 has been spread to the whole army.</Italian>
+		<Spanish>%s1 has been spread to the whole army.</Spanish>
+		<Japanese>%s1 &#12364;&#20840;&#36557;&#12395;&#26222;&#21450;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_COMMANDER_TACTIC</Tag>
+		<English>Which tactic of the commander shall the whole army learn? (%d1 to use)</English>
+		<French>Which tactic of the commander shall the whole army learn? (%d1 to use)</French>
+		<German>Which tactic of the commander shall the whole army learn? (%d1 to use)</German>
+		<Italian>Which tactic of the commander shall the whole army learn? (%d1 to use)</Italian>
+		<Spanish>Which tactic of the commander shall the whole army learn? (%d1 to use)</Spanish>
+		<Japanese>&#25351;&#25582;&#23448;&#12398;&#12393;&#12398;&#25126;&#34899;&#12434;&#20840;&#36557;&#12395;&#26222;&#21450;&#12375;&#12414;&#12377;&#12363;&#65311;&#65288;&#27531;&#12426; %d1 &#22238;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_POPUP_COMMANDER_LATER</Tag>
+		<English>Later</English>
+		<French>Later</French>
+		<German>Later</German>
+		<Italian>Later</Italian>
+		<Spanish>Later</Spanish>
+		<Japanese>&#12354;&#12392;&#12391;&#27770;&#12417;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMANDER_SPREAD_BUTTON</Tag>
+		<English>Spread a tactic (%d1)</English>
+		<French>Spread a tactic (%d1)</French>
+		<German>Spread a tactic (%d1)</German>
+		<Italian>Spread a tactic (%d1)</Italian>
+		<Spanish>Spread a tactic (%d1)</Spanish>
+		<Japanese>&#25126;&#34899;&#12434;&#26222;&#21450;&#12377;&#12427;&#65288;%d1&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMMANDER_SPREAD_WAITING</Tag>
+		<English>Tactics to spread: %d1 (none learned yet)</English>
+		<French>Tactics to spread: %d1 (none learned yet)</French>
+		<German>Tactics to spread: %d1 (none learned yet)</German>
+		<Italian>Tactics to spread: %d1 (none learned yet)</Italian>
+		<Spanish>Tactics to spread: %d1 (none learned yet)</Spanish>
+		<Japanese>&#26222;&#21450;&#12391;&#12365;&#12427;&#25126;&#34899;&#65306;%d1&#65288;&#12414;&#12384;&#32722;&#24471;&#12375;&#12390;&#12356;&#12414;&#12379;&#12435;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_GENERAL_LEVEL</Tag>
+		<English>A great general inspires the whole army: combat level %d1 (all units %D2%% strength)</English>
+		<French>A great general inspires the whole army: combat level %d1 (all units %D2%% strength)</French>
+		<German>A great general inspires the whole army: combat level %d1 (all units %D2%% strength)</German>
+		<Italian>A great general inspires the whole army: combat level %d1 (all units %D2%% strength)</Italian>
+		<Spanish>A great general inspires the whole army: combat level %d1 (all units %D2%% strength)</Spanish>
+		<Japanese>&#22823;&#23558;&#36557;&#12398;&#21147;&#12364;&#36557;&#12395;&#24195;&#12364;&#12387;&#12383;&#65306;&#25126;&#38360;&#12524;&#12505;&#12523; %d1&#65288;&#20840;&#12518;&#12491;&#12483;&#12488;&#12398;&#25126;&#38360;&#21147; %D2%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_GENERAL_LEVEL_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% Combat Level</English>
+		<French>[ICON_BULLET]%D1%% Combat Level</French>
+		<German>[ICON_BULLET]%D1%% Combat Level</German>
+		<Italian>[ICON_BULLET]%D1%% Combat Level</Italian>
+		<Spanish>[ICON_BULLET]%D1%% Combat Level</Spanish>
+		<Japanese>[ICON_BULLET]&#25126;&#38360;&#12524;&#12505;&#12523;: %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_GENERAL_LEVEL_COMBAT_NOW</Tag>
+		<English> (%D1%% from the combat level)</English>
+		<French> (%D1%% from the combat level)</French>
+		<German> (%D1%% from the combat level)</German>
+		<Italian> (%D1%% from the combat level)</Italian>
+		<Spanish> (%D1%% from the combat level)</Spanish>
+		<Japanese>&#65288;&#12358;&#12385;&#25126;&#38360;&#12524;&#12505;&#12523;&#12363;&#12425;%D1%%&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GENERAL_LEVEL_LABEL</Tag>
+		<English>Combat level %d1 (all units %D2%%)</English>
+		<French>Combat level %d1 (all units %D2%%)</French>
+		<German>Combat level %d1 (all units %D2%%)</German>
+		<Italian>Combat level %d1 (all units %D2%%)</Italian>
+		<Spanish>Combat level %d1 (all units %D2%%)</Spanish>
+		<Japanese>&#25126;&#38360;&#12524;&#12505;&#12523; %d1&#65288;&#20840;&#12518;&#12491;&#12483;&#12488; %D2%%&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

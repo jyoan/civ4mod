@@ -2194,6 +2194,11 @@ bool CvDLLButtonPopup::launchCancelDeal(CvPopup* pPopup, CvPopupInfo &info)
 bool CvDLLButtonPopup::launchPythonPopup(CvPopup* pPopup, CvPopupInfo &info)
 {
 	// Conquest/Knowledge of the traits (added by Trait Workshop): the list as it is when the popup opens
+	// Commander of the traits (added by Trait Workshop)
+	if (info.getOnClickedPythonCallback() == "claudeSpreadTactic")
+	{
+		return GET_PLAYER(GC.getGameINLINE().getActivePlayer()).launchCommanderPopup(pPopup);
+	}
 	if (info.getOnClickedPythonCallback() == "claudeConquestTech")
 	{
 		return GET_PLAYER(GC.getGameINLINE().getActivePlayer()).launchConquestTechPopup(pPopup, info);

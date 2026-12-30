@@ -3654,7 +3654,8 @@ bool isTraitOfLeaderCivilizations(LeaderHeadTypes eLeader, int iTrait)
 	return bFound;
 }
 
-// AttitudeCombatPercents, iAnarchy and iGoldenAge of the promotions (added by Trait Workshop), for the combat odds
+// AttitudeCombatPercents, iAnarchy and iGoldenAge of the promotions, and GreatGeneralLevel of the traits (added by Trait
+// Workshop), for the combat odds
 void appendPromotionCombatLines(CvWStringBuffer& szString, const CvUnit* pUnit)
 {
 	int iModifier;
@@ -3673,6 +3674,13 @@ void appendPromotionCombatLines(CvWStringBuffer& szString, const CvUnit* pUnit)
 	{
 		szString.append(NEWLINE);
 		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_GOLDEN_AGE_MOD", iModifier));
+	}
+
+	iModifier = GET_PLAYER(pUnit->getOwnerINLINE()).getGreatGeneralLevelCombatPercent();
+	if (iModifier != 0)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_GENERAL_LEVEL_MOD", iModifier));
 	}
 }
 

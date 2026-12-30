@@ -933,3 +933,10 @@
 
 - 労働者の複製（`iCombatLimit` は 100。複製元の 0 のままだと攻撃できない）。`EraCombats` 3・4・6・9・14・20・24、`bAttackOnlyInOwnBorders`、`RefugeImprovements` は要塞。検証用社会制度で志向を得ると、新しく作る労働者がこのユニットになる。
 - 確認: 戦闘力が時代で上がる／領土の中では攻撃でき、外ではできない／労働者をオートにして敵を近づけると要塞へ移る。
+
+## `UNIT_TEST_COMMANDER`（検証用指揮官）・`UNITCOMBAT_TEST_COMMANDER`・`PROMOTION_TEST_TACTIC_CITY`・`PROMOTION_TEST_TACTIC_HOME`
+
+- 2026-12-30。志向の `Commander` の確認用（`docs/test-data.md` の `TRAIT_TEST_COMMANDER`）。
+- 指揮官: 戦闘力 0・移動 2・建造不可（大将軍の 3D を流用）。兵科は「検証用指揮官」で、2 つの戦術の昇進はこの兵科だけが取れる。
+- `PROMOTION_TEST_TACTIC_CITY`: 都市攻撃 +20%。`PROMOTION_TEST_TACTIC_HOME`: 自国の領土で +20%（`ConditionalCombat/iInBorders`）。
+- `CIVIC_TEST_GENERAL_LEVEL`: `TRAIT_TEST_GENERAL_LEVEL` を与える（`docs/test-data.md`）。

@@ -292,6 +292,13 @@ bool CvDLLButtonPopup::onTraitWorkshopPopup(PopupReturn* pPopupReturn, CvPopupIn
 		return true;
 	}
 
+	// The popup of Commander of the traits (added by Trait Workshop): the buttons are the tactics, the last one is "later"
+	if (info.getOnClickedPythonCallback() == "claudeSpreadTactic")
+	{
+		GET_PLAYER(GC.getGameINLINE().getActivePlayer()).sendSpreadTactic(pPopupReturn->getButtonClicked());
+		return true;
+	}
+
 	// The popup of bChooseGoody (added by Trait Workshop): the choice goes to every computer, Python is not called
 	if (info.getOnClickedPythonCallback() == "claudeChooseGoody")
 	{
@@ -458,6 +465,16 @@ bool CvNetModNetMessage::executeTraitWorkshop() const
 		if (m_iData2 >= 0 && m_iData2 < MAX_PLAYERS)
 		{
 			GET_PLAYER((PlayerTypes)m_iData2).receiveConquestKnowledge((TechTypes)m_iData4, (PlayerTypes)m_iData3, m_iData5);
+		}
+		return true;
+	}
+
+	// Commander of the traits (added by Trait Workshop): player, trait of the tactic
+	if (m_iData1 == MOD_NET_MESSAGE_SPREAD_TACTIC)
+	{
+		if (m_iData2 >= 0 && m_iData2 < MAX_PLAYERS && m_iData3 >= 0 && m_iData3 < GC.getNumTraitInfos())
+		{
+			GET_PLAYER((PlayerTypes)m_iData2).spreadCommanderTactic((TraitTypes)m_iData3);
 		}
 		return true;
 	}

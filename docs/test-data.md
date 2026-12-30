@@ -1355,6 +1355,12 @@
   - 相手の経験値がそのまま足され、昇進が全部付く（戦闘術Ⅰ → Ⅱ → Ⅲ の順のメッセージ）。弓兵は 1 個だけ（系統の一番手前）。
   - 昇進の説明に 4 種類の行が出る。
 
+## `TRAIT_TEST_FOLLOW_BORDERS`（検証用志向（国境の伸び））・`TRAIT_TEST_FOLLOW_RANGE`・`CIVIC_TEST_FOLLOW_BORDERS`
+
+- 2026-12-30。`Borders/Follow` の確認用。`TRAIT_TEST_FOLLOW_BORDERS` は森林・道路・鉄道、長さは文化圏と同じ。`TRAIT_TEST_FOLLOW_RANGE` はジャングル、`iRange` 4（社会制度なし。自動テストだけで使う）。`CIVIC_TEST_FOLLOW_BORDERS`（労働の区分）は、手で確かめるために前者を与える。
+- 自動テスト: `followBorders`（伸び・切断・ロード・インドとの取り合い・都市の破壊・志向を失う）と `textsFollowBorders`（説明文）。
+- 手で見るとき: 社会制度を採用 → 首都から森林か道路を文化圏の外まで並べる → 次のターンに国境が伸びる。森を切ると、その先がすぐ戻る。
+
 ## シナリオ `Claude_Test_V3`（2026-12-22〜24 に足した機能をまとめて確認）
 
 - `tools\make_v3_test_map.py` が書く。シングルプレイ → シナリオをプレイ。1 つの地図・10 ターン足らずで、次の機能を見る: `iAIWeight`・`iAIValue`・指導者の好き嫌い・`iNonMilitaryProductionModifier`・`ImprovementSpecialistThresholds`・`SpecialistGreatPeoplePoints`・`IgnoreTechPrereqs/Techs`・`RivalTechCosts`・`SmuggleBonuses`。それぞれの細かい確認は各項目を見る。
@@ -1375,3 +1381,17 @@
   7. セーブ: ここでセーブしてロードし、首都の絹・染料が残ることを見る（借金の確認は 2026-12-26 に済んだので、手順から外した）。
   8. 重み: 法制度を「検証用社会制度（ユニットの Actions）」に変える。4 で増えた専門家 2 人と、偉人のポイント +5 が消える。労働者をオートにする（A キー）→ 都市の北の草原に「検証用施設（Actions）」を作る（1 つできるごとに資金 +76 と +80。農場を置き換えることもある）。南の平原には作らない。
 - 期待と違った番号だけを教えてもらえばよい。
+
+## `TRAIT_TEST_COMMANDER`（検証用：指揮官）・`TRAIT_TEST_TACTIC_CITY`・`TRAIT_TEST_TACTIC_HOME`・`CIVIC_TEST_COMMANDER`
+
+- 2026-12-30。`Commander` の確認用。`CIVIC_TEST_COMMANDER`（労働の区分）が指揮官の志向を与える。
+- 指揮官の志向: `OnGained` で「検証用指揮官」を首都に 1 体（1 ゲームに 1 回）。戦闘経験は 1 回の戦闘につき 1 まで。指揮下の昇進は 2 つの戦術の昇進（陸の兵科。`bStackHeldOnly`）。
+- 普及の志向: 戦術の昇進を陸の兵科に配る（`bFreePromotionExistingUnits`）。城攻め = 都市攻撃 +20%、郷土防衛 = 自国の領土で +20%（値は仮）。
+- 指揮官の志向の `GreatGeneralLevel`: 戦術を配り終えたあと、大将軍の代わりにレベルが上がる（+5%。大将軍は現れない）。
+- 自動テスト: `commander`・`textsCommander`、写真は `screenCommander`。
+
+## `TRAIT_TEST_GENERAL_LEVEL`（検証用：戦闘レベル）・`CIVIC_TEST_GENERAL_LEVEL`
+
+- 2026-12-30。`GreatGeneralLevel` と AI の同行の確認用。`CIVIC_TEST_GENERAL_LEVEL`（労働の区分）が志向を与える。
+- `GreatGeneralLevel`: +10%、2 回まで（大将軍は現れる）。`StackPromotions`: 大将軍と同じタイルの陸の兵科に検証用随行（移動力 +1・戦闘力 +25%）。
+- 自動テスト: `generalLevel`、AI の同行は `escort`（指揮官の志向も与え、戦争で行軍させる）。

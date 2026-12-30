@@ -227,6 +227,12 @@ void CvPlayer::changeFreeTraitCount(TraitTypes eTrait, int iChange)
 
 		processTrait(eTrait, (hasTrait(eTrait) ? 1 : -1));
 
+		// bFreePromotionExistingUnits (added by Trait Workshop)
+		if (hasTrait(eTrait))
+		{
+			applyTraitPromotionsToUnits(eTrait);
+		}
+
 		if (bUpdate)
 		{
 			updateTraitDependents(abOldObsoleteBuilding);
@@ -840,6 +846,7 @@ void CvPlayer::updateTraitDependents(std::vector<bool>& abObsoleteBuilding)
 		pLoopCity->updatePlotRadius();
 		pLoopCity->updateCultureRange(true);
 	}
+	GC.getMapINLINE().updateFollowedBorders();	// Borders/Follow of the traits
 
 	// Water/LongAqueduct, bFreshWater and bAddsFreshWater of the CityEffects
 	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
@@ -3261,6 +3268,23 @@ static bool isStackPromotionSetTarget(const StackPromotionSet& kSet, const CvUni
 	return (kSet.aiUnitCombats.empty() || isInTypeList(kSet.aiUnitCombats, pUnit->getUnitCombatType()));
 }
 
+// bStackHeldOnly (added by Trait Workshop): the unit is one of the classes of a set that takes the promotion from them
+static bool isStackPromotionSource(const std::vector<const StackPromotionSet*>& apSets, const CvUnit* pUnit, int iPromotion)
+{
+	int iI;
+
+	for (iI = 0; iI < (int)apSets.size(); iI++)
+	{
+		if (apSets[iI]->bStackHeldOnly && isInTypeList(apSets[iI]->aiPromotions, iPromotion)
+			&& isInTypeList(apSets[iI]->aiUnitClasses, pUnit->getUnitClassType()))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
 // StackPromotions of the traits (added by Trait Workshop): while a group moves unit by unit (CvSelectionGroup::groupMove), the
 // promotions are not updated, and the plots are updated after all the units have moved. Otherwise the units still on the old
 // plot lose the promotions when the great general (or another unit of a set) moves first, and a unit whose moves come from
@@ -3331,6 +3355,12 @@ void CvPlayer::updateStackPromotions(CvPlot* pPlot)
 
 		for (iP = 0; iP < (int)aiPromotions.size(); iP++)
 		{
+			// bStackHeldOnly (added by Trait Workshop): the unit that the promotion is taken from keeps it
+			if (isStackPromotionSource(apSets, pLoopUnit, aiPromotions[iP]))
+			{
+				continue;
+			}
+
 			// the promotion may be in several sets: it is kept when any of them applies
 			bHas = false;
 			for (iS = 0; iS < (int)apSets.size() && !bHas; iS++)
@@ -3344,7 +3374,8 @@ void CvPlayer::updateStackPromotions(CvPlot* pPlot)
 				{
 					for (iI = 0; iI < (int)apUnits.size(); iI++)
 					{
-						if (iI != iK && isInTypeList(apSets[iS]->aiUnitClasses, apUnits[iI]->getUnitClassType()))
+						if (iI != iK && isInTypeList(apSets[iS]->aiUnitClasses, apUnits[iI]->getUnitClassType())
+							&& (!apSets[iS]->bStackHeldOnly || apUnits[iI]->isHasPromotion((PromotionTypes)aiPromotions[iP])))
 						{
 							bHas = true;
 							break;
@@ -3364,6 +3395,12 @@ void CvPlayer::updateStackPromotions(CvPlot* pPlot)
 						}
 					}
 				}
+			}
+
+			// A trait gives it to this unit for good (added by Trait Workshop)
+			if (!bHas && pLoopUnit->isHasPromotion((PromotionTypes)aiPromotions[iP]) && isTraitPromotion(pLoopUnit, (PromotionTypes)aiPromotions[iP]))
+			{
+				continue;
 			}
 
 			if (pLoopUnit->isHasPromotion((PromotionTypes)aiPromotions[iP]) != bHas)

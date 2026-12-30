@@ -326,6 +326,14 @@ public:
 	int getTotalTimePlayed();
 	bool isMinorCiv();
 	bool isAlive();
+	// Commander of the traits (added by Trait Workshop, CyTraitWorkshop.cpp)
+	bool isCommanderPlayer();
+	int getCommanderRights();
+	int countCommanderTacticsLeft();
+	int countCommanderTacticsReady();
+	void showCommanderPopup();
+	int getGreatGeneralLevel();
+	int getGreatGeneralLevelCombatPercent();
 	bool isEverAlive();
 	bool isExtendedGame();
 	bool isFoundedFirstCity();

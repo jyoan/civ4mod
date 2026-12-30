@@ -315,6 +315,7 @@ public:
 	void setPeakRangesDirty();
 
 	void doOccupation();	// added by Trait Workshop: Borders/Occupation of the traits, once a turn (CvOccupation.cpp)
+	void updateFollowedBorders();	// added by Trait Workshop: Borders/Follow of the traits (CvBorderFollow.cpp)
 
 	void resetPathDistance();																		// Exposed to Python
 	int calculatePathDistance(CvPlot *pSource, CvPlot *pDest);	// Exposed to Python
@@ -362,6 +363,8 @@ protected:
 	bool m_bPeakRangesCalculated;
 	std::vector<int> m_aiPlotPeakRange;	// range of each plot, -1 for plots that are no peaks
 	std::vector<int> m_aiPeakRangeTunnels;	// tunnel entrances of each range
+
+	bool m_bUpdatingFollowedBorders;	// added by Trait Workshop: inside updateFollowedBorders
 
 	// MapWrap of the traits (added by Trait Workshop): the wrapping the map was made with (the map script and the traits the
 	// players started with). The traits gained during the game connect more edges on top of it (updateTraitWrap)

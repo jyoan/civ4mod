@@ -451,6 +451,8 @@ bool CvCity::relocate(DirectionTypes eDirection)
 		}
 	}
 
+	GC.getMapINLINE().updateFollowedBorders();	// Borders/Follow of the traits: from the new plot
+
 	CyArgsList argsList;
 	argsList.add(getX_INLINE());
 	argsList.add(getY_INLINE());

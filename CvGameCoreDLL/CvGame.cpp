@@ -6647,6 +6647,7 @@ void CvGame::updateMoves()
 						// AI units cast spells again at the end of the turn, after they have moved (added by Trait Workshop, as in FFH2)
 						GET_PLAYER((PlayerTypes)(aiShuffle[iI])).AI_doSpells();
 						GET_PLAYER((PlayerTypes)(aiShuffle[iI])).AI_turnUnits();	// ConditionalCombat/Facing of the promotions (added by Trait Workshop; CvFacing.cpp)
+						GET_PLAYER((PlayerTypes)(aiShuffle[iI])).AI_moveEscorts();	// StackPromotions of the traits (added by Trait Workshop)
 
 						player.setAutoMoves(false);
 					}

@@ -43,4 +43,10 @@
 		<DefineName>NUM_CORPORATION_PREREQ_BONUSES</DefineName>
 		<iDefineIntVal>6</iDefineIntVal>
 	</Define>
+	<!-- Added by Trait Workshop: BtS 90 (GlobalDefines.xml), here so that it can be changed in the mod. The highest withdrawal chance (%) of a
+		unit, also with promotions that it did not choose. The traits can change it for their players (RuleChanges). -->
+	<Define>
+		<DefineName>MAX_WITHDRAWAL_PROBABILITY</DefineName>
+		<iDefineIntVal>90</iDefineIntVal>
+	</Define>
 </Civ4Defines>

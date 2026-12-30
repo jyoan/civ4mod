@@ -156,5 +156,40 @@ def textsTechs(t):
 	yield 0
 
 
-TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsBuyCity, textsTechs]
+def textsFollowBorders(t):
+	'Borders/Follow: the help of a trait names the features and routes, and iRange when it has one'
+	def name(pInfo):
+		return pInfo.getDescription()
+	for szTrait, szKey, tArgs in (
+			('TRAIT_TEST_FOLLOW_BORDERS', 'TXT_KEY_TRAIT_FOLLOW_BORDERS', (u', '.join([name(gc.getFeatureInfo(findType('FEATURE_FOREST'))),
+				name(gc.getRouteInfo(findType('ROUTE_ROAD'))), name(gc.getRouteInfo(findType('ROUTE_RAILROAD')))]), )),
+			('TRAIT_TEST_FOLLOW_RANGE', 'TXT_KEY_TRAIT_FOLLOW_BORDERS_RANGE', (name(gc.getFeatureInfo(findType('FEATURE_JUNGLE'))), 4))):
+		szHelp = re.sub(u'<[^>]*>', u'', texts.parseTraits(findType(szTrait), -1, False))
+		says(t, 'the help of ' + szTrait, szHelp, szKey, tArgs)
+	yield 0
+
+
+def textsCommander(t):
+	'The help of the traits of the commander'
+	def name(pInfo):
+		return pInfo.getDescription()
+	szUnit = name(gc.getUnitClassInfo(findType('UNITCLASS_TEST_COMMANDER')))
+	szTactics = u', '.join([name(gc.getTraitInfo(findType(szTrait))) for szTrait in ('TRAIT_TEST_TACTIC_CITY', 'TRAIT_TEST_TACTIC_HOME')])
+	for szTrait, szKey, tArgs in (
+			('TRAIT_TEST_COMMANDER', 'TXT_KEY_TRAIT_COMMANDER', (szUnit, szTactics)),
+			('TRAIT_TEST_COMMANDER', 'TXT_KEY_TRAIT_COMMANDER_EXPERIENCE_CAP', (szUnit, 1)),
+			('TRAIT_TEST_COMMANDER', 'TXT_KEY_TRAIT_STACK_PROMOTION_HELD_ONLY', (szUnit, )),
+			('TRAIT_TEST_TACTIC_CITY', 'TXT_KEY_TRAIT_FREE_PROMOTION_EXISTING_UNITS', ()),
+			('TRAIT_TEST_COMMANDER', 'TXT_KEY_TRAIT_GENERAL_LEVEL', (5, )),
+			('TRAIT_TEST_COMMANDER', 'TXT_KEY_TRAIT_GENERAL_LEVEL_AFTER_TACTICS', ()),
+			('TRAIT_TEST_COMMANDER', 'TXT_KEY_TRAIT_GENERAL_LEVEL_NO_UNIT', ()),
+			('TRAIT_TEST_GENERAL_LEVEL', 'TXT_KEY_TRAIT_GENERAL_LEVEL', (10, )),
+			('TRAIT_TEST_GENERAL_LEVEL', 'TXT_KEY_TRAIT_GENERAL_LEVEL_MAX', (2, ))):
+		szHelp = re.sub(u'<[^>]*>', u'', texts.parseTraits(findType(szTrait), -1, False))
+		says(t, 'the help of ' + szTrait, szHelp, szKey, tArgs)
+	t.note(re.sub(u'<[^>]*>', u'', texts.parseTraits(findType('TRAIT_TEST_COMMANDER'), -1, False)).encode('unicode_escape'))
+	yield 0
+
+
+TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsBuyCity, textsTechs, textsFollowBorders, textsCommander]
 CASES = CASES + TEXTS

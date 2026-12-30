@@ -74,7 +74,7 @@ A trait that forbids civics is written in the civics: [DisableTraits](improvemen
 | `FORTIFY_MODIFIER_PER_TURN` | 5 | 0 to 100 | The fortify bonus of each turn (%). |
 | `RIVER_ATTACK_MODIFIER` | -25 | -100 to 100 | The modifier of an attack across a river (%). Above 0 it is a bonus. |
 | `AMPHIB_ATTACK_MODIFIER` | -50 | -100 to 100 | The modifier of a land unit that attacks from a ship (%). |
-| `MAX_WITHDRAWAL_PROBABILITY` | 90 | 0 to 100 | Up to where promotions can raise the withdrawal chance (%). |
+| `MAX_WITHDRAWAL_PROBABILITY` | 90 | 0 to 100 | The highest withdrawal chance (%), also with promotions that are gained without a choice. The value for everyone is in the `GlobalDefinesAlt.xml` of the mod. |
 | `MAX_EXPERIENCE_PER_COMBAT` | 10 | 1 to 1000 | The most experience a unit gets for one battle. |
 | `WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT` | 0 | 0 to 50 | How much the experience that a Great General gives to a stack grows for each unit after the first (%), at most +50% in all. 0 in the base game. |
 | `SHIP_BLOCKADE_RANGE` | 3 | 1 to 10 | How far a ship blockades (tiles). |

@@ -74,7 +74,7 @@
 | `FORTIFY_MODIFIER_PER_TURN` | 5 | 0〜100 | 守りを固めたボーナスの、1 ターンごとの増え方（%）。 |
 | `RIVER_ATTACK_MODIFIER` | -25 | -100〜100 | 川を渡って攻撃するときの修正（%）。プラスにすると、川越しの攻撃が有利になる。 |
 | `AMPHIB_ATTACK_MODIFIER` | -50 | -100〜100 | 船の上から陸を攻撃するときの修正（%）。 |
-| `MAX_WITHDRAWAL_PROBABILITY` | 90 | 0〜100 | 昇進で上げられる退却のチャンスの上限（%）。 |
+| `MAX_WITHDRAWAL_PROBABILITY` | 90 | 0〜100 | 退却のチャンスの上限（%）。選ばずに得た昇進でも超えません。全員の値は Mod の `GlobalDefinesAlt.xml` で変えられます。 |
 | `MAX_EXPERIENCE_PER_COMBAT` | 10 | 1〜1000 | 1 回の戦闘で得られる経験値の上限。 |
 | `WARLORD_EXTRA_EXPERIENCE_PER_UNIT_PERCENT` | 0 | 0〜50 | 大将軍が同じマスのユニットに与える経験値の、2 体目からの 1 体ごとの増え方（%）。合計で +50% まで。元のゲームは 0。 |
 | `SHIP_BLOCKADE_RANGE` | 3 | 1〜10 | 船の海上封鎖が届くマス数。 |

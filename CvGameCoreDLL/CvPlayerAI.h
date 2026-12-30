@@ -60,6 +60,8 @@ public:
 	void AI_doTurnUnitsPost();
 	void AI_doSpells();
 	void AI_turnUnits();	// added by Trait Workshop: ConditionalCombat/Facing of the promotions (CvFacing.cpp)
+	void AI_joinEscorts();	// added by Trait Workshop: the great general and the commander march with the army (CvPlayerAITags.cpp)
+	void AI_moveEscorts();	// added by Trait Workshop: and go after it at the end of the turn
 	void AI_doGreatPeopleHurry();	// added by Trait Workshop
 	int AI_nearbyCityFoundValue(int iX, int iY) const;	// added by Trait Workshop
 	bool AI_isNewCityFreshWater(const CvPlot* pPlot) const;	// added by Trait Workshop
