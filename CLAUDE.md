@@ -35,7 +35,7 @@ build.bat en         英語版 DLL を CvGameCoreDLL\Release_en\ にビルド（
 
 - Claude のツールからはフルパスで実行する。Bash: `cmd //c 'C:\claudeCode\civ4mod\build.bat'`、PowerShell: `& 'C:\claudeCode\civ4mod\build.bat'`
 - 終了コード: `0` = 完了、`1` = ビルドまたは配置に失敗、`2` = ビルドは成功したが **Civ4 が起動中なので配置を飛ばした**
-- **Claude は Civ4 を終了させない**（強制終了になり、最後のオートセーブ以降の進行が失われる）。終了コード `2` のときは、ユーザーにゲームの終了を頼み、終了したと言われてから `build.bat deploy` を実行する。例外は `tools\run_autotest.ps1` が起動したテスト用のゲームだけで、テストのあと `-Close` で閉じてよい（2026-12-29 にユーザーが許可。スクリプトが、自分の起動したプロセスかどうかを見分ける）
+- **Claude は Civ4 を終了させない**（強制終了になり、最後のオートセーブ以降の進行が失われる）。終了コード `2` のときは、ユーザーにゲームの終了を頼み、終了したと言われてから `build.bat deploy` を実行する。例外は `tools\run_autotest.ps1` が起動したテスト用のゲームだけで、テストのあとに閉じてよい（2026-12-29 にユーザーが許可。スクリプトが、自分の起動したプロセスかどうかを見分け、終わると自分で閉じる）
 - XML / Python だけを変えたときも `build.bat` を実行する（DLL は 0 秒で終わり、配置だけが行われる）
 - 出力の `check_refs:` の行を見て、エラーが出ていたら直す（配置は続くので見落としやすい）
 - 元ソースは `/W3` で**警告 0 件**。警告が出たら自分の変更が原因
@@ -43,6 +43,12 @@ build.bat en         英語版 DLL を CvGameCoreDLL\Release_en\ にビルド（
 - `Cy*Interface*.cpp` に `.def` を足す前に、上限に達しているファイルを `docs/code-layout.md` で確かめる（C1067・C1204）
 - `Makefile` と `build.bat` は ASCII のみ・CRLF
 - `CYBERFRONT` と `FINAL_RELEASE` の定義は外さない（日本語版 exe に合わせた構成）。英語版は `build.bat en` で `CYBERFRONT` だけを外す。Python の英語版は `tools\make_english.py` が日本語版から生成する
+
+## 同じミスを繰り返さない
+
+- **同じミスが 2 回目なら、メモを足すのではなく仕組みで防ぐ**: コマンドの書き方なら `tools\claude_guard.py`（実行前に拒否するフック）、XML・Python の間違いなら `check_refs.ps1`・`check_hooks.py`・`check_xml.ps1`、テストの使い方なら `run_autotest.ps1` を直す
+- フックに拒否されたら、返された書き方に直す（言い換えて通そうとしない）。正しいコマンドまで止めたときは、規則のほうを直す
+- ゲームのテストは `run_autotest.ps1` で、バックグラウンドで流す（止まれば自分で打ち切り、終了コード `3` で終わる）
 
 ## ゲーム本体と Mod の配置先
 

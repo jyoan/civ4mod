@@ -1,11 +1,12 @@
 # Runs the automated tests in the game with one command: makes the test mod (tools\make_autotest_mod.py), starts Civ4 with it, presses
 # "Play Now!" in its menu, waits for the log of the tests and prints the results.
 #
-#   powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 [-AiTurns 30] [-Seconds 900] [-Cases facing,storm] [-Seed 1] [-Close]
+#   powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 [-AiTurns 30] [-Seconds 1800] [-Cases facing,storm] [-Seed 1] [-Keep]
 #   powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 -NoStart [-Close]
-#       starts nothing: puts the saves of the player back once the game is closed, and prints the results of the last run
+#       starts nothing: puts the saves of the player back once the game is closed, and prints the results of the last run. -Close closes a
+#       game that an earlier call has kept open
 #
-# -Close closes the game at the end and puts the saves back. -Seed 2 (3, ...) gives the cases other random numbers than usual: for a new
+# At the end the game is closed and the saves come back, unless -Keep leaves it open for more requests (not after a run that hangs). -Seed 2 (3, ...) gives the cases other random numbers than usual: for a new
 # case, or after a change of one, to see whether it passes by luck.
 # -Scenario ROUND starts the scenario another way (SCENARIOS of a file with the cases): for the cases made for it, and the game has to be
 # started for it. A run without -Scenario needs a new start after that too.
@@ -13,12 +14,16 @@
 # -AiTurns (tools\make_world_scenario.py). What every player did is in AutoTest_aiuse.tsv then: python -I tools\ai_report.py prints it.
 # -Package FILE.zip with -World takes the mod of a release zip (tools\package.py, the Japanese edition) instead of Assets\: does the
 # release start and play without the test data?
-# After the run the game stays open and takes requests, so a case can be corrected and tried again without a new start:
+# The script watches the game (Wait-Run): the results come as they are there, once a minute a line says what is running, and a run that
+# hangs ends after one to three minutes, with a picture of the window (AutoTest_pictures\stalled.png).
+# With -Keep the game stays open and takes requests, so a case can be corrected and tried again without a new start. The last request goes
+# without -Keep:
 #   ... -File tools\run_autotest.ps1 -Cases facing,storm    runs these cases of tools\autotest\CvAutoTestCases.py, read again from the file
 #   ... -File tools\run_autotest.ps1 -Cases CIVS            runs those of a list: the real civilizations (CvAutoTestCivs.py, only in civ-design)
 #   ... -File tools\run_autotest.ps1 -Cases all             runs all of them; with -AiTurns 30 the AI plays alone after them
 #   ... -File tools\run_autotest.ps1 -Cases SCREENS         takes the pictures for what only eyes can check. They go to Logs\AutoTest_pictures
-#   ... -File tools\run_autotest.ps1 -CodeFile some.py      runs Python code in the game (CvAutoTest.py, Runner.readRequest)
+#   ... -File tools\run_autotest.ps1 -CodeFile some.py      runs Python code in the game (CvAutoTest.py, Runner.readRequest).
+#       Without a game that is running it starts one, for this code alone
 #
 # SkipMainMenu and ForceScenario of the .ini leave one button, so it needs one click. A popup that the runner cannot avoid gets clicks too
 # (Push-Popup). A click is a message to the window of the game that this script has started: the mouse does not move, and no other window
@@ -26,14 +31,21 @@
 # The game keeps only its last autosaves (MaxAutoSaves), and the cases use the quick save, so a test would push out those of the
 # player: they are copied to Saves\single\auto_before_autotest and quick_before_autotest first, and come back, without those of the
 # test, at the next call after the game is closed.
-# -Close ends only the game that this script has started (the user allowed that on 2026-12-29): Logs\AutoTest_game.txt has the number
+# It closes only the game that this script has started (the user allowed that on 2026-12-29): Logs\AutoTest_game.txt has the number
 # and the start time of its process. Any other Civ4 stays open.
-# Exit codes: 0 = every case passed, 1 = a case failed, a crash, or no result in time, 2 = Civ4 is already running (nothing was started)
+# Exit codes: 0 = every case passed, 1 = a case failed, or a crash, 2 = Civ4 is already running (nothing was started), 3 = the run was
+# ended before its END: the game hangs, or -Seconds are over
 
-param([int]$AiTurns = 30, [int]$Seconds = 900, [switch]$NoStart, [switch]$Close, [string]$Cases = '', [string]$CodeFile = '', [int]$Seed = 1,
+param([int]$AiTurns = 30, [int]$Seconds = 1800, [switch]$NoStart, [switch]$Close, [switch]$Keep, [string]$Cases = '', [string]$CodeFile = '', [int]$Seed = 1,
 	[string]$Scenario = '', [string]$World = '', [string]$Package = '')
 
 $ErrorActionPreference = 'Stop'
+
+# Seconds without a sign, after which a run ends (Wait-Run)
+$startSeconds = 180		# no log yet: the game loads the XML
+$menuSeconds = 90		# from the first line of the log to the start of the scenario
+$frozenSeconds = 120	# no line in the log and no sign of life (Runner.tellAlive): the game hangs, or a step of a case does not end
+$quietSeconds = 240		# signs of life, but the same case in the same turn and no line. Runner.waitFor gives up after 60
 
 $mod = 'Trait_Workshop_AutoTest'
 $user = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\Beyond the Sword(J)'
@@ -41,6 +53,7 @@ $logs = Join-Path $user 'Logs'
 $log = Join-Path $logs 'AutoTest.log'
 $request = Join-Path $logs 'AutoTest_request.py'
 $owned = Join-Path $logs 'AutoTest_game.txt'
+$alive = Join-Path $logs 'AutoTest_alive.txt'
 $answer = Join-Path $logs 'AutoTest_answer.txt'
 $pictures = Join-Path $logs 'AutoTest_pictures'
 $saves = Join-Path $user 'Saves\single'
@@ -175,19 +188,34 @@ public class AutoTestWindow {
 		if (rect.Right > 0) { width = rect.Right; height = rect.Bottom; }
 		Click(window, (int)(x * width), (int)(y * height));
 	}
+	// False when the window does not answer: a game that hangs would hold the caller too
+	public static bool Picture(IntPtr window, string path) {
+		bool done = false, late = false;
+		Thread thread = new Thread(delegate() {
+			try {
+				using (Bitmap bitmap = Draw(window)) {
+					if (!late) { bitmap.Save(path, ImageFormat.Png); done = true; }		// later it would be a black one
+				}
+			}
+			catch (Exception) { }
+		});
+		thread.IsBackground = true;
+		thread.Start();
+		if (!thread.Join(8000)) late = true;
+		return done;
+	}
 	// The window alone, also when others lie over it. A minimized one is opened behind them, without the focus
-	public static void Picture(IntPtr window, string path) {
+	static Bitmap Draw(IntPtr window) {
 		RECT rect;
 		if (IsIconic(window)) { ShowWindow(window, 4); Thread.Sleep(700); }
 		GetClientRect(window, out rect);
-		using (Bitmap bitmap = new Bitmap(rect.Right, rect.Bottom)) {
-			using (Graphics graphics = Graphics.FromImage(bitmap)) {
-				IntPtr dc = graphics.GetHdc();
-				PrintWindow(window, dc, 3);		// only the client area, drawn by the 3D engine
-				graphics.ReleaseHdc(dc);
-			}
-			bitmap.Save(path, ImageFormat.Png);
+		Bitmap bitmap = new Bitmap(rect.Right, rect.Bottom);
+		using (Graphics graphics = Graphics.FromImage(bitmap)) {
+			IntPtr dc = graphics.GetHdc();
+			PrintWindow(window, dc, 3);		// only the client area, drawn by the 3D engine
+			graphics.ReleaseHdc(dc);
 		}
+		return bitmap;
 	}
 }
 '@
@@ -219,18 +247,49 @@ function Invoke-Screen($window, [string]$what, [string[]]$words) {
 	switch ($what) {
 		'PICTURE' {
 			[void](New-Item -ItemType Directory -Force -Path $pictures)
-			[AutoTestWindow]::Picture($window, (Join-Path $pictures "$($words[0]).png"))
-			$script:taken++
+			if ([AutoTestWindow]::Picture($window, (Join-Path $pictures "$($words[0]).png"))) {
+				$script:taken++
+			}
 		}
 		'CLICK' { [AutoTestWindow]::Click($window, $words[0], $words[1]) }
 	}
 	[IO.File]::WriteAllText($answer, $what)
 }
 
-# Goes along with a run until its END, answers the runner and keeps the lines of the log in $lines. In a new game it presses the button in
-# the menu first
+# The last sign of life of the game (Runner.tellAlive), or an empty text
+function Read-Alive {
+	try {
+		$stream = New-Object IO.FileStream($alive, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+		$text = (New-Object IO.StreamReader($stream)).ReadToEnd()
+		$stream.Close()
+		return $text
+	}
+	catch {
+		return ''
+	}
+}
+
+# Ends a run that does not go on: says why, and what was running, and takes a picture of the window
+function Stop-Run($game, [string]$why, [string]$doing) {
+	$script:stopped = $true
+	Write-Output "run_autotest: STOPPED: $why. Running: $doing. The last line of the log: $($script:lines | Select-Object -Last 1)"
+	[void](New-Item -ItemType Directory -Force -Path $pictures)
+	$path = Join-Path $pictures 'stalled.png'
+	Remove-Item -LiteralPath $path -Confirm:$false -ErrorAction SilentlyContinue
+	if ([AutoTestWindow]::Picture($game.MainWindowHandle, $path)) {
+		Write-Output "run_autotest: the window at that time: $path"
+	}
+	else {
+		Write-Output 'run_autotest: no picture, the window does not answer'
+	}
+}
+
+# Goes along with a run until its END, answers the runner, keeps the lines of the log in $lines and prints the ones that matter. In a new
+# game it presses the button in the menu first
 $lines = New-Object Collections.Generic.List[string]
 $taken = 0
+$stopped = $false
+$every = $false		# every line is printed, not only the results
 function Wait-Run([datetime]$end, [bool]$new) {
 	$begin = Get-Date
 	$clicked = $begin
@@ -238,7 +297,12 @@ function Wait-Run([datetime]$end, [bool]$new) {
 	$tries = 0
 	$menu = $new
 	$saved = -not $new
-	while ((Get-Date) -lt $end) {
+	$doing = 'the start of the game'
+	$aliveTime = [datetime]::MinValue
+	$sign = $begin			# the last line or sign of life
+	$progress = $begin		# the last line, or another case or turn
+	$printed = $begin
+	while ($true) {
 		Start-Sleep -Milliseconds 80
 		if (((Get-Date) - $looked).TotalSeconds -ge 1) {
 			$looked = Get-Date
@@ -255,11 +319,55 @@ function Wait-Run([datetime]$end, [bool]$new) {
 				[AutoTestWindow]::ClickAt($game.MainWindowHandle, 638 / 1280, 395 / 800)
 				$clicked = Get-Date
 			}
+			$file = Get-Item -LiteralPath $alive -ErrorAction SilentlyContinue
+			if ($null -ne $file -and $file.LastWriteTime -gt $begin -and $file.LastWriteTime -ne $aliveTime) {
+				$aliveTime = $file.LastWriteTime
+				$sign = $looked
+				$text = Read-Alive
+				if ($text -ne '' -and $text -ne $doing) {
+					$doing = $text
+					$progress = $looked
+				}
+			}
+			$silent = [int]($looked - $sign).TotalSeconds
+			$why = ''
+			if ($looked -ge $end) {
+				$why = "no END after $Seconds seconds (-Seconds)"
+			}
+			elseif ($menu -and $script:lines.Count -eq 0) {
+				if ($silent -ge $startSeconds) { $why = "the game has written no log for $silent seconds" }
+			}
+			elseif ($menu) {
+				if ($silent -ge $menuSeconds) { $why = "the menu has not started the scenario for $silent seconds" }
+			}
+			elseif ($silent -ge $frozenSeconds) {
+				$why = "no sign of life for $silent seconds, the game hangs"
+			}
+			elseif (($looked - $progress).TotalSeconds -ge $quietSeconds) {
+				$why = "the same case and turn, and nothing in the log, for $quietSeconds seconds"
+			}
+			if ($why -ne '') {
+				Stop-Run $game $why $doing
+				return
+			}
+			if (($looked - $printed).TotalSeconds -ge 60) {
+				Write-Output "run_autotest: $([int]($looked - $begin).TotalSeconds) seconds, $doing"
+				$printed = $looked
+			}
 		}
 		foreach ($line in @(Read-NewLines)) {
 			$script:lines.Add($line)
+			$sign = Get-Date
+			$progress = $sign
+			if ($every -or (Test-Result $line)) {
+				Write-Output $line
+				$printed = $sign
+			}
 			if ($line -match 'event setPlayerAlive') {
 				$menu = $false
+			}
+			elseif ($line -match '^ *[\d.]+  CASE (\w+)') {
+				$doing = "the start of $($Matches[1])"		# until the next sign of life
 			}
 			elseif ($line -match '^ *[\d.]+  PRESS ') {
 				$tries++
@@ -277,11 +385,17 @@ function Wait-Run([datetime]$end, [bool]$new) {
 	}
 }
 
-function Write-Results([string[]]$lines) {
-	$lines | Where-Object { $_ -match '  (RESULT|FAIL|ERROR|AI|END)\b' } | ForEach-Object { Write-Output $_ }
+function Test-Result([string]$line) {
+	return $line -match '  (RESULT|FAIL|ERROR|AI|END)\b'
 }
 
-# Without -Cases the first run takes every case, and -CodeFile needs a game that is running
+function Send-Request([datetime]$end) {
+	[IO.File]::WriteAllText("$request.new", $code, (New-Object Text.ASCIIEncoding))
+	Move-Item -LiteralPath "$request.new" -Destination $request -Force
+	Wait-Run $end $false
+}
+
+# Without -Cases the first run takes every case
 $names = @($Cases -split '[, ]+' | Where-Object { $_ -ne '' })
 $code = ''
 if ($CodeFile -ne '') {
@@ -295,6 +409,15 @@ elseif ($names.Count -gt 0) {
 }
 if ($code -ne '') {
 	$code = "seed($Seed)`n$code"
+}
+
+# An error of this script does not leave the game open either
+trap {
+	Write-Output "run_autotest: ERROR: $_ ($($_.InvocationInfo.PositionMessage))"
+	if (-not $NoStart -and -not $Keep) {
+		Close-AutoTestGame
+	}
+	exit 1
 }
 
 $running = $null -ne (Get-Game)
@@ -317,14 +440,19 @@ elseif (-not $NoStart) {
 		$lines.Clear()
 		$taken = 0
 	}
-	[IO.File]::WriteAllText("$request.new", $code, (New-Object Text.ASCIIEncoding))
-	Move-Item -LiteralPath "$request.new" -Destination $request -Force
-	Wait-Run $end $false
+	if (-not $stopped) {
+		# Every check of a request for some cases or with code of its own, and only the results of a long run
+		$every = -not ($names -contains 'all')
+		Send-Request $end
+	}
 }
 
 if (-not $NoStart -and -not $running) {
-	$options = @('--ai-turns', $AiTurns, '--seed', $Seed)
-	if ($names.Count -gt 0 -and -not ($names -contains 'all')) {
+	$options = @('--ai-turns', $(if ($CodeFile -ne '') { 0 } else { $AiTurns }), '--seed', $Seed)
+	if ($CodeFile -ne '') {
+		$options += '--no-cases'
+	}
+	elseif ($names.Count -gt 0 -and -not ($names -contains 'all')) {
 		$options += @('--cases', ($names -join ','))
 	}
 	if ($Scenario -ne '') {
@@ -352,7 +480,13 @@ if (-not $NoStart -and -not $running) {
 		exit $LASTEXITCODE
 	}
 
-	Wait-Run $started.AddSeconds($Seconds) $true
+	$end = $started.AddSeconds($Seconds)
+	Wait-Run $end $true
+	if ($CodeFile -ne '' -and $lines.Count -gt 0 -and $lines[$lines.Count - 1] -match '  END ') {
+		$lines.Clear()
+		$every = $true
+		Send-Request $end
+	}
 }
 
 if ($NoStart) {
@@ -363,16 +497,10 @@ if ($NoStart) {
 		}
 		$lines.Add($line)
 	}
-}
-# Every check of a request for some cases or with code of its own, and only the results of a long run
-if ($running -and -not $NoStart -and -not ($names -contains 'all')) {
-	$lines | ForEach-Object { Write-Output $_ }
-}
-else {
-	Write-Results $lines
+	$lines | Where-Object { Test-Result $_ } | ForEach-Object { Write-Output $_ }
 }
 $last = @($lines | Where-Object { $_ -match '  END ' }) | Select-Object -Last 1
-if ($null -eq $last) {
+if ($null -eq $last -and -not $stopped) {
 	Write-Output "run_autotest: no END in the log. Its last line: $($lines | Select-Object -Last 1)"
 }
 $errors = Get-Item -LiteralPath (Join-Path $logs 'PythonErr.log') -ErrorAction SilentlyContinue
@@ -383,11 +511,17 @@ Write-Output "run_autotest: every check is in $log"
 if ($taken -gt 0) {
 	Write-Output "run_autotest: $taken pictures in $pictures"
 }
-if ($Close) {
+if ($Close -or -not $NoStart -and (-not $Keep -or $stopped)) {
 	Close-AutoTestGame
 	if ($null -eq (Get-Game)) {
 		Restore-PlayerSaves
 	}
+}
+elseif ($null -ne (Get-Game)) {
+	Write-Output 'run_autotest: the game stays open and waits for requests. Close it at the end: -NoStart -Close'
+}
+if ($stopped) {
+	exit 3
 }
 if ($null -ne $last -and $last -match ' 0 failed, 0 errors, 0 not run$') {
 	exit 0

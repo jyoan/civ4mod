@@ -49,6 +49,7 @@ PRESS_SLICES = 8		# slices for a click on a popup
 PRESSES = 40			# so many clicks at most: each vote leaves two popups
 WAIT_SECONDS = 60.0		# nothing has come for so long: the case ends with an error
 ANSWER_SECONDS = 10.0	# for a picture or a click by tools\run_autotest.ps1
+ALIVE_SECONDS = 2.0		# between two signs of life for tools\run_autotest.ps1
 
 
 def findType(szType):
@@ -209,6 +210,7 @@ class Case:
 
 class Runner:
 	'Generators that yield the number of slices of the game to wait'
+	fAlive = -ALIVE_SECONDS		# the last sign of life
 	def __init__(self):
 		self.log = None
 		self.steps = None
@@ -263,8 +265,24 @@ class Runner:
 		for module in (CvHookUtils, CvTraitInterface, CvHookInterface, CvSpellInterface):
 			module.showMessage = watchedMessage
 
+	def tellAlive(self):
+		'''A file with what is running, written again every few seconds: when it stays as it is, the game hangs, and tools\\run_autotest.ps1
+		ends the run. The turn is part of it, so a long game of the AI counts as progress'''
+		if time.clock() - self.fAlive < ALIVE_SECONDS:
+			return
+		self.fAlive = time.clock()
+		szDoing = 'between the cases'
+		if self.case is not None:
+			iCase = len(self.aResults) + 1
+			szDoing = 'case %d of %d, %s' % (iCase, iCase + len(self.aQueue), self.case.szName)
+		try:
+			writeFile(CvAutoTestConfig.ALIVE_PATH, '%s, turn %d' % (szDoing, gc.getGame().getGameTurn()))
+		except IOError:
+			pass		# it is being read: the next one comes soon
+
 	def update(self):
 		'Every slice of the game'
+		self.tellAlive()
 		if self.steps is None or self.bInside:
 			return
 		if self.bNoPopups:

@@ -58,6 +58,7 @@ Steam 版（英語）に Civ4 Multi Wiki の日本語化パッチ（for Steam 1.
 | `make_sample_mod.py` | マニュアルの入門の章の XML から、動かして確かめる Mod `Trait_Workshop_Samples` を作る |
 | `package.py` | 配布用の zip を作る（検証用データを外す。`docs/release-checklist.md`） |
 | `make_english.py`・`make_english_font.py`・`deploy_english.py` | 英語版の Python・フォントの生成と、英語版 BtS への配置（「英語版」の節） |
+| `claude_guard.py` | Claude Code が Bash / PowerShell のコマンドを実行する前のフック（`.claude\settings.json`）。繰り返したミスの形のコマンドを拒否する（下の「コマンドのフック」） |
 | `make_autotest_mod.py`・`make_world_scenario.py` | 自動テスト用の Mod と、AI だけのゲームの地球の地図（run_autotest が実行） |
 | `make_v3_test_map.py` | v3 の機能の検証用シナリオ |
 | `save_symbols.ps1` | ビルドごとに DLL と `.pdb` を保存（build.bat が実行。「クラッシュの分析」の節） |
@@ -135,7 +136,7 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 
 ## ゲーム内の自動テスト（2026-12-29）
 
-`powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 [-AiTurns 30] [-Seconds 900] [-Cases 名前,名前] [-Seed 1] [-Scenario 名前] [-World "指導者の一覧"] [-Package 配布用の zip] [-Close]`
+`powershell -ExecutionPolicy Bypass -File tools\run_autotest.ps1 [-AiTurns 30] [-Seconds 1800] [-Cases 名前,名前] [-Seed 1] [-Scenario 名前] [-World "指導者の一覧"] [-Package 配布用の zip] [-CodeFile x.py] [-Keep]`
 
 - 検証用の Mod `Mods\Trait_Workshop_AutoTest` を作り（`tools\make_autotest_mod.py`。`Assets\` の複製に、`tools\autotest\` の Python・専用の `.ini`・シナリオを足したもの。項目の値を偶然で変えるので、`TRAIT_TEST_AI` から 2 つ外してある: 最初のターンに得るランダムな志向（`TraitGain/RandomBasic`）と、都市を動かすプロジェクト（`PROJECT_TEST_RELOCATE_*`。AI のマンサが首都を動かす）。配布物には入らない）、XML キャッシュを消して起動し、メニューの「今すぐプレイ！」を押す。`-Cases` がなければ全項目と、最後に AI だけのゲームを流し、合否を表示する。DLL を変えたあとは先に `build.bat`
 - 項目のファイルは `tools\autotest\` にある。一覧の名前でも流せる（`-Cases CIVS`）。名前に Civ の付くものは `civ-design` だけにある。Mod は、実行したフォルダの `Assets\` で作るので、実在の文明は `civ-design` のフォルダから流す:
@@ -148,14 +149,20 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
   | `CvAutoTestScreens.py`・`CvAutoTestCivScreens.py` | `SCREENS` | 画面。写真を撮る（下の「画面の写真」） |
   | `CvAutoTestTexts.py` | `TEXTS`（`CASES` にも入る） | マウスを重ねて出る説明の文に、その行が正しい数字と名前で出るか |
 
-- `-Close` がなければ、終わったあとのゲームは起動したまま、次の要求を待つ。項目（`CvAutoTestCases.py`・`CvAutoTestCivs.py`）と進行役（`CvAutoTest.py`）は要求のたびにリポジトリから読み直すので、起動し直さずに直してやり直せる（DLL・XML・`Assets\Python` の変更には起動し直しが要る）:
+- **終わるとゲームを閉じ、ユーザーのセーブを戻す**。続けて何度も試すときだけ `-Keep` を付けると、ゲームは起動したまま次の要求を待つ（最後の要求は `-Keep` なしで流すか、`-NoStart -Close` で閉じる）。項目（`CvAutoTestCases.py`・`CvAutoTestCivs.py`）と進行役（`CvAutoTest.py`）は要求のたびにリポジトリから読み直すので、起動し直さずに直してやり直せる（DLL・XML・`Assets\Python` の変更には起動し直しが要る）:
   - `-Cases 名前,名前`: その項目だけ（`-Cases all` で全部）。`-AiTurns 30` も付けると、そのあとに AI だけのゲームを 30 ターン流す
-  - `-CodeFile x.py`: ゲームの中で Python を実行する。`show(値, ...)` でログに書き、`run(関数)` でその場の項目を、`runAI(ターン数)` で AI だけのゲームを実行する
-- 終了コード: `0` = すべて合格、`1` = 不合格・誤り・時間切れ、`2` = テスト用でない Civ4 が起動中（何もしない。テスト用かどうかは、起動のコマンドラインの Mod 名で見分ける）
-- `-Close`: 結果のあとにゲームを閉じ、ユーザーのセーブを戻す。開いたままのテスト用のゲームを閉じるだけなら `-NoStart -Close`。閉じるのは、このスクリプトが起動した Civ4 だけ（起動したときのプロセスの番号と開始時刻を `Logs\AutoTest_game.txt` に控え、閉じる前に照合する）。ほかの Civ4 は閉じない
+  - `-CodeFile x.py`: ゲームの中で Python を実行する。`show(値, ...)` でログに書き、`run(関数)` でその場の項目を、`runAI(ターン数)` で AI だけのゲームを実行する。ゲームが起動していなければ起動し、このファイルだけを流す
+- 終了コード: `0` = すべて合格、`1` = 不合格・誤り・強制終了、`3` = 見張りが打ち切った（下）、`2` = テスト用でない Civ4 が起動中（何もしない。テスト用かどうかは、起動のコマンドラインの Mod 名で見分ける）
+- **見張り**: 結果は出るたびに表示し、何も出ないときは 1 分ごとに「何番目のどの項目か、何ターン目か」を表示する。止まったと判断したら、理由・止まった項目・ログの最後の行を表示し、ウィンドウの写真（`Logs\AutoTest_pictures\stalled.png`。応答がなければ撮れない）を残し、ゲームを閉じて終了コード `3` で終わる。判断の基準（スクリプトの先頭の `$startSeconds` など）:
+  - 起動してもログが 180 秒できない／メニューから 90 秒進まない
+  - ログも生存の印（`Logs\AutoTest_alive.txt`。ゲーム側が 2 秒ごとに書く）も 120 秒ない（ゲームが固まった、または項目の 1 歩が終わらない）
+  - 印はあるが、同じ項目の同じターンのまま、ログが 240 秒増えない
+  - `-Seconds`（既定 1800）を過ぎた
+- 1 分を超えそうな実行はバックグラウンドで流す（スクリプトが途中で切られると、ポップアップを閉じる人も見張りもいなくなる）
+- 開いたままのテスト用のゲームを閉じるだけなら `-NoStart -Close`。閉じるのは、このスクリプトが起動した Civ4 だけ（起動したときのプロセスの番号と開始時刻を `Logs\AutoTest_game.txt` に控え、閉じる前に照合する）。ほかの Civ4 は閉じない
 - 項目の前ごとに、クイックロードで最初の状態に戻る（約 2.5 秒）。1 ターンは約 1.5 秒
 - 最初の状態に戻るたびに、乱数の種を同じ値（1）にするので、不合格はもう一度流しても出る。`-Seed 2`・`-Seed 3` などで別の乱数にできる。**項目を足したり直したりしたら、別の種でも流す**（AI の動きしだいで、たまたま合格していることがある）
-- `-Scenario ROUND` などで、シナリオの始まりを変える（項目のファイルの `SCENARIOS` にある、シナリオのファイルの書き換え。`ROUND` は地図の端がつながり、`ZIUSUDRA` はそのうえマンサの代わりにジウスドラがいる）。ゲームを起動し直し、そのために作った項目だけを流す: `-Scenario ROUND -Cases worldEdges -Close`。ふだんの一覧（`all`・`CIVS`）には入らない
+- `-Scenario ROUND` などで、シナリオの始まりを変える（項目のファイルの `SCENARIOS` にある、シナリオのファイルの書き換え。`ROUND` は地図の端がつながり、`ZIUSUDRA` はそのうえマンサの代わりにジウスドラがいる）。ゲームを起動し直し、そのために作った項目だけを流す: `-Scenario ROUND -Cases worldEdges`。ふだんの一覧（`all`・`CIVS`）には入らない
 - ゲームが残すオートセーブは最新の数件だけで、テストはクイックセーブも使うので、起動前にユーザーのものを `Saves\single\auto_before_autotest`・`quick_before_autotest` に控える。ゲームを閉じたあとに `-NoStart` を付けて実行すると、テストのセーブを消して控えを戻し、最後の実行の結果をもう一度表示する（次に起動するときにも戻す）
 - 結果は `Logs\AutoTest.log`（項目ごとの `ok`・`FAIL`・`RESULT`。最後の行が `END` でなければ、強制終了したか、何かを待っている）と、`Logs\AutoTest_ai.csv`（AI だけのゲームの、ターンとプレイヤーごとの値）
 - `SCREENS` と `TEXTS` のほかは、数値と動きだけを確かめる（説明文や画面の表示は見ない）
@@ -190,6 +197,19 @@ AI だけのゲームを地球の地図で流す（`-World`）:
 - `signOpenBorders` は、どちらかが筆記を持たないと何もしない。AI の船は、それを造れる港町がないと別の役割に変わる
 - 人間の番に AI のユニットへ `pushMission` を出しても、予約されるだけで実行されない。戦闘は人間のユニットから攻撃し、AI からの勝ち目は `getCombatOdds(攻撃側, 防御側)`（千分率）で見る
 - ポップアップが開いていると、ゲームはセーブもロードもしない。テストの間、ゲームのポップアップは止め、Mod の Python が開くものはログに書く。残ったものは、進行役がログに `PRESS` と書き、`run_autotest.ps1` がゲームのウィンドウにだけクリックを送って閉じる（マウスは動かない）。ポップアップを撮る項目は、`showPopups` で出し、撮り終えたら `t.runner.holdPopups(True)` に戻す
+
+## コマンドのフック（`tools\claude_guard.py`）
+
+メモに書いても繰り返したミスを、コマンドの実行前に拒否し、代わりの書き方を返す。登録は `.claude\settings.json`（リポジトリで管理）。引用符・ヒアドキュメント・コメントの中の文字は見ない。
+
+| 拒否するもの | 理由 |
+|---|---|
+| スクリプトを渡さない `python -`（空のヒアドキュメント、`< /dev/null`、入力なし） | REPL が起動して時間切れまで固まり、CPU を使い続ける。中身のあるヒアドキュメントやパイプは通す |
+| このリポジトリのファイルへの `sed -i` | CRLF が LF になる。`sed -b -i` は通す |
+| `git add .`・対象を書かない `git add -A` | Codex の作業中のファイルが混じる |
+| `Civ4BeyondSword.exe` の直接の起動 | 引用符と作業フォルダを間違える。`launch.ps1` か `run_autotest.ps1` を使う |
+
+規則を足したら、同じファイルの `test()` に例を足して `python -I tools\claude_guard.py --test` で確かめる。フックが失敗したときは、コマンドはそのまま実行される。
 
 ## クラッシュの分析
 
