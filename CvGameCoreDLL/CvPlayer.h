@@ -389,6 +389,12 @@ public:
 	void doLiberationTraits(PlayerTypes eLiberatedPlayer);	// added by Trait Workshop
 	int getLiberationAttitude(PlayerTypes ePlayer) const;	// Exposed to Python (added by Trait Workshop)
 	void changeLiberationAttitude(PlayerTypes ePlayer, int iChange);	// added by Trait Workshop
+	// Liberation and occupation, for the traits and LiberationAgenda of the leaders (CvLiberation.cpp, added by Trait Workshop)
+	void doCityLiberated(CvCity* pCity, PlayerTypes eLiberatedPlayer, bool bConquest);
+	int getNumLiberations() const;			// Exposed to Python
+	const std::vector<CvWString>& getLiberatedCityNames() const;
+	void getOccupiedCityNames(std::vector<CvWString>& aszNames) const;
+	int getNumOccupiedCities() const;		// Exposed to Python
 	AttitudeTypes getExcommunicationAttitude() const;	// Exposed to Python (added by Trait Workshop)
 	bool canExcommunicate(PlayerTypes eTarget) const;	// Exposed to Python (added by Trait Workshop)
 	AttitudeTypes getExcommunicationJudgeAttitude(PlayerTypes eTarget) const;	// Exposed to Python (added by Trait Workshop)
@@ -1950,6 +1956,7 @@ protected:
 	int m_iCommanderRights;	// Commander of the traits: the rights to spread a tactic (added by Trait Workshop)
 	int m_iGreatGeneralLevel;	// GreatGeneralLevel of the traits: the great generals that have counted (added by Trait Workshop)
 	int m_iGreatGeneralLevelNoRight;	// and those of them that did not become a right of Commander, for bAfterTactics
+	std::vector<CvWString> m_aszLiberatedCities;	// the name keys of the cities taken by conquest that were given back (added by Trait Workshop)
 	bool m_bDebt;	// the treasury went below 0 by iDebtTurns of the traits and is not paid back yet (added by Trait Workshop)
 	bool m_bFoundingVassalDone;	// FoundingVassal of the traits was tried (added by Trait Workshop)
 	bool m_bFoundingVassal;		// this player joined the team of another one by FoundingVassal (added by Trait Workshop)

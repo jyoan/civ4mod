@@ -2346,10 +2346,318 @@ def outpostAI(t):
 	t.check('and connected it after %d more turns' % iTurns, gc.getPlayer(MANSA).getCapitalCity().getNumBonuses(findType('BONUS_GOLD')), 1)
 
 
+def citiesOf(iPlayer):
+	aCities = []
+	(pCity, iIter) = gc.getPlayer(iPlayer).firstCity(False)
+	while pCity:
+		aCities.append(pCity)
+		(pCity, iIter) = gc.getPlayer(iPlayer).nextCity(iIter, False)
+	return aCities
+
+
+def cityPopulations(iPlayer):
+	return [pCity.getPopulation() for pCity in citiesOf(iPlayer)]
+
+
+def rushTakes(iPlayer):
+	'What a gold rush takes from each city: 1 from the largest one and 1 from each with unhappy citizens, at least 1 stays'
+	aCities = citiesOf(iPlayer)
+	aPopulations = [pCity.getPopulation() for pCity in aCities]
+	aTakes = []
+	for iI in range(len(aCities)):
+		iTake = 0
+		if iI == aPopulations.index(max(aPopulations)):
+			iTake = 1
+		if aCities[iI].angryPopulation(0) > 0:
+			iTake += 1
+		aTakes.append(min(iTake, aPopulations[iI] - 1))
+	return aTakes
+
+
+def buildAtOnce(x, y):
+	'A worker of the human player finishes the test outback there at once'
+	eBuild = findType('BUILD_TEST_OUTPOST')
+	pPlot = CyMap().plot(x, y)
+	pPlot.changeBuildProgress(eBuild, pPlot.getBuildTime(eBuild) - 1, teamOf(HUMAN).getID())
+	pWorker = addUnit(HUMAN, 'UNIT_WORKER', x, y)
+	iWorker = pWorker.getID()
+	pWorker.getGroup().pushMission(MissionTypes.MISSION_BUILD, eBuild, -1, 0, False, True, MissionAITypes.NO_MISSIONAI, pWorker.plot(), pWorker)
+	yield 0
+	pWorker = gc.getPlayer(HUMAN).getUnit(iWorker)
+	if pWorker and not pWorker.isNone():
+		pWorker.kill(False, -1)
+	yield 0
+
+
+def goldRush(t):
+	'Actions OnImprovementChanged and goldRush of CvHookUtils.py: a new kind of resource under an outpost draws people from the civilizations met, more from their unhappy cities'
+	import CvHookUtils
+	(eGold, eSilver) = (findType('BONUS_GOLD'), findType('BONUS_SILVER'))
+	pPlayer = gc.getPlayer(HUMAN)
+	for x in range(0, 13):
+		for y in range(0, 14):
+			CyMap().plot(x, y).setRevealed(teamOf(HUMAN).getID(), True, False, -1)
+	noOtherWars()
+	for eBonus in (eGold, eSilver):
+		for eTech in (gc.getBonusInfo(eBonus).getTechReveal(), gc.getBonusInfo(eBonus).getTechCityTrade()):
+			if eTech >= 0:
+				teamOf(HUMAN).setHasTech(eTech, True, HUMAN, False, False)
+	for iPlayer in (INDIA, MANSA):
+		teamOf(HUMAN).meet(gc.getPlayer(iPlayer).getTeam(), False)
+	outpostPlot(5, 12)
+	outpostPlot(4, 12)
+	CyMap().plot(2, 12).setBonusType(eSilver)
+	giveTrait(HUMAN, 'TRAIT_TEST_OUTPOST')
+	giveTrait(HUMAN, 'TRAIT_TEST_GOLD_RUSH')
+	pPlayer.getCapitalCity().setPopulation(3)
+	gc.getPlayer(INDIA).getCapitalCity().setPopulation(9)
+	pSecond = gc.getPlayer(INDIA).initCity(14, 2)
+	pSecond.setPopulation(4)
+	pSecond.changeHurryAngerTimer(500)
+	gc.getPlayer(MANSA).getCapitalCity().setPopulation(6)
+	yield 0
+	def rush(x, y, szWhat, bRush):
+		aiBefore = dict([(iPlayer, cityPopulations(iPlayer)) for iPlayer in (HUMAN, INDIA, MANSA)])
+		aiTakes = dict([(iPlayer, rushTakes(iPlayer)) for iPlayer in (INDIA, MANSA)])
+		if not bRush:
+			aiTakes = dict([(iPlayer, [0] * len(aiTakes[iPlayer])) for iPlayer in aiTakes])
+		for iSlices in buildAtOnce(x, y):
+			yield iSlices
+		t.check('%s: the outback is built' % szWhat, CyMap().plot(x, y).getImprovementType(), findType('IMPROVEMENT_TEST_OUTPOST'))
+		iTotal = 0
+		for iPlayer in (INDIA, MANSA):
+			iTotal += sum(aiTakes[iPlayer])
+			t.check('%s: the cities of player %d, takes %s' % (szWhat, iPlayer, aiTakes[iPlayer]), cityPopulations(iPlayer),
+				[aiBefore[iPlayer][iI] - aiTakes[iPlayer][iI] for iI in range(len(aiTakes[iPlayer]))])
+		t.check('%s: the newcomers of the human' % szWhat, sum(cityPopulations(HUMAN)) - sum(aiBefore[HUMAN]), iTotal)
+	def rushed():
+		return CvHookUtils.playerData(gc.getPlayer(HUMAN)).get('goldRush', [])
+	t.check('an unhappy city of India', pSecond.angryPopulation(0) > 0, True)
+	for iSlices in rush(5, 12, 'gold', True):
+		yield iSlices
+	t.check('rushed for gold', rushed(), ['BONUS_GOLD'])
+	for iSlices in rush(4, 12, 'gold again', False):
+		yield iSlices
+	for iSlices in rush(2, 12, 'silver', True):
+		yield iSlices
+	yield RELOAD
+	pPlayer = gc.getPlayer(HUMAN)
+	t.check('after save and load', rushed(), ['BONUS_GOLD', 'BONUS_SILVER'])
+	# The parameters, on the gold under the first outpost
+	pPlot = CyMap().plot(5, 12)
+	gc.getPlayer(INDIA).getCapitalCity().setPopulation(9)
+	t.check('once per kind of bonus', CvHookUtils.goldRush(pPlayer, pPlot, 1, 1), 0)
+	t.check('a list of bonuses without gold', CvHookUtils.goldRush(pPlayer, pPlot, 1, 1, ['BONUS_SILVER'], 1, False), 0)
+	t.check('the cities keep iMinPopulation', CvHookUtils.goldRush(pPlayer, pPlot, 1, 1, [], 100, False), 0)
+	iExpected = sum(rushTakes(INDIA)) + sum(rushTakes(MANSA))
+	t.check('somebody is left to come', iExpected > 0, True)
+	t.check('not once: it rushes again', CvHookUtils.goldRush(pPlayer, pPlot, 1, 1, ['BONUS_GOLD'], 1, False), iExpected)
+	szHelp = CyGameTextMgr().parseTraits(findType('TRAIT_TEST_GOLD_RUSH'), CivilizationTypes.NO_CIVILIZATION, False)
+	t.check('the help of the trait', szHelp.find(CyTranslator().getText('TXT_KEY_TEST_GOLD_RUSH_PYTHON_TEXT', ())) >= 0, True)
+
+
+def speedTurns(iTurns):
+	return max(1, iTurns * gc.getGameSpeedInfo(gc.getGame().getGameSpeedType()).getGoldenAgePercent() / 100)
+
+
+def capitalProduction(iPlayer):
+	return gc.getPlayer(iPlayer).getCapitalCity().getBaseYieldRateModifier(YieldTypes.YIELD_PRODUCTION, 0)
+
+
+def liberationCity(iFounder, iFirst, x, y):
+	'''A city of iFounder that iFirst has conquered, for someone else to conquer and give back to iFounder: with so much culture of iFounder
+	that BtS offers it, however near the capital of the next owner is'''
+	pCity = cityToTake(iFounder, iFirst, x, y)
+	pCity.setCulture(iFounder, 2000000, True)
+	gc.getPlayer(iFirst).acquireCity(pCity, True, False)
+	return CyMap().plot(x, y).getPlotCity()
+
+
+def warEffort(t):
+	'Actions OnWarDeclared and OnCityLiberated give TRAIT_TEST_WAR_EFFORT (+44 % production) for 6 and for 10 turns'
+	eEffort = findType('TRAIT_TEST_WAR_EFFORT')
+	def state():
+		return (gc.getPlayer(HUMAN).hasTrait(eEffort), gc.getPlayer(HUMAN).getTraitTurns(eEffort))
+	pPlayer = gc.getPlayer(HUMAN)
+	giveTrait(HUMAN, 'TRAIT_TEST_RALLY')
+	noOtherWars()
+	iBefore = capitalProduction(HUMAN)
+	t.check('before', state(), (False, 0))
+	declareWar(HUMAN, INDIA)
+	t.check('the human declares: nothing', state(), (False, 0))
+	makePeace(HUMAN, INDIA)
+	declareWar(INDIA, HUMAN)
+	t.check('India declares: the trait, turns', state(), (True, speedTurns(6)))
+	t.check('the production of the capital', capitalProduction(HUMAN) - iBefore, 44)
+	t.check('India does not get it', gc.getPlayer(INDIA).hasTrait(eEffort), False)
+	makePeace(INDIA, HUMAN)
+	yield 1
+	t.check('a turn later', state(), (True, speedTurns(6) - 1))
+	yield RELOAD
+	pPlayer = gc.getPlayer(HUMAN)
+	t.check('after save and load', state(), (True, speedTurns(6) - 1))
+	for iI in range(speedTurns(6) - 1):
+		yield 1
+	t.check('over', state(), (False, 0))
+	t.check('the production of the capital', capitalProduction(HUMAN) - iBefore, 0)
+	# A defensive pact that joins the war declares it too, as PyOnWarDeclared sees it
+	giveTech(MANSA, 'TECH_MILITARY_TRADITION')
+	giveTech(INDIA, 'TECH_MILITARY_TRADITION')
+	teamOf(MANSA).signDefensivePact(gc.getPlayer(INDIA).getTeam())
+	t.check('Mansa has a defensive pact with India', teamOf(MANSA).isDefensivePact(gc.getPlayer(INDIA).getTeam()), True)
+	declareWar(HUMAN, INDIA)
+	t.check('Mansa has joined against the human', teamOf(MANSA).isAtWar(pPlayer.getTeam()), True)
+	t.check('the pact joining does not count (bDefensivePact)', state(), (False, 0))
+	makePeace(HUMAN, INDIA)
+	makePeace(HUMAN, MANSA)
+	# A city given back that was not taken by conquest: bConquest keeps the Action from it
+	pCity = liberationCity(INDIA, MANSA, 18, 2)
+	gc.getPlayer(HUMAN).acquireCity(pCity, False, True)
+	yield 0
+	pCity = CyMap().plot(18, 2).getPlotCity()
+	ePlayer = pCity.getLiberationPlayer(False)
+	t.check('a traded city can be given back', ePlayer >= 0 and ePlayer != HUMAN, True)
+	pCity.liberate(False)
+	t.check('not conquered: nothing', (state(), pPlayer.getNumLiberations()), ((False, 0), 0))
+	# A liberation: a city of India that Mansa had conquered
+	pCity = liberationCity(INDIA, MANSA, 18, 12)
+	gc.getPlayer(HUMAN).acquireCity(pCity, True, False)
+	yield 0
+	pCity = CyMap().plot(18, 12).getPlotCity()
+	ePlayer = pCity.getLiberationPlayer(True)
+	t.check('the human can liberate it to another player', ePlayer >= 0 and ePlayer != HUMAN, True)
+	iBefore = capitalProduction(HUMAN)
+	pCity.liberate(True)
+	t.check('liberated: liberations, the trait', (pPlayer.getNumLiberations(), state()), (1, (True, speedTurns(10))))
+	t.check('the production of the capital', capitalProduction(HUMAN) - iBefore, 44)
+	szHelp = CyGameTextMgr().parseTraits(findType('TRAIT_TEST_RALLY'), CivilizationTypes.NO_CIVILIZATION, False)
+	t.check('the help of the trait', szHelp.find(CyTranslator().getText('TXT_KEY_ACTION_ON_CITY_LIBERATED', ())) >= 0, True)
+
+
+def setAttitude(iPlayer, eAttitude):
+	'The attitude of iPlayer toward the human, by its extra attitude'
+	pPlayer = gc.getPlayer(iPlayer)
+	for iExtra in range(-30, 31):
+		pPlayer.AI_setAttitudeExtra(HUMAN, iExtra)
+		if pPlayer.AI_getAttitude(HUMAN) == eAttitude:
+			return True
+	return False
+
+
+def liberateAI(t):
+	'CvPlayerAI::AI_liberateCity: an AI gives back a city it conquers for a trait that reacts to a liberation, or from the LiberateAttitudeThreshold of its leader, not without open borders'
+	eRally = findType('TRAIT_TEST_RALLY')
+	eEffort = findType('TRAIT_TEST_WAR_EFFORT')
+	noOtherWars()
+	for iPlayer in (INDIA, MANSA):
+		teamOf(iPlayer).meet(gc.getPlayer(HUMAN).getTeam(), False)
+	gc.getPlayer(MANSA).AI_setAttitudeExtra(HUMAN, 10)
+	def conquer(iPlayer, iFirst, x, y):
+		pCity = liberationCity(HUMAN, iFirst, x, y)
+		gc.getPlayer(iPlayer).acquireCity(pCity, True, False)
+	def outcome(x, y):
+		return (CyMap().plot(x, y).getPlotCity().getOwner(), gc.getPlayer(MANSA).getNumLiberations(), gc.getPlayer(MANSA).getTraitTurns(eEffort))
+	giveTrait(MANSA, 'TRAIT_TEST_RALLY')
+	conquer(MANSA, INDIA, 18, 2)
+	yield 0
+	t.check('without open borders Mansa keeps it', outcome(18, 2), (MANSA, 0, 0))
+	giveTech(MANSA, 'TECH_WRITING')
+	teamOf(MANSA).signOpenBorders(gc.getPlayer(HUMAN).getTeam())
+	t.check('open borders of Mansa with the human', teamOf(MANSA).isOpenBorders(gc.getPlayer(HUMAN).getTeam()), True)
+	gc.getPlayer(MANSA).changeFreeTraitCount(eRally, -1)
+	conquer(MANSA, INDIA, 18, 6)
+	yield 0
+	t.check('without the trait Mansa keeps it', outcome(18, 6), (MANSA, 0, 0))
+	gc.getPlayer(MANSA).changeFreeTraitCount(eRally, 1)
+	conquer(MANSA, INDIA, 18, 12)
+	yield 0
+	t.check('with both it goes back: owner, liberations, turns of the trait of Mansa', outcome(18, 12), (HUMAN, 1, speedTurns(10)))
+	# The leader of India: LiberateAttitudeThreshold ATTITUDE_PLEASED, and no trait that reacts
+	giveTech(INDIA, 'TECH_WRITING')
+	teamOf(INDIA).signOpenBorders(gc.getPlayer(HUMAN).getTeam())
+	def india(x, y):
+		return (CyMap().plot(x, y).getPlotCity().getOwner(), gc.getPlayer(INDIA).getNumLiberations())
+	t.check('India is cautious', setAttitude(INDIA, AttitudeTypes.ATTITUDE_CAUTIOUS), True)
+	conquer(INDIA, MANSA, 14, 2)
+	yield 0
+	t.check('below the threshold of its leader India keeps it', india(14, 2), (INDIA, 0))
+	t.check('India is pleased', setAttitude(INDIA, AttitudeTypes.ATTITUDE_PLEASED), True)
+	conquer(INDIA, MANSA, 14, 7)
+	yield 0
+	t.check('from the threshold on it gives the city back', india(14, 7), (HUMAN, 1))
+
+
+def agenda(t):
+	'LiberationAgenda: of the leader of India (Liberator +2, up to +3; Occupier -3, up to -4), and of a test leader with the other signs and texts of its own'
+	def text(szKey, aArgs = ()):
+		return CyTranslator().getText(szKey, aArgs)
+	def names(aszNames):
+		szNames = aszNames[0]
+		for szName in aszNames[1:]:
+			szNames = text('TXT_KEY_MISC_AGENDA_NAMES', (szNames, szName))
+		return szNames
+	def has(iPlayer, szKey, iValue, aszNames):
+		return CyGameTextMgr().getAttitudeString(iPlayer, HUMAN).find(text(szKey, (iValue, names(aszNames)))) >= 0
+	def lines(iPlayer):
+		'The lines of the agenda in the attitude of iPlayer, counted by their values'
+		szHelp = CyGameTextMgr().getAttitudeString(iPlayer, HUMAN)
+		# the part of the line between the value and the names
+		return [szHelp.find(text(szKey, (1, u'#')).split(': ', 1)[1].split(u'#')[0]) >= 0 for szKey in ('TXT_KEY_MISC_ATTITUDE_AGENDA_LIBERATOR', 'TXT_KEY_MISC_ATTITUDE_AGENDA_OCCUPIER')]
+	def conquer(x, y):
+		pCity = cityToTake(MANSA, HUMAN, x, y)
+		szName = pCity.getName()
+		gc.getPlayer(HUMAN).acquireCity(pCity, True, False)
+		return szName
+	def give(x, y):
+		pCity = liberationCity(MANSA, INDIA, x, y)
+		gc.getPlayer(HUMAN).acquireCity(pCity, True, False)
+		pCity = CyMap().plot(x, y).getPlotCity()
+		szName = pCity.getName()
+		pCity.liberate(True)
+		return szName
+	pPlayer = gc.getPlayer(HUMAN)
+	noOtherWars()
+	t.check('at the start: no line', lines(INDIA), [False, False])
+	declareWar(HUMAN, MANSA)
+	szA = conquer(18, 2)
+	yield 0
+	t.check('one occupied city: -3', (pPlayer.getNumOccupiedCities(), has(INDIA, 'TXT_KEY_MISC_ATTITUDE_AGENDA_OCCUPIER', -3, [szA])), (1, True))
+	szB = conquer(18, 6)
+	yield 0
+	t.check('two: no further than -4, both names', (pPlayer.getNumOccupiedCities(), has(INDIA, 'TXT_KEY_MISC_ATTITUDE_AGENDA_OCCUPIER', -4, [szA, szB])), (2, True))
+	makePeace(HUMAN, MANSA)
+	t.check('at peace: no occupation', (pPlayer.getNumOccupiedCities(), lines(INDIA)), (0, [False, False]))
+	szC = give(18, 12)
+	yield 0
+	t.check('one liberation: +2', (pPlayer.getNumLiberations(), has(INDIA, 'TXT_KEY_MISC_ATTITUDE_AGENDA_LIBERATOR', 2, [szC])), (1, True))
+	szD = give(14, 2)
+	yield 0
+	t.check('two: no further than +3, both names', (pPlayer.getNumLiberations(), has(INDIA, 'TXT_KEY_MISC_ATTITUDE_AGENDA_LIBERATOR', 3, [szC, szD])), (2, True))
+	yield RELOAD
+	pPlayer = gc.getPlayer(HUMAN)
+	t.check('after save and load', (pPlayer.getNumLiberations(), has(INDIA, 'TXT_KEY_MISC_ATTITUDE_AGENDA_LIBERATOR', 3, [szC, szD])), (2, True))
+	# The other signs, without a limit, and a text of its own
+	gc.getPlayer(MANSA).setPersonalityType(findType('LEADER_TEST_SUCCESSION_2'))
+	t.check('a leader who dislikes liberators: -1 each', has(MANSA, 'TXT_KEY_MISC_ATTITUDE_AGENDA_LIBERATOR_BAD', -2, [szC, szD]), True)
+	declareWar(HUMAN, INDIA)
+	pCity = cityToTake(INDIA, HUMAN, 14, 7)
+	szE = pCity.getName()
+	gc.getPlayer(HUMAN).acquireCity(pCity, True, False)
+	yield 0
+	t.check('and likes occupiers, in its own words', has(MANSA, 'TXT_KEY_TEST_AGENDA_ATTITUDE', 1, [szE]), True)
+	# The lines on the page of the leader
+	def page(szLeader, szLine):
+		return CyGameTextMgr().parseLeaderTraits(findType(szLeader), CivilizationTypes.NO_CIVILIZATION, False, True).find(szLine) >= 0
+	t.check('the page: the liberator', page('LEADER_TEST_NORMAL', text('TXT_KEY_LEADER_LIKED_LIBERATOR') + text('TXT_KEY_LEADER_AGENDA_PER_CITY_MAX', (2, 3))), True)
+	t.check('the page: the occupier', page('LEADER_TEST_NORMAL', text('TXT_KEY_LEADER_DISLIKED_OCCUPIER') + text('TXT_KEY_LEADER_AGENDA_PER_CITY_MAX_PEACE', (-3, -4))), True)
+	t.check('the page: without a limit', page('LEADER_TEST_SUCCESSION_2', text('TXT_KEY_LEADER_DISLIKED_LIBERATOR') + text('TXT_KEY_LEADER_AGENDA_PER_CITY', (-1,))), True)
+	t.check('the page: a text of its own', page('LEADER_TEST_SUCCESSION_2', text('TXT_KEY_TEST_AGENDA_PEDIA', (1, 0))), True)
+
+
 CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProduction, improvementSpecialists,
 	settledScientist, improvementWeight, ruleChanges, foodProduction, techShare, techShareFriends, freshWater, freeCitizens,
 	greatPeoplePool, timeZones, seaZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
 	provokeWar, nonAggression, submission, buyCity, submissionDemand, learnUniques, stackUniques, stackBuildings, vassalState,
 	pythonApi, coastalCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
 	settlerShip, followBorders, commander,
-	generalLevel, escort, startBiasSouth, outpost, outpostAI]
+	generalLevel, escort, startBiasSouth, outpost, outpostAI, goldRush, warEffort, liberateAI, agenda]

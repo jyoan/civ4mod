@@ -143,9 +143,17 @@ void CvPlot::claimOutpost(BuildTypes eBuild, PlayerTypes ePlayer)
 		return;
 	}
 
+	bool bUnowned = !isOwned();
+
 	m_eOutpostPlayer = ePlayer;
 	changeCulture(ePlayer, std::max(1, GC.getImprovementInfo(eImprovement).getCulture()), false);
 	updateCulture(true, true);
+
+	// setImprovementType reports OnImprovementChanged of the traits only for a plot with an owner: report it now
+	if (bUnowned && getOwnerINLINE() == ePlayer)
+	{
+		GET_PLAYER(ePlayer).doImprovementChangedPythonHook(this, NO_IMPROVEMENT, eImprovement);
+	}
 }
 
 // doImprovementChanged: an outpost put here another way belongs to the owner of the plot, another improvement ends the claim
@@ -200,7 +208,14 @@ void CvPlot::checkOutpost()
 
 	if (getTeam() != GET_PLAYER(m_eOutpostPlayer).getTeam())
 	{
-		loseOutpost(!GET_PLAYER(getOwnerINLINE()).isBarbarian(), "TXT_KEY_MISC_OUTPOST_LOST_CULTURE");
+		if (GET_PLAYER(getOwnerINLINE()).isBarbarian())
+		{
+			loseOutpost(false, "TXT_KEY_MISC_OUTPOST_LOST_BARBARIAN");
+		}
+		else
+		{
+			loseOutpost(true, "TXT_KEY_MISC_OUTPOST_LOST_CULTURE");
+		}
 	}
 }
 

@@ -3978,8 +3978,19 @@ void CvGameTextMgr::buildLeaderTraitsString(CvWStringBuffer &szHelpString, Leade
 //	return szHelpString;
 }
 
-// DislikedCivics, DislikedReligions and BonusPreferences of the leader (added by Trait Workshop): under the traits on the page of the
-// leader in the Civilopedia. Only the AI has them, so the other places that list the traits leave them out
+// A line under the heading of the likes and dislikes of a leader, which comes before the first one
+static void appendPreferenceLine(CvWStringBuffer& szHelpString, const CvWString& szLine, bool& bFirst)
+{
+	if (bFirst)
+	{
+		szHelpString.append(CvWString::format(NEWLINE SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_ALT_HIGHLIGHT_TEXT"), gDLL->getText("TXT_KEY_LEADER_PREFERENCES").GetCString()));
+		bFirst = false;
+	}
+	appendTraitLine(szHelpString, szLine);
+}
+
+// DislikedCivics, DislikedReligions, BonusPreferences and LiberationAgenda of the leader (added by Trait Workshop): under the traits
+// on the page of the leader in the Civilopedia. Only the AI has them, so the other places that list the traits leave them out
 void CvGameTextMgr::parseLeaderPreferences(CvWStringBuffer& szHelpString, LeaderHeadTypes eLeader)
 {
 	const CvLeaderHeadInfo& kLeader = GC.getLeaderHeadInfo(eLeader);
@@ -4014,17 +4025,52 @@ void CvGameTextMgr::parseLeaderPreferences(CvWStringBuffer& szHelpString, Leader
 				break;
 			}
 
-			if (bFirst)
-			{
-				szHelpString.append(CvWString::format(NEWLINE SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_ALT_HIGHLIGHT_TEXT"), gDLL->getText("TXT_KEY_LEADER_PREFERENCES").GetCString()));
-				bFirst = false;
-			}
 			szLine = gDLL->getText(szKey, szName.GetCString());
 			if (iAttitude != 0)
 			{
 				szLine += gDLL->getText("TXT_KEY_LEADER_PREFERENCE_ATTITUDE", iAttitude);
 			}
-			appendTraitLine(szHelpString, szLine);
+			appendPreferenceLine(szHelpString, szLine, bFirst);
 		}
+	}
+
+	for (iI = 0; iI < NUM_LIBERATION_AGENDA_TYPES; iI++)
+	{
+		static const char* const aszKeys[NUM_LIBERATION_AGENDA_TYPES][2] =
+		{
+			{ "TXT_KEY_LEADER_LIKED_LIBERATOR", "TXT_KEY_LEADER_DISLIKED_LIBERATOR" },
+			{ "TXT_KEY_LEADER_LIKED_OCCUPIER", "TXT_KEY_LEADER_DISLIKED_OCCUPIER" },
+		};
+		const char* szPediaText;
+		int iMax;
+
+		iAttitude = kLeader.getAgendaAttitudeChange(iI);
+		if (iAttitude == 0)
+		{
+			continue;
+		}
+		// iMaxAttitudeChange with the sign of the change, 0 without a limit
+		iMax = abs(kLeader.getAgendaMaxAttitudeChange(iI)) * ((iAttitude > 0) ? 1 : -1);
+
+		// not into a CvWString that is in use: an empty char* leaves its old value (CvString.h)
+		szPediaText = kLeader.getAgendaPediaText(iI);
+		if (szPediaText[0] != '\0')
+		{
+			szLine = gDLL->getText(szPediaText, iAttitude, iMax);
+		}
+		else
+		{
+			szLine = gDLL->getText(aszKeys[iI][(iAttitude > 0) ? 0 : 1]);
+			// an occupation counts only until peace
+			if (iMax != 0)
+			{
+				szLine += gDLL->getText((iI == LIBERATION_AGENDA_OCCUPIER) ? "TXT_KEY_LEADER_AGENDA_PER_CITY_MAX_PEACE" : "TXT_KEY_LEADER_AGENDA_PER_CITY_MAX", iAttitude, iMax);
+			}
+			else
+			{
+				szLine += gDLL->getText((iI == LIBERATION_AGENDA_OCCUPIER) ? "TXT_KEY_LEADER_AGENDA_PER_CITY_PEACE" : "TXT_KEY_LEADER_AGENDA_PER_CITY", iAttitude);
+			}
+		}
+		appendPreferenceLine(szHelpString, szLine, bFirst);
 	}
 }

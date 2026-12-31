@@ -98,6 +98,7 @@
 - 他の文明（蛮族を除く）の都市が `iForeignCityDistance` 以内にできるか、他の文明の文化がタイルを取ると、施設は失われ、持ち主は `iLostGold`（ゲーム速度で増減）を得ます。略奪された場合は金銭がありません。他の文明の都市がこの距離以内にある場所には作れません。
 - `bUpgradeUnworked`: 市民が働かなくても `ImprovementUpgrade` の施設に育ちます。
 - 育ったあとの施設にも `Outpost` を書いてください。書かないと、育ったときに領土ではなくなります。国境の広がりは施設ごとの `iCulture`・`iCultureRange` です。
+- 完成して領土になると、建てた文明の志向の `OnImprovementChanged`（`PyOnImprovementChanged`）が起きます。
 - AI の労働者も作ります。
 
 ```xml

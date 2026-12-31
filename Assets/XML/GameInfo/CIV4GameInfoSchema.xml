@@ -427,6 +427,7 @@
 		<element type="bTrade"/>
 		<element type="bFirst"/>
 		<element type="bAggressor"/>
+		<element type="bDefensivePact"/>
 		<element type="bAttacker"/>
 		<element type="bCapitulated"/>
 		<element type="bBarbarian"/>

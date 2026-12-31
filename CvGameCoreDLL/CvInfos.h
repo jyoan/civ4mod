@@ -4550,6 +4550,23 @@ struct LeaderPreference
 	int iValuePercent;	// the value it has for the AI leader; 100: no change
 };
 
+// LiberationAgenda of a leader (added by Trait Workshop): see CvLiberation.cpp
+enum LiberationAgendaTypes
+{
+	LIBERATION_AGENDA_LIBERATOR,	// toward a player that has given back cities it took by conquest
+	LIBERATION_AGENDA_OCCUPIER,		// toward a player that holds cities it took by conquest from enemies it is at war with
+
+	NUM_LIBERATION_AGENDA_TYPES
+};
+
+struct LiberationAgenda
+{
+	int iAttitudeChange;		// for each city
+	int iMaxAttitudeChange;		// no further from 0 than this in all; 0: no limit
+	CvString szAttitudeText;	// a text key for the line of the attitude, empty for the usual one
+	CvString szPediaText;		// the same for the page of the leader
+};
+
 class CvLeaderHeadInfo :
 	public CvInfoBase
 {
@@ -4665,12 +4682,19 @@ public:
 	int getPreferenceAttitude(int iList, int i) const;				// Exposed to Python
 	int getPreferenceValuePercent(int iList, int iType) const;				// Exposed to Python: 100 if iType is not in the list
 	const char* getStartLeader() const;		// added by Trait Workshop: StartLeader, a leader type or empty
+	// LiberationAgenda (added by Trait Workshop): iAgenda is a LiberationAgendaTypes
+	int getAgendaAttitudeChange(int iAgenda) const;				// Exposed to Python
+	int getAgendaMaxAttitudeChange(int iAgenda) const;			// Exposed to Python
+	const char* getAgendaAttitudeText(int iAgenda) const;		// Exposed to Python
+	const char* getAgendaPediaText(int iAgenda) const;			// Exposed to Python
+	int getLiberateAttitudeThreshold() const;					// Exposed to Python: an AttitudeTypes, NO_ATTITUDE without it
 
 	void write(FDataStreamBase* stream);
 	void read(FDataStreamBase* stream);
 	bool read(CvXMLLoadUtility* pXML);
 
 	// added by Trait Workshop: the tags of the mod (CvInfoBlocks.cpp)
+	void initTraitWorkshop();
 	void readTraitWorkshop(CvXMLLoadUtility* pXML);
 	void readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag = SAVE_FLAG_TRAIT_WORKSHOP_BLOCK);
 	void writeTraitWorkshop(FDataStreamBase* stream);
@@ -4773,6 +4797,8 @@ protected:
 
 	std::vector<LeaderPreference> m_aPreferences[NUM_LEADER_PREFERENCE_TYPES];	// added by Trait Workshop
 	CvString m_szStartLeader;	// added by Trait Workshop
+	LiberationAgenda m_aLiberationAgenda[NUM_LIBERATION_AGENDA_TYPES];	// added by Trait Workshop
+	int m_iLiberateAttitudeThreshold;	// added by Trait Workshop
 
 };
 

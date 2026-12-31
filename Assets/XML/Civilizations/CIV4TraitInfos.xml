@@ -3676,6 +3676,70 @@
 			<Description>TXT_KEY_TRAIT_TEST_OUTPOST</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_OUTPOST_SHORT</ShortDescription>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_GOLD_RUSH</Type>
+			<Description>TXT_KEY_TRAIT_TEST_GOLD_RUSH</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_GOLD_RUSH_SHORT</ShortDescription>
+			<Actions>
+				<Action>
+					<When>OnImprovementChanged</When>
+					<If>
+						<Improvements>
+							<ImprovementType>IMPROVEMENT_TEST_OUTPOST</ImprovementType>
+						</Improvements>
+					</If>
+					<Do>
+						<Python>goldRush(pPlayer, pPlot, 1, 1)</Python>
+						<PythonText>TXT_KEY_TEST_GOLD_RUSH_PYTHON_TEXT</PythonText>
+						<Message>NONE</Message>
+					</Do>
+				</Action>
+			</Actions>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_RALLY</Type>
+			<Description>TXT_KEY_TRAIT_TEST_RALLY</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_RALLY_SHORT</ShortDescription>
+			<Actions>
+				<Action>
+					<When>OnWarDeclared</When>
+					<If>
+						<bAggressor>0</bAggressor>
+						<bDefensivePact>0</bDefensivePact>
+					</If>
+					<Do>
+						<SpeedScale>GoldenAge</SpeedScale>
+						<FreeTraits>
+							<TraitType>TRAIT_TEST_WAR_EFFORT</TraitType>
+						</FreeTraits>
+						<iTraitTurns>6</iTraitTurns>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnCityLiberated</When>
+					<If>
+						<bConquest>1</bConquest>
+					</If>
+					<Do>
+						<SpeedScale>GoldenAge</SpeedScale>
+						<FreeTraits>
+							<TraitType>TRAIT_TEST_WAR_EFFORT</TraitType>
+						</FreeTraits>
+						<iTraitTurns>10</iTraitTurns>
+					</Do>
+				</Action>
+			</Actions>
+		</TraitInfo>
+		<!-- Given for some turns by the Actions of TRAIT_TEST_RALLY -->
+		<TraitInfo>
+			<Type>TRAIT_TEST_WAR_EFFORT</Type>
+			<Description>TXT_KEY_TRAIT_TEST_WAR_EFFORT</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_WAR_EFFORT_SHORT</ShortDescription>
+			<YieldModifiers>
+				<iYield>0</iYield>
+				<iYield>44</iYield>
+			</YieldModifiers>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

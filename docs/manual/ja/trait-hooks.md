@@ -46,6 +46,7 @@ Python が要らない効果も多くあります。まず [actions.md](actions.
 | `PyOnCityAcquired` | プレイヤーが都市を獲得したあと（征服・取引・文化）。征服した都市は、そのあとで破壊されることがある。 | `pCity`, `iOldOwner`, `bConquest`, `bTrade`（1 か 0） |
 | `PyOnCityLost` | プレイヤーが都市を失ったあと（征服・取引・文化）。元の持ち主が生きているときだけ。あとで破壊される都市でも呼ばれる。 | `pCity`（もう新しい持ち主の都市）, `iNewOwner`, `bConquest`, `bTrade`, `iPopulation`, `iCultureLevel`（征服で人口が 1 減る前の人口と、元の持ち主にとっての文化レベル） |
 | `PyOnCityRazed` | 都市を破壊する側。都市が消える直前に呼ぶ。 | `pCity`, `iPreviousOwner`（-1 のこともある） |
+| `PyOnCityLiberated` | 都市を解放した側。渡したあとに呼ぶ。 | `pCity`（もう相手の都市）, `iNewOwner`, `bConquest`（征服した都市なら 1） |
 | `PyOnOtherCityFounded` | **ほかのプレイヤー**が都市を建設したあと、生きているほかの全プレイヤー（蛮族も含む）について呼ぶ。 | `pCity`（建てたプレイヤーは `pCity.getOwner()`） |
 | `PyOnCityGrowth` | 食料がたまって人口が増えたとき（移民・緊急生産の人口は含まない）。 | `pCity` |
 | `PyOnCultureExpansion` | 文化レベルが上がって国境が広がったとき。 | `pCity`, `iCultureLevel` |
@@ -102,7 +103,7 @@ Python が要らない効果も多くあります。まず [actions.md](actions.
 
 | フック | 呼ばれるとき | 名前 |
 |---|---|---|
-| `PyOnWarDeclared` | 戦争が始まったあと、両方のチームのプレイヤーについて呼ぶ。 | `iOtherTeam`, `bAggressor`（宣戦した側なら 1。防衛協定や属国で参戦したチームも宣戦した側になる） |
+| `PyOnWarDeclared` | 戦争が始まったあと、両方のチームのプレイヤーについて呼ぶ。 | `iOtherTeam`, `bAggressor`（宣戦した側なら 1。防衛協定や属国で参戦したチームも宣戦した側になる）, `bDefensivePact`（防衛協定による参戦なら、両方の側で 1） |
 | `PyOnPeaceMade` | 講和したあと、両方のチームのプレイヤーについて呼ぶ。 | `iOtherTeam` |
 | `PyOnFirstContact` | プレイヤーのチームがほかのチームと初めて出会ったあと（ユニットでも連絡先の取引でも。蛮族は除く）。 | `iOtherTeam` |
 | `PyOnVassalGained` | ほかのチームがプレイヤーのチームの属国になったあと。 | `iVassalTeam`, `bCapitulated`（降伏による属国なら 1） |
@@ -207,6 +208,9 @@ XML の Python の式（志向・建物・昇進・技術・社会制度・ユ�
 | `startGoldenAge(pPlayer, iPercent = 100)` | 通常の長さのこの割合の黄金時代を始める（ゲーム速度などの補正込み。最低 1 ターン）。進行中なら延びる（`PyOnGoldenAgeStart` は呼ばれない）。偉人を消費した回数に数えないので、次に必要な偉人の数は増えない。 |
 | `extendGoldenAge(pPlayer, eTrait, iTurns)` | 黄金時代のあいだなら `iTurns` ターン延ばす（黄金時代でなければ何もしない）。1 回の黄金時代で延ばす合計は、通常の黄金時代の長さまで。延ばした合計は志向のカウンターに入れるので、`<PyOnGoldenAgeStart>pPlayer.setTraitCounter(eTrait, 0)</PyOnGoldenAgeStart>` で 0 に戻します。延ばしたら本人にメッセージを出し、延ばしたターン数を返す。（都市の偉人はプレイヤーのターンの終わりの、黄金時代の残りを 1 減らす前に生まれるので、画面の残りターンは減らずに同じ数のままになる。） |
 | `gainCircumnavigationMoves(pPlayer)` | そのプレイヤーのチームが、1 番目に世界一周したチームと同じ移動力のボーナスと通知を得る。 |
+| `goldRush(pPlayer, pPlot, iPopulation, iUnhappyPopulation, lszBonuses, iMinPopulation, bOncePerBonus, szTextKey, szLeftTextKey)` | `OnImprovementChanged` 用。`pPlot` の資源を目当てに、出会った各文明の最大の都市から `iPopulation`、不満な市民のいる都市から `iUnhappyPopulation` の人口が移る（`iMinPopulation` は残る。省略は 1）。移った人口は `pPlot` に近い都市から 1 ずつ。`lszBonuses`（省略か `[]` はどの資源でも）で資源を、`bOncePerBonus`（省略は True）で資源の種類ごとに 1 回かを決める。移った人数を返す。 |
+| `playerData(pPlayer)`、`savePlayerData(pPlayer, dData)` | フックがプレイヤーごとに覚えておく辞書（セーブされる）。 |
+| `playerCities(pPlayer)` | プレイヤーの都市の一覧。 |
 | `forceGameOption(pPlayer, eTrait, 'GAMEOPTION_X')` | ゲームオプションを有効にする（下記）。 |
 | `improvementReplacedValue(eOld, eNew, szNew, dValues)` | `PyOnImprovementChanged` 用。新しい施設が `szNew` なら、辞書 `dValues`（施設の種類 → 数）の古い施設の値。ほかは 0。 |
 | `greatMerchantTradeGold(iTradeProfit)` | 大商人の交易任務の金。`(iBaseTrade + iTradeMultiplier × iTradeProfit)` にゲーム速度の交易の割合を掛ける（ゲームと同じ）。`iTradeProfit` は行き先の交易路の利益の代わりの値（5 で外国の人口 12 程度の都市）。 |

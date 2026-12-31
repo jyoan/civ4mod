@@ -163,6 +163,10 @@ public:
 	int AI_getPreferenceAttitude(PlayerTypes ePlayer, LeaderPreferenceTypes eList, int iIndex) const;
 	int AI_preferenceValue(LeaderPreferenceTypes eList, int iType, int iValue) const;
 	void AI_removeDislikedReligions(std::vector<ReligionTypes>& aeReligions) const;
+	// Liberation: LiberationAgenda of the leader and the traits that react to it (CvLiberation.cpp, added by Trait Workshop)
+	bool AI_liberateCity(CvCity* pCity);
+	int AI_getLiberatorAttitude(PlayerTypes ePlayer) const;
+	int AI_getOccupierAttitude(PlayerTypes ePlayer) const;
 	int AI_getTradeAttitude(PlayerTypes ePlayer) const;
 	int AI_getRivalTradeAttitude(PlayerTypes ePlayer) const;
 	int AI_getMemoryAttitude(PlayerTypes ePlayer, MemoryTypes eMemory) const;

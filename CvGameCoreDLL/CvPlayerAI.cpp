@@ -1233,6 +1233,12 @@ void CvPlayerAI::AI_conquerCity(CvCity* pCity)
 	int iRazeValue;
 	int iI;
 
+	// The city may go back to whom it belongs (LiberationAgenda of the leader, or the traits; added by Trait Workshop)
+	if (!isPromisedCity(pCity) && AI_liberateCity(pCity))
+	{
+		return;
+	}
+
 	if (canRaze(pCity) && !isPromisedCity(pCity))	// changed by Trait Workshop: a city for the player that hired this one (HireWar) stays
 	{
 	    iRazeValue = 0;
@@ -5054,6 +5060,8 @@ int CvPlayerAI::AI_getAttitudeVal(PlayerTypes ePlayer, bool bForced) const
 	iAttitude += AI_getDenounceAttitude(ePlayer);	// iDenounceAttitudeChange of the traits (added by Trait Workshop)
 	iAttitude += AI_getPreferenceAttitude(ePlayer);	// DislikedCivics, DislikedReligions and BonusPreferences of the leader (added by Trait Workshop)
 	iAttitude += getLiberationAttitude(ePlayer);	// Liberation/iAttitudeChange of the traits of ePlayer (added by Trait Workshop)
+	iAttitude += AI_getLiberatorAttitude(ePlayer);	// LiberationAgenda of the leader (added by Trait Workshop)
+	iAttitude += AI_getOccupierAttitude(ePlayer);	// the same for the occupation
 	iAttitude += GET_PLAYER(ePlayer).getExcommunicatedAttitude(getID());	// ePlayer is excommunicated from our state religion (added by Trait Workshop)
 	iAttitude += GET_PLAYER(ePlayer).getCrusadeAttitude(getID());	// we are on a crusade against ePlayer (added by Trait Workshop)
 	iAttitude += getMarriageAttitude(ePlayer);	// Marriage/iAttitudeChange of the traits (added by Trait Workshop)

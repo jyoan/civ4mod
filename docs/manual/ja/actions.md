@@ -59,7 +59,7 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 | 分野 | 出来事 |
 |---|---|
 | 時間とプレイヤー | `OnGameStart`、`OnTurnStart`（v3）、`OnBeginTurn`、`OnEndTurn`、`OnGained`、`OnLost` |
-| 都市と建物 | `OnCityFounded`、`OnCityAcquired`、`OnCityLost`、`OnCityRazed`、`OnOtherCityFounded`、`OnCityGrowth`、`OnCultureExpansion`、`OnCityHurry`、`OnBuildingBuilt`、`OnProjectBuilt`、`OnOtherWonderBuilt`、`OnImprovementChanged`、`OnTimeZones`（v3） |
+| 都市と建物 | `OnCityFounded`、`OnCityAcquired`、`OnCityLost`、`OnCityRazed`、`OnCityLiberated`、`OnOtherCityFounded`、`OnCityGrowth`、`OnCultureExpansion`、`OnCityHurry`、`OnBuildingBuilt`、`OnProjectBuilt`、`OnOtherWonderBuilt`、`OnImprovementChanged`、`OnTimeZones`（v3） |
 | ユニットと戦闘 | `OnUnitBuilt`、`OnUnitPromoted`、`OnGreatPersonBorn`、`OnCombatWon`、`OnCombatLost`、`OnUnitKilled`、`OnUnitLost`、`OnPillage`、`OnPillaged`、`OnGoodyReceived`、`OnCircumnavigated`、`OnFarthestVoyage`（v3） |
 | 宗教と企業 | `OnReligionFounded`、`OnLastReligionClaimed`、`OnOtherReligionFounded`、`OnReligionSpread`、`OnStateReligionChanged`、`OnCorporationFounded`、`OnCorporationSpread` |
 | 技術・時代・社会制度 | `OnTechAcquired`、`OnEraChanged`、`OnCivicChanged`、`OnAnarchyStart`、`OnAnarchyEnd`、`OnGoldenAgeStart`、`OnGoldenAgeEnd` |
@@ -155,10 +155,11 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 | `Improvements` | 施設。 | `OnImprovementChanged`（新しい施設）、`OnPillage`、`OnPillaged`、`OnImprovementBuilt` |
 | `Routes` | 道（`ROUTE_ROAD` など）。 | `OnPillage`、`OnPillaged`、`OnImprovementBuilt` |
 | `Promotions` | 得た昇進。 | `OnUnitPromoted`、`OnPromoted` |
-| `bConquest` | 征服による。 | `OnCityAcquired`、`OnCityLost` |
+| `bConquest` | 征服による。 | `OnCityAcquired`、`OnCityLost`、`OnCityLiberated` |
 | `bTrade` | 取引による。 | `OnCityAcquired`、`OnCityLost` |
 | `bFirst` | 世界で最初。 | `OnTechAcquired`、`OnCircumnavigated` |
 | `bAggressor` | 自分の側が宣戦した。 | `OnWarDeclared` |
+| `bDefensivePact` | 防衛協定による参戦（と、それに続く宣戦）。自分の側と相手の側のどちらでも。 | `OnWarDeclared` |
 | `bAttacker` | 自分のユニットが攻撃した側。 | `OnCombatWon`、`OnCombatLost`、`OnCombatWin`、`OnCombatLoss` |
 | `bCapitulated` | 降伏による（平和な合意ではない）。 | `OnVassalGained`、`OnBecameVassal` |
 | `bBarbarian` | 相手が蛮族。 | 相手のプレイヤーがいる出来事すべて |

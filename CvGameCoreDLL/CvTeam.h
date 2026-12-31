@@ -44,7 +44,7 @@ public:
 	DllExport void declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan);										// Exposed to Python
 	static bool isCancellingWarDeals();	// added by Trait Workshop: declareWar is cancelling the deals between the two teams
 	DllExport void makePeace(TeamTypes eTeam, bool bBumpUnits = true);																		// Exposed to Python
-	void doWarPeaceTraitPythonHooks(TeamTypes eTeam, bool bWar);	// added by Trait Workshop: PyOnWarDeclared / PyOnPeaceMade
+	void doWarPeaceTraitPythonHooks(TeamTypes eTeam, bool bWar, bool bDefensivePact = false);	// added by Trait Workshop: PyOnWarDeclared / PyOnPeaceMade
 	bool canContact(TeamTypes eTeam) const;																							// Exposed to Python
 	void meet(TeamTypes eTeam, bool bNewDiplo);																		// Exposed to Python
 	void signOpenBorders(TeamTypes eTeam);																				// Exposed to Python

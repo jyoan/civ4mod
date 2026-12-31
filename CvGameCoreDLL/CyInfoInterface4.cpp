@@ -475,6 +475,11 @@ void CyInfoPythonInterfaceLeaderHead2(python::class_<CvLeaderHeadInfo, python::b
 {
 	kLeaderHeadInfo
 		.def("getStartLeader", &CvLeaderHeadInfo::getStartLeader, "string () - the leader a game with Lead Any Civ begins with instead, empty for none (added by Trait Workshop)")
+		.def("getAgendaAttitudeChange", &CvLeaderHeadInfo::getAgendaAttitudeChange, "int (int iAgenda) - LiberationAgenda, 0: Liberator, 1: Occupier (added by Trait Workshop)")
+		.def("getAgendaMaxAttitudeChange", &CvLeaderHeadInfo::getAgendaMaxAttitudeChange, "int (int iAgenda)")
+		.def("getAgendaAttitudeText", &CvLeaderHeadInfo::getAgendaAttitudeText, "string (int iAgenda)")
+		.def("getAgendaPediaText", &CvLeaderHeadInfo::getAgendaPediaText, "string (int iAgenda)")
+		.def("getLiberateAttitudeThreshold", &CvLeaderHeadInfo::getLiberateAttitudeThreshold, "int () - LiberationAgenda/LiberateAttitudeThreshold, -1 without it")
 		.def("getNumPreferences", &CvLeaderHeadInfo::getNumPreferences, "int (int iList) - 0: DislikedCivics, 1: DislikedReligions, 2: BonusPreferences (added by Trait Workshop)")
 		.def("getPreferenceType", &CvLeaderHeadInfo::getPreferenceType, "int (int iList, int i) - the civic, religion or bonus")
 		.def("getPreferenceAttitude", &CvLeaderHeadInfo::getPreferenceAttitude, "int (int iList, int i)")

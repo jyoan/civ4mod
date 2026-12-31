@@ -4485,4 +4485,85 @@
 		<Spanish>Test Civic (Outback)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#12450;&#12454;&#12488;&#12496;&#12483;&#12463;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_GOLD_RUSH</Tag>
+		<English>Test Gold Rush</English>
+		<French>Test Gold Rush</French>
+		<German>Test Gold Rush</German>
+		<Italian>Test Gold Rush</Italian>
+		<Spanish>Test Gold Rush</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#12468;&#12540;&#12523;&#12489;&#12521;&#12483;&#12471;&#12517;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_GOLD_RUSH_SHORT</Tag>
+		<English>Gr</English>
+		<French>Gr</French>
+		<German>Gr</German>
+		<Italian>Gr</Italian>
+		<Spanish>Gr</Spanish>
+		<Japanese>&#30722;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_RALLY</Tag>
+		<English>Test Rally</English>
+		<French>Test Rally</French>
+		<German>Test Rally</German>
+		<Italian>Test Rally</Italian>
+		<Spanish>Test Rally</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#32080;&#26463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_RALLY_SHORT</Tag>
+		<English>Ra</English>
+		<French>Ra</French>
+		<German>Ra</German>
+		<Italian>Ra</Italian>
+		<Spanish>Ra</Spanish>
+		<Japanese>&#32080;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_WAR_EFFORT</Tag>
+		<English>Test War Effort</English>
+		<French>Test War Effort</French>
+		<German>Test War Effort</German>
+		<Italian>Test War Effort</Italian>
+		<Spanish>Test War Effort</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#25126;&#26178;&#20307;&#21046;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_WAR_EFFORT_SHORT</Tag>
+		<English>We</English>
+		<French>We</French>
+		<German>We</German>
+		<Italian>We</Italian>
+		<Spanish>We</Spanish>
+		<Japanese>&#25126;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_GOLD_RUSH_PYTHON_TEXT</Tag>
+		<English>a gold rush draws people from the civilizations you have met</English>
+		<French>a gold rush draws people from the civilizations you have met</French>
+		<German>a gold rush draws people from the civilizations you have met</German>
+		<Italian>a gold rush draws people from the civilizations you have met</Italian>
+		<Spanish>a gold rush draws people from the civilizations you have met</Spanish>
+		<Japanese>&#12468;&#12540;&#12523;&#12489;&#12521;&#12483;&#12471;&#12517;&#65306;&#20986;&#20250;&#12387;&#12383;&#25991;&#26126;&#12363;&#12425;&#20154;&#12364;&#31227;&#20303;&#12375;&#12390;&#12367;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_AGENDA_ATTITUDE</Tag>
+		<English>%D1: a line of its own (%s2)</English>
+		<French>%D1: a line of its own (%s2)</French>
+		<German>%D1: a line of its own (%s2)</German>
+		<Italian>%D1: a line of its own (%s2)</Italian>
+		<Spanish>%D1: a line of its own (%s2)</Spanish>
+		<Japanese>%D1: &#26908;&#35388;&#29992;&#12398;&#25991;&#65288;%s2&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_AGENDA_PEDIA</Tag>
+		<English>[ICON_BULLET]A pedia line of its own (%D1, %D2)</English>
+		<French>[ICON_BULLET]A pedia line of its own (%D1, %D2)</French>
+		<German>[ICON_BULLET]A pedia line of its own (%D1, %D2)</German>
+		<Italian>[ICON_BULLET]A pedia line of its own (%D1, %D2)</Italian>
+		<Spanish>[ICON_BULLET]A pedia line of its own (%D1, %D2)</Spanish>
+		<Japanese>[ICON_BULLET]&#26908;&#35388;&#29992;&#12398;&#35500;&#26126;&#65288;%D1&#12289;%D2&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

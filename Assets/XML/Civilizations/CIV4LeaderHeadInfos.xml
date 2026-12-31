@@ -32383,6 +32383,17 @@
 					<iValuePercent>200</iValuePercent>
 				</BonusPreference>
 			</BonusPreferences>
+			<LiberationAgenda>
+				<Liberator>
+					<iAttitudeChange>2</iAttitudeChange>
+					<iMaxAttitudeChange>3</iMaxAttitudeChange>
+				</Liberator>
+				<Occupier>
+					<iAttitudeChange>-3</iAttitudeChange>
+					<iMaxAttitudeChange>-4</iMaxAttitudeChange>
+				</Occupier>
+				<LiberateAttitudeThreshold>ATTITUDE_PLEASED</LiberateAttitudeThreshold>
+			</LiberationAgenda>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_TEST_TECH_SECRET</TraitType>
@@ -35094,6 +35105,17 @@
 			<FavoriteCivic>CIVIC_MERCANTILISM</FavoriteCivic>
 			<FavoriteReligion>RELIGION_BUDDHISM</FavoriteReligion>
 			<StartLeader>LEADER_TEST_SUCCESSION_1</StartLeader>
+			<!-- The other signs and the texts of its own, for the autotest of LiberationAgenda -->
+			<LiberationAgenda>
+				<Liberator>
+					<iAttitudeChange>-1</iAttitudeChange>
+				</Liberator>
+				<Occupier>
+					<iAttitudeChange>1</iAttitudeChange>
+					<AttitudeText>TXT_KEY_TEST_AGENDA_ATTITUDE</AttitudeText>
+					<PediaText>TXT_KEY_TEST_AGENDA_PEDIA</PediaText>
+				</Occupier>
+			</LiberationAgenda>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_ORGANIZED</TraitType>

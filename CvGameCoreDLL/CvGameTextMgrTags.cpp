@@ -3388,6 +3388,49 @@ void CvGameTextMgr::getAttitudeStringModParts(CvWStringBuffer& szBuffer, PlayerT
 		szBuffer.append(szTempBuffer);
 	}
 
+	// LiberationAgenda of the leader of this player (added by Trait Workshop): the value and the cities it comes from
+	for (int iAgenda = 0; iAgenda < NUM_LIBERATION_AGENDA_TYPES; iAgenda++)
+	{
+		bool bLiberator = (iAgenda == LIBERATION_AGENDA_LIBERATOR);
+
+		iAttitudeChange = (bLiberator ? kPlayer.AI_getLiberatorAttitude(eTargetPlayer) : kPlayer.AI_getOccupierAttitude(eTargetPlayer));
+		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
+		{
+			std::vector<CvWString> aszNames;
+			CvWString szNames;
+			CvString szKey = GC.getLeaderHeadInfo(kPlayer.getPersonalityType()).getAgendaAttitudeText(iAgenda);
+
+			if (bLiberator)
+			{
+				aszNames = GET_PLAYER(eTargetPlayer).getLiberatedCityNames();
+			}
+			else
+			{
+				GET_PLAYER(eTargetPlayer).getOccupiedCityNames(aszNames);
+			}
+			for (int iName = 0; iName < (int)aszNames.size(); iName++)
+			{
+				CvWString szName = gDLL->getText(aszNames[iName]);
+				szNames = ((iName == 0) ? szName : gDLL->getText("TXT_KEY_MISC_AGENDA_NAMES", szNames.GetCString(), szName.GetCString()));
+			}
+			if (szKey.empty())
+			{
+				if (bLiberator)
+				{
+					szKey = ((iAttitudeChange > 0) ? "TXT_KEY_MISC_ATTITUDE_AGENDA_LIBERATOR" : "TXT_KEY_MISC_ATTITUDE_AGENDA_LIBERATOR_BAD");
+				}
+				else
+				{
+					szKey = ((iAttitudeChange > 0) ? "TXT_KEY_MISC_ATTITUDE_AGENDA_OCCUPIER_GOOD" : "TXT_KEY_MISC_ATTITUDE_AGENDA_OCCUPIER");
+				}
+			}
+
+			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText(szKey.GetCString(), iAttitudeChange, szNames.GetCString()).GetCString());
+			szBuffer.append(NEWLINE);
+			szBuffer.append(szTempBuffer);
+		}
+	}
+
 	// DislikedCivics, DislikedReligions and BonusPreferences of the leader of this player (added by Trait Workshop): a line for each
 	const CvLeaderHeadInfo& kLeader = GC.getLeaderHeadInfo(kPlayer.getPersonalityType());
 	const wchar* szName;

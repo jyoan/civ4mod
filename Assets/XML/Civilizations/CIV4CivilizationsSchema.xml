@@ -210,6 +210,29 @@
 	<ElementType name="BonusPreferences" content="eltOnly">
 		<element type="BonusPreference" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<!-- added by Trait Workshop: LiberationAgenda (iAttitudeChange is also used by the traits) -->
+	<ElementType name="iAttitudeChange" content="textOnly" dt:type="int"/>
+	<ElementType name="iMaxAttitudeChange" content="textOnly" dt:type="int"/>
+	<ElementType name="AttitudeText" content="textOnly"/>
+	<ElementType name="PediaText" content="textOnly"/>
+	<ElementType name="Liberator" content="eltOnly">
+		<element type="iAttitudeChange" minOccurs="0"/>
+		<element type="iMaxAttitudeChange" minOccurs="0"/>
+		<element type="AttitudeText" minOccurs="0"/>
+		<element type="PediaText" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="Occupier" content="eltOnly">
+		<element type="iAttitudeChange" minOccurs="0"/>
+		<element type="iMaxAttitudeChange" minOccurs="0"/>
+		<element type="AttitudeText" minOccurs="0"/>
+		<element type="PediaText" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="LiberateAttitudeThreshold" content="textOnly"/>
+	<ElementType name="LiberationAgenda" content="eltOnly">
+		<element type="Liberator" minOccurs="0"/>
+		<element type="Occupier" minOccurs="0"/>
+		<element type="LiberateAttitudeThreshold" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="LeaderHeadInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -293,6 +316,7 @@
 		<element type="DislikedCivics" minOccurs="0"/>
 		<element type="DislikedReligions" minOccurs="0"/>
 		<element type="BonusPreferences" minOccurs="0"/>
+		<element type="LiberationAgenda" minOccurs="0"/>
 		<element type="Traits"/>
 		<element type="Flavors"/>
 		<element type="ContactRands"/>
@@ -1554,7 +1578,6 @@
 		<element type="bHiddenAttitude" minOccurs="0"/>
 		<element type="Bonuses" minOccurs="0"/>
 	</ElementType>
-	<ElementType name="iAttitudeChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iDenounceAttitudeChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iPerTurn" content="textOnly" dt:type="int"/>
 	<ElementType name="iDecayPerTurn" content="textOnly" dt:type="int"/>
@@ -1974,6 +1997,7 @@
 	<ElementType name="bConquest" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bFirst" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAggressor" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bDefensivePact" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAttacker" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bCapitulated" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bBarbarian" content="textOnly" dt:type="boolean"/>
@@ -2038,6 +2062,7 @@
 		<element type="bTrade"/>
 		<element type="bFirst"/>
 		<element type="bAggressor"/>
+		<element type="bDefensivePact"/>
 		<element type="bAttacker"/>
 		<element type="bCapitulated"/>
 		<element type="bBarbarian"/>
@@ -2207,6 +2232,7 @@
 	<ElementType name="PyOnCombatWon" content="textOnly"/>
 	<ElementType name="PyOnCombatLost" content="textOnly"/>
 	<ElementType name="PyOnCityRazed" content="textOnly"/>
+	<ElementType name="PyOnCityLiberated" content="textOnly"/>
 	<ElementType name="PyOnCityGrowth" content="textOnly"/>
 	<ElementType name="PyOnCultureExpansion" content="textOnly"/>
 	<ElementType name="PyOnCityHurry" content="textOnly"/>
@@ -2528,6 +2554,7 @@
 		<element type="PyOnCombatWon" minOccurs="0"/>
 		<element type="PyOnCombatLost" minOccurs="0"/>
 		<element type="PyOnCityRazed" minOccurs="0"/>
+		<element type="PyOnCityLiberated" minOccurs="0"/>
 		<element type="PyOnCityGrowth" minOccurs="0"/>
 		<element type="PyOnCultureExpansion" minOccurs="0"/>
 		<element type="PyOnCityHurry" minOccurs="0"/>

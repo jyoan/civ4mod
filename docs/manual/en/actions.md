@@ -59,7 +59,7 @@ When each one is called is written in [The hooks](trait-hooks.md#the-hooks). All
 | Field | Events |
 |---|---|
 | Time and the player | `OnGameStart`, `OnTurnStart` (v3), `OnBeginTurn`, `OnEndTurn`, `OnGained`, `OnLost` |
-| Cities and buildings | `OnCityFounded`, `OnCityAcquired`, `OnCityLost`, `OnCityRazed`, `OnOtherCityFounded`, `OnCityGrowth`, `OnCultureExpansion`, `OnCityHurry`, `OnBuildingBuilt`, `OnProjectBuilt`, `OnOtherWonderBuilt`, `OnImprovementChanged`, `OnTimeZones` (v3) |
+| Cities and buildings | `OnCityFounded`, `OnCityAcquired`, `OnCityLost`, `OnCityRazed`, `OnCityLiberated`, `OnOtherCityFounded`, `OnCityGrowth`, `OnCultureExpansion`, `OnCityHurry`, `OnBuildingBuilt`, `OnProjectBuilt`, `OnOtherWonderBuilt`, `OnImprovementChanged`, `OnTimeZones` (v3) |
 | Units and combat | `OnUnitBuilt`, `OnUnitPromoted`, `OnGreatPersonBorn`, `OnCombatWon`, `OnCombatLost`, `OnUnitKilled`, `OnUnitLost`, `OnPillage`, `OnPillaged`, `OnGoodyReceived`, `OnCircumnavigated`, `OnFarthestVoyage` (v3) |
 | Religion and corporations | `OnReligionFounded`, `OnLastReligionClaimed`, `OnOtherReligionFounded`, `OnReligionSpread`, `OnStateReligionChanged`, `OnCorporationFounded`, `OnCorporationSpread` |
 | Technology, era and civics | `OnTechAcquired`, `OnEraChanged`, `OnCivicChanged`, `OnAnarchyStart`, `OnAnarchyEnd`, `OnGoldenAgeStart`, `OnGoldenAgeEnd` |
@@ -155,10 +155,11 @@ These can be used only with an event that has the thing. With another event you 
 | `Improvements` | The improvement. | `OnImprovementChanged` (the new one), `OnPillage`, `OnPillaged`, `OnImprovementBuilt` |
 | `Routes` | The route (`ROUTE_ROAD` and so on). | `OnPillage`, `OnPillaged`, `OnImprovementBuilt` |
 | `Promotions` | The promotion that is gained. | `OnUnitPromoted`, `OnPromoted` |
-| `bConquest` | By conquest. | `OnCityAcquired`, `OnCityLost` |
+| `bConquest` | By conquest. | `OnCityAcquired`, `OnCityLost`, `OnCityLiberated` |
 | `bTrade` | By trade. | `OnCityAcquired`, `OnCityLost` |
 | `bFirst` | First in the world. | `OnTechAcquired`, `OnCircumnavigated` |
 | `bAggressor` | Your side declared the war. | `OnWarDeclared` |
+| `bDefensivePact` | The war comes from a defensive pact (the partner joining, and what follows from it), on either side. | `OnWarDeclared` |
 | `bAttacker` | Your unit attacked. | `OnCombatWon`, `OnCombatLost`, `OnCombatWin`, `OnCombatLoss` |
 | `bCapitulated` | By capitulation (not a peaceful agreement). | `OnVassalGained`, `OnBecameVassal` |
 | `bBarbarian` | The other side is the barbarians. | Every event with another player |

@@ -700,6 +700,7 @@
 	<ElementType name="bTrade" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bFirst" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAggressor" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bDefensivePact" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAttacker" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bCapitulated" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bBarbarian" content="textOnly" dt:type="boolean"/>
@@ -811,6 +812,7 @@
 		<element type="bTrade"/>
 		<element type="bFirst"/>
 		<element type="bAggressor"/>
+		<element type="bDefensivePact"/>
 		<element type="bAttacker"/>
 		<element type="bCapitulated"/>
 		<element type="bBarbarian"/>

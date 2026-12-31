@@ -85,7 +85,7 @@
 - **2026-11-23 に追加したフック**（どれもゲーム開始前とワールドビルダーでは呼ばない）: `PyOnTechAcquired` はチームが技術を得た後（`CvTeam::setHasTech` で技術の `PyOnDiscovered` と同じ場所。研究・取引・遺跡・諜報・Python と経路を問わない。開始時の技術では呼ばない）で、名前は `pPlayer`・`eTrait`・`eTech`・`bFirst`（そのチームが最初に得た技術なら 1）。
 - `PyOnGreatPersonBorn` は偉人が生まれた後（`CvPlayer::createGreatPeople` の `onGreatPersonBorn` の後。戦闘で生まれた偉大な将軍のように都市がないときも呼ぶ）で、名前は `pPlayer`・`eTrait`・`pUnit`（CyUnit）・`pCity`（都市がなければ `pCity.isNone()` が真）。
 - `PyOnGoldenAgeStart` / `PyOnGoldenAgeEnd` は黄金時代が始まった・終わったとき（`CvPlayer::changeGoldenAgeTurns` で黄金時代かどうかが変わったとき。延長では呼ばない）で、名前は `pPlayer`・`eTrait`。
-- `PyOnWarDeclared` は戦争が始まった後（`CvTeam::declareWar` の `changeWar` の後。`CvTeam::doWarPeaceTraitPythonHooks`）に両方のチームのプレイヤーについて呼び、名前は `pPlayer`・`eTrait`・`iOtherTeam`・`bAggressor`（宣戦した側なら 1。防衛協定や属国で参戦したチームも宣戦した側になる）。
+- `PyOnWarDeclared` は戦争が始まった後（`CvTeam::declareWar` の `changeWar` の後。`CvTeam::doWarPeaceTraitPythonHooks`）に両方のチームのプレイヤーについて呼び、名前は `pPlayer`・`eTrait`・`iOtherTeam`・`bAggressor`（宣戦した側なら 1。防衛協定や属国で参戦したチームも宣戦した側になる）・`bDefensivePact`（防衛協定による参戦と、それに続く宣戦なら、両方の側で 1。2026-12-31）。
 - `PyOnPeaceMade` は講和した後（`CvTeam::makePeace`）に両方のチームのプレイヤーについて呼び、名前は `pPlayer`・`eTrait`・`iOtherTeam`。
 - `PyOnEraChanged` は新しい時代に入った後（`CvPlayer::setCurrentEra`。後の時代の技術を得ると時代を飛ばすことがある。開始時の時代では呼ばない）で、名前は `pPlayer`・`eTrait`・`eEra`・`iOldEra`。
 - DLL では `CvPlayer::doTraitPythonHook(eHook)`（引数なし）か `doTraitPythonHook(eHook, CvTraitHookArgs().addCity(pCity).addInt(eX))`（引数を順に足す。都市・ユニット・マップ上の位置・整数）で呼ぶ。1 つの志向にだけ呼ぶ共通部分は `callTraitPythonHook`。
@@ -320,6 +320,9 @@
 - 例（農地を工房に替えると、そのタイルの都市に生産 30 × 速度）:
   - `gainImprovementProduction(pPlot.getWorkingCity(), improvementReplacedValue(eOld, eNew, 'IMPROVEMENT_WORKSHOP', {'IMPROVEMENT_FARM': scaleBySpeed(30, 'Train')}))`
 - `rewardImprovementReplaced(pPlayer, pPlot, eOld, eNew, 'IMPROVEMENT_WORKSHOP', {'IMPROVEMENT_TOWN': 100}, {'IMPROVEMENT_FARM': 30}, szGoldMessage, szProductionMessage)`（2026-12-05。人民公社の式を関数にした）: 古い施設ごとに、金（大商人の交易任務の金の 1/4 の %）と、タイルを使う都市への施設の転換の生産（× ゲーム速度 `Train`）を与える。テキストキーを渡せばメッセージも出す（金は施設名と金、生産は都市名と生産）。(金, 生産) を返す。
+- 拠点（施設の `Outpost`）は無所属のタイルに建てるので、領土になった直後にこの出来事を呼ぶ（2026-12-31。それまでは呼ばれなかった）。
+- `goldRush(pPlayer, pPlot, iPopulation, iUnhappyPopulation, lszBonuses, iMinPopulation, bOncePerBonus, szTextKey, szLeftTextKey)`（2026-12-31。オーストラリアの「ゴールドラッシュ」）: `pPlot` の資源を目当てに、出会った文明から人口が移る。最大の都市から `iPopulation`、不満のある都市から `iUnhappyPopulation`（`iMinPopulation` は残る）。移った人口は `pPlot` に近い都市から 1 ずつ。`lszBonuses`（空ならどの資源でも）、`bOncePerBonus`（資源の種類ごとに 1 回。移住があったときに数える）で絞る。
+- `playerData(pPlayer)`・`savePlayerData(pPlayer, dData)`: フックがプレイヤーごとに覚えておく辞書（`ScriptData` に pickle。セーブされる）。`playerCities(pPlayer)`: 都市の一覧。
 
 ## `gainExperience(pUnit, iExperience)`、`keepExperienceOnUpgrade(pUnit)`（共通関数）
 
@@ -351,6 +354,7 @@
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-12-03（段階 3）。
 - `PyOnCityRazed`（`pCity`・`iPreviousOwner`）: 都市を破壊する側。都市が消える直前に呼ぶ（征服した都市を破壊するとき。`iPreviousOwner` はその前の持ち主で、-1 のこともある）。破壊された側は従来どおり `PyOnCityLost`。
+- `PyOnCityLiberated`（`pCity`・`iNewOwner`・`bConquest`）: 都市を解放した側（2026-12-31）。`pCity` はもう相手の都市。征服した都市なら `bConquest` が 1、植民地などへ渡したほかの解放は 0。`Actions` は `OnCityLiberated`。
 - `PyOnCityGrowth`（`pCity`）: 食料がたまって人口が増えたとき（`CvCity::doGrowth`。移民・緊急生産の人口は含まない）。
 - `PyOnCultureExpansion`（`pCity`・`iCultureLevel`）: 文化レベルが上がって国境が広がったとき。
 - `PyOnCityHurry`（`pCity`・`eHurry`）: 都市の緊急生産（人口・資金）。
@@ -437,7 +441,7 @@
 ## `TraitInfo` の Python フックの一覧（2026-12-03 時点）
 
 - `PyOnGameStart`・`PyOnTurnStart`・`PyOnBeginTurn`・`PyOnEndTurn`・`PyOnGained`・`PyOnLost`
-- 都市: `PyOnCityFounded`・`PyOnCityAcquired`・`PyOnCityLost`・`PyOnCityRazed`・`PyOnCityGrowth`・`PyOnCultureExpansion`・`PyOnCityHurry`・`PyOnBuildingBuilt`・`PyOnProjectBuilt`・`PyOnOtherCityFounded`・`PyOnOtherWonderBuilt`
+- 都市: `PyOnCityFounded`・`PyOnCityAcquired`・`PyOnCityLost`・`PyOnCityRazed`・`PyOnCityLiberated`・`PyOnCityGrowth`・`PyOnCultureExpansion`・`PyOnCityHurry`・`PyOnBuildingBuilt`・`PyOnProjectBuilt`・`PyOnOtherCityFounded`・`PyOnOtherWonderBuilt`
 - ユニット・戦闘: `PyOnUnitBuilt`・`PyOnUnitKilled`・`PyOnUnitLost`・`PyOnUnitPromoted`・`PyOnPillage`・`PyOnPillaged`・`PyOnCombatWon`・`PyOnCombatLost`・`PyOnGreatPersonBorn`・`PyOnGoodyReceived`
 - 宗教・企業: `PyOnReligionFounded`・`PyOnReligionSpread`・`PyOnLastReligionClaimed`・`PyOnOtherReligionFounded`・`PyOnStateReligionChanged`・`PyOnCorporationFounded`・`PyOnCorporationSpread`
 - 技術・時代・社会制度: `PyOnTechAcquired`・`PyOnEraChanged`・`PyOnCivicChanged`・`PyOnAnarchyStart`・`PyOnAnarchyEnd`・`PyOnGoldenAgeStart`・`PyOnGoldenAgeEnd`・`PyOnImprovementChanged`
