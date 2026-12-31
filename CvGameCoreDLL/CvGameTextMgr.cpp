@@ -13886,6 +13886,15 @@ void CvGameTextMgr::setTradeRouteHelp(CvWStringBuffer &szBuffer, int iRoute, CvC
 
 			szBuffer.append(NEWLINE);
 			szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ROUTE_TOTAL", iProfit));
+
+			// iTradeRouteCulturePercent of the traits (added by Trait Workshop)
+			if (pOtherCity->getOwnerINLINE() != pCity->getOwnerINLINE() && pCity->getTradeRouteCultureTimes100() > 0)
+			{
+				CvWString szCulture;
+				szCulture.Format(L"%d.%02d", pCity->getTradeRouteCultureTimes100() / 100, pCity->getTradeRouteCultureTimes100() % 100);
+				szBuffer.append(NEWLINE);
+				szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ROUTE_CULTURE", szCulture.GetCString()));
+			}
 		}
 	}
 }

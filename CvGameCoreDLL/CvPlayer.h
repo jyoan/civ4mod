@@ -643,6 +643,11 @@ public:
 	int calculateSharedFood(const CvCity* pCity) const;
 	bool isSharedFoodWanted(const CvCity* pCity) const;
 	void fixSharedFood(bool bFixed);
+	// Religion/NaturalSpread and bKeepTradeRoutesDuringWar of the traits (added by Trait Workshop, CvReligionSpread.cpp, CvTradeRoutes.cpp)
+	int getNaturalSpreadPercent(const CvCity* pCity, ReligionTypes eReligion) const;
+	void noteWarTradeCities(TeamTypes eEnemy);
+	void dropWarTradeCities();
+	bool isWarTradeCity(const CvCity* pCity) const;
 	bool isConquestStateReligion() const;		// Exposed to Python (added by Trait Workshop)
 	bool isConquestReligionBuilding(SpecialBuildingTypes eSpecialBuilding) const;	// Exposed to Python (added by Trait Workshop)
 	bool isNoTechCivic(CivicTypes eCivic) const;	// Exposed to Python (added by Trait Workshop)
@@ -1891,6 +1896,7 @@ protected:
 	int m_iWarWearinessPercentAnger;
 	int m_iPeaceAngerTimes100;
 	bool m_bTakingSurrenderedCity;	// added by Trait Workshop: isTakingSurrenderedCity(), not saved
+	std::vector<IDInfo> m_aWarTradeCities;	// added by Trait Workshop: the foreign cities on the trade routes when a war began (CvTradeRoutes.cpp)
 	CvActionRecordList m_kActionRecords;	// added by Trait Workshop: the counts of the Actions (CvActions.cpp)
 	int m_iFarthestVoyage;	// added by Trait Workshop: getFarthestVoyage()
 	int m_iTimeZoneRecord;	// added by Trait Workshop: getTimeZoneRecord()

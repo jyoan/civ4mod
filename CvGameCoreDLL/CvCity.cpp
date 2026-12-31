@@ -970,6 +970,8 @@ void CvCity::doTurn()
 
 	doPlotCulture(false, getOwnerINLINE(), getCommerceRate(COMMERCE_CULTURE));
 
+	doTradeRouteCulture();	// iTradeRouteCulturePercent of the traits (added by Trait Workshop)
+
 	doProduction(bAllowNoProduction);
 
 	// HurryUnitExperiences (added by Trait Workshop): a hurry counts only for the production of this turn
@@ -11039,7 +11041,7 @@ void CvCity::updateTradeRoutes()
 
 		for (iI = 0; iI < MAX_PLAYERS; iI++)
 		{
-			if (GET_PLAYER(getOwnerINLINE()).canHaveTradeRoutesWith((PlayerTypes)iI))
+			if (GET_PLAYER(getOwnerINLINE()).canHaveTradeRoutesWith((PlayerTypes)iI) || GET_PLAYER(getOwnerINLINE()).hasTraitFlag(&CvTraitInfo::isKeepTradeRoutesDuringWar))	// changed by Trait Workshop
 			{
 				for (pLoopCity = GET_PLAYER((PlayerTypes)iI).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iI).nextCity(&iLoop))
 				{
@@ -11047,7 +11049,7 @@ void CvCity::updateTradeRoutes()
 					{
 						if (!(pLoopCity->isTradeRoute(getOwnerINLINE())) || (getTeam() == GET_PLAYER((PlayerTypes)iI).getTeam()))
 						{
-							if (pLoopCity->plotGroup(getOwnerINLINE()) == plotGroup(getOwnerINLINE()) || GC.getDefineINT("IGNORE_PLOT_GROUP_FOR_TRADE_ROUTES"))
+							if (isTradeRoutePossible(pLoopCity))	// the network of BtS, or bKeepTradeRoutesDuringWar of the traits (changed by Trait Workshop)
 							{
 								iValue = calculateTradeProfit(pLoopCity);
 
@@ -12184,11 +12186,8 @@ void CvCity::doDecay()
 
 void CvCity::doReligion()
 {
-	CvCity* pLoopCity;
 	int iRandThreshold;
-	int iSpread;
-	int iLoop;
-	int iI, iJ;
+	int iI;
 
 	CyCity* pyCity = new CyCity(this);
 	CyArgsList argsList;
@@ -12209,32 +12208,7 @@ void CvCity::doReligion()
 			{
 				if ((iI == GET_PLAYER(getOwnerINLINE()).getStateReligion()) || !(GET_PLAYER(getOwnerINLINE()).isNoNonStateReligionSpread()))
 				{
-					iRandThreshold = 0;
-
-					for (iJ = 0; iJ < MAX_PLAYERS; iJ++)
-					{
-						if (GET_PLAYER((PlayerTypes)iJ).isAlive())
-						{
-							for (pLoopCity = GET_PLAYER((PlayerTypes)iJ).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iJ).nextCity(&iLoop))
-							{
-								if (pLoopCity->isConnectedTo(this))
-								{
-									iSpread = pLoopCity->getReligionInfluence((ReligionTypes)iI);
-
-									iSpread *= GC.getReligionInfo((ReligionTypes)iI).getSpreadFactor();
-
-									if (iSpread > 0)
-									{
-										iSpread /= std::max(1, (((GC.getDefineINT("RELIGION_SPREAD_DISTANCE_DIVISOR") * plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE())) / GC.getMapINLINE().maxPlotDistance()) - 5));
-
-										//iSpread /= (getReligionCount() + 1);
-
-										iRandThreshold = std::max(iRandThreshold, iSpread);
-									}
-								}
-							}
-						}
-					}
+					iRandThreshold = calculateReligionSpread((ReligionTypes)iI);	// the loop of BtS over the cities is there now (changed by Trait Workshop)
 
 					if (GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("RELIGION_SPREAD_RAND"), "Religion Spread") < iRandThreshold)
 					{
@@ -12244,6 +12218,10 @@ void CvCity::doReligion()
 				}
 			}
 		}
+	}
+	else
+	{
+		doNaturalSpread();	// Religion/NaturalSpread of the traits (added by Trait Workshop)
 	}
 }
 

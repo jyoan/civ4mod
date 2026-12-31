@@ -157,6 +157,7 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 		m_aiLiberationAttitude[iI] = 0;
 		m_abCrusader[iI] = false;	// added by Trait Workshop
 	}
+	m_aWarTradeCities.clear();
 	m_aszLiberatedCities.clear();
 	for (iI = 0; iI < NUM_EXPLORE_PLOT_TYPES * NUM_COMMERCE_TYPES; iI++)
 	{
@@ -301,7 +302,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 20;
+	uint uiFlag = 21;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -473,6 +474,14 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 
 	// The levels of CombatLevel from the Actions (uiFlag 20)
 	pStream->Write(m_iActionCombatLevel);
+
+	// The foreign cities on the trade routes when a war began (uiFlag 21)
+	pStream->Write((int)m_aWarTradeCities.size());
+	for (iI = 0; iI < (int)m_aWarTradeCities.size(); iI++)
+	{
+		pStream->Write(m_aWarTradeCities[iI].eOwner);
+		pStream->Write(m_aWarTradeCities[iI].iID);
+	}
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -739,6 +748,21 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 	if (uiFlag > 19)
 	{
 		pStream->Read(&m_iActionCombatLevel);
+	}
+
+	// The foreign cities on the trade routes when a war began
+	if (uiFlag > 20)
+	{
+		IDInfo kCity;
+		int iCount;
+
+		pStream->Read(&iCount);
+		for (iI = 0; iI < iCount; iI++)
+		{
+			pStream->Read((int*)&kCity.eOwner);
+			pStream->Read(&kCity.iID);
+			m_aWarTradeCities.push_back(kCity);
+		}
 	}
 
 	// Not saved: the traits held and the time zones with a city are counted again

@@ -81,7 +81,7 @@ These rules are the same in all the chapters.
 - **Text.** The names and help texts are in `Assets\XML\Text\`. You can write your own in a new file there (step 3 of [first-trait.md](first-trait.md)). A trait's help (`Help`) is not made automatically for a Python hook, so write what a hook does there.
 - **Multiplayer.** A random number that changes the state of the game must be `CyGame().getSorenRandNum(iNum, "reason")`. Do not use `random` or `rand()` for it. Hooks and spells run on every computer in the same order.
 - **Existing saved games.** A value that is added to the player when the game starts (marked "start" in the tables of the trait chapters) is not given to a saved game that was started without it. Test such a tag in a new game. Everything else is computed each time and works in an old save.
-- **(v2) and (v3).** With this mark, a tag or a rule came with version 2.0 or 3.0 of the mod. An XML file with a tag of 3.0 does not load in an older version. Not everything that came with 2.0 has the mark.
+- **(v2), (v3) and (v4).** With this mark, a tag or a rule came with version 2.0, 3.0 or 4.0 of the mod. An XML file with a tag of 3.0 does not load in an older version. Not everything that came with 2.0 has the mark.
 - **Examples.** The XML examples use names such as `TRAIT_EXAMPLE`. Replace them with the names of your Infos. An example shows only the tags of the section; a real Info also needs the tags of the base game.
 
 ## Tags that are not 0 when left out

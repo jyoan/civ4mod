@@ -137,6 +137,7 @@ OBJS = \
 	$(INTDIR)\CvAIControl.obj \
 	$(INTDIR)\CvTimeZones.obj \
 	$(INTDIR)\CvFoodSharing.obj \
+	$(INTDIR)\CvTradeRoutes.obj \
 	$(INTDIR)\CvTribute.obj \
 	$(INTDIR)\CvLeaderChange.obj \
 	$(INTDIR)\CvPlayer.obj \
@@ -151,6 +152,7 @@ OBJS = \
 	$(INTDIR)\CvPopupReturn.obj \
 	$(INTDIR)\CvRandom.obj \
 	$(INTDIR)\CvRegions.obj \
+	$(INTDIR)\CvReligionSpread.obj \
 	$(INTDIR)\CvRuleChanges.obj \
 	$(INTDIR)\CvReplayInfo.obj \
 	$(INTDIR)\CvReplayMessage.obj \

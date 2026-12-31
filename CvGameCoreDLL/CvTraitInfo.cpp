@@ -300,6 +300,10 @@ m_bNoCorporationCompetition(false),
 m_bOtherReligionsToCapital(false),
 m_bNoForeignCultureAnger(false),
 m_bNoStateReligion(false),
+m_bNaturalSpreadIntoOwnCities(false),
+m_bNaturalSpreadStateReligion(false),
+m_iNaturalSpreadMaxReligions(0),
+m_iNaturalSpreadChancePercent(0),
 m_iWonderGreatPeopleTurns(0),
 m_iWonderProductionCulturePercent(0),
 m_paiWorldWonderCommerceChange(NULL),
@@ -374,6 +378,8 @@ m_bBuildingOnlyHealthy(false),
 m_iCoastalTradeRoutes(0),
 m_iTradeRouteModifier(0),
 m_iForeignTradeRouteModifier(0),
+m_iTradeRouteCulturePercent(0),
+m_bKeepTradeRoutesDuringWar(false),
 m_iAllCityDefense(0),
 m_iBombardDefense(0),
 m_iEspionageDefense(0),
@@ -2700,6 +2706,30 @@ bool CvTraitInfo::isNoStateReligion() const
 	return m_bNoStateReligion;
 }
 
+// Religion/NaturalSpread (added by Trait Workshop): religions spread by themselves also into cities that have one already
+// (CvCity::doNaturalSpread)
+bool CvTraitInfo::isNaturalSpreadIntoOwnCities() const
+{
+	return m_bNaturalSpreadIntoOwnCities;
+}
+
+bool CvTraitInfo::isNaturalSpreadStateReligion() const
+{
+	return m_bNaturalSpreadStateReligion;
+}
+
+// 0: no limit
+int CvTraitInfo::getNaturalSpreadMaxReligions() const
+{
+	return m_iNaturalSpreadMaxReligions;
+}
+
+// Added to the 100 % of the chance of BtS
+int CvTraitInfo::getNaturalSpreadChancePercent() const
+{
+	return m_iNaturalSpreadChancePercent;
+}
+
 // bNoForeignCultureAnger (added by Trait Workshop): no unhappiness from the culture of other players (CvCity::getCulturePercentAnger)
 bool CvTraitInfo::isNoForeignCultureAnger() const
 {
@@ -3839,6 +3869,19 @@ int CvTraitInfo::getTradeRouteModifier() const
 int CvTraitInfo::getForeignTradeRouteModifier() const
 {
 	return m_iForeignTradeRouteModifier;
+}
+
+// iTradeRouteCulturePercent (added by Trait Workshop): this % of the culture of a city also goes to each foreign city on its trade
+// routes (CvCity::doTradeRouteCulture)
+int CvTraitInfo::getTradeRouteCulturePercent() const
+{
+	return m_iTradeRouteCulturePercent;
+}
+
+// bKeepTradeRoutesDuringWar (added by Trait Workshop): a war does not cut the trade routes with foreign cities (CvCity::isTradeRoutePossible)
+bool CvTraitInfo::isKeepTradeRoutesDuringWar() const
+{
+	return m_bKeepTradeRoutesDuringWar;
 }
 
 // iAllCityDefense (added by Trait Workshop): as the buildings, defense % of every city (CvPlayer::processTrait)
@@ -6363,6 +6406,8 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iCoastalTradeRoutes, "iCoastalTradeRoutes");
 	pXML->GetChildXmlValByName(&m_iTradeRouteModifier, "iTradeRouteModifier");
 	pXML->GetChildXmlValByName(&m_iForeignTradeRouteModifier, "iForeignTradeRouteModifier");
+	pXML->GetChildXmlValByName(&m_iTradeRouteCulturePercent, "iTradeRouteCulturePercent");
+	pXML->GetChildXmlValByName(&m_bKeepTradeRoutesDuringWar, "bKeepTradeRoutesDuringWar");
 	pXML->GetChildXmlValByName(&m_iAllCityDefense, "iAllCityDefense");
 	pXML->GetChildXmlValByName(&m_iBombardDefense, "iBombardDefense");
 	pXML->GetChildXmlValByName(&m_iEspionageDefense, "iEspionageDefense");
@@ -6565,6 +6610,14 @@ void CvTraitInfo::readNodes(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iExperiencePerReligion, "iExperience");
 		pXML->GetChildXmlValByName(&m_iGreatPeopleRatePerReligion, "iGreatPeopleRate");
 		pXML->GetChildXmlValByName(&m_bNoStateReligion, "bNoStateReligion");
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "NaturalSpread"))
+		{
+			pXML->GetChildXmlValByName(&m_bNaturalSpreadIntoOwnCities, "bIntoOwnCities");
+			pXML->GetChildXmlValByName(&m_bNaturalSpreadStateReligion, "bStateReligion");
+			pXML->GetChildXmlValByName(&m_iNaturalSpreadMaxReligions, "iMaxReligions");
+			pXML->GetChildXmlValByName(&m_iNaturalSpreadChancePercent, "iChancePercent");
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	else

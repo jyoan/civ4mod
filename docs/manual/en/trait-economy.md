@@ -428,6 +428,26 @@ A node about golden ages. All its tags are optional.
 </GoldInterest>
 ```
 
+### TraitInfo/iTradeRouteCulturePercent (v4)
+
+- Value: int (%). This part of the culture that a city makes each turn also goes, as the player's culture, to the foreign cities on the trade routes of the city. The city itself loses nothing.
+- The land around the foreign city gets the same amount, as far as the level of the player's culture in that city reaches.
+- The culture works by the rules of the base game: unhappiness from foreign culture, revolts and borders. The other side can stop it by ending the open borders, or with a civic that stops foreign trade (Mercantilism).
+- The help of a trade route in the city screen shows how much culture goes to the other city.
+- Python: `CvTraitInfo.getTradeRouteCulturePercent()`.
+
+### TraitInfo/bKeepTradeRoutesDuringWar (v4)
+
+- Value: boolean. A war does not cut the trade routes with foreign cities that existed when it was declared. This holds only for the routes of the player with the trait; the other side loses its own.
+- No new trade route with another city of the enemy starts during the war. After a peace the routes stay until there are open borders again.
+- The game chooses trade routes by their income, as always, so a better route can take the place of such a route. They stop during a blockade of the port, during disorder, and while either side has Mercantilism.
+- Python: `CvTraitInfo.isKeepTradeRoutesDuringWar()`.
+
+```xml
+<iTradeRouteCulturePercent>20</iTradeRouteCulturePercent>
+<bKeepTradeRoutesDuringWar>1</bKeepTradeRoutesDuringWar>
+```
+
 ### TraitInfo/iDebtTurns
 
 - Value: int (turns) (v3). Without it 0, which is the rule of the base game.

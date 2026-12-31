@@ -428,6 +428,26 @@
 </GoldInterest>
 ```
 
+### TraitInfo/iTradeRouteCulturePercent（v4）
+
+- 値: 整数（%）。都市が毎ターン生む文化のこの割合が、その都市の交易路の相手の外国都市にも、自分の文化として入る。元の都市の文化は減らない。
+- 相手の都市の周りの土地にも同じ量が入る。範囲は、その都市に貯まった自分の文化のレベルまで広がる。
+- 貯まった文化は、本体のルールどおり、他国の文化による不満・反乱・国境に効く。相手は、国境開放をやめるか、外国との交易を止める社会制度（重商主義）で防げる。
+- 都市画面の交易路の説明に、相手に入る量が出る。
+- Python: `CvTraitInfo.getTradeRouteCulturePercent()`。
+
+### TraitInfo/bKeepTradeRoutesDuringWar（v4）
+
+- 値: 真偽。戦争になっても、宣戦の時点であった外国都市との交易路が切れない。志向を持つ側の交易路だけで、相手側の交易路は切れる。
+- 戦争中に、ほかの敵の都市と新しい交易路は始まらない。講和したあとも、国境開放を結び直すまで残る。
+- 交易路は本体どおり収入の大きい順に選ばれるので、もっとよい交易路があれば替わる。港の封鎖、無秩序、どちらかの重商主義の間は止まる。
+- Python: `CvTraitInfo.isKeepTradeRoutesDuringWar()`。
+
+```xml
+<iTradeRouteCulturePercent>20</iTradeRouteCulturePercent>
+<bKeepTradeRoutesDuringWar>1</bKeepTradeRoutesDuringWar>
+```
+
 ### TraitInfo/iDebtTurns
 
 - 値: 整数（ターン数）（v3）。省略すると 0（元のゲームのまま）。

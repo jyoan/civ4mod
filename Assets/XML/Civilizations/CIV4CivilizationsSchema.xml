@@ -707,6 +707,8 @@
 	<ElementType name="iCoastalTradeRoutes" content="textOnly" dt:type="int"/>
 	<ElementType name="iTradeRouteModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iForeignTradeRouteModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iTradeRouteCulturePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="bKeepTradeRoutesDuringWar" content="textOnly" dt:type="boolean"/>
 	<ElementType name="TradeYieldModifiers" content="eltOnly">
 		<element type="iYield" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -1099,6 +1101,14 @@
 	</ElementType>
 	<ElementType name="iGreatPeopleRate" content="textOnly" dt:type="int"/>
 	<ElementType name="bNoStateReligion" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bIntoOwnCities" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iMaxReligions" content="textOnly" dt:type="int"/>
+	<ElementType name="NaturalSpread" content="eltOnly">
+		<element type="bIntoOwnCities" minOccurs="0"/>
+		<element type="bStateReligion" minOccurs="0"/>
+		<element type="iMaxReligions" minOccurs="0"/>
+		<element type="iChancePercent" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="Religion" content="eltOnly">
 		<element type="iHappiness" minOccurs="0"/>
 		<element type="iHealth" minOccurs="0"/>
@@ -1109,6 +1119,7 @@
 		<element type="iExperience" minOccurs="0"/>
 		<element type="iGreatPeopleRate" minOccurs="0"/>
 		<element type="bNoStateReligion" minOccurs="0"/>
+		<element type="NaturalSpread" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="bOtherReligionsToCapital" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bClaimLastReligion" content="textOnly" dt:type="boolean"/>
@@ -2335,6 +2346,8 @@
 		<element type="iCoastalTradeRoutes" minOccurs="0"/>
 		<element type="iTradeRouteModifier" minOccurs="0"/>
 		<element type="iForeignTradeRouteModifier" minOccurs="0"/>
+		<element type="iTradeRouteCulturePercent" minOccurs="0"/>
+		<element type="bKeepTradeRoutesDuringWar" minOccurs="0"/>
 		<element type="TradeYieldModifiers" minOccurs="0"/>
 		<!-- Specialists and great people -->
 		<element type="iFreeSpecialist" minOccurs="0"/>

@@ -1414,6 +1414,17 @@ void CvGameTextMgr::parseTraitEconomyEffects(CvWStringBuffer& szHelpString, Trai
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_OTHER_RELIGIONS_TO_CAPITAL", kTrait.isOtherReligionsToCapital());
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_NO_FOREIGN_CULTURE_ANGER", kTrait.isNoForeignCultureAnger());
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_NO_STATE_RELIGION", kTrait.isNoStateReligion());	// Religion/bNoStateReligion
+	// Religion/NaturalSpread (added by Trait Workshop)
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_NATURAL_SPREAD_OWN_CITIES", kTrait.isNaturalSpreadIntoOwnCities());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_NATURAL_SPREAD_STATE_RELIGION", kTrait.isNaturalSpreadStateReligion());
+	if (kTrait.getNaturalSpreadMaxReligions() > 0)
+	{
+		appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_NATURAL_SPREAD_MAX", kTrait.getNaturalSpreadMaxReligions()));
+	}
+	if (kTrait.getNaturalSpreadChancePercent() != 0)
+	{
+		appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_NATURAL_SPREAD_CHANCE", kTrait.getNaturalSpreadChancePercent()));
+	}
 	// CityPlotBuildingProductionModifiers, iWonderGreatPeopleTurns, iWonderProductionCulturePercent (added by Trait Workshop)
 	for (iI = 0; iI < kTrait.getNumCityPlotBuildingProductionModifiers(); ++iI)
 	{
@@ -2247,6 +2258,8 @@ void CvGameTextMgr::parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, 
 	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_COASTAL_TRADE_ROUTES", kTrait.getCoastalTradeRoutes());
 	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_TRADE_ROUTE_MOD", kTrait.getTradeRouteModifier());
 	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_FOREIGN_TRADE_ROUTE_MOD", kTrait.getForeignTradeRouteModifier());
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_TRADE_ROUTE_CULTURE", kTrait.getTradeRouteCulturePercent());
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_KEEP_TRADE_ROUTES_DURING_WAR", kTrait.isKeepTradeRoutesDuringWar());
 	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_DEFENSE_MOD_ALL_CITIES", kTrait.getAllCityDefense());
 
 	if (kTrait.getBombardDefense() != 0)

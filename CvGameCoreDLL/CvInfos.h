@@ -5985,6 +5985,10 @@ public:
 	bool isOtherReligionsToCapital() const;		// Exposed to Python (added by Trait Workshop)
 	bool isNoForeignCultureAnger() const;		// Exposed to Python (added by Trait Workshop)
 	bool isNoStateReligion() const;				// Exposed to Python: Religion/bNoStateReligion (added by Trait Workshop)
+	bool isNaturalSpreadIntoOwnCities() const;	// Exposed to Python: Religion/NaturalSpread/bIntoOwnCities (added by Trait Workshop)
+	bool isNaturalSpreadStateReligion() const;	// Exposed to Python: Religion/NaturalSpread/bStateReligion (added by Trait Workshop)
+	int getNaturalSpreadMaxReligions() const;	// Exposed to Python: Religion/NaturalSpread/iMaxReligions (added by Trait Workshop)
+	int getNaturalSpreadChancePercent() const;	// Exposed to Python: Religion/NaturalSpread/iChancePercent (added by Trait Workshop)
 	// CityPlotBuildingProductionModifiers (added by Trait Workshop): production % of the buildings of the target (a building class,
 	// a special building, the religious buildings or the world wonders) for each plot of the terrain and/or feature in the
 	// city radius (our territory, not the city plot). NO_... for the parts not set
@@ -6155,6 +6159,8 @@ public:
 	int getCoastalTradeRoutes() const;	// Exposed to Python (added by Trait Workshop)
 	int getTradeRouteModifier() const;	// Exposed to Python (added by Trait Workshop)
 	int getForeignTradeRouteModifier() const;	// Exposed to Python (added by Trait Workshop)
+	int getTradeRouteCulturePercent() const;	// Exposed to Python (added by Trait Workshop)
+	bool isKeepTradeRoutesDuringWar() const;	// Exposed to Python (added by Trait Workshop)
 	int getAllCityDefense() const;	// Exposed to Python (added by Trait Workshop)
 	int getBombardDefense() const;	// Exposed to Python (added by Trait Workshop)
 	int getEspionageDefense() const;	// Exposed to Python (added by Trait Workshop)
@@ -6650,6 +6656,10 @@ protected:
 	bool m_bOtherReligionsToCapital;	// added by Trait Workshop
 	bool m_bNoForeignCultureAnger;	// added by Trait Workshop
 	bool m_bNoStateReligion;	// added by Trait Workshop
+	bool m_bNaturalSpreadIntoOwnCities;	// added by Trait Workshop
+	bool m_bNaturalSpreadStateReligion;	// added by Trait Workshop
+	int m_iNaturalSpreadMaxReligions;	// added by Trait Workshop
+	int m_iNaturalSpreadChancePercent;	// added by Trait Workshop
 	std::vector<int> m_aiCityPlotProdTerrain;	// CityPlotBuildingProductionModifiers (added by Trait Workshop)
 	std::vector<int> m_aiCityPlotProdFeature;
 	std::vector<int> m_aiCityPlotProdBuildingClass;	// resolved in readPass3()
@@ -6780,6 +6790,8 @@ protected:
 	int m_iCoastalTradeRoutes;	// added by Trait Workshop
 	int m_iTradeRouteModifier;	// added by Trait Workshop
 	int m_iForeignTradeRouteModifier;	// added by Trait Workshop
+	int m_iTradeRouteCulturePercent;	// added by Trait Workshop
+	bool m_bKeepTradeRoutesDuringWar;	// added by Trait Workshop
 	int m_iAllCityDefense;	// added by Trait Workshop
 	int m_iBombardDefense;	// added by Trait Workshop
 	int m_iEspionageDefense;	// added by Trait Workshop

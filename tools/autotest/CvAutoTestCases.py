@@ -2742,10 +2742,146 @@ def agenda(t):
 	t.check('the page: a text of its own', page('LEADER_TEST_SUCCESSION_2', text('TXT_KEY_TEST_AGENDA_PEDIA', (1, 0))), True)
 
 
+def roadToIndia():
+	'A road from the capital of the human to the capital of India: one trade network, while they are not at war'
+	for x in range(5, 15):
+		CyMap().plot(x, 7).setRouteType(findType('ROUTE_ROAD'))
+
+
+def tradePartners(iPlayer):
+	'The owners of the cities on the trade routes of the capital'
+	pCity = gc.getPlayer(iPlayer).getCapitalCity()
+	aiOwners = []
+	for iI in range(gc.getDefineINT('MAX_TRADE_ROUTES')):
+		pTrade = pCity.getTradeCity(iI)
+		if pTrade and not pTrade.isNone():
+			aiOwners.append(pTrade.getOwner())
+	return aiOwners
+
+
+def tradeCulture(t):
+	'iTradeRouteCulturePercent: half of the culture of the capital also goes to the city of India on its trade route, and to the land around it'
+	noOtherWars()
+	roadToIndia()
+	for iPlayer in (HUMAN, INDIA):
+		giveTech(iPlayer, 'TECH_WRITING')
+	teamOf(HUMAN).signOpenBorders(gc.getPlayer(INDIA).getTeam())
+	yield 1
+	eCulture = CommerceTypes.COMMERCE_CULTURE
+	def capital(iPlayer):
+		return gc.getPlayer(iPlayer).getCapitalCity()
+	def inIndia():
+		'The culture of the human in the capital of India (hundredths), on its plot, on the plot next to it and on one 2 plots away'
+		return (capital(INDIA).getCultureTimes100(HUMAN), CyMap().plot(14, 7).getCulture(HUMAN), CyMap().plot(15, 8).getCulture(HUMAN), CyMap().plot(16, 7).getCulture(HUMAN))
+	t.check('the trade route of the human goes to India', tradePartners(HUMAN), [INDIA])
+	t.check('without the trait no culture there', inIndia(), (0, 0, 0, 0))
+	giveTrait(HUMAN, 'TRAIT_TEST_TRADE_CULTURE')
+	iRate = capital(HUMAN).getCommerceRateTimes100(eCulture)
+	iOwn = capital(HUMAN).getCultureTimes100(HUMAN)
+	t.check('the capital makes culture', iRate > 0, True)
+	yield 1
+	t.check('one turn: half of it in the city, whole points on its plot and those next to it, none beyond', inIndia(), (iRate / 2, iRate / 200, iRate / 200, 0))
+	t.check('the capital keeps all of its own', capital(HUMAN).getCultureTimes100(HUMAN) - iOwn, iRate)
+	capital(INDIA).setCultureTimes100(HUMAN, 100 * gc.getGame().getCultureThreshold(2), False)
+	(iCity, iPlot, iNext, iFar) = inIndia()
+	yield 1
+	t.check('with the second culture level there, one plot further', inIndia(), (iCity + iRate / 2, iPlot + iRate / 200, iNext + iRate / 200, iFar + iRate / 200))
+	t.check('nothing the other way', capital(HUMAN).getCultureTimes100(INDIA), 0)
+
+
+def keepTradeRoutes(t):
+	'bKeepTradeRoutesDuringWar: the routes with foreign cities outlast a war, for the side with the trait. Without the trait as the control'
+	eTrait = findType('TRAIT_TEST_TRADE_CULTURE')
+	for bTrait in (False, True):
+		if bTrait:
+			yield RESTART
+		noOtherWars()
+		roadToIndia()
+		for iPlayer in (HUMAN, INDIA):
+			giveTech(iPlayer, 'TECH_WRITING')
+		teamOf(HUMAN).signOpenBorders(gc.getPlayer(INDIA).getTeam())
+		if bTrait:
+			giveTrait(HUMAN, 'TRAIT_TEST_TRADE_CULTURE')
+		yield 1
+		t.check('trait %s: trade before the war' % bTrait, (tradePartners(HUMAN), tradePartners(INDIA)), ([INDIA], [HUMAN]))
+		declareWar(HUMAN, INDIA)
+		t.check('trait %s: war' % bTrait, teamOf(HUMAN).isAtWar(gc.getPlayer(INDIA).getTeam()), True)
+		t.check('trait %s: trade at war' % bTrait, (tradePartners(HUMAN), tradePartners(INDIA)), (([], [INDIA])[bTrait], []))
+	pNew = gc.getPlayer(INDIA).initCity(14, 2)
+	iCulture = gc.getPlayer(INDIA).getCapitalCity().getCultureTimes100(HUMAN)
+	yield 2
+	t.check('two turns later', tradePartners(HUMAN), [INDIA])
+	t.check('its culture still arrives', gc.getPlayer(INDIA).getCapitalCity().getCultureTimes100(HUMAN) > iCulture, True)
+	t.check('no route to a city that had none before', CyMap().plot(14, 2).getPlotCity().isTradeRoute(HUMAN), False)
+	yield RELOAD
+	yield 1
+	t.check('after a load', tradePartners(HUMAN), [INDIA])
+	gc.getPlayer(HUMAN).changeFreeTraitCount(eTrait, -1)
+	t.check('the trait lost', tradePartners(HUMAN), [])
+	gc.getPlayer(HUMAN).changeFreeTraitCount(eTrait, 1)
+	t.check('the trait again', tradePartners(HUMAN), [INDIA])
+	t.adopt(HUMAN, 'CIVIC_MERCANTILISM')
+	t.check('mercantilism ends them', tradePartners(HUMAN), [])
+	t.restore()
+	t.check('without it again', tradePartners(HUMAN), [INDIA])
+	makePeace(HUMAN, INDIA)
+	yield 1
+	t.check('peace without open borders', (tradePartners(HUMAN), tradePartners(INDIA)), ([INDIA], []))
+	teamOf(HUMAN).signOpenBorders(gc.getPlayer(INDIA).getTeam())
+	yield 1
+	t.check('open borders again', (tradePartners(HUMAN), tradePartners(INDIA)), ([INDIA], [HUMAN]))
+	for iDeal in range(gc.getGame().getIndexAfterLastDeal()):
+		pDeal = gc.getGame().getDeal(iDeal)
+		if pDeal and not pDeal.isNone():
+			pDeal.kill()
+	t.check('no open borders any more', teamOf(HUMAN).isOpenBorders(gc.getPlayer(INDIA).getTeam()), False)
+	t.check('open borders ended in peace: as in BtS, the routes end', tradePartners(HUMAN), [])
+
+
+def naturalSpread(t):
+	"""Religion/NaturalSpread: a religion also spreads by itself into a city that has one already, from its holy city as in BtS. The chance of the
+	test traits is so high that it comes at once"""
+	noOtherWars()
+	roadToIndia()
+	(eBuddhism, eHinduism, eJudaism) = [findType('RELIGION_' + szName) for szName in ('BUDDHISM', 'HINDUISM', 'JUDAISM')]
+	def religions(iPlayer):
+		pCity = gc.getPlayer(iPlayer).getCapitalCity()
+		return [eReligion for eReligion in (eBuddhism, eHinduism, eJudaism) if pCity.isHasReligion(eReligion)]
+	gc.getPlayer(HUMAN).getCapitalCity().setHasReligion(eBuddhism, True, False, False)
+	gc.getGame().setHolyCity(eBuddhism, gc.getPlayer(HUMAN).getCapitalCity(), False)
+	for eReligion in (eHinduism, eJudaism):
+		gc.getPlayer(INDIA).getCapitalCity().setHasReligion(eReligion, True, False, False)
+		gc.getGame().setHolyCity(eReligion, gc.getPlayer(INDIA).getCapitalCity(), False)
+	t.check('one trade network', gc.getPlayer(HUMAN).getCapitalCity().isConnectedTo(gc.getPlayer(INDIA).getCapitalCity()), True)
+	gc.getPlayer(HUMAN).setLastStateReligion(eBuddhism)
+	t.check('the state religion of the human', gc.getPlayer(HUMAN).getStateReligion(), eBuddhism)
+	yield 3
+	t.check('without the traits: the human, India', (religions(HUMAN), religions(INDIA)), ([eBuddhism], [eHinduism, eJudaism]))
+
+	giveTrait(HUMAN, 'TRAIT_TEST_NATURAL_SPREAD')
+	yield 1
+	t.check('bIntoOwnCities: one religion more for the human', (len(religions(HUMAN)), religions(INDIA)), (2, [eHinduism, eJudaism]))
+	yield 2
+	t.check('iMaxReligions 2: no third one', len(religions(HUMAN)), 2)
+
+	gc.getPlayer(HUMAN).changeFreeTraitCount(findType('TRAIT_TEST_NATURAL_SPREAD'), -1)
+	giveTrait(HUMAN, 'TRAIT_TEST_STATE_RELIGION_SPREAD')
+	yield 1
+	t.check('bStateReligion: into the city of India, and nothing more for the human', (len(religions(HUMAN)), religions(INDIA)), (2, [eBuddhism, eHinduism, eJudaism]))
+	t.check('not to Mansa, whose city is not in the network', religions(MANSA), [])
+
+	# War cuts the network, so the religion does not come back
+	gc.getPlayer(INDIA).getCapitalCity().setHasReligion(eBuddhism, False, False, False)
+	declareWar(HUMAN, INDIA)
+	yield 2
+	t.check('at war', religions(INDIA), [eHinduism, eJudaism])
+
+
 CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProduction, improvementSpecialists,
 	settledScientist, improvementWeight, ruleChanges, foodProduction, techShare, techShareFriends, freshWater, freeCitizens,
 	greatPeoplePool, timeZones, seaZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
 	provokeWar, nonAggression, submission, buyCity, submissionDemand, learnUniques, stackUniques, stackBuildings, vassalState,
 	pythonApi, coastalCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
 	settlerShip, followBorders, commander,
-	combatLevel, combatLevelActions, oldNames, escort, startBiasLatitude, outpost, claimsPlot, outpostAI, attractImmigrants, warEffort, liberateAI, agenda]
+	combatLevel, combatLevelActions, oldNames, escort, startBiasLatitude, outpost, claimsPlot, outpostAI, attractImmigrants, warEffort, liberateAI, agenda,
+	tradeCulture, keepTradeRoutes, naturalSpread]
