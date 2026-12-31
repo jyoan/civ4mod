@@ -392,6 +392,7 @@ v3 で足しました（`CvHookReligion.py`）。聖都を占領したとき、�
 | `PrereqBuildingClass` | その建物クラスの建物をどこかの都市に持つ（陳腐化していても数える）。生産で完成したときと都市の取得・破壊で更新し、無料の建物・イベント・Python で置いた建物はターンの初めに反映する。 |
 | `bVassal`, `bHasVassal` | チームが属国である / 属国を持つ。人間のプレイヤーが属国になるには `bHumanCanBeVassal` が要る（`trait-diplomacy.md`）。 |
 | `iMinScoreRank` | スコアの順位が N 位以下（1 が首位）。ターンの初めにだけ更新する。 |
+| `PrereqAndTraits`（v4） | 並べた志向（`TraitType`）をすべて持っている。 |
 | `PyCondition` | Python の式（名前は `pPlayer` と、与える志向 `eTrait`）。ほかの条件をすべて満たすときに最後に評価し、真なら満たす。ゲームを変えてはいけない。判定し直すのは下に書いた時点とターンの初めなので、資金や人口の条件は次のターンに反映される。 |
 | `PyConditionText` | 説明文に出す条件のテキストキー（省略すると「特別な条件」）。 |
 

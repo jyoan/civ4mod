@@ -5455,6 +5455,8 @@ struct ConditionalFreeTrait
 	bool bHasVassal;			// the team of the player has a vassal
 	int iMinScoreRank;		// 0: no limit. The score rank of the player is this or lower (1: the top) (added by Trait Workshop)
 	CvString szPyCondition;	// empty: any. A Python expression of EntryPoints/CvHookInterface.py, true or false (added by Trait Workshop)
+	std::vector<int> aiPrereqAndTraits;	// the player has all of them (added by Trait Workshop)
+	std::vector<CvString> aszPrereqAndTraitTypes;	// as strings until resolveConditions()
 	CvString szPyConditionText;	// the text key that describes PyCondition in the help (empty: a generic text)
 
 	// The conditions are also those of If of the Actions (CvActions.cpp)
@@ -5546,8 +5548,9 @@ struct CityCondition
 	bool bStateReligion;	// the city has the state religion of its owner
 	int iMinPopulation;		// the population is this or more, 0 when not set
 	int iMaxPopulation;		// the population is this or less, 0 when not set
+	int iMinReligions;		// the city has this many religions or more, 0 when not set
 
-	CityCondition() : bCapital(false), bCoastal(false), bFreshWater(false), bRiver(false), bFormerCapital(false), bHills(false), bOverseas(false), bConquered(false), bStateReligion(false), iMinPopulation(0), iMaxPopulation(0) {}
+	CityCondition() : bCapital(false), bCoastal(false), bFreshWater(false), bRiver(false), bFormerCapital(false), bHills(false), bOverseas(false), bConquered(false), bStateReligion(false), iMinPopulation(0), iMaxPopulation(0), iMinReligions(0) {}
 	bool isEmpty() const;
 	int getNumSet() const;
 	void read(CvXMLLoadUtility* pXML);
@@ -5842,6 +5845,11 @@ public:
 	int getPeaceAngerDecayPerTurn() const;			// Exposed to Python
 	int getPeaceAngerMax() const;					// Exposed to Python
 	int getCultureRangeChange() const;				// Exposed to Python
+	int getCultureVictoryCities() const;			// Exposed to Python: CultureVictory/iNumCities (added by Trait Workshop)
+	int getCultureVictoryPercent() const;			// Exposed to Python: CultureVictory/iCulturePercent (added by Trait Workshop)
+	int getVictoryLandPercentChange() const;		// Exposed to Python (added by Trait Workshop)
+	int getNumExtraCultureLevels() const;			// Exposed to Python: ExtraCultureLevels (added by Trait Workshop)
+	int getExtraCultureLevelPercent(int i) const;	// Exposed to Python (added by Trait Workshop)
 	int getNewCityCultureLevel() const;				// Exposed to Python
 	int getNewCityPopulation() const;				// Exposed to Python
 	bool isNewCityStateReligion() const;			// Exposed to Python
@@ -6160,6 +6168,7 @@ public:
 	int getTradeRouteModifier() const;	// Exposed to Python (added by Trait Workshop)
 	int getForeignTradeRouteModifier() const;	// Exposed to Python (added by Trait Workshop)
 	int getTradeRouteCulturePercent() const;	// Exposed to Python (added by Trait Workshop)
+	int getTradeRouteCultureToCapitalPercent() const;	// Exposed to Python (added by Trait Workshop)
 	bool isKeepTradeRoutesDuringWar() const;	// Exposed to Python (added by Trait Workshop)
 	int getAllCityDefense() const;	// Exposed to Python (added by Trait Workshop)
 	int getBombardDefense() const;	// Exposed to Python (added by Trait Workshop)
@@ -6322,6 +6331,7 @@ public:
 	void readRuleChanges(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read() (the node RuleChanges)
 	void readBuildingEffects(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read() (the node BuildingEffects)
 	void readSpaceship(CvXMLLoadUtility* pXML);	// added by Trait Workshop: a part of read() (the node Spaceship)
+	void readCultureVictory(CvXMLLoadUtility* pXML);	// added by Trait Workshop
 	bool readPass3();
 	void readUniqueUnits();							// added by Trait Workshop: after the units are loaded
 	void readFoundingVassalTypes();					// added by Trait Workshop: after the civilizations are loaded
@@ -6524,6 +6534,10 @@ protected:
 	int m_iPeaceAngerDecayPerTurn;
 	int m_iPeaceAngerMax;
 	int m_iCultureRangeChange;
+	int m_iCultureVictoryCities;	// added by Trait Workshop
+	int m_iCultureVictoryPercent;	// added by Trait Workshop
+	int m_iVictoryLandPercentChange;	// added by Trait Workshop
+	std::vector<int> m_aiExtraCultureLevelPercents;	// added by Trait Workshop
 	int m_iNewCityCultureLevel;
 	CvString m_szNewCityCultureLevel;				// read() keeps the type as a string until readPass3()
 	std::vector< std::vector<int> > m_aaiBonusYieldChange;		// [bonus][yield], empty when not set
@@ -6791,6 +6805,7 @@ protected:
 	int m_iTradeRouteModifier;	// added by Trait Workshop
 	int m_iForeignTradeRouteModifier;	// added by Trait Workshop
 	int m_iTradeRouteCulturePercent;	// added by Trait Workshop
+	int m_iTradeRouteCultureToCapitalPercent;	// added by Trait Workshop
 	bool m_bKeepTradeRoutesDuringWar;	// added by Trait Workshop
 	int m_iAllCityDefense;	// added by Trait Workshop
 	int m_iBombardDefense;	// added by Trait Workshop

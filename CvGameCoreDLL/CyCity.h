@@ -371,6 +371,9 @@ public:
 	int getMiseryYieldByBuilding(int /*YieldTypes*/ eIndex, int /*BuildingTypes*/ iBuilding);	// added by Trait Workshop
 	int getMiseryCommerceByBuilding(int /*CommerceTypes*/ eIndex, int /*BuildingTypes*/ iBuilding);	// added by Trait Workshop
 	int getCultureRange();	// added by Trait Workshop
+	int getExtraCultureLevel();	// added by Trait Workshop
+	std::wstring getCultureLevelName();	// added by Trait Workshop
+	int getCultureIncomeTimes100();	// added by Trait Workshop
 	int getBuildingCommerceByBuilding(int /*CommerceTypes*/ eIndex, int /*BuildingTypes*/ iBuilding);	
 	int getSpecialistCommerce(int /*CommerceTypes*/ eIndex);
 	void changeSpecialistCommerce(int /*CommerceTypes*/ eIndex, int iChange);

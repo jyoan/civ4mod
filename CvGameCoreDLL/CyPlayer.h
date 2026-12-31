@@ -496,6 +496,10 @@ public:
 	bool isTimeZoneHeld(int iZone);
 	int getNumCityTimeZones();
 	int getTimeZoneRecord();
+	int getCultureVictoryCities(int /*VictoryTypes*/ eVictory);	// added by Trait Workshop
+	int getCultureVictoryThreshold(int /*VictoryTypes*/ eVictory);	// added by Trait Workshop
+	bool hasCultureVictoryCities(int /*VictoryTypes*/ eVictory);	// added by Trait Workshop
+	int getVictoryLandPercent(int /*VictoryTypes*/ eVictory);	// added by Trait Workshop
 	// SeaCities of the traits (added by Trait Workshop)
 	bool isFoundInOcean();
 	bool isNoInlandCities();

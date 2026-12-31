@@ -3379,7 +3379,7 @@ void CvGameTextMgr::setCityBarHelp(CvWStringBuffer &szString, CvCity* pCity)
 
 	if (pCity->getCultureLevel() != NO_CULTURELEVEL)
 	{
-		szString.append(gDLL->getText("TXT_KEY_CITY_BAR_CULTURE", pCity->getCulture(pCity->getOwnerINLINE()), pCity->getCultureThreshold(), GC.getCultureLevelInfo(pCity->getCultureLevel()).getTextKeyWide()));
+		szString.append(gDLL->getText("TXT_KEY_CITY_BAR_CULTURE", pCity->getCulture(pCity->getOwnerINLINE()), pCity->getCultureThreshold(), pCity->getCultureLevelName().GetCString()));	// ExtraCultureLevels of the traits (changed by Trait Workshop)
 	}
 
 	if (pCity->getGreatPeopleProgress() > 0)
@@ -13895,6 +13895,7 @@ void CvGameTextMgr::setTradeRouteHelp(CvWStringBuffer &szBuffer, int iRoute, CvC
 				szBuffer.append(NEWLINE);
 				szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ROUTE_CULTURE", szCulture.GetCString()));
 			}
+			appendTradeRouteCultureToCapital(szBuffer, pCity, pOtherCity);	// iTradeRouteCultureToCapitalPercent of the traits (added by Trait Workshop)
 		}
 	}
 }

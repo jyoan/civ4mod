@@ -392,6 +392,7 @@ Functions in `CvHookTreaty.py` for a treaty that divides the world into two halv
 | `PrereqBuildingClass` | The player has a building of that class in any city (obsolete ones count). Updated when it is completed by production and when a city is gained or destroyed; free buildings, events and buildings that Python placed are seen at the start of the turn. |
 | `bVassal`, `bHasVassal` | The team is a vassal / has a vassal. A human player becomes a vassal only with `bHumanCanBeVassal` (see `trait-diplomacy.md`). |
 | `iMinScoreRank` | The rank of the score is N or lower (1 is the top). Updated only at the start of the turn. |
+| `PrereqAndTraits` (v4) | The player has all of these traits (`TraitType`). |
 | `PyCondition` | A Python expression (names `pPlayer` and `eTrait`, the trait that is given), evaluated last, when all the other conditions hold; if it is true the item is met. It must not change the game. It is evaluated again at the times listed below, so a condition on gold or population shows in the next turn. |
 | `PyConditionText` | The text key of the condition in the help (omitted: "special condition"). |
 

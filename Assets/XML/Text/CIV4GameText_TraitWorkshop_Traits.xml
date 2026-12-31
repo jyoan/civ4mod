@@ -4853,4 +4853,157 @@
 		<Spanish>%s1[ICON_CULTURE] a turn also goes to this city</Spanish>
 		<Japanese>&#27598;&#12479;&#12540;&#12531;%s1[ICON_CULTURE]&#12364;&#12371;&#12398;&#37117;&#24066;&#12395;&#12418;&#20837;&#12427;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_AGRICULTURAL</Tag>
+		<English>Agricultural</English>
+		<French>Agricultural</French>
+		<German>Agricultural</German>
+		<Italian>Agricultural</Italian>
+		<Spanish>Agricultural</Spanish>
+		<Japanese>&#36786;&#32789;&#24535;&#21521;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_AGRICULTURAL_SHORT</Tag>
+		<English>Agr</English>
+		<French>Agr</French>
+		<German>Agr</German>
+		<Italian>Agr</Italian>
+		<Spanish>Agr</Spanish>
+		<Japanese>&#36786;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_EQUESTRIAN</Tag>
+		<English>Equestrian</English>
+		<French>Equestrian</French>
+		<German>Equestrian</German>
+		<Italian>Equestrian</Italian>
+		<Spanish>Equestrian</Spanish>
+		<Japanese>&#39438;&#39340;&#24535;&#21521;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_EQUESTRIAN_SHORT</Tag>
+		<English>Equ</English>
+		<French>Equ</French>
+		<German>Equ</German>
+		<Italian>Equ</Italian>
+		<Spanish>Equ</Spanish>
+		<Japanese>&#39438;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CULTURE_VICTORY</Tag>
+		<English>[ICON_BULLET]%s1_Victory: needs %d2_Num [NUM2:city:cities] with %s3_Culture[ICON_CULTURE]</English>
+		<French>[ICON_BULLET]%s1_Victory: needs %d2_Num [NUM2:city:cities] with %s3_Culture[ICON_CULTURE]</French>
+		<German>[ICON_BULLET]%s1_Victory: needs %d2_Num [NUM2:city:cities] with %s3_Culture[ICON_CULTURE]</German>
+		<Italian>[ICON_BULLET]%s1_Victory: needs %d2_Num [NUM2:city:cities] with %s3_Culture[ICON_CULTURE]</Italian>
+		<Spanish>[ICON_BULLET]%s1_Victory: needs %d2_Num [NUM2:city:cities] with %s3_Culture[ICON_CULTURE]</Spanish>
+		<Japanese>[ICON_BULLET]%s1_Victory&#12395;&#24517;&#35201;&#12394;&#12398;&#12399;&#12289;%s3_Culture[ICON_CULTURE]&#12398;&#37117;&#24066;%d2_Num&#12388;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_CULTURE_PERCENT_OF_LEVEL</Tag>
+		<English>%d1%% of the culture of %s2_Level</English>
+		<French>%d1%% of the culture of %s2_Level</French>
+		<German>%d1%% of the culture of %s2_Level</German>
+		<Italian>%d1%% of the culture of %s2_Level</Italian>
+		<Spanish>%d1%% of the culture of %s2_Level</Spanish>
+		<Japanese>%s2_Level&#12398;%d1%%&#12398;&#25991;&#21270;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_VICTORY_LAND_PERCENT</Tag>
+		<English>[ICON_BULLET]%D1%% of the land area needed for a Domination Victory</English>
+		<French>[ICON_BULLET]%D1%% of the land area needed for a Domination Victory</French>
+		<German>[ICON_BULLET]%D1%% of the land area needed for a Domination Victory</German>
+		<Italian>[ICON_BULLET]%D1%% of the land area needed for a Domination Victory</Italian>
+		<Spanish>[ICON_BULLET]%D1%% of the land area needed for a Domination Victory</Spanish>
+		<Japanese>[ICON_BULLET]&#21046;&#35207;&#21213;&#21033;&#12395;&#24517;&#35201;&#12394;&#38520;&#22320;&#12398;&#21106;&#21512;%D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CULTURE_LEVEL_EXTRA</Tag>
+		<English>%s1_Level Lv%d2</English>
+		<French>%s1_Level Lv%d2</French>
+		<German>%s1_Level Lv%d2</German>
+		<Italian>%s1_Level Lv%d2</Italian>
+		<Spanish>%s1_Level Lv%d2</Spanish>
+		<Japanese>%s1_Level Lv%d2</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_EXTRA_CULTURE_LEVEL</Tag>
+		<English>%s1_Level (%s2_Culture)</English>
+		<French>%s1_Level (%s2_Culture)</French>
+		<German>%s1_Level (%s2_Culture)</German>
+		<Italian>%s1_Level (%s2_Culture)</Italian>
+		<Spanish>%s1_Level (%s2_Culture)</Spanish>
+		<Japanese>%s1_Level&#65288;%s2_Culture&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_EXTRA_CULTURE_LEVELS</Tag>
+		<English>[ICON_BULLET]Cities can grow further: %s1_Levels[ICON_CULTURE], each with +1 culture range</English>
+		<French>[ICON_BULLET]Cities can grow further: %s1_Levels[ICON_CULTURE], each with +1 culture range</French>
+		<German>[ICON_BULLET]Cities can grow further: %s1_Levels[ICON_CULTURE], each with +1 culture range</German>
+		<Italian>[ICON_BULLET]Cities can grow further: %s1_Levels[ICON_CULTURE], each with +1 culture range</Italian>
+		<Spanish>[ICON_BULLET]Cities can grow further: %s1_Levels[ICON_CULTURE], each with +1 culture range</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12398;&#25991;&#21270;&#12524;&#12505;&#12523;&#12364;&#12373;&#12425;&#12395;&#19978;&#12364;&#12427;&#65306;%s1_Levels[ICON_CULTURE]&#12290;1&#27573;&#38542;&#12372;&#12392;&#12395;&#25991;&#21270;&#22287;&#12398;&#24195;&#12364;&#12426;+1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TRADE_ROUTE_CULTURE_TO_CAPITAL</Tag>
+		<English>[ICON_BULLET]%d1%% of the [ICON_CULTURE] of the foreign cities on your trade routes also goes each turn to your capital</English>
+		<French>[ICON_BULLET]%d1%% of the [ICON_CULTURE] of the foreign cities on your trade routes also goes each turn to your capital</French>
+		<German>[ICON_BULLET]%d1%% of the [ICON_CULTURE] of the foreign cities on your trade routes also goes each turn to your capital</German>
+		<Italian>[ICON_BULLET]%d1%% of the [ICON_CULTURE] of the foreign cities on your trade routes also goes each turn to your capital</Italian>
+		<Spanish>[ICON_BULLET]%d1%% of the [ICON_CULTURE] of the foreign cities on your trade routes also goes each turn to your capital</Spanish>
+		<Japanese>[ICON_BULLET]&#20132;&#26131;&#36335;&#12398;&#30456;&#25163;&#12398;&#22806;&#22269;&#37117;&#24066;&#12364;&#29983;&#12416;[ICON_CULTURE]&#12398;%d1%%&#12364;&#12289;&#27598;&#12479;&#12540;&#12531;&#12289;&#39318;&#37117;&#12395;&#12418;&#20837;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_ROUTE_CULTURE_TO_CAPITAL</Tag>
+		<English>%s1_Num[ICON_CULTURE] for our capital</English>
+		<French>%s1_Num[ICON_CULTURE] for our capital</French>
+		<German>%s1_Num[ICON_CULTURE] for our capital</German>
+		<Italian>%s1_Num[ICON_CULTURE] for our capital</Italian>
+		<Spanish>%s1_Num[ICON_CULTURE] for our capital</Spanish>
+		<Japanese>&#39318;&#37117;&#12395;%s1_Num[ICON_CULTURE]</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_ROUTE_CULTURE_INCOME</Tag>
+		<English>%s1_Num[ICON_CULTURE] from the foreign cities on our trade routes</English>
+		<French>%s1_Num[ICON_CULTURE] from the foreign cities on our trade routes</French>
+		<German>%s1_Num[ICON_CULTURE] from the foreign cities on our trade routes</German>
+		<Italian>%s1_Num[ICON_CULTURE] from the foreign cities on our trade routes</Italian>
+		<Spanish>%s1_Num[ICON_CULTURE] from the foreign cities on our trade routes</Spanish>
+		<Japanese>&#20132;&#26131;&#36335;&#12398;&#30456;&#25163;&#12398;&#22806;&#22269;&#37117;&#24066;&#12363;&#12425;%s1_Num[ICON_CULTURE]</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_CONDITION_MIN_RELIGIONS</Tag>
+		<English>Cities with %d1 or More [NUM1:Religion:Religions]</English>
+		<French>Cities with %d1 or More [NUM1:Religion:Religions]</French>
+		<German>Cities with %d1 or More [NUM1:Religion:Religions]</German>
+		<Italian>Cities with %d1 or More [NUM1:Religion:Religions]</Italian>
+		<Spanish>Cities with %d1 or More [NUM1:Religion:Religions]</Spanish>
+		<Japanese>&#23447;&#25945;&#12364;%d1&#12388;&#20197;&#19978;&#12354;&#12427;&#37117;&#24066;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONDITION_ALL_TRAITS</Tag>
+		<English>with all of %s1_Traits</English>
+		<French>with all of %s1_Traits</French>
+		<German>with all of %s1_Traits</German>
+		<Italian>with all of %s1_Traits</Italian>
+		<Spanish>with all of %s1_Traits</Spanish>
+		<Japanese>%s1_Traits&#12434;&#12377;&#12409;&#12390;&#20445;&#26377;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CONDITION_RECORD_NOW_OF</Tag>
+		<English>: now %d1_Num of %d2_Num</English>
+		<French>: now %d1_Num of %d2_Num</French>
+		<German>: now %d1_Num of %d2_Num</German>
+		<Italian>: now %d1_Num of %d2_Num</Italian>
+		<Spanish>: now %d1_Num of %d2_Num</Spanish>
+		<Japanese>&#65306;&#29694;&#22312;%d1_Num/%d2_Num</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_VICTORY_SCREEN_CITY_CULTURE_AMOUNT</Tag>
+		<English>%d1_Num [NUM1:city:cities] with %d2_Culture Culture</English>
+		<French>%d1_Num [NUM1:city:cities] with %d2_Culture Culture</French>
+		<German>%d1_Num [NUM1:city:cities] with %d2_Culture Culture</German>
+		<Italian>%d1_Num [NUM1:city:cities] with %d2_Culture Culture</Italian>
+		<Spanish>%d1_Num [NUM1:city:cities] with %d2_Culture Culture</Spanish>
+		<Japanese>&#25991;&#21270;%d2_Culture&#12398;%d1_Num&#37117;&#24066;</Japanese>
+	</TEXT>
 </Civ4GameText>

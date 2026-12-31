@@ -134,7 +134,7 @@ Where the patch and the changes of this mod meet:
 - **Yield breakdown of the city screen.** The text of production, the commerce breakdown and the text of the population bar (food) show, under the "base" value, a subtotal for each source: tiles (the tiles that work, including the city center), specialists (the yield of specialists and free specialists, and what civics and traits add), buildings (the yield of buildings, increases and decreases by events, and the part that depends on the number of world wonders), trade routes and corporations. A subtotal of 0 is not shown (tiles are always shown). They add up to the base value. A line "other" is shown only when something does not match (for example, a value that Python changed directly). For food, the text also shows the food after the modifiers, the food eaten by the population (population x 2), the food eaten because of unhealthiness, and the surplus (0 during disorder, and 0 or less while food is turned into production). This only shows information and does not change the state of the game.
 - **The "Region" layer of the globe view.** It is the sixth button in the row of the globe view (it uses the style of the strategy layer, which BtS does not use). The switches: a color for each region, New World (green) and Old World (orange), home (blue) and overseas (red), and places distant from the capital (yellow). Only the tiles that the player has seen are colored, so the shape of an unexplored continent is not shown. The help text of a tile shows "New World", "Overseas" and "Distant" (only after the game has started; the debug mode also shows the number of the region). See `trait-territory.md` for the regions.
 
-## A basic trait that this mod adds: Maritime
+## Basic traits that this mod adds: Maritime, Agricultural, Equestrian
 
 `TRAIT_MARITIME` ("Maritime", short name "Mar") comes right after the traits of the base game in `CIV4TraitInfos.xml`. Since v2 it is a basic trait (`bBasicTrait`), like the leader traits of the base game.
 
@@ -142,4 +142,9 @@ Where the patch and the changes of this mod meet:
 - Naval units get Navigation I, and melee units get Amphibious (`FreePromotionSets`).
 - Double production speed of the Customs House. This is written in `ProductionTraits` of the building (the Feitoria of Portugal too).
 
-No leader of the base game has it. Use it for a new leader, together with another basic trait. A new trait is always added at the **end** of the file, so that the numbers of the existing traits do not change.
+Version 4 adds two more basic traits of the same strength:
+
+- `TRAIT_AGRICULTURAL` ("Agricultural", short name "Agr"): cities keep 25% of the food when they grow (`iFoodKept`; 75% with a Granary). Double production speed of the Aqueduct and the Grocer.
+- `TRAIT_EQUESTRIAN` ("Equestrian", short name "Equ"): mounted units get Flanking I. Double production speed of the Stable.
+
+No leader of the base game has these traits. Use them for a new leader, together with another basic trait. A new trait is always added at the **end** of the file, so that the numbers of the existing traits do not change.

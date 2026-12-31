@@ -98,5 +98,9 @@ void CyPlayerPythonInterface3(python::class_<CyPlayer>& x)
 		.def("getCombatLevelPercent", &CyPlayer::getCombatLevelPercent, "int () - the combat % of all the units from that level")
 		.def("getNumLiberations", &CyPlayer::getNumLiberations, "int () - the cities taken by conquest that this player gave back")
 		.def("getNumOccupiedCities", &CyPlayer::getNumOccupiedCities, "int () - the cities taken by conquest from an enemy it is at war with")
+		.def("getCultureVictoryCities", &CyPlayer::getCultureVictoryCities, "int (int /*VictoryTypes*/ eVictory) - the cities that the player needs for this culture victory, with CultureVictory of its traits; 0 for another victory (added by Trait Workshop)")
+		.def("getCultureVictoryThreshold", &CyPlayer::getCultureVictoryThreshold, "int (int /*VictoryTypes*/ eVictory) - the culture that each of them needs (added by Trait Workshop)")
+		.def("hasCultureVictoryCities", &CyPlayer::hasCultureVictoryCities, "bool (int /*VictoryTypes*/ eVictory) - the team of the player has the cities that this culture victory needs (added by Trait Workshop)")
+		.def("getVictoryLandPercent", &CyPlayer::getVictoryLandPercent, "int (int /*VictoryTypes*/ eVictory) - the land % that the team of the player needs for this victory, with iVictoryLandPercentChange of the traits (added by Trait Workshop)")
 		;
 }

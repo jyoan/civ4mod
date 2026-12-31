@@ -12,6 +12,9 @@ void CyCityPythonInterface2(python::class_<CyCity>& x)
 
 	x
 		.def("getCultureRange", &CyCity::getCultureRange, "int () - how far the borders reach, with iCultureRangeChange of the traits (added by Trait Workshop)")
+		.def("getExtraCultureLevel", &CyCity::getExtraCultureLevel, "int () - the steps of ExtraCultureLevels of the traits that the city has reached (added by Trait Workshop)")
+		.def("getCultureLevelName", &CyCity::getCultureLevelName, "wstring () - the culture level, with those steps (added by Trait Workshop)")
+		.def("getCultureIncomeTimes100", &CyCity::getCultureIncomeTimes100, "int () - the culture a turn, with that from trade routes to the capital (iTradeRouteCultureToCapitalPercent of the traits, added by Trait Workshop)")
 		.def("getAirliftTrait", &CyCity::getAirliftTrait, "int () - the trait that renames the airlift of the city, -1 if none (added by Trait Workshop)")
 		.def("getMiseryYieldByBuilding", &CyCity::getMiseryYieldByBuilding, "int (int /*YieldTypes*/ eIndex, int /*BuildingTypes*/ iBuilding) - the changes per angry citizen and per unhealthiness of the building (added by Trait Workshop)")
 		.def("getMiseryCommerceByBuilding", &CyCity::getMiseryCommerceByBuilding, "int (int /*CommerceTypes*/ eIndex, int /*BuildingTypes*/ iBuilding) - the changes per angry citizen and per unhealthiness of the building (added by Trait Workshop)")

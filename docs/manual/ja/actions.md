@@ -170,7 +170,7 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 
 ### プレイヤー
 
-[ConditionalFreeTraits](trait-hooks.md#traitinfoconditionalfreetraits) の条件は、すべて `If` の中に直接書けます: `bAtWar`、`bAtPeace`、`bDefensiveWar`、`bOutmatched`、`bInvaded`、`StateReligion`、`bNoStateReligion`、`EraMin`、`EraMax`、`PrereqCivic`、`bFavoriteCivic`、`iMinUnitsKilled`、`iMinCitiesConquered`、`PrereqTech`、`bGoldenAge`、`bNoGoldenAge`、`bAnarchy`、`bNoAnarchy`、`iMinCities`、`iMaxCities`、`PrereqBonus`、`PrereqBuildingClass`、`bVassal`、`bHasVassal`、`iMinScoreRank`、`PyCondition`、`PyConditionText`。`PyCondition` では、その出来事のフックと同じ名前（`pPlayer`・`pCity`・`pUnit` など）を使えます。ほかの条件がすべて成り立ったときに、最後に調べます。
+[ConditionalFreeTraits](trait-hooks.md#traitinfoconditionalfreetraits) の条件は、すべて `If` の中に直接書けます: `bAtWar`、`bAtPeace`、`bDefensiveWar`、`bOutmatched`、`bInvaded`、`StateReligion`、`bNoStateReligion`、`EraMin`、`EraMax`、`PrereqCivic`、`bFavoriteCivic`、`iMinUnitsKilled`、`iMinCitiesConquered`、`PrereqTech`、`bGoldenAge`、`bNoGoldenAge`、`bAnarchy`、`bNoAnarchy`、`iMinCities`、`iMaxCities`、`PrereqBonus`、`PrereqBuildingClass`、`bVassal`、`bHasVassal`、`iMinScoreRank`、`PrereqAndTraits`（v4）、`PyCondition`、`PyConditionText`。`PyCondition` では、その出来事のフックと同じ名前（`pPlayer`・`pCity`・`pUnit` など）を使えます。ほかの条件がすべて成り立ったときに、最後に調べます。
 
 ### 都市
 
@@ -206,6 +206,8 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 | `Features` | 地形の特徴（`FeatureType`。`FEATURE_FOREST` など）。 |
 | `Improvements` | 今ある施設（`ImprovementType`）。 |
 | `Routes` | 今ある道（`RouteType`）。 |
+| `Bonuses`（v4） | 資源（`BonusType`）。まだ見えない資源は当てはまりません。 |
+| `iMinPlots`（v4） | 出来事のタイルのほかも数えて、条件を満たすタイルが自分の領土に N か所以上。`iEveryTimes` と違い、同じタイルで建て直しても増えません。 |
 | `bHills` | 丘。 |
 | `bRiver` | 川沿い。 |
 | `bCoastal` | 海沿いの陸。 |
@@ -344,6 +346,8 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 | `Message` | メッセージのテキストキー。`%s1` は志向の名前（ユニットの Action ではユニット、昇進の Action では昇進の名前）、`%s2` は効果、`%s3` は都市です。`NONE` ならメッセージを出しません。タグがなければ標準のメッセージが出ます。ただし、`OnTurnStart`・`OnBeginTurn`・`OnEndTurn`・`OnMove` の Action で、毎回動くもの（確率も回数の条件もないもの）では、標準のメッセージは出ません。 |
 
 - どの数値も負にできます（ユニットの数と `iGoldenAgePercent` は正だけ）。減る量は、今ある量までです。
+- `<Action>` の最初（`When` の前）に `<Description>`（テキストキー。v4）を書くと、その Action の名前になります。説明文の行の頭と、メッセージの志向の名前の代わりに出ます。
+- 志向の `Actions` では、その志向を持つプレイヤーが説明文を読むと、`iEveryTimes`・`iMinPlots`・`PrereqAndTraits` の進み具合（「現在1/3」）が出ます。`iMaxTimes` に達した Action には「達成済み」と出ます（v4）。
 - `<Action>` の中（`Do` の隣）に `<bHidden>1</bHidden>` を書くと、説明文に出ません。
 - ユニットの `Actions` と、そのユニットが持っている昇進の `Actions` は、ゲーム中にユニットを指したときの説明にも出ます。もう終わっている `OnCreated` と、昇進の `OnPromoted` は出ません（ペディアには出ます）。
 

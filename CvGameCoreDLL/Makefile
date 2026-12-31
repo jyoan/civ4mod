@@ -135,6 +135,7 @@ OBJS = \
 	$(INTDIR)\CvSeaCities.obj \
 	$(INTDIR)\CvSplitEmpire.obj \
 	$(INTDIR)\CvAIControl.obj \
+	$(INTDIR)\CvCultureVictory.obj \
 	$(INTDIR)\CvTimeZones.obj \
 	$(INTDIR)\CvFoodSharing.obj \
 	$(INTDIR)\CvTradeRoutes.obj \

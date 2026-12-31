@@ -593,6 +593,24 @@ CvWString getConditionalFreeTraitConditions(const ConditionalFreeTrait& kConditi
 			szConditions += gDLL->getText("TXT_KEY_CONDITION_RECORD_NOW", GC.getGameINLINE().getPlayerRank(eActivePlayer) + 1);
 		}
 	}
+	// PrereqAndTraits (added by Trait Workshop)
+	if (!kCondition.aiPrereqAndTraits.empty())
+	{
+		szText = L"";
+		for (int iI = 0; iI < (int)kCondition.aiPrereqAndTraits.size(); iI++)
+		{
+			if (iI > 0)
+			{
+				szText += gDLL->getText("TXT_KEY_CONDITION_SEPARATOR");
+			}
+			szText += getLinkText(GC.getTraitInfo((TraitTypes)kCondition.aiPrereqAndTraits[iI]).getDescription());
+		}
+		appendConditionText(szConditions, gDLL->getText("TXT_KEY_CONDITION_ALL_TRAITS", szText.GetCString()));
+		if (bShowRecord)
+		{
+			szConditions += gDLL->getText("TXT_KEY_CONDITION_RECORD_NOW_OF", GET_PLAYER(eActivePlayer).countPrereqAndTraits(kCondition), (int)kCondition.aiPrereqAndTraits.size());
+		}
+	}
 	// PyCondition: its PyConditionText, or a generic text (added by Trait Workshop)
 	if (!kCondition.szPyCondition.empty())
 	{
@@ -1281,6 +1299,56 @@ void CvGameTextMgr::parseTraitTerritoryEffects(CvWStringBuffer& szHelpString, Tr
 
 static bool isTypeInList(const std::vector<int>& aiTypes, int iType);
 
+// CultureVictory, iVictoryLandPercentChange and ExtraCultureLevels (added by Trait Workshop): the amounts of culture in a game, as they
+// depend on its speed, else in % of the culture level
+static CvWString getCultureAmountText(CultureLevelTypes eLevel, int iPercent)
+{
+	if (GC.getGameINLINE().isFinalInitialized())
+	{
+		return CvWString::format(L"%d", GC.getGameINLINE().getCultureThreshold(eLevel) * iPercent / 100);
+	}
+
+	return gDLL->getText("TXT_KEY_TRAIT_CULTURE_PERCENT_OF_LEVEL", iPercent, GC.getCultureLevelInfo(eLevel).getTextKeyWide());
+}
+
+static void parseTraitCultureVictory(CvWStringBuffer& szHelpString, const CvTraitInfo& kTrait)
+{
+	CultureLevelTypes eLastLevel = (CultureLevelTypes)(GC.getNumCultureLevelInfos() - 1);
+	CvWString szLevels;
+	int iI;
+
+	if (kTrait.getCultureVictoryCities() > 0 || kTrait.getCultureVictoryPercent() > 0)
+	{
+		for (iI = 0; iI < GC.getNumVictoryInfos(); iI++)
+		{
+			const CvVictoryInfo& kVictory = GC.getVictoryInfo((VictoryTypes)iI);
+
+			if (kVictory.getCityCulture() != NO_CULTURELEVEL && kVictory.getNumCultureCities() > 0)
+			{
+				int iCities = ((kTrait.getCultureVictoryCities() > 0) ? kTrait.getCultureVictoryCities() : kVictory.getNumCultureCities());
+				int iPercent = ((kTrait.getCultureVictoryPercent() > 0) ? kTrait.getCultureVictoryPercent() : 100);
+
+				appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_CULTURE_VICTORY", kVictory.getTextKeyWide(), iCities, getCultureAmountText((CultureLevelTypes)kVictory.getCityCulture(), iPercent).GetCString()));
+			}
+		}
+	}
+
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_VICTORY_LAND_PERCENT", kTrait.getVictoryLandPercentChange());
+
+	for (iI = 0; iI < kTrait.getNumExtraCultureLevels(); iI++)
+	{
+		if (iI > 0)
+		{
+			szLevels += gDLL->getText("TXT_KEY_CONDITION_SEPARATOR");
+		}
+		szLevels += gDLL->getText("TXT_KEY_TRAIT_EXTRA_CULTURE_LEVEL", gDLL->getText("TXT_KEY_CULTURE_LEVEL_EXTRA", GC.getCultureLevelInfo(eLastLevel).getTextKeyWide(), iI + 2).GetCString(), getCultureAmountText(eLastLevel, kTrait.getExtraCultureLevelPercent(iI)).GetCString());
+	}
+	if (!szLevels.empty())
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_EXTRA_CULTURE_LEVELS", szLevels.GetCString()));
+	}
+}
+
 // The part of the trait help for the economy and the rest (interest, culture range, peace anger, disabled civics, costs, Civ5 abilities) (added by Trait Workshop)
 void CvGameTextMgr::parseTraitEconomyEffects(CvWStringBuffer& szHelpString, TraitTypes eTrait)
 {
@@ -1306,6 +1374,7 @@ void CvGameTextMgr::parseTraitEconomyEffects(CvWStringBuffer& szHelpString, Trai
 
 	// iCultureRangeChange: "+1 culture range of all cities" (added by Trait Workshop)
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_CULTURE_RANGE_CHANGE", kTrait.getCultureRangeChange());
+	parseTraitCultureVictory(szHelpString, kTrait);	// CultureVictory, iVictoryLandPercentChange, ExtraCultureLevels
 
 	// Revolts and flips by culture (added by Trait Workshop)
 	if (kTrait.isNoRevoltAndNoCultureFlip())
@@ -2259,6 +2328,7 @@ void CvGameTextMgr::parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, 
 	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_TRADE_ROUTE_MOD", kTrait.getTradeRouteModifier());
 	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_FOREIGN_TRADE_ROUTE_MOD", kTrait.getForeignTradeRouteModifier());
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_TRADE_ROUTE_CULTURE", kTrait.getTradeRouteCulturePercent());
+	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_TRADE_ROUTE_CULTURE_TO_CAPITAL", kTrait.getTradeRouteCultureToCapitalPercent());
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_KEEP_TRADE_ROUTES_DURING_WAR", kTrait.isKeepTradeRoutesDuringWar());
 	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_DEFENSE_MOD_ALL_CITIES", kTrait.getAllCityDefense());
 
@@ -3265,6 +3335,7 @@ CvWString getCityConditionNames(const CityCondition& kCondition)
 	appendCityConditionName(szList, kCondition.bStateReligion, "TXT_KEY_CITY_CONDITION_STATE_RELIGION");
 	appendCityConditionName(szList, (kCondition.iMinPopulation > 0), "TXT_KEY_CITY_CONDITION_MIN_POPULATION", kCondition.iMinPopulation);
 	appendCityConditionName(szList, (kCondition.iMaxPopulation > 0), "TXT_KEY_CITY_CONDITION_MAX_POPULATION", kCondition.iMaxPopulation);
+	appendCityConditionName(szList, (kCondition.iMinReligions > 0), "TXT_KEY_CITY_CONDITION_MIN_RELIGIONS", kCondition.iMinReligions);
 
 	return szList;
 }

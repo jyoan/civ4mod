@@ -970,7 +970,7 @@ void CvCity::doTurn()
 
 	doPlotCulture(false, getOwnerINLINE(), getCommerceRate(COMMERCE_CULTURE));
 
-	doTradeRouteCulture();	// iTradeRouteCulturePercent of the traits (added by Trait Workshop)
+	doTradeRouteCulture();	// iTradeRouteCulturePercent and iTradeRouteCultureToCapitalPercent of the traits (added by Trait Workshop)
 
 	doProduction(bAllowNoProduction);
 
@@ -7832,6 +7832,11 @@ CultureLevelTypes CvCity::getCultureLevel() const
 
 int CvCity::getCultureThreshold() const
 {
+	// ExtraCultureLevels and CultureVictory of the traits (added by Trait Workshop)
+	if (getCultureLevel() == GC.getNumCultureLevelInfos() - 1)
+	{
+		return std::max(getCultureThreshold(getCultureLevel()), getExtraCultureThreshold());
+	}
 	return getCultureThreshold(getCultureLevel());
 }
 
@@ -7945,6 +7950,7 @@ void CvCity::updateCultureLevel(bool bUpdatePlotGroups)
 	}
 
 	setCultureLevel(calculateCultureLevel(), bUpdatePlotGroups);
+	updateExtraCultureLevel(bUpdatePlotGroups);	// ExtraCultureLevels of the traits (added by Trait Workshop)
 }
 
 

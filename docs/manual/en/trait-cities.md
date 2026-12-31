@@ -32,6 +32,48 @@ Some tags have a building version with the same name; it is noted where it appli
 - A tile that is newly in the reach becomes territory in the next turn, after the culture is added.
 - Python: `CyCity.getCultureRange()`, `CyPlayer.getCultureRangeChange()`.
 
+### TraitInfo/CultureVictory (v4)
+
+- Node. Changes the number of cities and the culture that the player needs for a Cultural Victory. It takes the place of the rule of the game (in the base game 3 cities with Legendary culture).
+
+| Tag | Meaning |
+|---|---|
+| `iNumCities` | The number of cities. Without the tag it stays as it is. |
+| `iCulturePercent` | The culture that each city needs, in % of the threshold of the culture level of the victory (Legendary). Without the tag 100. |
+
+- The amount of culture changes with the game speed. At normal speed Legendary is 50,000, so 200 is 100,000.
+- In a team game the team wins when its cities together meet the rule of any of its members. With several such traits the rule with the least culture in all counts.
+- The AI goes for the victory by its own rule, too. The victory screen shows the rule of each player.
+- Python: `CyPlayer.getCultureVictoryCities(eVictory)`, `getCultureVictoryThreshold(eVictory)`, `hasCultureVictoryCities(eVictory)`.
+
+### TraitInfo/iVictoryLandPercentChange (v4)
+
+- Value: int (a negative value is fine). Added to the percentage of the land that a Domination Victory needs (with -10, 51% becomes 41%). The condition about the population does not change.
+- Python: `CyPlayer.getVictoryLandPercent(eVictory)`.
+
+### TraitInfo/ExtraCultureLevels (v4)
+
+- Adds steps above the last culture level (Legendary). Each `ExtraCultureLevel` is one step; `iCulturePercent` is its culture in % of the threshold of Legendary (more than 100).
+- Each step makes the borders of the city reach one plot further. The steps are called "Legendary Lv2", "Legendary Lv3" and so on. Everything else that depends on the culture level, such as the defense of the city, stays at Legendary.
+- Python: `CyCity.getExtraCultureLevel()`, `CyCity.getCultureLevelName()`.
+
+A trait that wins with 100,000 culture in one city, whose borders grow twice on the way:
+
+```xml
+<CultureVictory>
+	<iNumCities>1</iNumCities>
+	<iCulturePercent>200</iCulturePercent>
+</CultureVictory>
+<ExtraCultureLevels>
+	<ExtraCultureLevel>
+		<iCulturePercent>140</iCulturePercent>
+	</ExtraCultureLevel>
+	<ExtraCultureLevel>
+		<iCulturePercent>170</iCulturePercent>
+	</ExtraCultureLevel>
+</ExtraCultureLevels>
+```
+
 ## Founding cities
 
 ### TraitInfo/iMaxCities, iMaxCitiesPercent
@@ -284,7 +326,7 @@ With this node the player can build one copy of each world wonder that stands in
 ### TraitInfo/CityEffects
 
 - Value: a list of `<CityEffect>`. Each item has a condition `<CityCondition>` and effect tags. Only the cities that meet the condition get the effects of the item.
-- `CityCondition` (`iMinPopulation` and `iMaxPopulation` are integers, the others are booleans; a city must meet every one that is set; without `CityCondition`, every city):
+- `CityCondition` (`iMinPopulation`, `iMaxPopulation` and `iMinReligions` are integers, the others are booleans; a city must meet every one that is set; without `CityCondition`, every city):
   - `bCapital`: the capital.
   - `bCoastal`: a city on the sea (the same check as for building a harbor; a small lake does not count).
   - `bFreshWater`: a city with fresh water (a river, a lake or an oasis; also the aqueduct of a trait and the fresh water effects below).
@@ -296,6 +338,7 @@ With this node the player can build one copy of each world wonder that stands in
   - `bStateReligion`: a city that has the state religion of its owner. Without a state religion, no city meets it.
   - `iMinPopulation`: a city with a population of N or more (0 is no condition).
   - `iMaxPopulation` (v3): a city with a population of N or less (0 is no condition).
+  - `iMinReligions` (v4): a city with N religions or more (0 is no condition).
 - Effect tags (a tag with the name of a civic or building tag has the same effect). When a city meets several items with the same effect, the values are added:
   - `iHappiness` (integer): happiness. A negative sum is unhappiness.
   - `iHealth` (integer): health. A negative sum is unhealthiness.

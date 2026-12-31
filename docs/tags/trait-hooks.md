@@ -178,6 +178,7 @@
 - Python は `CyPlayer.getConditionalTraitCount(eTrait)` / `updateConditionalTraits()` / `getNumUnitsKilled()` / `getNumCitiesConquered()`、`CvTraitInfo.getNumConditionalFreeTraits()` / `getConditionalFreeTraitType(i)`。
 - `PrereqTech`（チームがその技術を持っている。技術を得たとき `CvTeam::setHasTech` で更新。RFC のドイツ「産業主義の後」のような、技術で目覚める志向）。
 - `bGoldenAge` / `bNoGoldenAge`（黄金時代中 / 黄金時代でない。`changeGoldenAgeTurns` で始まり・終わりに更新）、`bAnarchy` / `bNoAnarchy`（無政府状態中 / 無政府状態でない。`changeAnarchyTurns`）、`iMinCities` / `iMaxCities`（都市数が○以上 / ○以下。0 は制限なし。都市の建設（`found`。`PyOnCityFounded`・`CityFoundedUnits` の前）、取得（`acquireCity`。新旧の持ち主。`PyOnCityAcquired` の前）、破壊（`raze`）で更新）、`PrereqBonus`（その資源を使える。首都の交易網の資源で、交易画面と同じ `getNumAvailableBonuses`。ターンの初めにだけ更新するので、反映は最大 1 ターン遅れる）、`PrereqBuildingClass`（その建物クラスの建物をどこかの都市に持つ。陳腐化していても数える `getBuildingClassCount`。生産で完成したとき（`CvCity::popOrder`）と都市の取得・破壊で更新し、無料の建物・イベント・Python で置いた建物はターンの初めに反映）、`bVassal` / `bHasVassal`（チームが属国である / 属国を持つ。`CvTeam::setVassal` で両方のチームのプレイヤーを更新。人間のプレイヤーが属国になるには志向の `bHumanCanBeVassal` が要る）、`iMinScoreRank`（スコアの順位が○位以下。1 が首位。順位は `CvGame::updateScore` のものなので、ターンの初めにだけ更新）。
+- `PrereqAndTraits`（2026-12-31。`TraitType` の一覧）: 並べた志向をすべて持っている。志向を得た・失ったときに判定し直す（そのため、志向の増減のたびに `updateConditionalTraits` を呼ぶ）。説明文は `TXT_KEY_CONDITION_ALL_TRAITS`。
 - 説明文の条件は `TXT_KEY_CONDITION_GOLDEN_AGE` など（都市数は `_CITIES_RANGE` / `_MIN_CITIES` / `_MAX_CITIES`）。
 - 都市数とスコアの順位は、読んでいるプレイヤーがその志向を持っていれば現在の値も出す。
 - 建物は建物クラスの既定の建物の名前（リンク）。

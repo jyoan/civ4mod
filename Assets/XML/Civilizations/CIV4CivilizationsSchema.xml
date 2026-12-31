@@ -708,6 +708,7 @@
 	<ElementType name="iTradeRouteModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iForeignTradeRouteModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iTradeRouteCulturePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iTradeRouteCultureToCapitalPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="bKeepTradeRoutesDuringWar" content="textOnly" dt:type="boolean"/>
 	<ElementType name="TradeYieldModifiers" content="eltOnly">
 		<element type="iYield" minOccurs="0" maxOccurs="*"/>
@@ -926,6 +927,7 @@
 	<ElementType name="bConquered" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iMinPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxPopulation" content="textOnly" dt:type="int"/>
+	<ElementType name="iMinReligions" content="textOnly" dt:type="int"/>
 	<ElementType name="CityCondition" content="eltOnly">
 		<element type="bCapital" minOccurs="0"/>
 		<element type="bCoastal" minOccurs="0"/>
@@ -938,6 +940,7 @@
 		<element type="bStateReligion" minOccurs="0"/>
 		<element type="iMinPopulation" minOccurs="0"/>
 		<element type="iMaxPopulation" minOccurs="0"/>
+		<element type="iMinReligions" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iNumUnits" content="textOnly" dt:type="int"/>
 	<ElementType name="CityFoundedUnit" content="eltOnly">
@@ -982,6 +985,19 @@
 		<element type="iDeliveryBonus" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="iCultureRangeChange" content="textOnly" dt:type="int"/>
+	<ElementType name="iNumCities" content="textOnly" dt:type="int"/>
+	<ElementType name="iCulturePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="CultureVictory" content="eltOnly">
+		<element type="iNumCities" minOccurs="0"/>
+		<element type="iCulturePercent" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="iVictoryLandPercentChange" content="textOnly" dt:type="int"/>
+	<ElementType name="ExtraCultureLevel" content="eltOnly">
+		<element type="iCulturePercent"/>
+	</ElementType>
+	<ElementType name="ExtraCultureLevels" content="eltOnly">
+		<element type="ExtraCultureLevel" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="bNoFlip" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNoRevoltAndNoFlip" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bInstantFlip" content="textOnly" dt:type="boolean"/>
@@ -1485,7 +1501,6 @@
 	<ElementType name="iWarWearinessModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iEnemyWarWearinessModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iOccupationTimeModifier" content="textOnly" dt:type="int"/>
-	<ElementType name="iCulturePercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iBuildingSurviveModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="bNoPopulationLoss" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNoAutoRaze" content="textOnly" dt:type="boolean"/>
@@ -1959,6 +1974,9 @@
 	<ElementType name="bVassal" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bHasVassal" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iMinScoreRank" content="textOnly" dt:type="int"/>
+	<ElementType name="PrereqAndTraits" content="eltOnly">
+		<element type="TraitType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="PyCondition" content="textOnly"/>
 	<ElementType name="PyConditionText" content="textOnly"/>
 	<ElementType name="ConditionalFreeTrait" content="eltOnly">
@@ -1988,6 +2006,7 @@
 		<element type="bVassal" minOccurs="0"/>
 		<element type="bHasVassal" minOccurs="0"/>
 		<element type="iMinScoreRank" minOccurs="0"/>
+		<element type="PrereqAndTraits" minOccurs="0"/>
 		<element type="PyCondition" minOccurs="0"/>
 		<element type="PyConditionText" minOccurs="0"/>
 	</ElementType>
@@ -2062,11 +2081,14 @@
 		<element type="iMinLevel"/>
 		<element type="bWounded"/>
 	</ElementType>
+	<ElementType name="iMinPlots" content="textOnly" dt:type="int"/>
 	<ElementType name="PlotCondition" content="eltOnly" order="many">
 		<element type="Terrains"/>
 		<element type="Features"/>
 		<element type="Improvements"/>
 		<element type="Routes"/>
+		<element type="Bonuses"/>
+		<element type="iMinPlots"/>
 		<element type="bHills"/>
 		<element type="bRiver"/>
 		<element type="bCoastal"/>
@@ -2124,6 +2146,7 @@
 		<element type="bVassal"/>
 		<element type="bHasVassal"/>
 		<element type="iMinScoreRank"/>
+		<element type="PrereqAndTraits"/>
 		<element type="PyCondition"/>
 		<element type="PyConditionText"/>
 		<element type="iChance"/>
@@ -2214,6 +2237,7 @@
 	<ElementType name="bHidden" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iAIValue" content="textOnly" dt:type="int"/>
 	<ElementType name="Action" content="eltOnly">
+		<element type="Description" minOccurs="0"/>
 		<element type="When"/>
 		<element type="If" minOccurs="0"/>
 		<element type="Do"/>
@@ -2347,6 +2371,7 @@
 		<element type="iTradeRouteModifier" minOccurs="0"/>
 		<element type="iForeignTradeRouteModifier" minOccurs="0"/>
 		<element type="iTradeRouteCulturePercent" minOccurs="0"/>
+		<element type="iTradeRouteCultureToCapitalPercent" minOccurs="0"/>
 		<element type="bKeepTradeRoutesDuringWar" minOccurs="0"/>
 		<element type="TradeYieldModifiers" minOccurs="0"/>
 		<!-- Specialists and great people -->
@@ -2410,6 +2435,9 @@
 		<element type="iFoodKept" minOccurs="0"/>
 		<element type="FoodSharing" minOccurs="0"/>
 		<element type="iCultureRangeChange" minOccurs="0"/>
+		<element type="CultureVictory" minOccurs="0"/>
+		<element type="iVictoryLandPercentChange" minOccurs="0"/>
+		<element type="ExtraCultureLevels" minOccurs="0"/>
 		<element type="CultureFlip" minOccurs="0"/>
 		<element type="bNoForeignCultureAnger" minOccurs="0"/>
 		<element type="NearbyCityCommerce" minOccurs="0"/>

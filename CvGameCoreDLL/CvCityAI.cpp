@@ -729,7 +729,7 @@ void CvCityAI::AI_chooseProduction()
 	bool bImportantCity = false; //be very careful about setting this.
 	bool bBigCultureCity = false;
 	int iCultureRateRank = findCommerceRateRank(COMMERCE_CULTURE);
-    int iCulturalVictoryNumCultureCities = GC.getGameINLINE().culturalVictoryNumCultureCities();
+    int iCulturalVictoryNumCultureCities = GET_PLAYER(getOwnerINLINE()).getNumCultureVictoryCities();	// CultureVictory of the traits (changed by Trait Workshop)
     
     bool bGetBetterUnits = kPlayer.AI_isDoStrategy(AI_STRATEGY_GET_BETTER_UNITS);
     bool bAggressiveAI = GC.getGameINLINE().isOption(GAMEOPTION_AGGRESSIVE_AI);
@@ -2870,7 +2870,7 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 	bool bIsHighProductionCity = (aiYieldRank[YIELD_PRODUCTION] <= std::max(3, (iNumCities / 2)));
 	
 	int iCultureRank = findCommerceRateRank(COMMERCE_CULTURE);
-	int iCulturalVictoryNumCultureCities = GC.getGameINLINE().culturalVictoryNumCultureCities();
+	int iCulturalVictoryNumCultureCities = GET_PLAYER(getOwnerINLINE()).getNumCultureVictoryCities();	// CultureVictory of the traits (changed by Trait Workshop)
 
 	bool bFinancialTrouble = GET_PLAYER(getOwnerINLINE()).AI_isFinancialTrouble();
 
@@ -8929,13 +8929,13 @@ int CvCityAI::AI_getCityImportance(bool bEconomy, bool bMilitary)
     if (GET_PLAYER(getOwnerINLINE()).AI_isDoStrategy(AI_STRATEGY_CULTURE2))
     {
         int iCultureRateRank = findCommerceRateRank(COMMERCE_CULTURE);
-        int iCulturalVictoryNumCultureCities = GC.getGameINLINE().culturalVictoryNumCultureCities();
+        int iCulturalVictoryNumCultureCities = GET_PLAYER(getOwnerINLINE()).getNumCultureVictoryCities();	// CultureVictory of the traits (changed by Trait Workshop)
         
         if (iCultureRateRank <= iCulturalVictoryNumCultureCities)
         {
             iValue += 100;
         
-            if ((getCultureLevel() < (GC.getNumCultureLevelInfos() - 1)))
+            if (getCultureTimes100(getOwnerINLINE()) / 100 < GET_PLAYER(getOwnerINLINE()).getCultureVictoryGoal())	// CultureVictory of the traits (changed by Trait Workshop)
             {
                 iValue += !bMilitary ? 100 : 0;
             }

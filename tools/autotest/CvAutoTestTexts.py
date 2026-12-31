@@ -219,5 +219,57 @@ def textsTradeAndReligion(t):
 	yield closeCity(t)
 
 
-TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsBuyCity, textsTechs, textsFollowBorders, textsCommander, textsTradeAndReligion]
+def textsCultureVictory(t):
+	'The help of CultureVictory, ExtraCultureLevels and iTradeRouteCultureToCapitalPercent, the bar and the culture of a city, and the labors done so far'
+	iFull = gc.getGame().getCultureThreshold(gc.getNumCultureLevelInfos() - 1)
+	def helpOf(szTrait):
+		return re.sub(u'<[^>]*>', u'', texts.parseTraits(findType(szTrait), -1, False))
+	def extra(iLevel):
+		return CyTranslator().getText('TXT_KEY_CULTURE_LEVEL_EXTRA', ('TXT_KEY_CULTURELEVEL_LEGENDARY', iLevel))
+	szHelp = helpOf('TRAIT_TEST_CULTURE_VICTORY')
+	t.note(szHelp.encode('unicode_escape'))
+	says(t, 'the help of the trait', szHelp, 'TXT_KEY_TRAIT_CULTURE_VICTORY', (gc.getVictoryInfo(cultureVictoryType()).getDescription(), 1, str(2 * iFull)))
+	says(t, 'the help of the trait', szHelp, 'TXT_KEY_TRAIT_VICTORY_LAND_PERCENT', (-10, ))
+	says(t, 'the help of the trait', szHelp, 'TXT_KEY_TRAIT_EXTRA_CULTURE_LEVEL', (extra(2), str(iFull * 140 / 100)))
+	says(t, 'the help of the trait', szHelp, 'TXT_KEY_TRAIT_EXTRA_CULTURE_LEVEL', (extra(3), str(iFull * 170 / 100)))
+	says(t, 'the help of the trait', helpOf('TRAIT_TEST_CULTURE_BANK'), 'TXT_KEY_TRAIT_TRADE_ROUTE_CULTURE_TO_CAPITAL', (50, ))
+
+	# The labors
+	says(t, 'the labors of another player', helpOf('TRAIT_TEST_LABORS'), 'TXT_KEY_ACTION_PROGRESS', (0, 3), False)
+	giveTrait(HUMAN, 'TRAIT_TEST_LABORS')
+	szHelp = helpOf('TRAIT_TEST_LABORS')
+	t.note(szHelp.encode('unicode_escape'))
+	says(t, 'the labors at the start', szHelp, 'TXT_KEY_ACTION_PROGRESS', (0, 3))
+	says(t, 'the labors at the start', szHelp, 'TXT_KEY_ACTION_PROGRESS', (0, 2))
+	says(t, 'the labors at the start', szHelp, 'TXT_KEY_CONDITION_RECORD_NOW_OF', (0, 2))
+	says(t, 'the labors at the start', szHelp, 'TXT_KEY_ACTION_VOYAGE_DONE', (), False)
+	aszTechs = [szTech for szTech in ('TECH_WRITING', 'TECH_IRON_WORKING', 'TECH_MATHEMATICS', 'TECH_HORSEBACK_RIDING', 'TECH_MONOTHEISM') if not hasTech(HUMAN, szTech)]
+	giveTech(HUMAN, aszTechs[0])
+	says(t, 'after one tech', helpOf('TRAIT_TEST_LABORS'), 'TXT_KEY_ACTION_PROGRESS', (1, 3))
+	giveTech(HUMAN, aszTechs[1])
+	giveTech(HUMAN, aszTechs[2])
+	szHelp = helpOf('TRAIT_TEST_LABORS')
+	says(t, 'after three', szHelp, 'TXT_KEY_ACTION_VOYAGE_DONE')
+	says(t, 'after three', szHelp, 'TXT_KEY_ACTION_PROGRESS', (0, 3), False)
+
+	# The city
+	roadToIndia()
+	teamOf(HUMAN).signOpenBorders(gc.getPlayer(INDIA).getTeam())
+	yield 1
+	giveTrait(HUMAN, 'TRAIT_TEST_CULTURE_VICTORY')
+	giveTrait(HUMAN, 'TRAIT_TEST_CULTURE_BANK')
+	pCapital = gc.getPlayer(HUMAN).getCapitalCity()
+	pCapital.setCulture(HUMAN, iFull * 140 / 100, False)
+	says(t, 'the bar of the city', overCityBar(pCapital), 'TXT_KEY_CITY_BAR_CULTURE', (iFull * 140 / 100, iFull * 170 / 100, extra(2)))
+	iHalf = gc.getPlayer(INDIA).getCapitalCity().getCommerceRateTimes100(CommerceTypes.COMMERCE_CULTURE) / 2
+	szHalf = u'+%d' % (iHalf / 100)
+	if iHalf % 100:
+		szHalf += u'.%02d' % (iHalf % 100)
+	yield openCity(t, pCapital)
+	says(t, 'the culture of the capital', overWidget(WidgetTypes.WIDGET_HELP_CULTURE), 'TXT_KEY_TRADE_ROUTE_CULTURE_INCOME', (szHalf, ))
+	says(t, 'the trade route', overWidget(WidgetTypes.WIDGET_HELP_TRADE_ROUTE_CITY, 0), 'TXT_KEY_TRADE_ROUTE_CULTURE_TO_CAPITAL', (szHalf, ))
+	yield closeCity(t)
+
+
+TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsBuyCity, textsTechs, textsFollowBorders, textsCommander, textsTradeAndReligion, textsCultureVictory]
 CASES = CASES + TEXTS
