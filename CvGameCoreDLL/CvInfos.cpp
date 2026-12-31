@@ -13920,6 +13920,7 @@ m_piDiploPeaceMusicScriptIds(NULL),
 m_piDiploWarIntroMusicScriptIds(NULL),
 m_piDiploWarMusicScriptIds(NULL)
 {
+	initTraitWorkshop();	// added by Trait Workshop
 }
 
 //------------------------------------------------------------------------------------------------------

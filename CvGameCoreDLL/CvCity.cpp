@@ -14143,6 +14143,13 @@ void CvCity::liberate(bool bConquest)
 			GET_PLAYER(eOwner).doLiberationTraits(ePlayer);	// added by Trait Workshop
 		}
 
+		// OnCityLiberated of the traits and LiberationAgenda of the leaders (added by Trait Workshop): any city given back, with
+		// whether it had been taken by conquest
+		if (pPlot->getPlotCity() != NULL)
+		{
+			GET_PLAYER(eOwner).doCityLiberated(pPlot->getPlotCity(), ePlayer, bLiberationTraits);
+		}
+
 		if (GET_TEAM(GET_PLAYER(ePlayer).getTeam()).isVassal(GET_PLAYER(eOwner).getTeam()))
 		{
 			int iNewMasterLand = GET_TEAM(GET_PLAYER(eOwner).getTeam()).getTotalLand();

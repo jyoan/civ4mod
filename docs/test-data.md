@@ -664,8 +664,9 @@
   - 嫌いな社会制度: 検証用社会制度（維持費）`CIVIC_TEST_UNIT_UPKEEP`（態度 -3、価値 0%）
   - 嫌いな宗教: 仏教（態度 -4、価値 25%）
   - 嫌いな資源: 小麦（態度 -5、価値 50%）。好きな資源: トウモロコシ（態度 +6、価値 200%）
+- `LiberationAgenda`（2026-12-31）: 解放した都市 1 つごとに態度 +2（最大 +3）、占領している都市 1 つごとに -3（最大 -4）。`LiberateAttitudeThreshold` は `ATTITUDE_PLEASED`。
 - 確認（AI の枠に検証用 AI 文明とこの指導者。人間は検証用文明。出会ってから）:
-  - ペディアの指導者のページの、志向の下に「好き嫌い（AI が操作するとき）」と 4 行。
+  - ペディアの指導者のページの、志向の下に「好き嫌い（AI が操作するとき）」と 6 行。
   - 人間が検証用社会制度（維持費）を採用すると、この AI の態度の内訳に「-3: 嫌いな社会制度（検証用社会制度（維持費））を採用している」。やめると消える。
   - ワールドビルダーで、人間の首都のタイルに小麦を置く（検証用文明は農業を持つので、首都がすぐに使える）と「-5: 嫌いな資源（小麦）を持っている」。トウモロコシに替えると「+6: 好きな資源（トウモロコシ）を持っている」。
   - 仏教を人間の国教にすると「-4: 嫌いな宗教（仏教）を国教にしている」。AI の国教も仏教なら出ない。
@@ -918,6 +919,7 @@
 - 確認（ペディア）: 二代目が指導者の一覧と検証用文明のページに出る。
 - 確認（自由な組み合わせ）: ゲームオプションを付けて二代目を選ぶと、初代で始まる。
 - 確認（セーブ）: ロードしても二代目のまま、志向の値が同じ。
+- 二代目の `LiberationAgenda`（2026-12-31）: 解放者に -1（上限なし）、占領者に +1（専用の文 `TXT_KEY_TEST_AGENDA_ATTITUDE`・`_PEDIA`）。自動テスト `agenda` が、別の指導者の性格をこの指導者に差し替えて使う。
 
 ## `TRAIT_TEST_JUST_WAR`（検証用志向（正戦））・`CIVIC_TEST_JUST_WAR`（検証用社会制度（正戦））
 
@@ -1402,3 +1404,10 @@
 
 - 2026-12-31。`ImprovementInfo/Outpost` の確認用。志向に効果はなく、`BUILD_TEST_OUTPOST` の `PrereqOrTraits` に名前があるだけ。`CIVIC_TEST_OUTPOST`（労働の区分）が志向を与える。
 - 自動テスト: `outpost`（30 件）、AI が建ててつなぐかは `outpostAI`。
+
+## `TRAIT_TEST_GOLD_RUSH`（検証用：ゴールドラッシュ）・`TRAIT_TEST_RALLY`（検証用：結束）・`TRAIT_TEST_WAR_EFFORT`（検証用：戦時体制）
+
+- 2026-12-31。社会制度は作らず、自動テストが志向を直接与える。
+- `TRAIT_TEST_GOLD_RUSH`: `Actions` の `OnImprovementChanged`（検証用アウトバック）→ `goldRush(pPlayer, pPlot, 1, 1)`。自動テスト `goldRush`。
+- `TRAIT_TEST_RALLY`: `Actions` で、宣戦されたら（防衛協定による参戦は除く）6 ターン、征服した都市を解放したら 10 ターン、`TRAIT_TEST_WAR_EFFORT`（生産力 +44%）を得る。自動テスト `warEffort`、AI が解放するかは `liberateAI`。
+- 指導者の性格: `LEADER_TEST_NORMAL` と `LEADER_TEST_SUCCESSION_2` の `LiberationAgenda`。自動テスト `agenda`。

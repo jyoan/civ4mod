@@ -2338,3 +2338,14 @@ int CyPlayer::getGreatGeneralLevelCombatPercent()
 {
 	return m_pPlayer ? m_pPlayer->getGreatGeneralLevelCombatPercent() : 0;
 }
+
+// Liberation and occupation
+int CyPlayer::getNumLiberations()
+{
+	return m_pPlayer ? m_pPlayer->getNumLiberations() : 0;
+}
+
+int CyPlayer::getNumOccupiedCities()
+{
+	return m_pPlayer ? m_pPlayer->getNumOccupiedCities() : 0;
+}

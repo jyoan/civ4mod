@@ -1,0 +1,138 @@
+// CvLiberation.cpp (added by Trait Workshop)
+//
+// The cities given back and held. A trait reacts to a liberation by OnCityLiberated of its Actions, PyOnCityLiberated or
+// Liberation (CvPlayer::doLiberationTraits). The names of the cities given back that had been taken by conquest are kept.
+// LiberationAgenda of the leaders: the attitude toward a player for each city it has given back (Liberator) and for each city
+// it holds that it took by conquest from an enemy it is at war with (Occupier), no further from 0 than iMaxAttitudeChange.
+// The AI gives back a city it conquers when its leader has LiberateAttitudeThreshold, or a trait of it reacts to a liberation
+// (AI_liberateCity).
+
+#include "CvGameCoreDLL.h"
+#include "CvGlobals.h"
+#include "CvGameAI.h"
+#include "CvTeamAI.h"
+#include "CvPlayerAI.h"
+#include "CvCity.h"
+#include "CvInfos.h"
+#include "CvGameCoreUtils.h"
+
+
+// --- CvPlayer
+
+// CvCity::liberate: this player gave pCity to eLiberatedPlayer; bConquest: it had taken it by conquest
+void CvPlayer::doCityLiberated(CvCity* pCity, PlayerTypes eLiberatedPlayer, bool bConquest)
+{
+	if (bConquest)
+	{
+		m_aszLiberatedCities.push_back(pCity->getNameKey());
+	}
+
+	doTraitPythonHook(TRAIT_PYHOOK_CITY_LIBERATED, CvTraitHookArgs().addCity(pCity).addInt(eLiberatedPlayer).addInt(bConquest));
+}
+
+int CvPlayer::getNumLiberations() const
+{
+	return (int)m_aszLiberatedCities.size();
+}
+
+// The name keys of the cities taken by conquest that this player gave back, in that order
+const std::vector<CvWString>& CvPlayer::getLiberatedCityNames() const
+{
+	return m_aszLiberatedCities;
+}
+
+// The name keys of the cities this player holds that it took by conquest from an enemy it is at war with
+void CvPlayer::getOccupiedCityNames(std::vector<CvWString>& aszNames) const
+{
+	CvCity* pLoopCity;
+	PlayerTypes eOriginalOwner;
+	int iLoop;
+
+	aszNames.clear();
+	for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		eOriginalOwner = pLoopCity->getOriginalOwner();
+		if (eOriginalOwner != NO_PLAYER && eOriginalOwner != BARBARIAN_PLAYER && pLoopCity->isAcquiredByConquest()
+			&& atWar(getTeam(), GET_PLAYER(eOriginalOwner).getTeam()))
+		{
+			aszNames.push_back(pLoopCity->getNameKey());
+		}
+	}
+}
+
+int CvPlayer::getNumOccupiedCities() const
+{
+	std::vector<CvWString> aszNames;
+
+	getOccupiedCityNames(aszNames);
+	return (int)aszNames.size();
+}
+
+
+// --- CvPlayerAI
+
+// AI_conquerCity: gives pCity back. True if it did: pCity is gone then. Only as the popup of a human offers it (a team mate, a
+// vassal or open borders), with open borders to a player it likes as much as LiberateAttitudeThreshold
+bool CvPlayerAI::AI_liberateCity(CvCity* pCity)
+{
+	int iThreshold = GC.getLeaderHeadInfo(getPersonalityType()).getLiberateAttitudeThreshold();
+	PlayerTypes ePlayer;
+
+	// A leader without LiberateAttitudeThreshold does it only for a trait that reacts to it, from cautious on
+	if (iThreshold == NO_ATTITUDE)
+	{
+		if (!hasTraitEvent(TRAIT_PYHOOK_CITY_LIBERATED) && getLiberationGreatGenerals() <= 0 && getLiberationAttitudeChange() <= 0)
+		{
+			return false;
+		}
+		iThreshold = ATTITUDE_CAUTIOUS;
+	}
+
+	ePlayer = pCity->getLiberationPlayer(true);
+	if (ePlayer == NO_PLAYER || ePlayer == getID())
+	{
+		return false;
+	}
+
+	const TeamTypes eOtherTeam = GET_PLAYER(ePlayer).getTeam();
+
+	if (eOtherTeam != getTeam() && !GET_TEAM(eOtherTeam).isVassal(getTeam()))
+	{
+		if (!GET_TEAM(getTeam()).isOpenBorders(eOtherTeam) || AI_getAttitude(ePlayer) < iThreshold)
+		{
+			return false;
+		}
+	}
+
+	pCity->liberate(true);
+	return true;
+}
+
+// The attitude of a part of LiberationAgenda for iCities cities
+static int getAgendaValue(const CvLeaderHeadInfo& kLeader, int iAgenda, int iCities)
+{
+	int iValue = kLeader.getAgendaAttitudeChange(iAgenda) * iCities;
+	int iMax = abs(kLeader.getAgendaMaxAttitudeChange(iAgenda));
+
+	return ((iMax > 0) ? range(iValue, -iMax, iMax) : iValue);
+}
+
+// AI_getAttitudeVal: LiberationAgenda/Liberator of the leader of this player toward ePlayer
+int CvPlayerAI::AI_getLiberatorAttitude(PlayerTypes ePlayer) const
+{
+	return getAgendaValue(GC.getLeaderHeadInfo(getPersonalityType()), LIBERATION_AGENDA_LIBERATOR, GET_PLAYER(ePlayer).getNumLiberations());
+}
+
+// AI_getAttitudeVal: LiberationAgenda/Occupier
+int CvPlayerAI::AI_getOccupierAttitude(PlayerTypes ePlayer) const
+{
+	const CvLeaderHeadInfo& kLeader = GC.getLeaderHeadInfo(getPersonalityType());
+
+	// The cities are counted only for a leader that cares
+	if (kLeader.getAgendaAttitudeChange(LIBERATION_AGENDA_OCCUPIER) == 0)
+	{
+		return 0;
+	}
+
+	return getAgendaValue(kLeader, LIBERATION_AGENDA_OCCUPIER, GET_PLAYER(ePlayer).getNumOccupiedCities());
+}

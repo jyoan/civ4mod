@@ -96,5 +96,7 @@ void CyPlayerPythonInterface3(python::class_<CyPlayer>& x)
 		.def("showCommanderPopup", &CyPlayer::showCommanderPopup, "void () - the popup to spread a tactic, for the player of this computer")
 		.def("getGreatGeneralLevel", &CyPlayer::getGreatGeneralLevel, "int () - the great generals that have counted for GreatGeneralLevel of the traits")
 		.def("getGreatGeneralLevelCombatPercent", &CyPlayer::getGreatGeneralLevelCombatPercent, "int () - the combat % of all the units from that level")
+		.def("getNumLiberations", &CyPlayer::getNumLiberations, "int () - the cities taken by conquest that this player gave back")
+		.def("getNumOccupiedCities", &CyPlayer::getNumOccupiedCities, "int () - the cities taken by conquest from an enemy it is at war with")
 		;
 }

@@ -30,8 +30,9 @@
 
 // PyOnWarDeclared (bWar) / PyOnPeaceMade of the traits (added by Trait Workshop): for each player of this team and of eTeam, with
 // the other team, and for a war bAggressor (1 for this team, which declared it). A defensive pact or a vassal that joins the
-// war declares it too, so its players are aggressors of that war. Not before the game starts, nor in the world builder
-void CvTeam::doWarPeaceTraitPythonHooks(TeamTypes eTeam, bool bWar)
+// war declares it too, so its players are aggressors of that war; for a defensive pact (and the wars that follow from it)
+// bDefensivePact is 1 for both sides. Not before the game starts, nor in the world builder
+void CvTeam::doWarPeaceTraitPythonHooks(TeamTypes eTeam, bool bWar, bool bDefensivePact)
 {
 	TraitPythonHookTypes eHook = (bWar ? TRAIT_PYHOOK_WAR_DECLARED : TRAIT_PYHOOK_PEACE_MADE);
 	CvTraitHookArgs aThisSide;
@@ -43,13 +44,15 @@ void CvTeam::doWarPeaceTraitPythonHooks(TeamTypes eTeam, bool bWar)
 		return;
 	}
 
-	// iOtherTeam, and for a war bAggressor
+	// iOtherTeam, and for a war bAggressor and bDefensivePact
 	aThisSide.addInt(eTeam);
 	aOtherSide.addInt(getID());
 	if (bWar)
 	{
 		aThisSide.addInt(1);
 		aOtherSide.addInt(0);
+		aThisSide.addInt(bDefensivePact);
+		aOtherSide.addInt(bDefensivePact);
 	}
 
 	for (iI = 0; iI < MAX_PLAYERS; iI++)

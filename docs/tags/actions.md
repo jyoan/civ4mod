@@ -47,6 +47,13 @@
 - `If`・`Do` の要素を足すときは、Schema を 2 つとも直す（`CIV4CivilizationsSchema.xml` と `CIV4UnitSchema.xml`。内容は同じ）。
 - 検証: `UNIT_TEST_EVENTS`・`PROMOTION_TEST_EVENTS`（`docs/test-data-other.md`）、`TRAIT_TEST_EVENTS`・`CIVIC_TEST_EVENTS`（`docs/test-data.md`）。
 
+## `If/bDefensivePact`（防衛協定による宣戦）
+
+- ファイル: `Actions` を持つ XML（`If`、`bAggressor` の次）
+- 2026-12-31。`OnWarDeclared` だけで使える。防衛協定で参戦した宣戦と、それに続く宣戦なら 1（宣戦した側にも、された側にも）。防衛協定による参戦を除くには `<bDefensivePact>0</bDefensivePact>`。
+- キャッシュ（`ActionStream`）の版は 4。旗の一覧 `g_aActionFlags` の最後に置く。
+- 検証: `TRAIT_TEST_RALLY`（自動テスト `warEffort`）
+
 ## `If/iVoyagePercent`（最遠の航海）
 
 - ファイル: `CIV4TraitInfos.xml`（`Actions` の `If`、`bBarbarian` の次）

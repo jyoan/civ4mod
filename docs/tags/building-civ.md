@@ -309,3 +309,24 @@
 - Python は `CvLeaderHeadInfo.getStartLeader()`（なければ空）。
 - キャッシュの形式: `CvLeaderHeadInfo` `uiFlag=2`
 - 検証: `LEADER_TEST_SUCCESSION_2`
+
+## `LeaderHeadInfo/LiberationAgenda`
+
+- ファイル: `CIV4LeaderHeadInfos.xml`（`BonusPreferences` の後ろ、`Traits` の前）
+- 2026-12-31（ジョン・カーティン。Civ6 の「Perpetually on Guard」から）。AI が操作する指導者の、都市の解放と占領への態度。
+
+| 要素 | 内容 |
+|---|---|
+| `Liberator/iAttitudeChange` | 征服した都市を解放した相手への態度に、解放した都市 1 つごとに足す。 |
+| `Occupier/iAttitudeChange` | 交戦中の敵から征服した都市（元の持ち主がその敵）を持っている相手への態度に、その都市 1 つごとに足す。講和すれば消える。自分の味方が共通の敵の都市を持っていても同じく数える。 |
+| `Liberator`・`Occupier` の `iMaxAttitudeChange` | 合計の上限。符号は見ず、0 からこれより離れない。0 か省略なら上限なし。 |
+| `Liberator`・`Occupier` の `AttitudeText` | 態度の内訳の文のテキストキー。引数は `%D1` 態度、`%s2` 都市の名前。省略なら `TXT_KEY_MISC_ATTITUDE_AGENDA_LIBERATOR`（負の値なら `_BAD`）・`_OCCUPIER`（正の値なら `_GOOD`）。 |
+| `Liberator`・`Occupier` の `PediaText` | ペディアの指導者のページの行。引数は `%D1` 1 都市あたりの値、`%D2` 上限（`%D1` と同じ符号。なければ 0）。省略なら「都市の解放を好む（1都市につき+2、最大+3）」の形。 |
+| `LiberateAttitudeThreshold` | AI がこの態度以上の相手に、征服した都市を解放する（下）。 |
+
+- 態度の内訳の都市の名前: 解放は、征服した都市を解放した順（セーブする。`CvPlayer` のブロックの `uiFlag` 19）。占領は、いま持っている該当の都市。区切りは `TXT_KEY_MISC_AGENDA_NAMES`。
+- ペディア: 「好き嫌い（AI が操作するとき）」の下に 1 行ずつ。
+- AI の解放: `LiberateAttitudeThreshold` がある指導者か、解放に反応する志向（`PyOnCityLiberated`・`Actions` の `OnCityLiberated`・`Liberation`）を持つ AI は、征服した都市を、人間の解放の確認と同じ条件（同じチーム・属国・通行条約）で解放する。通行条約の相手には、態度が `LiberateAttitudeThreshold`（なければ「普通」）以上のときだけ（`CvPlayerAI::AI_liberateCity`）。
+- 指導者のキャッシュのブロック `uiFlag` 3。処理は `CvLiberation.cpp`。
+- Python: `CvLeaderHeadInfo.getAgendaAttitudeChange(i)`・`getAgendaMaxAttitudeChange(i)`・`getAgendaAttitudeText(i)`・`getAgendaPediaText(i)`（`i` は 0 が `Liberator`、1 が `Occupier`）・`getLiberateAttitudeThreshold()`、`CyPlayer.getNumLiberations()`・`getNumOccupiedCities()`
+- 検証: `LEADER_TEST_NORMAL`（解放者 +2・上限 +3、占領者 -3・上限 -4、`ATTITUDE_PLEASED`）、`LEADER_TEST_SUCCESSION_2`（逆の符号と専用の文）。自動テスト `agenda`・`liberateAI`。

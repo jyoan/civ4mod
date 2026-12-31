@@ -334,6 +334,9 @@ public:
 	void showCommanderPopup();
 	int getGreatGeneralLevel();
 	int getGreatGeneralLevelCombatPercent();
+	// added by Trait Workshop: liberation and occupation
+	int getNumLiberations();
+	int getNumOccupiedCities();
 	bool isEverAlive();
 	bool isExtendedGame();
 	bool isFoundedFirstCity();

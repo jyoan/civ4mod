@@ -68,8 +68,8 @@ protected:
 };
 
 // The version of the Actions in the cache of the infos: 0: before iAIValue, 1: before bOutmatched and bInvaded of If, 2: before
-// LeaderType of Do and iMaxPopulation of CityCondition
-const int ACTION_STREAM_VERSION = 3;
+// LeaderType of Do and iMaxPopulation of CityCondition, 3: before bDefensivePact of If
+const int ACTION_STREAM_VERSION = 4;
 
 class CvActionList
 {

@@ -156,6 +156,7 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 		m_aiLiberationAttitude[iI] = 0;
 		m_abCrusader[iI] = false;	// added by Trait Workshop
 	}
+	m_aszLiberatedCities.clear();
 	for (iI = 0; iI < NUM_EXPLORE_PLOT_TYPES * NUM_COMMERCE_TYPES; iI++)
 	{
 		m_aiExplorationRemainder[iI] = 0;
@@ -299,7 +300,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 18;
+	uint uiFlag = 19;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -461,6 +462,13 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 	// The level of GreatGeneralLevel (uiFlag 18)
 	pStream->Write(m_iGreatGeneralLevel);
 	pStream->Write(m_iGreatGeneralLevelNoRight);
+
+	// The cities given back (uiFlag 19)
+	pStream->Write((int)m_aszLiberatedCities.size());
+	for (iI = 0; iI < (int)m_aszLiberatedCities.size(); iI++)
+	{
+		pStream->WriteString(m_aszLiberatedCities[iI]);
+	}
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -707,6 +715,20 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 	{
 		pStream->Read(&m_iGreatGeneralLevel);
 		pStream->Read(&m_iGreatGeneralLevelNoRight);
+	}
+
+	// The cities given back
+	if (uiFlag > 18)
+	{
+		CvWString szName;
+		int iCount;
+
+		pStream->Read(&iCount);
+		for (iI = 0; iI < iCount; iI++)
+		{
+			pStream->ReadString(szName);
+			m_aszLiberatedCities.push_back(szName);
+		}
 	}
 
 	// Not saved: the traits held and the time zones with a city are counted again

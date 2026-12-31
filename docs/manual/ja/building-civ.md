@@ -413,6 +413,37 @@ Python: `CvLeaderHeadInfo.getNumPreferences(iList)`・`getPreferenceType(iList, 
 </BonusPreferences>
 ```
 
+### LeaderHeadInfo/LiberationAgenda（v4）
+
+AI が操作する指導者の、都市の解放と占領への態度です。`BonusPreferences` の後ろ、`Traits` の前に書きます。
+
+| 要素 | 型 | 初期値 | 内容 |
+|---|---|---|---|
+| `Liberator/iAttitudeChange` | int | 0 | 征服した都市を解放した相手への態度に、解放した都市 1 つごとに足す値。 |
+| `Occupier/iAttitudeChange` | int | 0 | 交戦中の敵から征服した都市を持っている相手への態度に、その都市 1 つごとに足す値。嫌うなら負の値。講和すれば消えます。 |
+| `Liberator`・`Occupier` の `iMaxAttitudeChange` | int | 0 | 合計の上限（`-4` なら -4 より下がらない）。0 なら上限なし。 |
+| `Liberator`・`Occupier` の `AttitudeText` | テキストキー | なし | 態度の内訳の文を指導者ごとに変えるとき。`%D1` が態度の値、`%s2` が都市の名前。 |
+| `Liberator`・`Occupier` の `PediaText` | テキストキー | なし | ペディアの行を変えるとき。`%D1` が 1 都市あたりの値、`%D2` が上限（なければ 0）。 |
+| `LiberateAttitudeThreshold` | 態度 | なし | AI が、この態度以上の相手に、征服した都市を解放します。 |
+
+- 態度の内訳には「+3: 都市を解放した（デリー、トンブクトゥ）ことを評価している」「-3: 他国の都市（ガオ）を占領している（講和まで）」のように、理由の都市の名前が出ます。
+- ペディアの指導者のページの「好き嫌い」に、「都市の解放を好む（1都市につき+2、最大+3）」のように出ます。
+- AI が解放するのは、人間が解放を選べる相手だけです（同じチーム・属国・通行条約の相手）。通行条約の相手には、`LiberateAttitudeThreshold` 以上の態度が要ります。解放に反応する志向（`OnCityLiberated` など）を持つ AI は、`LiberateAttitudeThreshold` がなくても、「普通」以上の相手に解放します。
+
+```xml
+<LiberationAgenda>
+	<Liberator>
+		<iAttitudeChange>1</iAttitudeChange>
+		<iMaxAttitudeChange>3</iMaxAttitudeChange>
+	</Liberator>
+	<Occupier>
+		<iAttitudeChange>-1</iAttitudeChange>
+		<iMaxAttitudeChange>-4</iMaxAttitudeChange>
+	</Occupier>
+	<LiberateAttitudeThreshold>ATTITUDE_CAUTIOUS</LiberateAttitudeThreshold>
+</LiberationAgenda>
+```
+
 ### LeaderHeadInfo/StartLeader（v3）
 
 - 値: 指導者の名前（`LEADER_...`）。`FavoriteReligion` の次、`DislikedCivics` の前に書きます。

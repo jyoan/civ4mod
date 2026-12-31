@@ -247,6 +247,15 @@
 		<Japanese>&#37117;&#24066;&#12434;&#30772;&#22730;&#12375;&#12383;&#12392;&#12365;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_ACTION_ON_CITY_LIBERATED</Tag>
+		<English>When you liberate a city</English>
+		<French>When you liberate a city</French>
+		<German>When you liberate a city</German>
+		<Italian>When you liberate a city</Italian>
+		<Spanish>When you liberate a city</Spanish>
+		<Japanese>&#37117;&#24066;&#12434;&#35299;&#25918;&#12375;&#12383;&#12392;&#12365;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_ACTION_ON_CITY_GROWTH</Tag>
 		<English>When a city grows</English>
 		<French>When a city grows</French>
@@ -668,6 +677,24 @@
 		<Italian>not the first in the world</Italian>
 		<Spanish>not the first in the world</Spanish>
 		<Japanese>&#19990;&#30028;&#12391;2&#30058;&#30446;&#20197;&#38477;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_IF_DEFENSIVE_PACT</Tag>
+		<English>by a defensive pact</English>
+		<French>by a defensive pact</French>
+		<German>by a defensive pact</German>
+		<Italian>by a defensive pact</Italian>
+		<Spanish>by a defensive pact</Spanish>
+		<Japanese>&#38450;&#34907;&#21332;&#23450;&#12395;&#12424;&#12427;&#23459;&#25126;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_IF_NOT_DEFENSIVE_PACT</Tag>
+		<English>not by a defensive pact</English>
+		<French>not by a defensive pact</French>
+		<German>not by a defensive pact</German>
+		<Italian>not by a defensive pact</Italian>
+		<Spanish>not by a defensive pact</Spanish>
+		<Japanese>&#38450;&#34907;&#21332;&#23450;&#12395;&#12424;&#12425;&#12394;&#12356;&#23459;&#25126;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACTION_IF_AGGRESSOR</Tag>

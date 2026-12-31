@@ -14,6 +14,7 @@
 from CvPythonExtensions import *
 from CvHookErrors import *
 import heapq
+import cPickle
 
 gc = CyGlobalContext()
 
@@ -212,6 +213,93 @@ def gainCircumnavigationMoves(pPlayer):
 	iMoves = gc.getDefineINT("CIRCUMNAVIGATE_FREE_MOVES")
 	gc.getTeam(pPlayer.getTeam()).changeExtraMoves(DomainTypes.DOMAIN_SEA, iMoves)
 	showMessage(pPlayer, 'TXT_KEY_MISC_YOU_CIRC_GLOBE', (iMoves,))
+
+def playerData(pPlayer):
+	"The dictionary the hooks keep for the player, saved with the game (pickled into the ScriptData of the player)"
+	szData = pPlayer.getScriptData()
+	if not szData:
+		return {}
+	return cPickle.loads(szData)
+
+def savePlayerData(pPlayer, dData):
+	"Saves the dictionary of playerData"
+	pPlayer.setScriptData(cPickle.dumps(dData))
+
+def playerCities(pPlayer):
+	"The cities of the player as a list"
+	lCities = []
+	(pCity, iter) = pPlayer.firstCity(False)
+	while pCity is not None and not pCity.isNone():
+		lCities.append(pCity)
+		(pCity, iter) = pPlayer.nextCity(iter, False)
+	return lCities
+
+def goldRush(pPlayer, pPlot, iPopulation, iUnhappyPopulation, lszBonuses = [], iMinPopulation = 1, bOncePerBonus = True,
+		szTextKey = 'TXT_KEY_MISC_GOLD_RUSH', szLeftTextKey = 'TXT_KEY_MISC_GOLD_RUSH_LEFT'):
+	"""For OnImprovementChanged: people come for the bonus on pPlot from the civilizations the player has met. iPopulation: from
+	the largest city of each of them. iUnhappyPopulation: from each of their cities with unhappy citizens (the largest one
+	too). A city keeps iMinPopulation. The newcomers go one each to the cities of the player, nearest to the plot first.
+	Nothing without a bonus on the plot, or with a bonus not in lszBonuses (['BONUS_GOLD']; an empty list: any).
+	bOncePerBonus: a kind of bonus rushes once a game, counted when somebody came. szTextKey (%s1: the bonus, %d2: the
+	people) is shown to the player, szLeftTextKey (%s1: the civilization, %s2: the bonus, %d3: the people) to each
+	civilization that lost people. Returns the number of people who came"""
+	eBonus = pPlot.getBonusType(pPlayer.getTeam())
+	if eBonus < 0:
+		return 0
+	pBonus = gc.getBonusInfo(eBonus)
+	if lszBonuses and pBonus.getType() not in lszBonuses:
+		return 0
+	dData = playerData(pPlayer)
+	lRushed = dData.get('goldRush', [])
+	if bOncePerBonus and pBonus.getType() in lRushed:
+		return 0
+	lCities = []
+	for pCity in playerCities(pPlayer):
+		lCities.append((plotDistance(pPlot.getX(), pPlot.getY(), pCity.getX(), pCity.getY()), pCity.getID()))
+	if not lCities:
+		return 0
+	lCities.sort()
+
+	pTeam = gc.getTeam(pPlayer.getTeam())
+	iTotal = 0
+	for ePlayer in range(gc.getMAX_CIV_PLAYERS()):
+		pOther = gc.getPlayer(ePlayer)
+		if not pOther.isAlive() or pOther.getTeam() == pPlayer.getTeam() or not pTeam.isHasMet(pOther.getTeam()):
+			continue
+		lOther = playerCities(pOther)
+		pLargest = None
+		for pCity in lOther:
+			if pLargest is None or pCity.getPopulation() > pLargest.getPopulation():
+				pLargest = pCity
+		iFromPlayer = 0
+		for pCity in lOther:
+			iTake = 0
+			if pCity.getID() == pLargest.getID():
+				iTake = iPopulation
+			if pCity.angryPopulation(0) > 0:
+				iTake += iUnhappyPopulation
+			iTake = min(iTake, pCity.getPopulation() - iMinPopulation)
+			if iTake > 0:
+				pCity.changePopulation(-iTake)
+				iFromPlayer += iTake
+		if iFromPlayer > 0:
+			iTotal += iFromPlayer
+			bRevealed = pPlot.isRevealed(pOther.getTeam(), False)
+			szText = CyTranslator().getText(szLeftTextKey, (pPlayer.getCivilizationShortDescriptionKey(), pBonus.getTextKey(), iFromPlayer))
+			CyInterface().addMessage(ePlayer, False, gc.getEVENT_MESSAGE_TIME(), szText, "AS2D_REVOLTSTART", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, pBonus.getButton(), gc.getInfoTypeForString("COLOR_WARNING_TEXT"), pPlot.getX(), pPlot.getY(), bRevealed, bRevealed)
+
+	# Nobody to come: the next improvement on this kind of bonus rushes again
+	if iTotal == 0:
+		return 0
+	if pBonus.getType() not in lRushed:
+		dData['goldRush'] = lRushed + [pBonus.getType()]
+		savePlayerData(pPlayer, dData)
+
+	for i in range(iTotal):
+		pPlayer.getCity(lCities[i % len(lCities)][1]).changePopulation(1)
+	szText = CyTranslator().getText(szTextKey, (pBonus.getTextKey(), iTotal))
+	CyInterface().addMessage(pPlayer.getID(), False, gc.getEVENT_MESSAGE_TIME(), szText, "AS2D_GOLDAGESTART", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, pBonus.getButton(), gc.getInfoTypeForString("COLOR_POSITIVE_TEXT"), pPlot.getX(), pPlot.getY(), True, True)
+	return iTotal
 
 def createUnits(pPlayer, szUnitClass, iNum, pPlot):
 	"Creates iNum units of the unit class (the unit of the player's civilization) on the plot. Nothing without a plot."

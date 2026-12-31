@@ -108,6 +108,7 @@
 - `iCityDistance`（1 以上で Outpost）: 建てる文明の**どの都市の都市圏の外**でもあり、どれかの都市の中心から `plotDistance` でこの値以内（`CvPlot::isOutpostSite`。`canBuild` の `bTestVisible` でないとき）。他の文明（蛮族を除く）の都市が `iForeignCityDistance` 以内にある場所にも建てられない。押せないボタンの説明に赤字で出る。
 - どのタイルに建てられるかは BtS のタグで決める。**資源の上だけ**にするなら、`TerrainMakesValids` などを書かず、`BonusTypeStructs` に資源を並べる（`bBonusMakesValid`・`bBonusTrade`）。`bOutsideBorders` 1 も要る（中立地に建てるため）。
 - 建てた文明をタイルが覚え（`CvPlot::m_eOutpostPlayer`。セーブする）、そのタイルは都市がなくてもその文明の文化圏の内側に数える（`isImprovementCultureRange`）。完成したその場で領土になる。資源は**ふつうの資源と同じく、道路（か川・海岸）で首都につながると使える**。
+- 無所属のタイルに建てたときは、領土になった直後に、志向の `OnImprovementChanged`（`PyOnImprovementChanged`）を呼ぶ（2026-12-31）。
 - 失う条件（どれも施設が消える）:
   - 他のチーム（蛮族を除く）が `iForeignCityDistance` 以内に都市を建てる・都市を移す（`CvPlayer::removeOutpostsNear`）→ `iLostGold` を得る
   - 他のチームの文化がタイルを取る（`CvPlot::checkOutpost`）→ `iLostGold` を得る（蛮族に取られたときはなし）

@@ -4079,6 +4079,35 @@ const char* CvLeaderHeadInfo::getStartLeader() const
 	return m_szStartLeader;
 }
 
+int CvLeaderHeadInfo::getAgendaAttitudeChange(int iAgenda) const
+{
+	FAssertMsg(iAgenda >= 0 && iAgenda < NUM_LIBERATION_AGENDA_TYPES, "Index out of bounds");
+	return m_aLiberationAgenda[iAgenda].iAttitudeChange;
+}
+
+int CvLeaderHeadInfo::getAgendaMaxAttitudeChange(int iAgenda) const
+{
+	FAssertMsg(iAgenda >= 0 && iAgenda < NUM_LIBERATION_AGENDA_TYPES, "Index out of bounds");
+	return m_aLiberationAgenda[iAgenda].iMaxAttitudeChange;
+}
+
+const char* CvLeaderHeadInfo::getAgendaAttitudeText(int iAgenda) const
+{
+	FAssertMsg(iAgenda >= 0 && iAgenda < NUM_LIBERATION_AGENDA_TYPES, "Index out of bounds");
+	return m_aLiberationAgenda[iAgenda].szAttitudeText;
+}
+
+const char* CvLeaderHeadInfo::getAgendaPediaText(int iAgenda) const
+{
+	FAssertMsg(iAgenda >= 0 && iAgenda < NUM_LIBERATION_AGENDA_TYPES, "Index out of bounds");
+	return m_aLiberationAgenda[iAgenda].szPediaText;
+}
+
+int CvLeaderHeadInfo::getLiberateAttitudeThreshold() const
+{
+	return m_iLiberateAttitudeThreshold;
+}
+
 int CvLeaderHeadInfo::getNumPreferences(int iList) const
 {
 	FAssertMsg(iList >= 0 && iList < NUM_LEADER_PREFERENCE_TYPES, "Index out of bounds");

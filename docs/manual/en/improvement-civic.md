@@ -98,6 +98,7 @@ The mod uses `PrereqOrTraits` in several infos. It is a list of `<TraitType>`: t
 - The improvement is lost when a city of another civilization (not of the barbarians) appears within `iForeignCityDistance` tiles, or when the culture of another civilization takes the tile; the owner then gets `iLostGold` (scaled by the game speed). A pillaged one gives nothing. It cannot be built where a foreign city already is that close.
 - `bUpgradeUnworked`: the improvement grows into its `ImprovementUpgrade` without citizens working it.
 - Give the upgraded improvement an `Outpost` node too, or the tile stops being your territory when it grows. How far the borders reach is set by the `iCulture` and `iCultureRange` of each improvement.
+- When it is finished and the tile becomes territory, `OnImprovementChanged` (`PyOnImprovementChanged`) of the traits of the builder runs.
 - The workers of the AI build it too.
 
 ```xml

@@ -413,6 +413,37 @@ Python: `CvLeaderHeadInfo.getNumPreferences(iList)`, `getPreferenceType(iList, i
 </BonusPreferences>
 ```
 
+### LeaderHeadInfo/LiberationAgenda (v4)
+
+How a leader the AI plays feels about giving cities back and about holding them. Written after `BonusPreferences`, before `Traits`.
+
+| Element | Type | Default | Meaning |
+|---|---|---|---|
+| `Liberator/iAttitudeChange` | int | 0 | Added toward a civilization for each conquered city it has given back. |
+| `Occupier/iAttitudeChange` | int | 0 | Added toward a civilization for each city it holds that it took by conquest from an enemy it is at war with. Negative to dislike it. Gone with peace. |
+| `iMaxAttitudeChange` of `Liberator` and `Occupier` | int | 0 | The most in all (with `-4` it goes no lower than -4). 0 is no limit. |
+| `AttitudeText` of `Liberator` and `Occupier` | text key | none | A line of the attitude of its own for this leader. `%D1` is the value, `%s2` the names of the cities. |
+| `PediaText` of `Liberator` and `Occupier` | text key | none | A line of its own in the Civilopedia. `%D1` is the value for each city, `%D2` the limit (0 without one). |
+| `LiberateAttitudeThreshold` | attitude | none | The AI gives back a city it conquers to a player it likes this much or more. |
+
+- The attitude shows the cities behind it, such as "+3: You gave cities back to their people (Delhi, Timbuktu)" and "-3: You are occupying the cities of others (Gao) until peace".
+- The page of the leader in the Civilopedia says it among the likes and dislikes, such as "Likes the liberation of cities (+2 for each city, up to +3)".
+- The AI gives a city back only to whom a human could give it (the same team, a vassal, or a player with open borders). With open borders it needs `LiberateAttitudeThreshold`. An AI with a trait that reacts to a liberation (`OnCityLiberated` and the like) does it from cautious on, even without `LiberateAttitudeThreshold`.
+
+```xml
+<LiberationAgenda>
+	<Liberator>
+		<iAttitudeChange>1</iAttitudeChange>
+		<iMaxAttitudeChange>3</iMaxAttitudeChange>
+	</Liberator>
+	<Occupier>
+		<iAttitudeChange>-1</iAttitudeChange>
+		<iMaxAttitudeChange>-4</iMaxAttitudeChange>
+	</Occupier>
+	<LiberateAttitudeThreshold>ATTITUDE_CAUTIOUS</LiberateAttitudeThreshold>
+</LiberationAgenda>
+```
+
 ### LeaderHeadInfo/StartLeader (v3)
 
 - Value: the name of a leader (`LEADER_...`). Write it after `FavoriteReligion` and before `DislikedCivics`.

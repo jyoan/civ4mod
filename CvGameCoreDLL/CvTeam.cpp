@@ -1514,7 +1514,7 @@ void CvTeam::declareWar(TeamTypes eTeam, bool bNewDiplo, WarPlanTypes eWarPlan)
 		}
 
 		CvEventReporter::getInstance().changeWar(true, getID(), eTeam);
-		doWarPeaceTraitPythonHooks(eTeam, true);	// PyOnWarDeclared of the traits (added by Trait Workshop)
+		doWarPeaceTraitPythonHooks(eTeam, true, s_bDefensivePactJoin);	// PyOnWarDeclared of the traits (added by Trait Workshop)
 
 		// AttitudeCombatPercents of the promotions (added by Trait Workshop): the memory of the declaration is already added
 		for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)

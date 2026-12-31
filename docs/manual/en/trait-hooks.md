@@ -46,6 +46,7 @@ The tables give the names that an expression can use after `pPlayer` and `eTrait
 | `PyOnCityAcquired` | After the player gets a city by conquest, trade or culture. A conquered city may be razed afterwards. | `pCity`, `iOldOwner`, `bConquest`, `bTrade` (1 or 0) |
 | `PyOnCityLost` | After the player loses a city (conquest, trade, culture), only if the old owner is alive. It is called also for a city that is razed afterwards. | `pCity` (now the new owner's), `iNewOwner`, `bConquest`, `bTrade`, `iPopulation`, `iCultureLevel` (the population before conquest takes 1, and the culture level for the old owner) |
 | `PyOnCityRazed` | The conqueror razes a city; called just before it disappears. | `pCity`, `iPreviousOwner` (may be -1) |
+| `PyOnCityLiberated` | The player gives a city back; called after the city has changed hands. | `pCity` (now the other player's), `iNewOwner`, `bConquest` (1 for a conquered city) |
 | `PyOnOtherCityFounded` | After **another** player founds a city, for every other living player (barbarians included). | `pCity` (the owner of the city is `pCity.getOwner()`) |
 | `PyOnCityGrowth` | The population grows by food (not by migration or emergency production). | `pCity` |
 | `PyOnCultureExpansion` | The culture level rises and the borders grow. | `pCity`, `iCultureLevel` |
@@ -102,7 +103,7 @@ These are called where the Python events of the base game are called.
 
 | Hook | Called | Names |
 |---|---|---|
-| `PyOnWarDeclared` | After a war begins, for the players of both teams. | `iOtherTeam`, `bAggressor` (1 for the side that declared; a team drawn in by a defensive pact or by a vassal counts as having declared) |
+| `PyOnWarDeclared` | After a war begins, for the players of both teams. | `iOtherTeam`, `bAggressor` (1 for the side that declared; a team drawn in by a defensive pact or by a vassal counts as having declared), `bDefensivePact` (1 for both sides of a war that comes from a defensive pact) |
 | `PyOnPeaceMade` | After peace is made, for the players of both teams. | `iOtherTeam` |
 | `PyOnFirstContact` | After the player's team meets another team for the first time (by a unit or by trading contact; barbarians excluded). | `iOtherTeam` |
 | `PyOnVassalGained` | After another team becomes a vassal of the player's team. | `iVassalTeam`, `bCapitulated` (1 for surrender) |
@@ -207,6 +208,9 @@ All are in `CvHookUtils.py` (and the files it imports at its end). You can call 
 | `startGoldenAge(pPlayer, iPercent = 100)` | Starts a golden age of that percent of the normal length (with game speed and so on; at least 1 turn). It is extended if one is going on (`PyOnGoldenAgeStart` is not called). It does not count as using great people, so the number of great people needed next does not go up. |
 | `extendGoldenAge(pPlayer, eTrait, iTurns)` | Extends the golden age that is going on by `iTurns` (nothing outside a golden age). The total extension in one golden age is at most the normal length of a golden age. The total is stored in the counter of the trait, so reset it with `<PyOnGoldenAgeStart>pPlayer.setTraitCounter(eTrait, 0)</PyOnGoldenAgeStart>`. Shows a message and returns the number of turns it extended. (A city's great person is born at the end of the player's turn before the turns left go down by 1, so the turns left on the screen seem to stay the same.) |
 | `gainCircumnavigationMoves(pPlayer)` | The player's team gets the same movement bonus and announcement as the first team that circumnavigated. |
+| `goldRush(pPlayer, pPlot, iPopulation, iUnhappyPopulation, lszBonuses, iMinPopulation, bOncePerBonus, szTextKey, szLeftTextKey)` | For `OnImprovementChanged`. People come for the bonus on `pPlot`: `iPopulation` from the largest city of each civilization met, `iUnhappyPopulation` from each of their cities with unhappy citizens (`iMinPopulation` stays, default 1). They go one each to the cities of the player, nearest to the tile first. `lszBonuses` (omitted or `[]`: any) limits the bonuses; `bOncePerBonus` (default True) lets a kind of bonus rush only once. Returns the number of people. |
+| `playerData(pPlayer)`, `savePlayerData(pPlayer, dData)` | A dictionary the hooks keep for each player (saved with the game). |
+| `playerCities(pPlayer)` | The cities of the player as a list. |
 | `forceGameOption(pPlayer, eTrait, 'GAMEOPTION_X')` | Turns on a game option (see below). |
 | `improvementReplacedValue(eOld, eNew, szNew, dValues)` | For `PyOnImprovementChanged`: if the new improvement is `szNew`, the number for the old improvement from the dictionary `dValues` (improvement type to number); 0 otherwise. |
 | `greatMerchantTradeGold(iTradeProfit)` | The gold of a trade mission of a great merchant: `(iBaseTrade + iTradeMultiplier x iTradeProfit)` times the unit trade percent of the game speed, like the game. `iTradeProfit` stands for the profit of the destination's trade route (5 is about a foreign city of population 12). |
