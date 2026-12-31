@@ -494,6 +494,7 @@ public:
 	int getStartBiasTerrain(TerrainTypes eTerrain) const;	// added by Trait Workshop: StartBiasTerrains of the civilization and the traits
 	bool hasStartBias() const;	// Exposed to Python (added by Trait Workshop)
 	int getStartBiasValue(const CvPlot* pPlot, int iFoundValue) const;	// Exposed to Python (added by Trait Workshop)
+	int getStartBiasAreaValue(const CvArea* pArea, int iValue) const;	// (added by Trait Workshop)
 
 	// Parts of the functions of BtS moved to the files of the mod (added by Trait Workshop)
 	void getPassedOnCityValues(CvCity* pOldCity, PlayerTypes eOldOwner, bool bTrade, std::vector<int>& aiAbsorbedBonus, std::vector<bool>& abCededBy) const;

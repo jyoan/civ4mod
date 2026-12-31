@@ -16,6 +16,7 @@ struct StartBias
 	int iCoastal;
 	int iRiver;
 	int iLake;
+	int iSouth;		// south of the equator, a bonus only on a land area that can hold a city; negative: to the north
 	int iHillTerrain;
 	int iPeakTerrain;
 	std::vector<int> aiTerrain;

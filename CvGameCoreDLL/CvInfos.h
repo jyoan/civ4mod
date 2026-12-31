@@ -3046,6 +3046,7 @@ public:
 	int getStartBiasCoastal() const;				// Exposed to Python: start bias (added by Trait Workshop)
 	int getStartBiasRiver() const;					// Exposed to Python
 	int getStartBiasLake() const;					// Exposed to Python
+	int getStartBiasSouth() const;					// Exposed to Python
 	int getStartBiasTerrain(int i) const;			// Exposed to Python
 	int getStartBiasFeature(int i) const;			// Exposed to Python
 	int getStartBiasBonus(int i) const;				// Exposed to Python
@@ -3105,6 +3106,7 @@ protected:
 	int m_iStartBiasCoastal;				// start bias (added by Trait Workshop)
 	int m_iStartBiasRiver;
 	int m_iStartBiasLake;
+	int m_iStartBiasSouth;
 	int* m_piStartBiasTerrains;
 	int* m_piStartBiasFeatures;
 	int* m_piStartBiasBonuses;
@@ -5657,6 +5659,7 @@ public:
 	int getStartBiasCoastal() const;				// Exposed to Python: start bias (added by Trait Workshop)
 	int getStartBiasRiver() const;					// Exposed to Python
 	int getStartBiasLake() const;					// Exposed to Python
+	int getStartBiasSouth() const;					// Exposed to Python
 	int getStartBiasTerrain(int i) const;			// Exposed to Python
 	int getStartBiasFeature(int i) const;			// Exposed to Python
 	int getStartBiasBonus(int i) const;				// Exposed to Python
@@ -6339,6 +6342,7 @@ protected:
 	int m_iStartBiasCoastal;				// start bias (added by Trait Workshop)
 	int m_iStartBiasRiver;
 	int m_iStartBiasLake;
+	int m_iStartBiasSouth;
 	int* m_piStartBiasTerrains;
 	int* m_piStartBiasFeatures;
 	int* m_piStartBiasBonuses;

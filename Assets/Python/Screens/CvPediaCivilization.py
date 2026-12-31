@@ -119,7 +119,7 @@ class CvPediaCivilization:
 		for iTrait in self.getCivTraits():
 			lInfos.append(gc.getTraitInfo(iTrait))
 		lszItems = []
-		for (szGetter, szKey) in (("getStartBiasCoastal", "TXT_KEY_START_BIAS_COASTAL"), ("getStartBiasRiver", "TXT_KEY_START_BIAS_RIVER"), ("getStartBiasLake", "TXT_KEY_START_BIAS_LAKE")):
+		for (szGetter, szKey) in (("getStartBiasCoastal", "TXT_KEY_START_BIAS_COASTAL"), ("getStartBiasRiver", "TXT_KEY_START_BIAS_RIVER"), ("getStartBiasLake", "TXT_KEY_START_BIAS_LAKE"), ("getStartBiasSouth", "TXT_KEY_START_BIAS_SOUTH")):
 			iValue = 0
 			for info in lInfos:
 				iValue += getattr(info, szGetter)()
