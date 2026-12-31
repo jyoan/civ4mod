@@ -90,6 +90,27 @@
 <iCultureRange>2</iCultureRange>
 ```
 
+### ImprovementInfo/Outpost, bUpgradeUnworked
+
+- `Outpost` は、都市から離れた場所に建てて、そのタイルだけを自国の領土にする施設のノードです。子は `iCityDistance`・`iForeignCityDistance`・`iLostGold`（int）。`bUpgradeUnworked` は boolean です。
+- `iCityDistance`: 自国の都市圏の外で、どれかの自国の都市からこのマス数以内にだけ作れます。中立地に作るので、`bOutsideBorders` も 1 にします。
+- 資源の上だけにするには、`TerrainMakesValids` などを書かず、`BonusTypeStructs` に資源を並べます（`bBonusMakesValid` と `bBonusTrade` を 1）。資源は、ふつうの資源と同じく道路などで首都につながると使えます。
+- 他の文明（蛮族を除く）の都市が `iForeignCityDistance` 以内にできるか、他の文明の文化がタイルを取ると、施設は失われ、持ち主は `iLostGold`（ゲーム速度で増減）を得ます。略奪された場合は金銭がありません。他の文明の都市がこの距離以内にある場所には作れません。
+- `bUpgradeUnworked`: 市民が働かなくても `ImprovementUpgrade` の施設に育ちます。
+- 育ったあとの施設にも `Outpost` を書いてください。書かないと、育ったときに領土ではなくなります。国境の広がりは施設ごとの `iCulture`・`iCultureRange` です。
+- AI の労働者も作ります。
+
+```xml
+<iCulture>20</iCulture>
+<iCultureRange>0</iCultureRange>
+<Outpost>
+	<iCityDistance>6</iCityDistance>
+	<iForeignCityDistance>2</iForeignCityDistance>
+	<iLostGold>50</iLostGold>
+</Outpost>
+<bUpgradeUnworked>1</bUpgradeUnworked>
+```
+
 ### ImprovementInfo/bMakesPassable, iPassageMoveCost
 
 - 値: `bMakesPassable` は boolean、`iPassageMoveCost` は int。

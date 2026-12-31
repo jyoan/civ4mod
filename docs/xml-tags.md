@@ -19,7 +19,7 @@
 | `docs/tags/promotion-combat.md` | 昇進: 戦闘力（相手・場所・状態による %。かつての宗主国の記録も）、海に面した陸と近海 `iCoastal`、平地での撤退率 `iFlatlandWithdrawal`、正戦 `iJustWar`、正面と背後 `Facing`（向きを変える `COMMAND_TURN`） |
 | `docs/tags/spell.md` | 呪文 |
 | `docs/tags/building-civ.md` | 建物・文明・指導者（AI の好き嫌い `DislikedCivics`・`DislikedReligions`・`BonusPreferences`、途中で就く指導者の最初の指導者 `StartLeader`）、すべての文明との遭遇が条件の建物 `bPrereqMetAllCivs` |
-| `docs/tags/improvement.md` | 施設・作業（川を掘る作業 `RiverEdge`、作業の禁止 `DisableTraits`、施設の変化 `Transform` も） |
+| `docs/tags/improvement.md` | 施設・作業（川を掘る作業 `RiverEdge`、作業の禁止 `DisableTraits`、施設の変化 `Transform`、都市から離れた場所を領土にする `Outpost`・市民なしで育つ `bUpgradeUnworked` も） |
 | `docs/tags/civic.md` | 専門家・社会制度（社会制度と技術の禁止 `DisableTraits` も）・資源（移動する資源 `Wander` も）・イベント（連続イベントの `bNoIgnore`・`canDoUnchosen` も）・生産の種類・プロジェクト（都市を動かす `RelocateDirection`、ユニットの Python フック `PyOnCreated`・`PyOnDeath` も）。2026-12-07 に `improvement-civic.md` を 2 つに分けた |
 | `docs/tags/unit.md` | ユニット（前提・駐留・アップグレードの割引・傑作の反乱の期間） |
 | `docs/tags/corporation.md` | 企業（`PrereqOrTraits`）、宗教・企業のフォントの記号（`FontSymbolOf`） |

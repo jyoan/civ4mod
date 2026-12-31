@@ -3150,6 +3150,8 @@ void CvGameTextMgr::setImprovementHelpModEffects(CvWStringBuffer& szBuffer, Impr
 		szBuffer.append(gDLL->getText(((info.getCultureRange() > 0) ? "TXT_KEY_IMPROVEMENT_CULTURE" : "TXT_KEY_IMPROVEMENT_CULTURE_PLOT"), info.getCulture(), info.getCultureRange()));
 	}
 
+	setOutpostHelp(szBuffer, eImprovement);	// Outpost and bUpgradeUnworked (added by Trait Workshop)
+
 	// Transform (added by Trait Workshop): the turns with the game speed in a game, the XML value before it (the game speed is unknown)
 	if (info.getTransformTurns() > 0)
 	{

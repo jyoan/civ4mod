@@ -940,3 +940,8 @@
 - 指揮官: 戦闘力 0・移動 2・建造不可（大将軍の 3D を流用）。兵科は「検証用指揮官」で、2 つの戦術の昇進はこの兵科だけが取れる。
 - `PROMOTION_TEST_TACTIC_CITY`: 都市攻撃 +20%。`PROMOTION_TEST_TACTIC_HOME`: 自国の領土で +20%（`ConditionalCombat/iInBorders`）。
 - `CIVIC_TEST_GENERAL_LEVEL`: `TRAIT_TEST_GENERAL_LEVEL` を与える（`docs/test-data.md`）。
+
+## `IMPROVEMENT_TEST_OUTPOST`・`IMPROVEMENT_TEST_OUTPOST_GROWN`・`BUILD_TEST_OUTPOST`（検証用アウトバック）
+
+- 2026-12-31。`docs/tags/improvement.md` の `Outpost`。陸の資源の上だけ（`BonusTypeStructs`）。`BUILD_TEST_OUTPOST` は `TRAIT_TEST_OUTPOST` を持つ文明の労働者が作れる（`UnitsFromBuild` は `BUILD_ROAD`）。
+- `Outpost`: 都市から 6 マス以内、他の文明の都市は 2 マス、失ったときの金銭は成長前 50・成長後 150（標準速度）。`iCulture` 20、成長後は `iCultureRange` 1。成長は 30 ターン（`bUpgradeUnworked`）。

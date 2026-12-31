@@ -263,6 +263,7 @@ public:
 	void setHappyHelpModSources(CvWStringBuffer& szBuffer, CvCity& city, int& iTotalHappy);
 	void setReligionHelpCityPerReligion(CvWStringBuffer& szBuffer, CvCity* pCity, bool& bHandled);
 	void setImprovementHelpModEffects(CvWStringBuffer& szBuffer, ImprovementTypes eImprovement, CvImprovementInfo& info);
+	void setOutpostHelp(CvWStringBuffer& szBuffer, ImprovementTypes eImprovement);	// added by Trait Workshop (CvOutposts.cpp)
 	void getAttitudeStringModParts(CvWStringBuffer& szBuffer, PlayerTypes ePlayer, PlayerTypes eTargetPlayer, CvPlayerAI& kPlayer, int iPass);
 	void setProductionHelpBuildingMods(CvWStringBuffer& szBuffer, CvCity& city, BuildingTypes eBuilding, int& iBaseModifier);
 	void setCommerceHelpModSources(CvWStringBuffer& szBuffer, CvCity& city, CommerceTypes eCommerceType, CvCommerceInfo& info, int& iBaseCommerceRate);

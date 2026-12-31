@@ -114,6 +114,15 @@ public:
 	int getOwnerVisibilityRange() const;	// added by Trait Workshop
 	bool isImprovementCultureRange(PlayerTypes ePlayer) const;	// added by Trait Workshop
 
+	// Outpost of the improvements (added by Trait Workshop, CvOutposts.cpp)
+	PlayerTypes getOutpostPlayer() const;	// Exposed to Python: the player that claims the plot with an outpost
+	bool isOutpostSite(ImprovementTypes eImprovement, PlayerTypes ePlayer) const;
+	void claimOutpost(BuildTypes eBuild, PlayerTypes ePlayer);
+	void updateOutpost();
+	void doOutpost();
+	void checkOutpost();
+	void loseOutpost(bool bGold, const char* szTextKey);
+
 	// Parts of the functions of BtS moved to the files of the mod (added by Trait Workshop)
 	static int getMaxImprovementPlotVisibilityChange();
 	int getExtraMoveCost(const CvUnit* pUnit, const CvPlot* pFromPlot, int iRegularCost) const;
@@ -682,6 +691,7 @@ protected:
 	int m_iOccupationTurns;	// added by Trait Workshop: the turns it stays occupied after the peace, -1 for ever
 	int m_iOccupationUnheldTurns;	// added by Trait Workshop: the turns without a unit of the occupier
 	int m_iFollowedBorders;	// added by Trait Workshop: Borders/Follow, the players whose borders reach the plot (a bit each)
+	PlayerTypes m_eOutpostPlayer;	// added by Trait Workshop: Outpost of the improvements, the player that built it
 
 	void doFeature();
 	void doCulture();

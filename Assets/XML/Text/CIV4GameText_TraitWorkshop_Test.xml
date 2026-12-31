@@ -4431,4 +4431,58 @@
 		<Spanish>Test Civic (Combat Level)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#25126;&#38360;&#12524;&#12505;&#12523;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_OUTPOST</Tag>
+		<English>Test Outback</English>
+		<French>Test Outback</French>
+		<German>Test Outback</German>
+		<Italian>Test Outback</Italian>
+		<Spanish>Test Outback</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12450;&#12454;&#12488;&#12496;&#12483;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_OUTPOST_GROWN</Tag>
+		<English>Test Outback (Grown)</English>
+		<French>Test Outback (Grown)</French>
+		<German>Test Outback (Grown)</German>
+		<Italian>Test Outback (Grown)</Italian>
+		<Spanish>Test Outback (Grown)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12450;&#12454;&#12488;&#12496;&#12483;&#12463;&#65288;&#25104;&#38263;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_TEST_OUTPOST</Tag>
+		<English>Build Test Outback</English>
+		<French>Build Test Outback</French>
+		<German>Build Test Outback</German>
+		<Italian>Build Test Outback</Italian>
+		<Spanish>Build Test Outback</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12450;&#12454;&#12488;&#12496;&#12483;&#12463;&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_OUTPOST</Tag>
+		<English>Test Outback</English>
+		<French>Test Outback</French>
+		<German>Test Outback</German>
+		<Italian>Test Outback</Italian>
+		<Spanish>Test Outback</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#12450;&#12454;&#12488;&#12496;&#12483;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_OUTPOST_SHORT</Tag>
+		<English>Ob</English>
+		<French>Ob</French>
+		<German>Ob</German>
+		<Italian>Ob</Italian>
+		<Spanish>Ob</Spanish>
+		<Japanese>&#22885;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_OUTPOST</Tag>
+		<English>Test Civic (Outback)</English>
+		<French>Test Civic (Outback)</French>
+		<German>Test Civic (Outback)</German>
+		<Italian>Test Civic (Outback)</Italian>
+		<Spanish>Test Civic (Outback)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#12450;&#12454;&#12488;&#12496;&#12483;&#12463;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -1076,11 +1076,12 @@ void CvPlot::resetTraitWorkshop()
 	m_iOccupationTurns = 0;	// added by Trait Workshop
 	m_iOccupationUnheldTurns = 0;	// added by Trait Workshop
 	m_iFollowedBorders = 0;	// added by Trait Workshop
+	m_eOutpostPlayer = NO_PLAYER;	// added by Trait Workshop
 }
 
 void CvPlot::writeTraitWorkshop(FDataStreamBase* pStream)
 {
-	uint uiFlag = 4;
+	uint uiFlag = 5;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Transform of the improvements; Water/LongAqueduct of the traits; the walls of the labyrinth
@@ -1096,6 +1097,9 @@ void CvPlot::writeTraitWorkshop(FDataStreamBase* pStream)
 
 	// Borders/Follow of the traits
 	pStream->Write(m_iFollowedBorders);
+
+	// Outpost of the improvements
+	pStream->Write(m_eOutpostPlayer);
 }
 
 void CvPlot::readTraitWorkshop(FDataStreamBase* pStream)
@@ -1124,6 +1128,12 @@ void CvPlot::readTraitWorkshop(FDataStreamBase* pStream)
 	if (uiFlag > 3)
 	{
 		pStream->Read(&m_iFollowedBorders);
+	}
+
+	// Outpost of the improvements
+	if (uiFlag > 4)
+	{
+		pStream->Read((int*)&m_eOutpostPlayer);
 	}
 }
 

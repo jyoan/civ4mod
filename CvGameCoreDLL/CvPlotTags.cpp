@@ -358,6 +358,12 @@ bool CvPlot::isImprovementCultureRange(PlayerTypes ePlayer) const
 	int iDX;
 	int iDY;
 
+	// Outpost of the improvements: the builder owns the plot without a city near
+	if (ePlayer != NO_PLAYER && getOutpostPlayer() == ePlayer)
+	{
+		return true;
+	}
+
 	if (iMaxRange < 0 || ePlayer == NO_PLAYER)
 	{
 		return false;
@@ -1103,6 +1109,8 @@ void CvPlot::doImprovementChanged(ImprovementTypes eOldImprovement)
 			}
 		}
 	}
+
+	updateOutpost();	// Outpost of the improvements (added by Trait Workshop), after the culture above
 }
 
 // ExplorationRewards of the traits (added by Trait Workshop): the players of the team count the plot. Not before the

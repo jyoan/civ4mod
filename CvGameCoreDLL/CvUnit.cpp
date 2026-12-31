@@ -6929,6 +6929,8 @@ bool CvUnit::build(BuildTypes eBuild, CvPlot* pPlot)
 
 	if (bFinished)
 	{
+		pPlot->claimOutpost(eBuild, getOwnerINLINE());	// Outpost of the improvements (added by Trait Workshop)
+
 		// OnImprovementBuilt and OnBuilt of the improvement (added by Trait Workshop)
 		if (doImprovementBuiltEvent(eBuild, pPlot) && GC.getBuildInfo(eBuild).isKill())
 		{

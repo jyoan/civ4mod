@@ -2861,6 +2861,33 @@ int CvImprovementInfo::getPassageMoveCost() const
 	return m_iPassageMoveCost;
 }
 
+// Outpost (added by Trait Workshop): an improvement away from the cities that claims its plot (CvOutposts.cpp)
+bool CvImprovementInfo::isOutpost() const
+{
+	return (m_iOutpostCityDistance > 0);
+}
+
+int CvImprovementInfo::getOutpostCityDistance() const
+{
+	return m_iOutpostCityDistance;
+}
+
+int CvImprovementInfo::getOutpostForeignCityDistance() const
+{
+	return m_iOutpostForeignCityDistance;
+}
+
+int CvImprovementInfo::getOutpostLostGold() const
+{
+	return m_iOutpostLostGold;
+}
+
+// bUpgradeUnworked (added by Trait Workshop): the improvement also grows when no citizen works the plot
+bool CvImprovementInfo::isUpgradeUnworked() const
+{
+	return m_bUpgradeUnworked;
+}
+
 // The chance in % that one such improvement is placed in the world when the map is made (added by Trait Workshop): see
 // CvMapGenerator::addUniqueImprovements()
 int CvImprovementInfo::getUniqueChance() const

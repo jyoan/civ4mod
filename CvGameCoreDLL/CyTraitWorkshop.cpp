@@ -1942,6 +1942,11 @@ bool CyPlot::isAqueduct()
 	return m_pPlot ? m_pPlot->isAqueduct() : false;
 }
 
+int CyPlot::getOutpostPlayer()
+{
+	return m_pPlot ? m_pPlot->getOutpostPlayer() : -1;
+}
+
 int CyPlot::getTransformProgress()
 {
 	return m_pPlot ? m_pPlot->getTransformProgress() : -1;

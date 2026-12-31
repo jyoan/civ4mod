@@ -467,6 +467,7 @@ bool CvCity::relocate(DirectionTypes eDirection)
 		}
 	}
 
+	GET_PLAYER(getOwnerINLINE()).removeOutpostsNear(pNewPlot->getX_INLINE(), pNewPlot->getY_INLINE());	// Outpost of the improvements
 	pNewPlot->setImprovementType(NO_IMPROVEMENT);
 	pNewPlot->updateCityRoute(false);
 

@@ -5107,6 +5107,8 @@ void CvPlayer::found(int iX, int iY)
 		return;
 	}
 
+	removeOutpostsNear(iX, iY);	// Outpost of the improvements (added by Trait Workshop)
+
 	pCity = initFoundedCity(iX, iY);	// changed by Trait Workshop: was initCity(iX, iY, true, true); in the ocean an island rises first
 	FAssertMsg(pCity != NULL, "City is not assigned a valid value");
 

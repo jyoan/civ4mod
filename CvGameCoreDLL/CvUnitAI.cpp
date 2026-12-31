@@ -1346,6 +1346,12 @@ void CvUnitAI::AI_workerMove()
 		}
 	}
 
+	// Outpost of the improvements (added by Trait Workshop). Not for the automated workers of a human: they stay at home
+	if (!isHuman() && AI_outpost())
+	{
+		return;
+	}
+
 	pCity = NULL;
 
 	if (plot()->getOwnerINLINE() == getOwnerINLINE())
