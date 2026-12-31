@@ -7932,5 +7932,29 @@
 				</Action>
 			</Actions>
 		</TraitInfo>
+		<!-- (added by Trait Workshop) Florence: the Cultural Victory with one city -->
+		<TraitInfo>
+			<Type>TRAIT_CITY_OF_FLOWERS</Type>
+			<Description>TXT_KEY_TRAIT_CITY_OF_FLOWERS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_CITY_OF_FLOWERS_SHORT</ShortDescription>
+			<CultureVictory>
+				<iNumCities>1</iNumCities>
+				<iCulturePercent>200</iCulturePercent>
+			</CultureVictory>
+			<ExtraCultureLevels>
+				<ExtraCultureLevel>
+					<iCulturePercent>140</iCulturePercent>
+				</ExtraCultureLevel>
+				<ExtraCultureLevel>
+					<iCulturePercent>170</iCulturePercent>
+				</ExtraCultureLevel>
+			</ExtraCultureLevels>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_MEDICI_BANK</Type>
+			<Description>TXT_KEY_TRAIT_MEDICI_BANK</Description>
+			<ShortDescription>TXT_KEY_TRAIT_MEDICI_BANK_SHORT</ShortDescription>
+			<iTradeRouteCultureToCapitalPercent>20</iTradeRouteCultureToCapitalPercent>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

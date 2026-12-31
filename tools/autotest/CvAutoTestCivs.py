@@ -1504,7 +1504,7 @@ def newPairs(t):
 					dPairs.setdefault(' '.join(aTraits), []).append(gc.getLeaderHeadInfo(eLeader).getType()[7:])
 	for (szPair, szLeader) in (('AGGRESSIVE EQUESTRIAN', 'ATTILA'), ('EQUESTRIAN FINANCIAL', 'PHILIP_MACEDON'), ('EQUESTRIAN PROTECTIVE', 'LAUTARO'), ('EQUESTRIAN SPIRITUAL', 'HATTUSILI'),
 			('EQUESTRIAN IMPERIALIST', 'TIGLATH_PILESER'), ('EQUESTRIAN PHILOSOPHICAL', 'ASHURBANIPAL'), ('AGRICULTURAL IMPERIALIST', 'ITZCOATL'),
-			('AGRICULTURAL SPIRITUAL', 'ZIUSUDRA'), ('AGRICULTURAL CREATIVE', 'SEJONG'), ('AGRICULTURAL ORGANIZED', 'DUKE_OF_ZHOU'), ('AGRICULTURAL PROTECTIVE', 'HIAWATHA'), ('AGRICULTURAL EXPANSIVE', 'SURYAVARMAN')):
+			('AGRICULTURAL SPIRITUAL', 'ZIUSUDRA'), ('AGRICULTURAL CREATIVE', 'SEJONG'), ('AGRICULTURAL ORGANIZED', 'DUKE_OF_ZHOU'), ('AGRICULTURAL PROTECTIVE', 'HIAWATHA'), ('AGRICULTURAL EXPANSIVE', 'SURYAVARMAN'), ('CREATIVE EXPANSIVE', 'COSIMO')):
 		t.check(szPair, dPairs.get(szPair), [szLeader])
 	yield 0
 
@@ -1622,11 +1622,61 @@ def twelveLabors(t):
 	yield 1
 	t.check('all twelve: a golden age', bool(pPlayer.isGoldenAge()), True)
 	t.check('the twelve traits', len(basicTraits()), 12)
-	t.note(CyGameTextMgr().parseTraits(findType('TRAIT_TWELVE_LABORS'), findType('CIVILIZATION_GREECE'), False))
+	szHelp = CyGameTextMgr().parseTraits(findType('TRAIT_TWELVE_LABORS'), findType('CIVILIZATION_GREECE'), False)
+	szDone = CyTranslator().getText('TXT_KEY_ACTION_VOYAGE_DONE', ())
+	t.check('"done" once in each line, but not for the two other ways to the bull', [szLine.count(szDone) for szLine in szHelp.split('\n')[2:]], [1] * 6 + [0, 0] + [1] * 7)
+	t.note(szHelp)
+
+
+def cityOfFlowers(t):
+	'Florence: one city for the Cultural Victory and two more culture levels. The condottiere: no resources, gold for wins. The bottega: artists and wonders'
+	quickFights()
+	pCity = join('LEADER_COSIMO', 'CIVILIZATION_FLORENCE', 18, 2)
+	pPlayer = gc.getPlayer(NEW)
+	checkTraits(t, 'EXPANSIVE CREATIVE MEDICI_BANK CITY_OF_FLOWERS')
+	eVictory = cultureVictoryType()
+	iFull = CyGame().getCultureThreshold(gc.getNumCultureLevelInfos() - 1)
+	t.check('one city with twice the culture', (pPlayer.getCultureVictoryCities(eVictory), pPlayer.getCultureVictoryThreshold(eVictory)), (1, 2 * iFull))
+	aSteps = []
+	for iPercent in (100, 140, 170, 200):
+		pCity.setCulture(NEW, iFull * iPercent / 100, False)
+		aSteps.append((pCity.getExtraCultureLevel(), bool(pPlayer.hasCultureVictoryCities(eVictory))))
+	t.check('the steps and the victory', aSteps, [(0, False), (1, False), (2, False), (2, True)])
+	pCity.setCulture(NEW, 0, False)
+	t.check('the bank', gc.getTraitInfo(findType('TRAIT_MEDICI_BANK')).getTradeRouteCultureToCapitalPercent(), 20)
+	# The condottiere
+	for iPlayer in (HUMAN, NEW):
+		for szTech in ('TECH_HORSEBACK_RIDING', 'TECH_GUILDS'):
+			giveTech(iPlayer, szTech)
+	t.check('without horses and iron: a condottiere, a knight of somebody else', (bool(pCity.canTrain(findType('UNIT_FLORENCE_CONDOTTIERE'), False, False)),
+		bool(gc.getPlayer(HUMAN).getCapitalCity().canTrain(findType('UNIT_KNIGHT'), False, False))), (True, False))
+	(eBarbarians, aiGold) = (gc.getBARBARIAN_PLAYER(), [])
+	for szUnit in ('UNIT_KNIGHT', 'UNIT_FLORENCE_CONDOTTIERE'):
+		addUnit(eBarbarians, 'UNIT_ARCHER', 10, 2).setDamage(90, HUMAN)
+		iGold = gc.getPlayer(HUMAN).getGold()
+		attack(addUnit(HUMAN, szUnit, 9, 2), CyMap().plot(10, 2))
+		aiGold.append(gc.getPlayer(HUMAN).getGold() - iGold)
+	t.check('gold for a win against an archer: a knight, a condottiere', aiGold, [0, 2 * gc.getUnitInfo(findType('UNIT_ARCHER')).getCombat()])
+	eCuirassier = findType('UNIT_CUIRASSIER')
+	aiPrices = [addUnit(HUMAN, szUnit, 5, 7).upgradePrice(eCuirassier) for szUnit in ('UNIT_KNIGHT', 'UNIT_FLORENCE_CONDOTTIERE')]
+	t.note('price of the upgrade: knight %d, condottiere %d' % tuple(aiPrices))
+	t.check('the upgrade is much cheaper', 0 < aiPrices[1] * 100 <= aiPrices[0] * 60, True)
+	# The bottega
+	def values():
+		return [pCity.getMaxSpecialistCount(findType('SPECIALIST_ARTIST')), pCity.getMaxSpecialistCount(findType('SPECIALIST_ENGINEER')), pCity.getBaseYieldRateModifier(YieldTypes.YIELD_PRODUCTION, 0),
+			pCity.getBuildingCommerce(CommerceTypes.COMMERCE_CULTURE)]
+	aiBefore = values()
+	pCity.setNumRealBuilding(findType('BUILDING_FLORENCE_BOTTEGA'), 1)
+	t.check('the bottega: artists, engineers, production, culture without a wonder', difference(values(), aiBefore), [2, 1, 25, 0])
+	pCity.setNumRealBuilding(findType('BUILDING_PYRAMID'), 1)
+	iWith = values()[3]
+	pCity.setNumRealBuilding(findType('BUILDING_FLORENCE_BOTTEGA'), 0)
+	t.check('culture for a wonder', iWith - values()[3], 2)
+	yield 0
 
 
 CIVS = [secretOfIron, bushidoAndKokudaka, astronomicalDiaries, hydraulicCity, ranks, themata, fiveEmperors, imperialEstates, countingCoup, treatyOfKadesh, hallOfWorthies,
 	lakeCapital, greenIsland, corvee, sunKing, emancipation, godKingWorks, bloodAndIron, bankOfEngland, worldNotEnough, shoreOfDilmun, divineWind,
-	lawOfWarAndPeace, goldenDonkey, newPairs, twelveLabors, blackHills, steppeUnity, finestHour, cosmopolitanism, palaceStores, uniqueUnits,
+	lawOfWarAndPeace, goldenDonkey, newPairs, twelveLabors, cityOfFlowers, blackHills, steppeUnity, finestHour, cosmopolitanism, palaceStores, uniqueUnits,
 	tributeShip, uniqueBuildings]
 CASES = CASES + CIVS

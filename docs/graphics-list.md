@@ -1220,3 +1220,27 @@ v3 で足した文明・指導者の画像をまとめて Codex に依頼する�
 |---|---|---|
 | 指導者の一枚絵 | oil painting portrait of the Greek hero Heracles, broad shouldered man in his thirties with short curly dark hair and a thick beard, the head of a lion skin worn as a hood with its paws tied on his chest, a heavy olive wood club resting on his shoulder, half body, background of rocky hills by the sea with two rivers | 獅子の頭の頭巾と棍棒を大きく描く。ひげのない若いアレクサンドロス、花冠のフィリッポス2世と見分けられるように |
 | Heracles_Angry | 同じ絵で、眉を寄せ、口を結んでいる | 構図は変えない |
+
+## AW. フィレンツェ共和国とコジモ・デ・メディチ（2027-01-01）
+
+`civ-design` の新しい文明の分。仕様と作り方は J・K と同じ。画像は `art-src/florence/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/florence/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Cosimo_Happy.dds / Cosimo_Angry.dds（指導者の一枚絵、2 枚） | `art-src/florence/handoff/Art/LeaderHeads/Cosimo/` | オラニエ公ヴィレム1世（3D） | G の国王と同じ形式と手順 |
+| LEADER_COSIMO（ボタン） | `Buttons/LeaderHeads/` | オラニエ公ヴィレム1世 | 縦に縮める前の一枚絵から作る |
+| FlagDECAL_Florence（旗）・CIVILIZATION_FLORENCE（ボタン） | `Art/Interface/TeamColor/`・`Buttons/Civilizations/` | ローマ | ヴェネツィアの旗と同じ形式 |
+| UNIT_FLORENCE_CONDOTTIERE | `Buttons/Units/` | 騎士 | 共通（肖像のボタン）。3D は騎士のまま |
+| BUILDING_FLORENCE_BOTTEGA | `Buttons/Buildings/` | 溶鉱炉 | 共通（建造物のボタン）。3D は溶鉱炉のまま |
+| PROMOTION_CONDOTTA（コンドッタ） | `Buttons/Promotions/` | 戦闘Ⅰ | 共通（昇進のボタン） |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of Cosimo de' Medici around 1450, lean elderly Florentine man with a long hooked nose, deep lines and a clean shaven face, plain dark red robe and a soft red cap, folded hands holding a small account book, half body, background of the cathedral of Florence with its red dome seen through a window | 白いひげの総督ダンドロと見分けられるように、ひげを描かない。質素な服にする |
+| Cosimo_Angry | 同じ絵で、眉を寄せ、口を結んでいる | 構図は変えない |
+| 旗・文明のボタン | the Florentine lily, a stylized fleur-de-lis with two thin stamens between the petals, simple flat red emblem | フランスの百合と見分けられるように、花びらの間の 2 本の雄しべをはっきり描く |
+| UNIT_FLORENCE_CONDOTTIERE | an Italian mercenary captain of the 1430s in full plate armour and a large round red hat, on a white horse, holding a commander's baton | 兜の騎士と見分けられるように、大きな丸い帽子と指揮棒を描く |
+| BUILDING_FLORENCE_BOTTEGA | a Renaissance workshop open to a street, an unfinished painting on an easel, a marble bust and a small furnace glowing at the back | 溶鉱炉と見分けられるように、絵と胸像を手前に大きく描く |
+| PROMOTION_CONDOTTA | a rolled parchment contract with a red wax seal beside three gold coins, flat bright shapes | 人は描かない |

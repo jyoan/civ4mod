@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **14 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia, Assyria and Ryukyu) and 39 leaders to the 34 civilizations of BtS. It gives each of the 48 civilizations a **civilization trait** (two for Germany, Japan and Byzantium) and each of the 91 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime, Agricultural and Equestrian traits, see `misc.md`) and the unique trait. There are five exceptions: Hannibal has two unique traits, Charles I and Charles V have no basic trait but play two civilizations, Nerva starts with one basic trait and gains another with each emperor who follows him, and Heracles starts with none and gains one with each labor. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **15 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia, Assyria and Ryukyu, and in v4 Florence) and 40 leaders to the 34 civilizations of BtS. It gives each of the 49 civilizations a **civilization trait** (two for Germany, Japan and Byzantium) and each of the 92 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime, Agricultural and Equestrian traits, see `misc.md`) and the unique trait. There are five exceptions: Hannibal has two unique traits, Charles I and Charles V have no basic trait but play two civilizations, Nerva starts with one basic trait and gains another with each emperor who follows him, and Heracles starts with none and gains one with each labor. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -62,6 +62,7 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 | [Indonesia](#indonesia-new-civilization) *(new, v3)* | **Nusantara**<br>Many islands, one country. Troops cross from one coastal city to another without a ship. | Gajah Mada: Spice Islands |
 | [Assyria](#assyria-new-civilization) *(new, v3)* | **Spoils of Clay**<br>The civilization that brings technologies home from the cities it conquers. Its wars are its research. | Tiglath-Pileser III: Provinces of the Empire<br>Ashurbanipal: Siege of Babylon |
 | [Ryukyu](#ryukyu-new-civilization) *(new, v3)* | **Bridge of Nations**<br>The civilization that is the vassal of several masters at once. Each new master makes it safer and richer. | Sho Shin: The Aji of Shuri |
+| [Florence](#florence) | **City of Flowers**<br>A civilization that stakes everything on one city. One city with 100,000 culture is a Cultural Victory. | Cosimo de' Medici (v4): Medici Bank |
 
 <!-- glance:end -->
 
@@ -819,3 +820,15 @@ A new civilization of v3.
 **Sho Shin** (Spiritual, Maritime): **The Aji of Shuri** (`TRAIT_AJI_OF_SHURI`)
 - Effect: for each gusuku in your other cities, the capital gets 1 free specialist, +1 happiness and +1 health.
 - In short: a king whose castles in the country make the capital grow. A gusuku never becomes obsolete, so every new city can make Shuri bigger.
+
+## Florence
+
+**Civilization trait: City of Flowers** (`TRAIT_CITY_OF_FLOWERS`, v4)
+- Effect: a Cultural Victory needs only one city, with 100,000 culture (for others 3 cities with 50,000, at normal speed). There are two culture levels above Legendary: "Legendary Lv2" at 70,000 and "Legendary Lv3" at 85,000, and with each the borders of the city reach one tile further.
+- In short: a civilization that stakes everything on one city. No other city has borders as wide, and the whole world knows where to strike.
+
+**Cosimo de' Medici** (Expansive, Creative; v4): **Medici Bank** (`TRAIT_MEDICI_BANK`)
+- Effect: 20% of the culture that the foreign cities on the trade routes of all your cities make each turn also goes to your capital. They lose nothing.
+- In short: a banker who adorns his city with the art of others. Open borders with cultured nations, and trade routes that stay open, are the short way to victory.
+
+The unique unit, the **Condottiere** (replaces the Knight), needs neither horses nor iron, gains gold equal to twice the strength of each unit it beats, and is upgraded for half the price. The unique building, the **Bottega** (replaces the Forge), has room for 2 artists and gives +2 culture for each world wonder in its city.

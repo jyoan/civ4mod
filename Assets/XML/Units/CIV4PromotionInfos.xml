@@ -5675,5 +5675,14 @@
 			</Movement>
 			<Button>Art/Interface/Buttons/Promotions/PROMOTION_DRIFT_ICE.dds</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_CONDOTTA</Type>
+			<Description>TXT_KEY_PROMOTION_CONDOTTA</Description>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CombatSpoils>
+				<iGoldPerStrength>200</iGoldPerStrength>
+			</CombatSpoils>
+			<Button>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Button>
+		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>
