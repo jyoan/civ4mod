@@ -22,6 +22,17 @@
 
 class CvXMLLoadUtility;
 
+// StartBiasLatitudes of the civilizations and StartBias/Latitudes of the traits (added by Trait Workshop, CvStartBias.cpp): the % for a
+// start between the two latitudes, both included. South of the equator is negative
+struct StartBiasLatitude
+{
+	int iMin;
+	int iMax;
+	int iPercent;
+
+	static void read(CvXMLLoadUtility* pXML, const char* szList, const char* szOwner, std::vector<StartBiasLatitude>& aLatitudes);
+};
+
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //
 //  class : CvInfoBase
@@ -3046,7 +3057,11 @@ public:
 	int getStartBiasCoastal() const;				// Exposed to Python: start bias (added by Trait Workshop)
 	int getStartBiasRiver() const;					// Exposed to Python
 	int getStartBiasLake() const;					// Exposed to Python
-	int getStartBiasSouth() const;					// Exposed to Python
+	const std::vector<StartBiasLatitude>& getStartBiasLatitudes() const;
+	int getNumStartBiasLatitudes() const;			// Exposed to Python
+	int getStartBiasLatitudeMin(int i) const;		// Exposed to Python
+	int getStartBiasLatitudeMax(int i) const;		// Exposed to Python
+	int getStartBiasLatitudePercent(int i) const;	// Exposed to Python
 	int getStartBiasTerrain(int i) const;			// Exposed to Python
 	int getStartBiasFeature(int i) const;			// Exposed to Python
 	int getStartBiasBonus(int i) const;				// Exposed to Python
@@ -3106,7 +3121,7 @@ protected:
 	int m_iStartBiasCoastal;				// start bias (added by Trait Workshop)
 	int m_iStartBiasRiver;
 	int m_iStartBiasLake;
-	int m_iStartBiasSouth;
+	std::vector<StartBiasLatitude> m_aStartBiasLatitudes;
 	int* m_piStartBiasTerrains;
 	int* m_piStartBiasFeatures;
 	int* m_piStartBiasBonuses;
@@ -5690,7 +5705,11 @@ public:
 	int getStartBiasCoastal() const;				// Exposed to Python: start bias (added by Trait Workshop)
 	int getStartBiasRiver() const;					// Exposed to Python
 	int getStartBiasLake() const;					// Exposed to Python
-	int getStartBiasSouth() const;					// Exposed to Python
+	const std::vector<StartBiasLatitude>& getStartBiasLatitudes() const;
+	int getNumStartBiasLatitudes() const;			// Exposed to Python
+	int getStartBiasLatitudeMin(int i) const;		// Exposed to Python
+	int getStartBiasLatitudeMax(int i) const;		// Exposed to Python
+	int getStartBiasLatitudePercent(int i) const;	// Exposed to Python
 	int getStartBiasTerrain(int i) const;			// Exposed to Python
 	int getStartBiasFeature(int i) const;			// Exposed to Python
 	int getStartBiasBonus(int i) const;				// Exposed to Python
@@ -6374,7 +6393,7 @@ protected:
 	int m_iStartBiasCoastal;				// start bias (added by Trait Workshop)
 	int m_iStartBiasRiver;
 	int m_iStartBiasLake;
-	int m_iStartBiasSouth;
+	std::vector<StartBiasLatitude> m_aStartBiasLatitudes;
 	int* m_piStartBiasTerrains;
 	int* m_piStartBiasFeatures;
 	int* m_piStartBiasBonuses;

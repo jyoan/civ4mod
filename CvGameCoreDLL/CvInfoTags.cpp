@@ -2676,9 +2676,29 @@ int CvCivilizationInfo::getStartBiasLake() const
 	return m_iStartBiasLake;
 }
 
-int CvCivilizationInfo::getStartBiasSouth() const
+const std::vector<StartBiasLatitude>& CvCivilizationInfo::getStartBiasLatitudes() const
 {
-	return m_iStartBiasSouth;
+	return m_aStartBiasLatitudes;
+}
+
+int CvCivilizationInfo::getNumStartBiasLatitudes() const
+{
+	return (int)m_aStartBiasLatitudes.size();
+}
+
+int CvCivilizationInfo::getStartBiasLatitudeMin(int i) const
+{
+	return (i > -1 && i < getNumStartBiasLatitudes()) ? m_aStartBiasLatitudes[i].iMin : 0;
+}
+
+int CvCivilizationInfo::getStartBiasLatitudeMax(int i) const
+{
+	return (i > -1 && i < getNumStartBiasLatitudes()) ? m_aStartBiasLatitudes[i].iMax : 0;
+}
+
+int CvCivilizationInfo::getStartBiasLatitudePercent(int i) const
+{
+	return (i > -1 && i < getNumStartBiasLatitudes()) ? m_aStartBiasLatitudes[i].iPercent : 0;
 }
 
 int CvCivilizationInfo::getStartBiasTerrain(int i) const

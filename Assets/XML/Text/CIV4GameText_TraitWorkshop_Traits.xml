@@ -651,13 +651,67 @@
 		<Japanese>&#28246;1&#12479;&#12452;&#12523;&#12372;&#12392;&#12395;%D1_Num%%</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_START_BIAS_SOUTH</Tag>
-		<English>Southern hemisphere %D1_Num%%</English>
-		<French>Southern hemisphere %D1_Num%%</French>
-		<German>Southern hemisphere %D1_Num%%</German>
-		<Italian>Southern hemisphere %D1_Num%%</Italian>
-		<Spanish>Southern hemisphere %D1_Num%%</Spanish>
-		<Japanese>&#21335;&#21322;&#29699;%D1_Num%%</Japanese>
+		<Tag>TXT_KEY_START_BIAS_LATITUDE</Tag>
+		<English>%s1_Range %D2_Num%%</English>
+		<French>%s1_Range %D2_Num%%</French>
+		<German>%s1_Range %D2_Num%%</German>
+		<Italian>%s1_Range %D2_Num%%</Italian>
+		<Spanish>%s1_Range %D2_Num%%</Spanish>
+		<Japanese>%s1_Range%D2_Num%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LATITUDE_SOUTHERN_HEMISPHERE</Tag>
+		<English>Southern hemisphere</English>
+		<French>Southern hemisphere</French>
+		<German>Southern hemisphere</German>
+		<Italian>Southern hemisphere</Italian>
+		<Spanish>Southern hemisphere</Spanish>
+		<Japanese>&#21335;&#21322;&#29699;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LATITUDE_NORTHERN_HEMISPHERE</Tag>
+		<English>Northern hemisphere</English>
+		<French>Northern hemisphere</French>
+		<German>Northern hemisphere</German>
+		<Italian>Northern hemisphere</Italian>
+		<Spanish>Northern hemisphere</Spanish>
+		<Japanese>&#21271;&#21322;&#29699;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LATITUDE_RANGE</Tag>
+		<English>%s1_From to %s2_To</English>
+		<French>%s1_From to %s2_To</French>
+		<German>%s1_From to %s2_To</German>
+		<Italian>%s1_From to %s2_To</Italian>
+		<Spanish>%s1_From to %s2_To</Spanish>
+		<Japanese>%s1_From&#12363;&#12425;%s2_To</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LATITUDE_EQUATOR</Tag>
+		<English>the equator</English>
+		<French>the equator</French>
+		<German>the equator</German>
+		<Italian>the equator</Italian>
+		<Spanish>the equator</Spanish>
+		<Japanese>&#36196;&#36947;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LATITUDE_SOUTH</Tag>
+		<English>%d1 S</English>
+		<French>%d1 S</French>
+		<German>%d1 S</German>
+		<Italian>%d1 S</Italian>
+		<Spanish>%d1 S</Spanish>
+		<Japanese>&#21335;&#32239;%d1&#24230;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LATITUDE_NORTH</Tag>
+		<English>%d1 N</English>
+		<French>%d1 N</French>
+		<German>%d1 N</German>
+		<Italian>%d1 N</Italian>
+		<Spanish>%d1 N</Spanish>
+		<Japanese>&#21271;&#32239;%d1&#24230;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_START_BIAS_PLOT</Tag>

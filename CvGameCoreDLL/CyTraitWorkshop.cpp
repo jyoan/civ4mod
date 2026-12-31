@@ -2280,6 +2280,11 @@ std::wstring CyGameTextMgr::getPlotHelp(CyPlot* pPlot, CyCity* pCity, bool bAlt)
 	return szBuffer.getCString();
 }
 
+std::wstring CyGameTextMgr::getStartBiasLatitudeText(int iMin, int iMax, int iPercent)
+{
+	return GAMETEXT.getStartBiasLatitudeText(iMin, iMax, iPercent).GetCString();
+}
+
 std::wstring CyGameTextMgr::parsePlayerLeaderTraits(int /*PlayerTypes*/ iPlayer, bool bDawnOfMan)
 {
 	CvWStringBuffer szBuffer;

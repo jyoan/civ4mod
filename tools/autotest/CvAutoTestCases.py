@@ -2202,9 +2202,9 @@ def escort(t):
 	t.check('from the 3rd turn on, both with fighting units on their plot', [min([tUnit[2] for tUnit in aTurn] + [99]) > 0 for aTurn in aSeen[2:]], [True] * 8)
 
 
-def startBiasSouth(t):
-	'iStartBiasSouth of CIVILIZATION_TEST and CIVILIZATION_TEST_AI (200) and StartBias/iSouth of TRAIT_TEST (100): the continent and the plot'
-	# The map is 26 x 14 plots with latitudes from -90 to 90: the rows 0 to 6 are south of the equator
+def startBiasLatitude(t):
+	'StartBiasLatitudes of CIVILIZATION_TEST and CIVILIZATION_TEST_AI (up to -1: 200) and StartBias/Latitudes of TRAIT_TEST (-45 to -20: 100): the continent and the plot'
+	# The map is 26 x 14 plots with latitudes from -60 to 60: the rows 0 to 6 are south of the equator
 	def fill(ePlot, aiX, aiY):
 		for x in aiX:
 			for y in aiY:
@@ -2212,12 +2212,15 @@ def startBiasSouth(t):
 	def newPlayer(iPlayer, szCivilization):
 		gc.getGame().addPlayer(iPlayer, findType('LEADER_MANSA_MUSA'), findType(szCivilization))
 		return gc.getPlayer(iPlayer)
-	def difference(pPlayer, x):
-		'The value of the plot in the south less that of the plot that mirrors it in the north'
-		return pPlayer.getStartBiasValue(CyMap().plot(x, 3), 1000) - pPlayer.getStartBiasValue(CyMap().plot(x, 10), 1000)
+	def difference(pPlayer, x, y = 3):
+		'The value of the plot in the south (row 3: latitude -32) less that of the plot that mirrors it in the north'
+		return pPlayer.getStartBiasValue(CyMap().plot(x, y), 1000) - pPlayer.getStartBiasValue(CyMap().plot(x, 13 - y), 1000)
+	def text(iMin, iMax, iPercent):
+		return CyGameTextMgr().getStartBiasLatitudeText(iMin, iMax, iPercent)
 	pSouthern = newPlayer(3, 'CIVILIZATION_TEST')
 	pOther = newPlayer(4, 'CIVILIZATION_INDIA')
 	t.check('inland: south less north, 200 % and 100 % of 1000', difference(pSouthern, 2), 3000)
+	t.check('rows 1 to 5 (latitudes -51, -42, -32, -23, -14): the first and the last are outside the latitudes of the trait', [difference(pSouthern, 2, y) for y in range(1, 6)], [2000, 3000, 3000, 3000, 2000])
 	t.check('inland, a civilization without the bias', difference(pOther, 2), 0)
 	t.check('inland, the bias of a civilization alone', difference(newPlayer(5, 'CIVILIZATION_TEST_AI'), 2), 2000)
 	# Two islands that mirror each other, of 9 plots and then of 25: a city needs land of 21
@@ -2228,7 +2231,12 @@ def startBiasSouth(t):
 		t.check('the island', CyMap().plot(9, 3).area().getNumTiles(), iTiles)
 		t.check('on the island of %d plots' % iTiles, difference(pSouthern, 9), iDifference)
 	szHelp = CyGameTextMgr().parseTraits(findType('TRAIT_TEST'), -1, False)
-	t.check('the help of TRAIT_TEST has the line', szHelp.find(CyTranslator().getText('TXT_KEY_START_BIAS_SOUTH', (100,))) >= 0, True)
+	t.check('the help of TRAIT_TEST has the line', szHelp.find(text(-45, -20, 100)) >= 0, True)
+	pCivilization = gc.getCivilizationInfo(findType('CIVILIZATION_TEST'))
+	t.check('iMinLatitude is -90 when left out', [(pCivilization.getStartBiasLatitudeMin(i), pCivilization.getStartBiasLatitudeMax(i), pCivilization.getStartBiasLatitudePercent(i))
+		for i in range(pCivilization.getNumStartBiasLatitudes())], [(-90, -1, 200)])
+	for tRange in ((-90, -1), (0, 90), (-45, -20), (-10, 10), (0, 30)):
+		t.note('%s: %s' % (tRange, text(tRange[0], tRange[1], 100).encode('unicode_escape')))
 	yield RESTART
 	# A sea along row 6 makes two continents, the northern one larger. Without the starting plots of the three players of the scenario,
 	# which are in the north and would send anyone to the south
@@ -2740,4 +2748,4 @@ CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProdu
 	provokeWar, nonAggression, submission, buyCity, submissionDemand, learnUniques, stackUniques, stackBuildings, vassalState,
 	pythonApi, coastalCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
 	settlerShip, followBorders, commander,
-	combatLevel, combatLevelActions, oldNames, escort, startBiasSouth, outpost, claimsPlot, outpostAI, attractImmigrants, warEffort, liberateAI, agenda]
+	combatLevel, combatLevelActions, oldNames, escort, startBiasLatitude, outpost, claimsPlot, outpostAI, attractImmigrants, warEffort, liberateAI, agenda]

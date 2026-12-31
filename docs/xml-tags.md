@@ -99,7 +99,7 @@
   - `Borders/Occupation/iKeepTurns` → `iTurnsAfterPeace`、`iUnheldTurns` → `iTurnsWithoutUnit`
   - `iGreatPeoplePoolPercent` → `iGreatPeopleToCapitalPercent`
   - `ProvokeWar/bProvokeWar` → 不要（ノードがあれば有効。0 なら無効のまま）
-- 3.0 より後に作ったタグ（公開していない）も同じ日に直した。旧名は読まない: `Borders/Follow`（`FollowedFeatures`・`FollowedRoutes`）→ `Borders/ExtendAlong`（`Features`・`Routes`）、`GreatGeneralLevel` → `CombatLevel`、`Commander/CommanderUnitClass` → `UnitClassType`、`CommanderTactics` → `TacticTraits`、`Outpost` の `iCityDistance`・`iForeignCityDistance`・`iLostGold` → `iMaxCityDistance`・`iForeignCityExclusionRange`・`iCompensationGold`、`LiberationAgenda` → `Agendas`、Python の `goldRush` → `attractImmigrants`。
+- 3.0 より後に作ったタグ（公開していない）も同じ日に直した。旧名は読まない: `Borders/Follow`（`FollowedFeatures`・`FollowedRoutes`）→ `Borders/ExtendAlong`（`Features`・`Routes`）、`GreatGeneralLevel` → `CombatLevel`、`Commander/CommanderUnitClass` → `UnitClassType`、`CommanderTactics` → `TacticTraits`、`Outpost` の `iCityDistance`・`iForeignCityDistance`・`iLostGold` → `iMaxCityDistance`・`iForeignCityExclusionRange`・`iCompensationGold`、`LiberationAgenda` → `Agendas`、Python の `goldRush` → `attractImmigrants`、開始バイアスの `iStartBiasSouth`・`StartBias/iSouth` → 緯度の範囲 `StartBiasLatitudes`・`StartBias/Latitudes`。
 
 ## 都市の条件ごとの効果 `CityEffects` と v1.0 の旧タグ（v2、2026-12-09）
 

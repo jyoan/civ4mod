@@ -7,6 +7,8 @@
 #ifndef CV_START_BIAS_H
 #define CV_START_BIAS_H
 
+#include "CvInfos.h"
+
 class CvPlayer;
 class CvPlot;
 
@@ -16,7 +18,7 @@ struct StartBias
 	int iCoastal;
 	int iRiver;
 	int iLake;
-	int iSouth;		// south of the equator, a bonus only on a land area that can hold a city; negative: to the north
+	std::vector<StartBiasLatitude> aLatitudes;	// a bonus only on a land area that can hold a city
 	int iHillTerrain;
 	int iPeakTerrain;
 	std::vector<int> aiTerrain;

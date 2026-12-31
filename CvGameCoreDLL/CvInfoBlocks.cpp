@@ -2233,7 +2233,6 @@ void CvCivilizationInfo::initTraitWorkshop()
 	m_iStartBiasCoastal = 0;
 	m_iStartBiasRiver = 0;
 	m_iStartBiasLake = 0;
-	m_iStartBiasSouth = 0;
 	m_piStartBiasTerrains = NULL;
 	m_piStartBiasFeatures = NULL;
 	m_piStartBiasBonuses = NULL;
@@ -2258,7 +2257,7 @@ void CvCivilizationInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iStartBiasCoastal, "iStartBiasCoastal");
 	pXML->GetChildXmlValByName(&m_iStartBiasRiver, "iStartBiasRiver");
 	pXML->GetChildXmlValByName(&m_iStartBiasLake, "iStartBiasLake");
-	pXML->GetChildXmlValByName(&m_iStartBiasSouth, "iStartBiasSouth");
+	StartBiasLatitude::read(pXML, "StartBiasLatitudes", getType(), m_aStartBiasLatitudes);
 	pXML->SetVariableListTagPair(&m_piStartBiasTerrains, "StartBiasTerrains", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos());
 	pXML->SetVariableListTagPair(&m_piStartBiasFeatures, "StartBiasFeatures", sizeof(GC.getFeatureInfo((FeatureTypes)0)), GC.getNumFeatureInfos());
 	pXML->SetVariableListTagPair(&m_piStartBiasBonuses, "StartBiasBonuses", sizeof(GC.getBonusInfo((BonusTypes)0)), GC.getNumBonusInfos());
@@ -2343,17 +2342,26 @@ void CvCivilizationInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClass
 		stream->Read(&m_iStartBiasLake);
 	}
 
-	// uiFlag < 5: cache written before iStartBiasSouth existed
-	m_iStartBiasSouth = 0;
+	// uiFlag < 6: cache written before StartBiasLatitudes existed. 5 was never published: one number in its place
+	m_aStartBiasLatitudes.clear();
 	if (uiFlag > 4)
 	{
-		stream->Read(&m_iStartBiasSouth);
+		int iNum;
+		stream->Read(&iNum);
+		for (int iBias = 0; iBias < iNum && uiFlag > 5; iBias++)
+		{
+			StartBiasLatitude kLatitude;
+			stream->Read(&kLatitude.iMin);
+			stream->Read(&kLatitude.iMax);
+			stream->Read(&kLatitude.iPercent);
+			m_aStartBiasLatitudes.push_back(kLatitude);
+		}
 	}
 }
 
 void CvCivilizationInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=5;	// 5: iStartBiasSouth
+	uint uiFlag=6;	// 6: StartBiasLatitudes
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(GC.getNumTraitInfos(), m_pbTraits);
@@ -2364,7 +2372,13 @@ void CvCivilizationInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(GC.getNumFeatureInfos(), m_piStartBiasFeatures);
 	stream->Write(GC.getNumBonusInfos(), m_piStartBiasBonuses);
 	stream->Write(m_iStartBiasLake);
-	stream->Write(m_iStartBiasSouth);
+	stream->Write(getNumStartBiasLatitudes());
+	for (int iBias = 0; iBias < getNumStartBiasLatitudes(); iBias++)
+	{
+		stream->Write(m_aStartBiasLatitudes[iBias].iMin);
+		stream->Write(m_aStartBiasLatitudes[iBias].iMax);
+		stream->Write(m_aStartBiasLatitudes[iBias].iPercent);
+	}
 }
 
 // --- CvBuildInfo
