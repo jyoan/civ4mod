@@ -4,9 +4,12 @@ Civilization IV: Beyond the Sword 日本語版（CyberFront 版）向けの Mod�
 
 **ユーザーへの返答は常に日本語で書く**（ツールの出力やソースが英語でも切り替えない）。コード・ソースのコメント・コミットメッセージは従来どおり英語。
 
+このファイルには、どの作業でも守る規則だけを書く。詳細は `docs/`（末尾の表）にあり、**該当する作業の前に読む**。規則を足すときも、特定の作業だけのものは `docs/` に書く。
+
 ## トークンを節約する読み方
 
-- `docs/` の大きなファイル（`docs/tags/*`・`test-data*.md`・`test-log*.md`・`civ-design.md`・`civ4_mod_design_handoff.md`）は丸ごと Read しない。Grep で該当箇所を探し、`offset` / `limit` でその付近だけ読む（タグと検証用データは見出し 1 つが 1 項目）
+- `docs/` の大きなファイル（`docs/tags/*`・`test-data*.md`・`civ-design.md`・`graphics-list.md` など）は丸ごと Read しない。Grep で該当箇所を探し、`offset` / `limit` でその付近だけ読む（タグと検証用データは見出し 1 つが 1 項目）
+- `docs/archive/` は役目を終えた文書。過去の経緯を調べるときだけ見る
 - 大きなソース（`CvInfos.cpp` 約 2.7 万行、`CvPlayer.cpp`・`CvGameTextMgr.cpp` など）も同じ。関数名を Grep してから範囲を指定して読む
 - 一度読んだファイルを同じ会話で読み直さない
 
@@ -18,7 +21,7 @@ Civilization IV: Beyond the Sword 日本語版（CyberFront 版）向けの Mod�
 | `build.bat` | ビルドと Mod フォルダへの配置の入口 |
 | `Trait_Workshop.ini` | Mod 設定（`ModularLoading = 0` など）。配置時に Mod フォルダへコピーされる |
 | `Assets/` | Mod 本体（XML・Python・ビルドした `CvGameCoreDLL.dll`） |
-| `tools/` | `check_refs.ps1`（名前の参照）・`check_hooks.py`（XML の Python の式と Actions。check_refs が実行する）・`make_actions_schema.py`（`tools\actions_schema.xml` の `Actions` の要素を、各スキーマに書き込む。`--check` で確認）・`check_xml.ps1`（XML の形式）・`launch.ps1`（Mod を指定して Civ4 を起動。起動中なら終了コード 2 で何もしない）・`make_plot_lsystem.ps1`（ユニークの施設の地面の飾りと、`plot_lsystem*.xml` の断片。build.bat が実行）・`make_edge_wall_nif.py`（辺の長城のモデル）・`make_wall_test_map.py`・`make_wrap_test_map.py`（長城・地図の端のつながりの検証用シナリオ）・`make_sample_mod.py`（マニュアルの入門の章の XML から、動かして確かめる Mod `Trait_Workshop_Samples` を作る。`docs/build-env.md`）・`run_autotest.ps1`（検証用シナリオを起動し、仕組みの値と動きをゲームの中で自動で確かめる。`-Cases SCREENS` で画面の写真、`-World` で地球の地図の AI だけのゲーム。項目は `tools\autotest\`。`docs/build-env.md` の「ゲーム内の自動テスト」）・`picture_sheet.py`（その写真を並べる）・`ai_report.py`（AI だけのゲームで、どの指導者が何をしたか）・`crashdump.py`（強制終了のダンプを読む。`docs/build-env.md`）・`copy_unit_art.py`（ゲームのユニットの 3D を `Assets/Art/Units/` に複製し、テクスチャの別名化と部品の非表示） |
+| `tools/` | 検査（`check_refs.ps1`・`check_xml.ps1`）・起動（`launch.ps1`）・ゲーム内の自動テスト（`run_autotest.ps1`）・強制終了の解析（`crashdump.py`）など。一覧は `docs/build-env.md` |
 
 ## ビルド
 
@@ -27,7 +30,7 @@ build.bat            差分ビルド → Assets\CvGameCoreDLL.dll にコピー �
 build.bat rebuild    クリーン後に全ビルド → 配置
 build.bat deploy     配置だけ（ビルドしない）
 build.bat clean      CvGameCoreDLL\Release\ を削除（配置はしない）
-build.bat en         英語版 DLL を CvGameCoreDLL\Release_en\ にビルド（`CYBERFRONT` なし。コピーも配置もしない。`en rebuild`・`en clean` も可）
+build.bat en         英語版 DLL を CvGameCoreDLL\Release_en\ にビルド（コピーも配置もしない。`en rebuild`・`en clean` も可）
 ```
 
 - Claude のツールからはフルパスで実行する。Bash: `cmd //c 'C:\claudeCode\civ4mod\build.bat'`、PowerShell: `& 'C:\claudeCode\civ4mod\build.bat'`
@@ -36,14 +39,10 @@ build.bat en         英語版 DLL を CvGameCoreDLL\Release_en\ にビルド（
 - XML / Python だけを変えたときも `build.bat` を実行する（DLL は 0 秒で終わり、配置だけが行われる）
 - 出力の `check_refs:` の行を見て、エラーが出ていたら直す（配置は続くので見落としやすい）
 - 元ソースは `/W3` で**警告 0 件**。警告が出たら自分の変更が原因
-- コンパイラの上限に達しているファイル（`.def` を足す先を変える）:
-  - `CyPlayerInterface1.cpp`・`CyPlayerInterface2.cpp`・`CyCityInterface1.cpp`（C1067）→ `CyPlayer` は `CyPlayerInterface3.cpp`、`CyCity` は `CyCityInterface2.cpp` に書く
-  - `CyInfoInterface3.cpp`（C1204。同じファイルの別の関数に分けても出る）→ `CvTraitInfo` は `CyInfoInterface4.cpp` の `CyInfoPythonInterfaceTrait2` に書く
-  - `CyPlayer`・`CyCity` などに足す関数の本体は `CyTraitWorkshop.cpp` に書く（BtS の `Cy*.cpp` には書かない）
 - 新しい `.cpp` を追加したら Makefile の `OBJS` に 1 行足す（ワイルドカードは使っていない）
+- `Cy*Interface*.cpp` に `.def` を足す前に、上限に達しているファイルを `docs/code-layout.md` で確かめる（C1067・C1204）
 - `Makefile` と `build.bat` は ASCII のみ・CRLF
-- `CYBERFRONT` と `FINAL_RELEASE` の定義は外さない（日本語版 exe に合わせた構成）。英語版は `build.bat en` で `CYBERFRONT` だけを外す。Python の英語版は `tools\make_english.py` が日本語版から生成する（詳細は `docs/build-env.md`）
-- 詳細（出力・check_refs が調べる項目・配置の仕組み・ツールチェーンの場所）は `docs/build-env.md`
+- `CYBERFRONT` と `FINAL_RELEASE` の定義は外さない（日本語版 exe に合わせた構成）。英語版は `build.bat en` で `CYBERFRONT` だけを外す。Python の英語版は `tools\make_english.py` が日本語版から生成する
 
 ## ゲーム本体と Mod の配置先
 
@@ -75,26 +74,19 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 
 ## セーブデータ
 
-- `read(FDataStreamBase*)` / `write(FDataStreamBase*)` を持つクラス（`CvUnit`, `CvCity`, `CvPlayer` など）にメンバを追加したら、`CvSaveBlocks.cpp` のそのクラスの `resetTraitWorkshop` で初期化し（Info の数で長さが決まる配列は `if (!bConstructorCall)` の中で作り、`uninitTraitWorkshop` で解放する。ポインタを `NULL` にするのは `constructTraitWorkshop`）、`writeTraitWorkshop` と `readTraitWorkshop` の**末尾**に同じ順序で追加する。BtS のコンストラクタ・`reset()`・`uninit()` には書かない。これらの関数がまだないクラス（`CvTeam`・`CvGame` など）で 3 行を超えるときは、`CvSaveBlocks.cpp` に作って BtS の関数から 1 行で呼ぶ。BtS の `read` / `write` には書かない（v3 から。BtS のデータは BtS と同じ形で保存し、Mod のデータは最後のブロックにまとめる）
-- 追加したら、ブロックの `uiFlag` を上げ、`readTraitWorkshop` で `if (uiFlag > N)` のように分岐する。クラスの `uiFlag`（`SAVE_FLAG_TRAIT_WORKSHOP_BLOCK`）は変えない
-- 3.0 より前のセーブ（クラスの `uiFlag` が `SAVE_FLAG_TRAIT_WORKSHOP_BLOCK` 未満）は `CvSaveLegacy.cpp` の `readLegacy`（2.0 の `read` をそのまま残したもの）で読む。ここには新しいメンバを足さない（`reset()` の値のままになる）
-- BtS の配列を長くしたとき（都市圏のタイルなど）は、BtS の位置には BtS の長さだけを書き、残りをブロックに入れる
+**メンバを足す前に `docs/code-layout.md` の「セーブデータ」を読む。**
+
+- Mod のデータは `CvSaveBlocks.cpp` のブロックに書く（初期化は `resetTraitWorkshop`、読み書きは `readTraitWorkshop` / `writeTraitWorkshop` の**末尾**に同じ順序で）。BtS のコンストラクタ・`reset()`・`uninit()`・`read`・`write` には書かない
+- 足したらブロックの `uiFlag` を上げ、読み込みを `if (uiFlag > N)` で分岐する。クラスの `uiFlag`（`SAVE_FLAG_TRAIT_WORKSHOP_BLOCK`）は変えない
 
 ## XML
 
-タグを追加するときは、次をすべて更新する:
-
-1. `CvInfos.h`: メンバ変数と getter
-2. `CvInfoBlocks.cpp`（志向は `CvTraitInfo.cpp`）: そのクラスの `initTraitWorkshop` での初期化（配列なら `uninitTraitWorkshop` で解放）と、`readTraitWorkshop(CvXMLLoadUtility* pXML)` 内の `pXML->GetChildXmlValByName(&m_iFoo, "iFoo");`。getter の本体は `CvInfoTags.cpp`。`CvInfos.cpp` の BtS の関数（コンストラクタ・`read` など）には書かない（v3 から）。ブロックの関数がまだないクラスなら、`CvInfoBlocks.cpp` に作り、BtS の関数から 1 行で呼ぶ
-3. Schema（`Assets/XML/<分類>/CIV4*Schema.xml`）: `ElementType` の宣言と、親要素への `element` の追加
-4. その Info クラスに `read(FDataStreamBase*)` / `write(FDataStreamBase*)` もある場合（Unit, Building, Tech, Promotion, Civic, Bonus など）は、`CvInfoBlocks.cpp` の `writeTraitWorkshop` と `readTraitWorkshop(FDataStreamBase*)` の末尾にも同じ順序で追加し、ブロックの `uiFlag` を上げる（現在の値は `docs/xml-rules.md`）。クラスの `uiFlag`（`SAVE_FLAG_TRAIT_WORKSHOP_BLOCK`）は変えない
-5. Python から使うなら `CyInfoInterface*.cpp` で公開する
+**タグを足す前に `docs/xml-rules.md` の「タグを追加する手順」を読む**（ソース・Schema・キャッシュ・検証用データ・docs のすべてを更新する）。
 
 - XML や Schema を変えたら、起動の前に `powershell -ExecutionPolicy Bypass -File tools\check_xml.ps1` を実行する（ゲームと同じ MSXML で形式を検証する。名前の参照は build.bat の check_refs が調べる）
 - XML 内のタグの順序は Schema の順序に合わせる。新しいタグは Schema で `minOccurs="0"` にする
-- 関連するタグはなるべくノードにまとめる（`Conquest`・`Wander` など）。志向と昇進の Schema は見出しのコメントで分野ごとに並べてあるので、新しいタグは該当する見出しの下に置く（志向は `ElementType` の宣言と `TRAIT_TEST` の値も同じ見出しで分けてある）。社会制度・建物と同じ名前のタグはノードに入れない（`docs/xml-tags.md`）
 - 「なし」を表す値は型名ではなく **`NONE`** と書く（`UPKEEP_NONE` は存在しない）。既存の値を書き換えるときは、元の XML でその要素がどう書かれているかを先に確かめる
-- **後に読み込まれる Info を参照するタグは `readPass3()`（`ProcessInfo` などは `readPass4()`）で番号に変える**。`FindInInfoClass` で引けるのは先に読み込まれた Info だけ（詳細は `docs/xml-rules.md`）
+- **後に読み込まれる Info を参照するタグは `readPass3()`（`ProcessInfo` などは `readPass4()`）で番号に変える**。`FindInInfoClass` で引けるのは先に読み込まれた Info だけ
 - Mod の XML は本体の同名ファイルを丸ごと置き換える。`<BTS>` → `<WL>` → `<CIV4>` の順に探して最初に見つかったものを、同じ相対パスで `Assets\XML\...` にコピーしてから編集する（Schema も同様）
 - コピーした直後に**未改変のままコミット**し、編集は次のコミットにする
 - 元の XML はすべて ASCII・CRLF。Mod 側も ASCII・CRLF を保つ
@@ -118,30 +110,16 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 
 この Mod の狙いは、FFH2 のような大規模なソース改変ではなく、**XML から設定できる要素を増やすこと**（SDK を編集せずに、XML のタグと Python だけで遊び方を変えられるようにし、効果を志向にまとめて扱いやすくする）。志向の効果は AI も使えるようにする（2026-11-27 から。判断の要る効果には AI のコードも足す）。
 
+**C++ を書く前、志向の効果や Python のフックを足す前に `docs/code-layout.md` を読む**（置き場所のファイル、志向の値を調べる関数、説明文、フックの書き方）。
+
 - 新しい効果は、**志向などの Info に専用のタグを足す方式**で実装する
-- 志向のコードの置き場所: `CvTraitInfo` は `CvTraitInfo.cpp`、`CvPlayer` の志向の関数（`sumTraitValues`・`hasTraitFlag`・志向のタグの getter と効果）は `CvPlayerTraits.cpp`、志向の説明文の部品（`parseTrait〜`）は `CvGameTextMgrTrait.cpp`。ほかの Info と共有する XML 読み込みの関数は `CvInfosReadUtils.h`、説明文の関数は `CvGameTextMgrUtils.h` で宣言する（ファイル内だけで使う補助関数は `static`）
-- BtS のクラス（`CvCity`・`CvUnit`・`CvPlot`・`CvPlayer`・`CvTeam`・`CvGame`・`CvMap`・それぞれの AI・`CvGameTextMgr`・`CvInfos.h` の Info）に足す関数は、BtS のファイルに書かない（v3 から。ほかの Mod に組み込みやすくするため）。仕組みのあるものは機能ごとのファイル（`CvSpells.cpp`・`CvLendLease.cpp`・`CvExcommunication.cpp` など。複数のクラスの関数を入れてよい）、そのほかはクラスごとの `Cv<クラス>Tags.cpp`（`CvCityTags.cpp`・`CvUnitTags.cpp`・`CvInfoTags.cpp` など。ウィジェット・ポップアップ・ネットのメッセージは `CvInterfaceTags.cpp`）に書く。各ファイルの中身は先頭のコメントにある。BtS のファイルに足すのは、呼び出しの行・メンバーの初期化・セーブの読み書きと、引数を変えた BtS の関数だけ。BtS のファイルの `static` の補助関数・変数をほかのファイルからも使うときは、クラスの `static` メンバーにするか、宣言を共有のヘッダー（`CvInfosReadUtils.h` など）に書く
-- BtS の関数の中（AI の評価・説明文・ルールの判定）に足すコードは、3 行ほどまでならそのまま書く。それより長いときは、関数にして上のファイル（AI なら機能ごとのファイルか `Cv<クラス>AITags.cpp`）に置き、BtS の関数には呼び出しの 1 行（`iValue += AI_〜();` など）だけを書く（v3 から）。BtS の途中の変数は引数で渡し、変えるものは参照で受け取る
+- どれで書くか: 1 つの文明だけが使う、出来事で 1 回起きる効果は、まず `Actions`（`docs/manual/ja/actions.md`）、書けなければ Python のフック。複数の文明で使い回す数値や仕組み、ずっと効く数値、計算の途中に入るもの、許可を決めるもの、状態を保存するものは DLL のタグ
+- **BtS のクラスに足す関数は、BtS のファイルに書かない**（v3 から）。機能ごとのファイルか `Cv<クラス>Tags.cpp` に書く。BtS の関数の中に足すコードは 3 行ほどまでで、それより長ければ関数にして 1 行で呼ぶ
+- 志向の合計や「どれかが持っているか」のループを自分で書かない（`sumTraitValues`・`hasTraitFlag`・`getHeldTraits` を使う）
+- 志向の説明文はゲーム開始前の画面からも呼ばれ、そこで `hasTrait` などを呼ぶと強制終了する。`isFinalInitialized()` と指導者（`NO_LEADER`）を先に確かめる
 - **ダミー建物（全都市に無料で置く建物）で効果を代用しない**（建設候補に出る、未来の時代の開始で前提技術が与えられる、遷都に対応できない、イベントやスパイの対象になる）
-- 志向の効果のうち `CvPlayer::init()` で 1 回だけ適用されるもの（健康・幸福・商業・偉人率・労働者速度など）は、既存のセーブには反映されない。動作確認は新しいゲームで行う（ゲーム中に得た志向は `CvPlayer::processTrait` が足し引きする）
-- 志向の数値の合計は `CvPlayer::sumTraitValues(&CvTraitInfo::getFoo)`（引数 2 つまで）。ループを書かない
-- 志向の「どれかが持っていれば有効」は `CvPlayer::hasTraitFlag(&CvTraitInfo::isFoo)`（引数 1 つまで）、チーム単位は `CvTeam::hasPlayerTraitFlag`。昇進は `CvUnit::hasPromotionFlag` / `countPromotions` / `sumPromotionValues`。セーブしない昇進の値は `CvUnit::updatePromotionCounts` で読み込み時に数え直す
-- 上の関数で書けない、志向を 1 つずつ見るループは `CvPlayer::getHeldTraits()`（持っている志向の一覧。保存しない控え）で回す。ただし、ループの中で志向が増減する（`changeFreeTraitCount` を呼ぶなど）ときは全志向を `hasTrait` で回す。`hasTrait` が見るもの（`CvGame::isStartingTrait`）を増やしたら、`getHeldTraits` が作り直す条件にも足す
-- 丘と山を表す `TERRAIN_HILL`・`TERRAIN_PEAK` は `getHillTerrain()`・`getPeakTerrain()`（`CvGameCoreUtils`）で得る。タイルの形（山・丘・それ以外）は `CvPlot::getShapeTerrain()`。文字列で引かない
-- 志向の説明文は、Mod の部分を `CvGameTextMgr::parseTrait〜`（`CvGameTextMgrTrait.cpp`）に分けてある。1 行の追加は `appendTraitLine`（値が 0 でなければ出す行は `appendTraitValueLine`、フラグの行は `appendTraitFlagLine`）、リンクは `getLinkText`
-- 志向の説明文は文明選択の画面（ゲーム開始前）からも呼ばれ、そこでは指導者が `NO_LEADER` なので `hasTrait` などを呼ぶと強制終了する。プレイヤーを見るときは `GC.getGameINLINE().isFinalInitialized()` と指導者を先に確かめる
-- 社会制度・建物がすでに持つ「文明全体に効く数値」は、志向にも同じ名前のタグで持たせ、既存の `CvPlayer::change〜()` で適用する。説明文は社会制度のテキストキーを流用する（キーは `[ICON_BULLET]` 始まりで改行を含まないので、コード側で改行と字下げ 2 文字を付ける）
-- 「首都の産出 +X%」系（`CapitalYieldModifiers` など）は計算のたびに現在の首都を参照するので、遷都しても自動で移る
 - **価値がゲーム速度や開始時代で変わる値（開始時の資金など）は、固定値の XML タグにしない**。志向の Python フック（`PyOnGameStart` など。`EntryPoints\CvTraitInterface.py`）で計算式として書く。`Actions` に書くなら `SpeedScale` を付ける
-- **DLL のタグか `Actions` か Python のフックか**: 1 つの文明だけが使う、出来事で 1 回起きる効果（都市の建設・獲得、技術、宣戦、ゲーム開始など）は、まず志向・ユニット・昇進の `Actions`（`CvActions.cpp`。使い方は `docs/manual/ja/actions.md`）で書き、`Actions` で書けないものだけを Python フックと `CvHookUtils.py` の共通関数で書く（2026-12-20 から。それより前の文明のフックは書き換えない）。複数の文明で使い回す数値や仕組みは DLL のタグにする
-  - DLL のタグにするもの: ゲーム中ずっと効く数値（産出・戦闘力・維持費・移動力など）、タイルごと・戦闘ごと・産出の計算のたびに呼ばれるもの（Python では重い）、計算の途中に入るもの（建物の残存率など）、許可を決めるもの（生産・通行・緊急生産）、状態を保存するもの
-  - Python のフックの説明文は自動で出ないので、志向の `Help` に手で書く。フックは式を書いた志向を持つプレイヤーにだけ呼ばれる
-  - 動作確認済みの既存のタグ（`bConquestHeal` など）は Python に移さない
-- ユニットと昇進のフックは `CvUnitEvents.h` の `UNIT_EVENT_LIST` に、建造物・技術・社会制度・宗教・企業・プロジェクト・施設のフックは `CvInfoEvents.cpp` の `g_asz〜EventTags` に足す（手順は `docs/tags/actions.md`）。そのほかの志向以外の Info に Python のフックを足すときは、式を `evalHook` で評価し、`CvHookErrors.py` の `INFO_HOOKS` に 1 行足す（誤りの表示と検査に使う）
-- **Python のフックの書き方**: XML には共通関数を呼ぶ 1 行だけを書き、処理は `CvHookUtils.py`（仕組みごとのファイルがあればそちら）の関数にする。凝った式（条件の連結・計算式・lambda）を XML に書かない
-  - 種類は文字列で渡す（`'RELIGION_CHRISTIANITY'`・`'BUILDINGCLASS_HARBOR'`）。建物などは一覧で渡す（`['BUILDINGCLASS_LIGHTHOUSE']`）
-  - 文明ごとに変わりそうな条件・数値・テキストキーはパラメータにして、ほかの文明でも使い回せるようにする（例: `addColonyBuildings` の海沿いだけかの `bCoastalOnly`、`rewardImprovementReplaced` の施設ごとの値とメッセージのキー）
-  - 関数は `master` で作って `docs/tags/trait-hooks.md` に書き、`civ-design` で使う
+- Python のフックは、XML には共通関数を呼ぶ 1 行だけを書き、処理は `CvHookUtils.py` の関数にする
 
 ### 検証用データ
 
@@ -177,19 +155,30 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 
 | ファイル | 内容 |
 |---|---|
+| `docs/code-layout.md` | コードの置き場所、セーブするメンバの足し方、志向の値を調べる関数、説明文、`Actions` / フックの使い分け |
+| `docs/xml-rules.md` | タグを追加する手順、XML の読み込み順、XML キャッシュと `uiFlag` の現在の値、テキストの書き方 |
 | `docs/xml-tags.md` | 追加した XML タグの索引。仕様は `docs/tags/` の分野ごとのファイル（タグ名で Grep する） |
-| `docs/xml-rules.md` | XML の読み込み順、XML キャッシュと `uiFlag` の現在の値、テキストの書き方 |
-| `docs/build-env.md` | ビルド・check_refs・配置・ツールチェーンの詳細 |
+| `docs/build-env.md` | ビルド・`tools/` の一覧・check_refs・配置・自動テスト・ツールチェーンの詳細 |
 | `docs/git-workflow.md` | ブランチ運用とマージの目印 |
 | `docs/test-data.md`・`test-data-other.md` | 検証用データの中身（文明・指導者・志向／それ以外） |
+| `docs/test-log.md` | 動作確認の記録（2026-12-31 までは `docs/archive/test-log-2026.md`） |
 | `docs/city-radius.md` | 都市圏の半径（都市圏のタイルを扱うコードを書くとき） |
 | `docs/spells.md` | 呪文 |
-| `docs/trigger-design.md` | `Actions`（出来事・条件・効果）の設計と、残りの段階 |
 | `docs/python-screens.md` | 社会制度の画面、ペディア（画面番号の落とし穴）、Mod に入れている Python の一覧 |
 | `docs/ai-hidden-behavior.md` | AI の隠れた態度補正・宣戦の判定・狙う文明と都市・世界遺産・難易度補正 |
-| `docs/test-log.md` | 動作確認の記録 |
-| `docs/civ-design.md` | 実在の文明のデザイン（`civ-design` ブランチだけにある） |
+| `docs/manual/`・`docs/package/` | 配布物に入るマニュアルと README、リリースノート |
+| `docs/archive/` | 役目を終えた文書（`Actions` の設計 `trigger-design.md` など） |
+
+`civ-design` ブランチだけにあるもの:
+
+| ファイル | 内容 |
+|---|---|
+| `docs/civ-design.md` | 実在の文明のデザイン |
+| `docs/planning/` | 計画とアイデア（`v4-plan.md`・`v4-ideas.md`・`post-v3-ideas.md`・`balance-notes.md`、文明の案は `brainstorm/`） |
+| `docs/v2-ideas.md`・`docs/civ4_mod_design_handoff.md` | 古いアイデアのメモ（実装済みの項目も混じる） |
+| `docs/graphics-list.md` | 画像の一覧と Codex への依頼（`tools/image/convert_buttons.py` が Type 名を読む） |
+| `docs/release-checklist.md` | リリースの手順と確認項目 |
+| `docs/trait_workshop_mod_research_verified.md`・`docs/reference-ashes-of-erebus-traits.md` | ほかの Mod の調査 |
 
 - タグを足したら `docs/tags/` の該当ファイルと `docs/test-data*.md` を更新する（項目の形は `docs/xml-tags.md`）。ユーザーが動作確認したら `docs/test-log.md` に 1 行足す（コミットの前）
 - docs のファイルも UTF-8・CRLF
-- ユーザーが Trait Workshop の v3 計画または v3 開発の開始を指示したら、最初に `docs/planning/v3-civilizations.md` を読み、文明・指導者の保留項目を優先順に提示する。具体案は未確定。実装の指示があるまで改修しない

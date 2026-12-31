@@ -1,6 +1,23 @@
-# XML の詳細（読み込み順・キャッシュ・テキスト）
+# XML の詳細（タグの追加・読み込み順・キャッシュ・テキスト）
 
-CLAUDE.md の「XML」の補足。Info の読み込み順に関わるタグを足すとき、キャッシュを疑うとき、テキストを書くときに読む。
+CLAUDE.md の「XML」の補足。タグを足すとき、キャッシュを疑うとき、テキストを書くときに読む。
+
+## タグを追加する手順
+
+次をすべて更新する。
+
+1. `CvInfos.h`: メンバ変数と getter
+2. `CvInfoBlocks.cpp`（志向は `CvTraitInfo.cpp`）: そのクラスの `initTraitWorkshop` での初期化（配列なら `uninitTraitWorkshop` で解放）と、`readTraitWorkshop(CvXMLLoadUtility* pXML)` 内の `pXML->GetChildXmlValByName(&m_iFoo, "iFoo");`。getter の本体は `CvInfoTags.cpp`。`CvInfos.cpp` の BtS の関数（コンストラクタ・`read` など）には書かない（v3 から）。ブロックの関数がまだないクラスなら、`CvInfoBlocks.cpp` に作り、BtS の関数から 1 行で呼ぶ
+3. Schema（`Assets/XML/<分類>/CIV4*Schema.xml`）: `ElementType` の宣言と、親要素への `element` の追加（`minOccurs="0"`）
+4. その Info クラスに `read(FDataStreamBase*)` / `write(FDataStreamBase*)` もある場合（Unit, Building, Tech, Promotion, Civic, Bonus など）: `CvInfoBlocks.cpp` の `writeTraitWorkshop` と `readTraitWorkshop(FDataStreamBase*)` の末尾にも同じ順序で追加し、ブロックの `uiFlag` を上げる（現在の値は下の「XML キャッシュ」）。クラスの `uiFlag`（`SAVE_FLAG_TRAIT_WORKSHOP_BLOCK`）は変えない
+5. Python から使うなら `CyInfoInterface*.cpp` で公開する（上限に達しているファイルがある。`docs/code-layout.md`）
+6. 検証用の項目に値を入れ、`docs/tags/` と `docs/test-data*.md` に書く（項目の形は `docs/xml-tags.md`）
+
+タグの置き方:
+
+- 関連するタグはなるべくノードにまとめる（`Conquest`・`Wander` など）。社会制度・建物と同じ名前のタグはノードに入れない（`docs/xml-tags.md`）
+- 志向と昇進の Schema は見出しのコメントで分野ごとに並べてあるので、新しいタグは該当する見出しの下に置く（志向は `ElementType` の宣言と `TRAIT_TEST` の値も同じ見出しで分けてある）
+- 後に読み込まれる Info を参照するタグは、次の「読み込み順」に従う
 
 ## 読み込み順
 

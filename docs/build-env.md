@@ -39,6 +39,31 @@ Steam 版（英語）に Civ4 Multi Wiki の日本語化パッチ（for Steam 1.
 - そのため配布物は、日本語版の Python とフォント、英語版 DLL（`Release_en`）、`<French>` を同じ項目の `<Japanese>` に差し替えたテキスト（`package.py` の `french_from_japanese`）の組み合わせ。マニュアルは日本語版
 - 起動確認は `tools\launch.ps1 -EnglishBts "<Steam の Beyond the Sword>" -ExeName Civ4BeyondSword_japan.exe`。設定・ログ・キャッシュは `My Games\beyond the sword`（英語版と同じ）
 
+## `tools/` の一覧
+
+| ファイル | 内容 |
+|---|---|
+| `check_refs.ps1` | 名前の参照の検査（build.bat が実行。下の節） |
+| `check_hooks.py` | XML の Python の式と `Actions` の検査（check_refs が実行） |
+| `check_xml.ps1` | XML の形式の検査（ゲームと同じ MSXML） |
+| `make_actions_schema.py` | `tools\actions_schema.xml` の `Actions` の要素を、各スキーマに書き込む。`--check` で確認 |
+| `launch.ps1` | Mod を指定して Civ4 を起動。起動中なら終了コード 2 で何もしない |
+| `run_autotest.ps1` | 検証用シナリオを起動し、仕組みの値と動きをゲームの中で自動で確かめる。`-Cases SCREENS` で画面の写真、`-World` で地球の地図の AI だけのゲーム。項目は `tools\autotest\`（「ゲーム内の自動テスト」の節） |
+| `picture_sheet.py` | 自動テストの写真を並べる |
+| `ai_report.py` | AI だけのゲームで、どの指導者が何をしたか |
+| `crashdump.py` | 強制終了のダンプを読む（「クラッシュの分析」の節） |
+| `make_plot_lsystem.ps1` | ユニークの施設の地面の飾りと、`plot_lsystem*.xml` の断片（build.bat が実行。下の節） |
+| `make_edge_wall_nif.py` | 辺の長城のモデル |
+| `make_wall_test_map.py`・`make_wrap_test_map.py` | 長城・地図の端のつながりの検証用シナリオ |
+| `make_sample_mod.py` | マニュアルの入門の章の XML から、動かして確かめる Mod `Trait_Workshop_Samples` を作る |
+| `package.py` | 配布用の zip を作る（検証用データを外す。`docs/release-checklist.md`） |
+| `make_english.py`・`make_english_font.py`・`deploy_english.py` | 英語版の Python・フォントの生成と、英語版 BtS への配置（「英語版」の節） |
+| `make_autotest_mod.py`・`make_world_scenario.py` | 自動テスト用の Mod と、AI だけのゲームの地球の地図（run_autotest が実行） |
+| `make_v3_test_map.py` | v3 の機能の検証用シナリオ |
+| `save_symbols.ps1` | ビルドごとに DLL と `.pdb` を保存（build.bat が実行。「クラッシュの分析」の節） |
+| `make_double_canoe.py`・`make_inca_tunnel_art.py` | 双胴カヌーとインカのトンネルのモデル |
+| `copy_unit_art.py` | ゲームのユニットの 3D を `Assets/Art/Units/` に複製し、テクスチャの別名化と部品の非表示 |
+
 ## check_refs.ps1
 
 build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.bat deploy` では実行しない）。エラーがあっても配置は続け、終了コードも変えない。
