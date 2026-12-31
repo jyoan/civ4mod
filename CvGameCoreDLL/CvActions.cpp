@@ -1861,13 +1861,13 @@ static CvWString getActionConditionText(const CvAction& kAction, int iAction, bo
 			appendActionText(szList, gDLL->getText((kAction.aiFlags[iI] == 1) ? g_aActionFlags[iI].szTextKey : g_aActionFlags[iI].szNotTextKey));
 		}
 	}
-	if (kAction.iVoyagePercent > 0 && bShowRecord)
+	if (kAction.iVoyagePercent > 0 && bShowRecord && !bDone)
 	{
 		int iRecord = GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getFarthestVoyage();
 
 		appendActionText(szList, (iRecord >= kAction.iVoyagePercent) ? gDLL->getText("TXT_KEY_ACTION_VOYAGE_DONE") : gDLL->getText("TXT_KEY_ACTION_VOYAGE_RECORD", iRecord));
 	}
-	if (kAction.iTimeZones > 0 && bShowRecord && GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getTimeZoneRecord() >= kAction.iTimeZones)
+	if (kAction.iTimeZones > 0 && bShowRecord && !bDone && GET_PLAYER(GC.getGameINLINE().getActivePlayer()).getTimeZoneRecord() >= kAction.iTimeZones)
 	{
 		appendActionText(szList, gDLL->getText("TXT_KEY_ACTION_VOYAGE_DONE"));
 	}

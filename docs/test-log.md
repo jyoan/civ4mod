@@ -8,3 +8,4 @@
 - 2027-01-01: 文化勝利の条件（`CultureVictory`・`iVictoryLandPercentChange`・`ExtraCultureLevels`）、首都に入る交易路の文化（`iTradeRouteCultureToCapitalPercent`）、功業のための条件（`Description`・`Bonuses`・`iMinPlots`・`iMinReligions`・`PrereqAndTraits`）、農耕志向・騎馬志向を自動テストで確認（全 78 項目を乱数の種 2 で流して 77 項目が合格。AI 30 ターンも）。勝利画面と都市画面は画像で確認。`escort` は種 2 でだけ失敗し、変更前の版でも同じ（戦争の 4 ターン目に護衛が 1 ターン離れる）。実際に文化勝利でゲームが終わるところは未確認
 - 2027-01-01: ヘラクレス（`TRAIT_TWELVE_LABORS`。12 の功業と黄金期）と、v3 の指導者 13 人の基本志向の入れ替えを自動テストで確認（`twelveLabors`・`newPairs`。`civ-design` の `CIVS` 全 35 項目と AI 30 ターンが合格）。牡牛は船の 3 勝だけを確かめ、海外の都市のほうは未確認。AI のヘラクレスの強さも未確認
 - 2027-01-01: フィレンツェ共和国（花の都・メディチ銀行・コンドッティエーレ・ボッテガ）を自動テストで確認（`cityOfFlowers`。`civ-design` の `CIVS` 全 36 項目と AI 10 ターンが合格）。功業の一覧の「達成済み」が 1 回だけ出ることも `twelveLabors` で確認。文化勝利で実際にゲームが終わるところと、AI のコジモの強さは未確認
+- 2027-01-01: `Actions` の説明文で、済んだ航海・時間帯の条件に「達成済み」が 2 回出る不具合を修正（途中経過は済む前だけ書く）。`labors`・`timeZones`・`textsCultureVictory` が合格
