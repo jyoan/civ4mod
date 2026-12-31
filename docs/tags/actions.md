@@ -75,6 +75,17 @@
 - キャッシュ（`ActionStream`）には書かない（`iVoyagePercent` と同じ）。
 - 検証: `TRAIT_TEST_TIME_ZONES`
 
+## 功業のための条件（`Description`・`PlotCondition/Bonuses`・`iMinPlots`・`CityCondition/iMinReligions`・`PrereqAndTraits`）と進み具合
+
+- 2026-12-31（ヘラクレスの十二の功業のため）。どの Info の `Actions` でも使える。
+- `Action/Description`: その Action の名前のテキストキー（`When` の前に書く）。説明文の行の頭とメッセージの「どの志向によるか」に出る。
+- `PlotCondition/Bonuses`: タイルの資源（`BonusType` の一覧）。チームにまだ見えない資源は当てはまらない。
+- `PlotCondition/iMinPlots`: 出来事のタイルが条件を満たし、そのうえで、自分の領土に条件を満たすタイルが N か所以上ある。回数（`iEveryTimes`）と違い、同じタイルで建て直しても増えない。
+- `CityCondition/iMinReligions`: `docs/tags/trait-cities.md`。
+- `PrereqAndTraits`: 並べた志向をすべて持っている。`ConditionalFreeTraits` の条件でもある（`docs/tags/trait-hooks.md`）。
+- 説明文: その志向を持つプレイヤーが読むと、回数・タイルの数・持っている志向の数の進み具合（`TXT_KEY_ACTION_PROGRESS`・`TXT_KEY_CONDITION_RECORD_NOW_OF`）が出て、`iMaxTimes` に達した Action は「達成済み」になる。志向の `Actions` だけ。`iEveryTimes` と `iMaxTimes` 1 の組は「N 回目」と書く。
+- キャッシュの形式: `ACTION_STREAM_VERSION` 6。`CvTechInfo` 10、`CvUnitInfo` 16、`CvCivicInfo` 19、`CvBuildingInfo` 29、`CvPromotionInfo` 48、`CvImprovementInfo` 22
+
 ## `Do/LeaderType`（指導者の交代）
 
 - ファイル: `Actions` を持つすべての XML（`Do` のプレイヤーの効果、`FreeTraits` の次）

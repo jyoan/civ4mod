@@ -16977,7 +16977,7 @@ bool CvUnitAI::AI_artistCultureVictoryMove()
         bGreatWork = true;
     }
     
-	int iCultureCitiesNeeded = GC.getGameINLINE().culturalVictoryNumCultureCities();
+	int iCultureCitiesNeeded = GET_PLAYER(getOwnerINLINE()).getNumCultureVictoryCities();	// CultureVictory of the traits (changed by Trait Workshop)
 	FAssertMsg(iCultureCitiesNeeded > 0, "CultureVictory Strategy should not be true");
 
 	CvCity* pLoopCity;

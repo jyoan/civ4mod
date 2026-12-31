@@ -3868,3 +3868,26 @@ int appendReligionGreatPeopleModifiers(CvWStringBuffer& szBuffer, const CvCity& 
 
 	return iModifier;
 }
+
+// iTradeRouteCultureToCapitalPercent of the traits: what the capital gets from the other city of a trade route
+void appendTradeRouteCultureToCapital(CvWStringBuffer& szBuffer, const CvCity* pCity, const CvCity* pOtherCity)
+{
+	int iPercent = GET_PLAYER(pCity->getOwnerINLINE()).sumTraitValues(&CvTraitInfo::getTradeRouteCultureToCapitalPercent);
+	int iCultureTimes100 = std::max(0, pOtherCity->getCommerceRateTimes100(COMMERCE_CULTURE)) * iPercent / 100;
+
+	if (iCultureTimes100 > 0 && pOtherCity->getOwnerINLINE() != pCity->getOwnerINLINE())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ROUTE_CULTURE_TO_CAPITAL", formatHundredths(iCultureTimes100).GetCString()));
+	}
+}
+
+// The sum of these, in the help of the culture of the capital
+void appendTradeRouteCultureIncome(CvWStringBuffer& szBuffer, const CvCity* pCity)
+{
+	if (pCity->getTradeRouteCultureIncomeTimes100() > 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ROUTE_CULTURE_INCOME", formatHundredths(pCity->getTradeRouteCultureIncomeTimes100()).GetCString()));
+	}
+}

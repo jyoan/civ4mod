@@ -755,13 +755,19 @@ public:
 	CultureLevelTypes getCultureLevel() const;														// Exposed to Python
 	int getCultureRange() const;																// Exposed to Python: how far the borders reach (added by Trait Workshop)
 	void updateCultureRange(bool bUpdatePlotGroups);										// added by Trait Workshop
+	int getExtraCultureLevel() const;														// Exposed to Python: ExtraCultureLevels of the traits (added by Trait Workshop, CvCultureVictory.cpp)
+	int getExtraCultureThreshold() const;													// added by Trait Workshop
+	CvWString getCultureLevelName() const;													// Exposed to Python (added by Trait Workshop)
+	void updateExtraCultureLevel(bool bUpdatePlotGroups);									// added by Trait Workshop
 	void initWiderBorderCulture(bool bBumpUnits);										// iCultureRangeChange of the traits at the founding (added by Trait Workshop)
 	void changeCultureRangeCitiesAround(const CvPlot* pCenter, int iChange);				// added by Trait Workshop: the culture range counted around pCenter
 	void getFollowedBorderPlots(std::vector<CvPlot*>& apPlots) const;						// added by Trait Workshop: Borders/Follow of the traits
 	void doFollowedBorderCulture(bool bUpdate, PlayerTypes ePlayer, int iCultureRate);	// added by Trait Workshop
 	int getTradeRouteCultureTimes100() const;											// added by Trait Workshop: iTradeRouteCulturePercent of the traits
 	void doTradeRouteCulture();															// added by Trait Workshop
-	void receiveForeignCulture(PlayerTypes ePlayer, int iCultureTimes100);				// added by Trait Workshop
+	int getTradeRouteCultureIncomeTimes100() const;										// added by Trait Workshop: iTradeRouteCultureToCapitalPercent of the traits
+	int getCultureIncomeTimes100() const;													// Exposed to Python: the culture a turn, with it (added by Trait Workshop)
+	void receiveTradeCulture(PlayerTypes ePlayer, int iCultureTimes100);					// added by Trait Workshop
 	bool isTradeRoutePossible(const CvCity* pCity) const;									// added by Trait Workshop
 	int calculateReligionSpread(ReligionTypes eReligion);							// added by Trait Workshop (out of doReligion)
 	void doNaturalSpread();																// added by Trait Workshop: Religion/NaturalSpread of the traits

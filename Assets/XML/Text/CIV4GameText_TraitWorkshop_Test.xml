@@ -4701,4 +4701,94 @@
 		<Spanish>Test Civic (Trade Culture and Religion)</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#20132;&#26131;&#36335;&#12398;&#25991;&#21270;&#12392;&#23447;&#25945;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CULTURE_VICTORY</Tag>
+		<English>Test: Culture Victory</English>
+		<French>Test: Culture Victory</French>
+		<German>Test: Culture Victory</German>
+		<Italian>Test: Culture Victory</Italian>
+		<Spanish>Test: Culture Victory</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;1&#37117;&#24066;&#12398;&#25991;&#21270;&#21213;&#21033;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CULTURE_VICTORY_SHORT</Tag>
+		<English>TCV</English>
+		<French>TCV</French>
+		<German>TCV</German>
+		<Italian>TCV</Italian>
+		<Spanish>TCV</Spanish>
+		<Japanese>&#26908;&#25991;&#21213;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CULTURE_BANK</Tag>
+		<English>Test: Culture for the Capital</English>
+		<French>Test: Culture for the Capital</French>
+		<German>Test: Culture for the Capital</German>
+		<Italian>Test: Culture for the Capital</Italian>
+		<Spanish>Test: Culture for the Capital</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#39318;&#37117;&#12395;&#20837;&#12427;&#25991;&#21270;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_CULTURE_BANK_SHORT</Tag>
+		<English>TCB</English>
+		<French>TCB</French>
+		<German>TCB</German>
+		<Italian>TCB</Italian>
+		<Spanish>TCB</Spanish>
+		<Japanese>&#26908;&#25991;&#39318;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_LABORS</Tag>
+		<English>Test: Labors</English>
+		<French>Test: Labors</French>
+		<German>Test: Labors</German>
+		<Italian>Test: Labors</Italian>
+		<Spanish>Test: Labors</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#21151;&#26989;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_LABORS_SHORT</Tag>
+		<English>TLa</English>
+		<French>TLa</French>
+		<German>TLa</German>
+		<Italian>TLa</Italian>
+		<Spanish>TLa</Spanish>
+		<Japanese>&#26908;&#21151;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_LABOR_FIRST_TECHS</Tag>
+		<English>Three Techs</English>
+		<French>Three Techs</French>
+		<German>Three Techs</German>
+		<Italian>Three Techs</Italian>
+		<Spanish>Three Techs</Spanish>
+		<Japanese>3&#12388;&#12398;&#25216;&#34899;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_LABOR_CAMPS</Tag>
+		<English>Two Camps</English>
+		<French>Two Camps</French>
+		<German>Two Camps</German>
+		<Italian>Two Camps</Italian>
+		<Spanish>Two Camps</Spanish>
+		<Japanese>2&#12388;&#12398;&#12461;&#12515;&#12531;&#12503;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_LABOR_RELIGIONS</Tag>
+		<English>Two Religions</English>
+		<French>Two Religions</French>
+		<German>Two Religions</German>
+		<Italian>Two Religions</Italian>
+		<Spanish>Two Religions</Spanish>
+		<Japanese>2&#12388;&#12398;&#23447;&#25945;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_CULTURE_VICTORY</Tag>
+		<English>Test: Culture Victory, Labors</English>
+		<French>Test: Culture Victory, Labors</French>
+		<German>Test: Culture Victory, Labors</German>
+		<Italian>Test: Culture Victory, Labors</Italian>
+		<Spanish>Test: Culture Victory, Labors</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#25991;&#21270;&#21213;&#21033;&#12539;&#21151;&#26989;</Japanese>
+	</TEXT>
 </Civ4GameText>

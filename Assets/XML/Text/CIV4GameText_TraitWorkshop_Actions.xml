@@ -1641,4 +1641,40 @@
 		<Spanish>At the start of a turn, before the units move</Spanish>
 		<Japanese>&#12479;&#12540;&#12531;&#12398;&#38283;&#22987;&#26178;&#65288;&#12518;&#12491;&#12483;&#12488;&#12434;&#21205;&#12363;&#12377;&#21069;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_NAMED</Tag>
+		<English>%s1_Name - %s2_When</English>
+		<French>%s1_Name - %s2_When</French>
+		<German>%s1_Name - %s2_When</German>
+		<Italian>%s1_Name - %s2_When</Italian>
+		<Spanish>%s1_Name - %s2_When</Spanish>
+		<Japanese>&#12300;%s1_Name&#12301;%s2_When</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PLOT_MIN_PLOTS</Tag>
+		<English>at least %d1_Num such [NUM1:tile:tiles] in your territory</English>
+		<French>at least %d1_Num such [NUM1:tile:tiles] in your territory</French>
+		<German>at least %d1_Num such [NUM1:tile:tiles] in your territory</German>
+		<Italian>at least %d1_Num such [NUM1:tile:tiles] in your territory</Italian>
+		<Spanish>at least %d1_Num such [NUM1:tile:tiles] in your territory</Spanish>
+		<Japanese>&#38936;&#22303;&#20869;&#12395;%d1_Num&#12363;&#25152;&#20197;&#19978;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_IF_THIS_TIME</Tag>
+		<English>the %d1_Num. time</English>
+		<French>the %d1_Num. time</French>
+		<German>the %d1_Num. time</German>
+		<Italian>the %d1_Num. time</Italian>
+		<Spanish>the %d1_Num. time</Spanish>
+		<Japanese>%d1_Num&#22238;&#30446;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_PROGRESS</Tag>
+		<English>now %d1_Num of %d2_Num</English>
+		<French>now %d1_Num of %d2_Num</French>
+		<German>now %d1_Num of %d2_Num</German>
+		<Italian>now %d1_Num of %d2_Num</Italian>
+		<Spanish>now %d1_Num of %d2_Num</Spanish>
+		<Japanese>&#29694;&#22312;%d1_Num/%d2_Num</Japanese>
+	</TEXT>
 </Civ4GameText>

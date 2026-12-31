@@ -25,6 +25,10 @@ CvWString getCityConditionNames(const CityCondition& kCondition);
 CvWString getCityConditionText(const CityCondition& kCondition);
 // A value in 1/100 with its sign: "+1" or "+0.50" (added by Trait Workshop)
 CvWString formatHundredths(int iValue);
+// iTradeRouteCultureToCapitalPercent of the traits (added by Trait Workshop; see CvGameTextMgrTags.cpp): the line of the help of a
+// trade route of the city, and that of the culture of the capital
+void appendTradeRouteCultureToCapital(CvWStringBuffer& szBuffer, const CvCity* pCity, const CvCity* pOtherCity);
+void appendTradeRouteCultureIncome(CvWStringBuffer& szBuffer, const CvCity* pCity);
 // The line of FoodProduction of a trait or a civic: "Surplus food also goes into World Wonders" (added by Trait Workshop); empty without it
 CvWString getFoodProductionText(const FoodProductionItems& kItems);
 

@@ -1558,7 +1558,7 @@ int CvPlayerAI::AI_commerceWeight(CommerceTypes eCommerce, CvCity* pCity) const
 	
 		if (pCity != NULL)
 		{
-			if (pCity->getCultureTimes100(getID()) >= 100 * GC.getGameINLINE().getCultureThreshold((CultureLevelTypes)(GC.getNumCultureLevelInfos() - 1)))
+			if (pCity->getCultureTimes100(getID()) / 100 >= getCultureVictoryGoal())	// CultureVictory of the traits (changed by Trait Workshop)
 			{
 				iWeight /= 50;
 			}
@@ -1574,7 +1574,7 @@ int CvPlayerAI::AI_commerceWeight(CommerceTypes eCommerce, CvCity* pCity) const
 			else if (AI_isDoStrategy(AI_STRATEGY_CULTURE3) || getCommercePercent(COMMERCE_CULTURE) >= 90 )
 			{
 				int iCultureRateRank = pCity->findCommerceRateRank(COMMERCE_CULTURE);
-				int iCulturalVictoryNumCultureCities = GC.getGameINLINE().culturalVictoryNumCultureCities();
+				int iCulturalVictoryNumCultureCities = getNumCultureVictoryCities();	// CultureVictory of the traits (changed by Trait Workshop)
 				
 				// if one of the currently best cities, then focus hard, *4
 				if (iCultureRateRank <= iCulturalVictoryNumCultureCities)
@@ -14225,6 +14225,7 @@ int CvPlayerAI::AI_getCultureVictoryStage() const
 		iValue -= 3;		
 	}
 	
+	iValue += (isEasierCultureVictory() ? 10 : 0);	// CultureVictory of the traits (added by Trait Workshop): always worth it
 	iValue += countHolyCities();
 	if ((GET_TEAM(getTeam()).isAVassal()) && (getNumCities() > 5))
 	{
@@ -14274,7 +14275,7 @@ int CvPlayerAI::AI_getCultureVictoryStage() const
 		}
 		
 		// if we have enough high culture cities, go to stage 3
-		if (iHighCultureCount >= GC.getGameINLINE().culturalVictoryNumCultureCities())
+		if (iHighCultureCount >= getNumCultureVictoryCities())	// CultureVictory of the traits (changed by Trait Workshop)
 		{
 			return 3;
 		}

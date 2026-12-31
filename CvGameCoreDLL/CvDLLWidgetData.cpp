@@ -1,5 +1,6 @@
 #include "CvGameCoreDLL.h"
 #include "CvGameCoreUtils.h"
+#include "CvGameTextMgrUtils.h"	// added by Trait Workshop
 #include "CvCity.h"
 #include "CvUnit.h"
 #include "CvGlobals.h"
@@ -3934,7 +3935,7 @@ void CvDLLWidgetData::parseCultureHelp(CvWidgetDataStruct &widgetDataStruct, CvW
 			szBuffer.assign(gDLL->getText("TXT_KEY_MISC_CULTURE_FLOAT", szCulture.GetCString(), pHeadSelectedCity->getCultureThreshold()));
 		}
 
-		int iCultureRateTimes100 = pHeadSelectedCity->getCommerceRateTimes100(COMMERCE_CULTURE);
+		int iCultureRateTimes100 = pHeadSelectedCity->getCultureIncomeTimes100();	// with iTradeRouteCultureToCapitalPercent of the traits (changed by Trait Workshop)
 		if (iCultureRateTimes100 > 0)
 		{
 			int iCultureLeftTimes100 = 100 * pHeadSelectedCity->getCultureThreshold() - iCultureTimes100;
@@ -3950,6 +3951,7 @@ void CvDLLWidgetData::parseCultureHelp(CvWidgetDataStruct &widgetDataStruct, CvW
 
 
 		parseCityRadius(pHeadSelectedCity, szBuffer);	// added by Trait Workshop
+		appendTradeRouteCultureIncome(szBuffer, pHeadSelectedCity);	// iTradeRouteCultureToCapitalPercent of the traits (added by Trait Workshop)
 
 		szBuffer.append(L"\n=======================\n");
 		GAMETEXT.setCommerceHelp(szBuffer, *pHeadSelectedCity, COMMERCE_CULTURE);

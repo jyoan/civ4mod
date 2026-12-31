@@ -186,6 +186,7 @@ public:
 	void doTimeZones();
 	int getTimeZoneRecord() const;		// Exposed to Python
 	bool isConditionalFreeTraitActive(const ConditionalFreeTrait& kCondition) const;
+	int countPrereqAndTraits(const ConditionalFreeTrait& kCondition) const;	// added by Trait Workshop
 	void updateConditionalTraits(bool bNotify = false);								// Exposed to Python
 	int getNumUnitsKilled() const;								// Exposed to Python: iMinUnitsKilled of ConditionalFreeTraits
 	void changeNumUnitsKilled(int iChange);
@@ -749,6 +750,14 @@ public:
 	TraitTypes findTraitWithFlag(bool (CvTraitInfo::*pGetter)() const) const;				// added by Trait Workshop: the first trait with the flag, or NO_TRAIT
 	bool hasTraitFlag(bool (CvTraitInfo::*pGetter)(int) const, int iArg) const;			// added by Trait Workshop
 	int getCultureRangeChange() const;							// Exposed to Python: iCultureRangeChange of the traits
+	// CultureVictory and ExtraCultureLevels of the traits (added by Trait Workshop, CvCultureVictory.cpp)
+	void applyCultureVictoryRule(int& iCities, int& iCulture) const;
+	int getCultureVictoryCities(VictoryTypes eVictory) const;	// Exposed to Python
+	int getCultureVictoryThreshold(VictoryTypes eVictory) const;	// Exposed to Python
+	int getNumCultureVictoryCities() const;
+	int getCultureVictoryGoal() const;
+	bool isEasierCultureVictory() const;
+	void getExtraCultureLevels(std::vector<int>& aiCultures) const;
 	bool isObserver() const;										// added by Trait Workshop: the player watching in the AI observe mode
 	void updateTraitBonusPlots(TraitTypes eTrait, bool bAdd);		// added by Trait Workshop: PrereqOrTraits of the bonuses
 	int getCivilizationUnit(int iUnitClass) const;				// Exposed to Python: with UniqueUnits of the traits

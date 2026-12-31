@@ -565,9 +565,10 @@ class CvVictoryScreen:
 					bEntriesFound = True
 
 
+				# with iVictoryLandPercentChange of the traits of the player (changed by Trait Workshop)
 				if (gc.getGame().getAdjustedLandPercent(iLoopVC) > 0):
 					iRow = screen.appendTableRow(szTable)
-					screen.setTableText(szTable, 0, iRow, localText.getText("TXT_KEY_VICTORY_SCREEN_PERCENT_LAND", (gc.getGame().getAdjustedLandPercent(iLoopVC), )), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+					screen.setTableText(szTable, 0, iRow, localText.getText("TXT_KEY_VICTORY_SCREEN_PERCENT_LAND", (gc.getPlayer(self.iActivePlayer).getVictoryLandPercent(iLoopVC), )), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 					screen.setTableText(szTable, 2, iRow, activePlayer.getTeam().getName() + ":", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 					screen.setTableText(szTable, 3, iRow, (u"%.2f%%" % landPercent), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 					if (iBestLandTeam != -1):
@@ -688,43 +689,53 @@ class CvVictoryScreen:
 						bEntriesFound = True
 					
 				if (victory.getCityCulture() != CultureLevelTypes.NO_CULTURELEVEL and victory.getNumCultureCities() > 0):
-					ourBestCities = self.getListCultureCities(self.iActivePlayer)[0:victory.getNumCultureCities()]
+					# Each player by the cities and the culture it needs, with CultureVictory of its traits (changed by Trait Workshop)
+					iOurCities = gc.getPlayer(self.iActivePlayer).getCultureVictoryCities(iLoopVC)
+					iOurCulture = gc.getPlayer(self.iActivePlayer).getCultureVictoryThreshold(iLoopVC)
+					ourBestCities = self.getListCultureCities(self.iActivePlayer)[0:iOurCities]
 					
 					iBestCulturePlayer = -1
 					bestCityCulture = 0
-					maxCityCulture = gc.getGame().getCultureThreshold(victory.getCityCulture())
 					for iLoopPlayer in range(gc.getMAX_PLAYERS()):
 						if (gc.getPlayer(iLoopPlayer).isAlive() and not gc.getPlayer(iLoopPlayer).isMinorCiv() and not gc.getPlayer(iLoopPlayer).isBarbarian()):
 							if (iLoopPlayer != self.iActivePlayer and (activePlayer.getTeam().isHasMet(gc.getPlayer(iLoopPlayer).getTeam()) or gc.getGame().isDebugMode())):
-								theirBestCities = self.getListCultureCities(iLoopPlayer)[0:victory.getNumCultureCities()]
+								iTheirCities = gc.getPlayer(iLoopPlayer).getCultureVictoryCities(iLoopVC)
+								iTheirCulture = gc.getPlayer(iLoopPlayer).getCultureVictoryThreshold(iLoopVC)
 								
 								iTotalCulture = 0
-								for loopCity in theirBestCities:
-									if loopCity[0] >= maxCityCulture:
-										iTotalCulture += maxCityCulture
-									else:
-										iTotalCulture += loopCity[0]
+								for loopCity in self.getListCultureCities(iLoopPlayer)[0:iTheirCities]:
+									iTotalCulture += min(loopCity[0], iTheirCulture)
+								fTotalCulture = float(iTotalCulture) / max(1, iTheirCities * iTheirCulture)
 								
-								if (iTotalCulture >= bestCityCulture):
-									bestCityCulture = iTotalCulture
+								if (fTotalCulture >= bestCityCulture):
+									bestCityCulture = fTotalCulture
 									iBestCulturePlayer = iLoopPlayer
 
+					theirBestCities = []
+					szTheirCulture = u""
 					if (iBestCulturePlayer != -1):
-						theirBestCities = self.getListCultureCities(iBestCulturePlayer)[0:(victory.getNumCultureCities())]
-					else:
-						theirBestCities = []
+						iTheirCities = gc.getPlayer(iBestCulturePlayer).getCultureVictoryCities(iLoopVC)
+						iTheirCulture = gc.getPlayer(iBestCulturePlayer).getCultureVictoryThreshold(iLoopVC)
+						theirBestCities = self.getListCultureCities(iBestCulturePlayer)[0:iTheirCities]
+						if (iTheirCities != iOurCities or iTheirCulture != iOurCulture):
+							szTheirCulture = u" / %d" % iTheirCulture
 						
 					iRow = screen.appendTableRow(szTable)
-					screen.setTableText(szTable, 0, iRow, localText.getText("TXT_KEY_VICTORY_SCREEN_CITY_CULTURE", (victory.getNumCultureCities(), gc.getCultureLevelInfo(victory.getCityCulture()).getTextKey())), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+					if (iOurCulture == gc.getGame().getCultureThreshold(victory.getCityCulture())):
+						szCondition = localText.getText("TXT_KEY_VICTORY_SCREEN_CITY_CULTURE", (iOurCities, gc.getCultureLevelInfo(victory.getCityCulture()).getTextKey()))
+					else:
+						szCondition = localText.getText("TXT_KEY_VICTORY_SCREEN_CITY_CULTURE_AMOUNT", (iOurCities, iOurCulture))
+					screen.setTableText(szTable, 0, iRow, szCondition, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 
-					for i in range(victory.getNumCultureCities()):
+					iNumRows = max(iOurCities, len(theirBestCities))
+					for i in range(iNumRows):
 						if (len(ourBestCities) > i):
 							screen.setTableText(szTable, 2, iRow, ourBestCities[i][1].getName() + ":", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 							screen.setTableText(szTable, 3, iRow, str(ourBestCities[i][0]), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 						if (len(theirBestCities) > i):
 							screen.setTableText(szTable, 4, iRow, theirBestCities[i][1].getName() + ":", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-							screen.setTableText(szTable, 5, iRow, unicode(theirBestCities[i][0]), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
-						if (i < victory.getNumCultureCities()-1):
+							screen.setTableText(szTable, 5, iRow, unicode(theirBestCities[i][0]) + szTheirCulture, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+						if (i < iNumRows-1):
 							iRow = screen.appendTableRow(szTable)
 					bEntriesFound = True
 					

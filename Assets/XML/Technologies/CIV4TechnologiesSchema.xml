@@ -150,6 +150,7 @@
 	<ElementType name="bConquered" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iMinPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxPopulation" content="textOnly" dt:type="int"/>
+	<ElementType name="iMinReligions" content="textOnly" dt:type="int"/>
 	<ElementType name="CityCondition" content="eltOnly">
 		<element type="bCapital" minOccurs="0"/>
 		<element type="bCoastal" minOccurs="0"/>
@@ -162,6 +163,7 @@
 		<element type="bStateReligion" minOccurs="0"/>
 		<element type="iMinPopulation" minOccurs="0"/>
 		<element type="iMaxPopulation" minOccurs="0"/>
+		<element type="iMinReligions" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="Domains" content="eltOnly">
 		<element type="DomainType" minOccurs="0" maxOccurs="*"/>
@@ -192,11 +194,17 @@
 	</ElementType>
 	<ElementType name="bInCity" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bOwnTerritory" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iMinPlots" content="textOnly" dt:type="int"/>
+	<ElementType name="Bonuses" content="eltOnly">
+		<element type="BonusType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="PlotCondition" content="eltOnly" order="many">
 		<element type="Terrains"/>
 		<element type="Features"/>
 		<element type="Improvements"/>
 		<element type="Routes"/>
+		<element type="Bonuses"/>
+		<element type="iMinPlots"/>
 		<element type="bHills"/>
 		<element type="bRiver"/>
 		<element type="bCoastal"/>
@@ -226,6 +234,9 @@
 	<ElementType name="bVassal" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bHasVassal" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iMinScoreRank" content="textOnly" dt:type="int"/>
+	<ElementType name="PrereqAndTraits" content="eltOnly">
+		<element type="TraitType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="PyCondition" content="textOnly"/>
 	<ElementType name="PyConditionText" content="textOnly"/>
 	<ElementType name="iVoyagePercent" content="textOnly" dt:type="int"/>
@@ -284,6 +295,7 @@
 		<element type="bVassal"/>
 		<element type="bHasVassal"/>
 		<element type="iMinScoreRank"/>
+		<element type="PrereqAndTraits"/>
 		<element type="PyCondition"/>
 		<element type="PyConditionText"/>
 		<element type="iChance"/>
@@ -366,6 +378,7 @@
 	<ElementType name="bHidden" content="textOnly" dt:type="boolean"/>
 	<ElementType name="iAIValue" content="textOnly" dt:type="int"/>
 	<ElementType name="Action" content="eltOnly">
+		<element type="Description" minOccurs="0"/>
 		<element type="When"/>
 		<element type="If" minOccurs="0"/>
 		<element type="Do"/>
@@ -384,6 +397,7 @@
 	<ElementType name="ReligionType" content="textOnly"/>
 	<ElementType name="RouteType" content="textOnly"/>
 	<ElementType name="StateReligion" content="textOnly"/>
+	<ElementType name="BonusType" content="textOnly"/>
 	<ElementType name="UnitClasses" content="eltOnly">
 		<element type="UnitClassType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>

@@ -194,6 +194,9 @@ m_iPeaceAngerPerTurn(0),
 m_iPeaceAngerDecayPerTurn(0),
 m_iPeaceAngerMax(0),
 m_iCultureRangeChange(0),
+m_iCultureVictoryCities(0),
+m_iCultureVictoryPercent(0),
+m_iVictoryLandPercentChange(0),
 m_iNewCityCultureLevel(NO_CULTURELEVEL),
 m_iNewCityPopulation(0),
 m_iOccupationTimeModifier(0),
@@ -379,6 +382,7 @@ m_iCoastalTradeRoutes(0),
 m_iTradeRouteModifier(0),
 m_iForeignTradeRouteModifier(0),
 m_iTradeRouteCulturePercent(0),
+m_iTradeRouteCultureToCapitalPercent(0),
 m_bKeepTradeRoutesDuringWar(false),
 m_iAllCityDefense(0),
 m_iBombardDefense(0),
@@ -1666,6 +1670,36 @@ int CvTraitInfo::getPeaceAngerMax() const
 int CvTraitInfo::getCultureRangeChange() const
 {
 	return m_iCultureRangeChange;
+}
+
+// CultureVictory (added by Trait Workshop): the cities and the culture in each, in % of that of the victory, that the player needs
+// for the culture victory (CvCultureVictory.cpp). 0: as everyone
+int CvTraitInfo::getCultureVictoryCities() const
+{
+	return m_iCultureVictoryCities;
+}
+
+int CvTraitInfo::getCultureVictoryPercent() const
+{
+	return m_iCultureVictoryPercent;
+}
+
+// iVictoryLandPercentChange (added by Trait Workshop): added to the land % of a domination victory (CvTeam::getVictoryLandPercent)
+int CvTraitInfo::getVictoryLandPercentChange() const
+{
+	return m_iVictoryLandPercentChange;
+}
+
+// ExtraCultureLevels (added by Trait Workshop): the steps after the last culture level, each in % of its culture
+int CvTraitInfo::getNumExtraCultureLevels() const
+{
+	return (int)m_aiExtraCultureLevelPercents.size();
+}
+
+int CvTraitInfo::getExtraCultureLevelPercent(int i) const
+{
+	FAssertMsg(i >= 0 && i < getNumExtraCultureLevels(), "Index out of bounds");
+	return m_aiExtraCultureLevelPercents[i];
 }
 
 // The culture level new cities start with (NO_CULTURELEVEL: none)
@@ -3370,6 +3404,7 @@ int CityCondition::getNumSet() const
 	iNum += (bStateReligion ? 1 : 0);
 	iNum += ((iMinPopulation > 0) ? 1 : 0);
 	iNum += ((iMaxPopulation > 0) ? 1 : 0);
+	iNum += ((iMinReligions > 0) ? 1 : 0);
 
 	return iNum;
 }
@@ -3390,6 +3425,7 @@ void CityCondition::read(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&bStateReligion, "bStateReligion");
 		pXML->GetChildXmlValByName(&iMinPopulation, "iMinPopulation");
 		pXML->GetChildXmlValByName(&iMaxPopulation, "iMaxPopulation");
+		pXML->GetChildXmlValByName(&iMinReligions, "iMinReligions");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 }
@@ -3876,6 +3912,13 @@ int CvTraitInfo::getForeignTradeRouteModifier() const
 int CvTraitInfo::getTradeRouteCulturePercent() const
 {
 	return m_iTradeRouteCulturePercent;
+}
+
+// iTradeRouteCultureToCapitalPercent (added by Trait Workshop): this % of the culture of the foreign cities on the trade routes of all
+// the cities also goes to the capital (CvCity::getTradeRouteCultureIncomeTimes100)
+int CvTraitInfo::getTradeRouteCultureToCapitalPercent() const
+{
+	return m_iTradeRouteCultureToCapitalPercent;
 }
 
 // bKeepTradeRoutesDuringWar (added by Trait Workshop): a war does not cut the trade routes with foreign cities (CvCity::isTradeRoutePossible)
@@ -5466,6 +5509,7 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	pXML->GetChildXmlValByName(&m_iCultureRangeChange, "iCultureRangeChange");
+	readCultureVictory(pXML);
 	// The culture levels are loaded after the traits: readPass3() finds the type
 	pXML->GetChildXmlValByName(m_szNewCityCultureLevel, "NewCityCultureLevel");
 	pXML->GetChildXmlValByName(&m_iNewCityPopulation, "iNewCityPopulation");
@@ -5924,6 +5968,43 @@ void CvTraitInfo::readBuildingEffects(CvXMLLoadUtility* pXML)
 	}
 }
 
+// The part of read() for CultureVictory, iVictoryLandPercentChange and ExtraCultureLevels (added by Trait Workshop)
+void CvTraitInfo::readCultureVictory(CvXMLLoadUtility* pXML)
+{
+	int iPercent;
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CultureVictory"))
+	{
+		pXML->GetChildXmlValByName(&m_iCultureVictoryCities, "iNumCities");
+		pXML->GetChildXmlValByName(&m_iCultureVictoryPercent, "iCulturePercent");
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	pXML->GetChildXmlValByName(&m_iVictoryLandPercentChange, "iVictoryLandPercentChange");
+
+	m_aiExtraCultureLevelPercents.clear();
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ExtraCultureLevels"))
+	{
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ExtraCultureLevel"))
+		{
+			do
+			{
+				iPercent = 0;
+				pXML->GetChildXmlValByName(&iPercent, "iCulturePercent");
+				if (iPercent > 100)
+				{
+					m_aiExtraCultureLevelPercents.push_back(iPercent);
+				}
+			}
+			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "ExtraCultureLevel"));
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
 // The part of read() for the node Spaceship (added by Trait Workshop): the launch of a victory with projects (the spaceship)
 void CvTraitInfo::readSpaceship(CvXMLLoadUtility* pXML)
 {
@@ -6036,6 +6117,7 @@ void ConditionalFreeTrait::readConditions(CvXMLLoadUtility* pXML, std::vector<Cv
 	pXML->GetChildXmlValByName(&bVassal, "bVassal");
 	pXML->GetChildXmlValByName(&bHasVassal, "bHasVassal");
 	pXML->GetChildXmlValByName(&iMinScoreRank, "iMinScoreRank");
+	readTypeList(pXML, "PrereqAndTraits", aszPrereqAndTraitTypes);
 	pXML->GetChildXmlValByName(szPyCondition, "PyCondition");
 	pXML->GetChildXmlValByName(szPyConditionText, "PyConditionText");
 
@@ -6050,6 +6132,19 @@ void ConditionalFreeTrait::readConditions(CvXMLLoadUtility* pXML, std::vector<Cv
 // The types of readConditions, in the order of its tags
 void ConditionalFreeTrait::resolveConditions(const std::vector<CvString>& aszTypes, int iFirst, const char* szWhere)
 {
+	int iTrait;
+	int iI;
+
+	aiPrereqAndTraits.clear();
+	for (iI = 0; iI < (int)aszPrereqAndTraitTypes.size(); iI++)
+	{
+		iTrait = resolveConditionalType(aszPrereqAndTraitTypes[iI], GC.getNumTraitInfos(), szWhere);
+		if (iTrait != NO_TRAIT)
+		{
+			aiPrereqAndTraits.push_back(iTrait);
+		}
+	}
+
 	if (iFirst + NUM_CONDITION_TYPES > (int)aszTypes.size())
 	{
 		return;		// an Action without If
@@ -6407,6 +6502,7 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iTradeRouteModifier, "iTradeRouteModifier");
 	pXML->GetChildXmlValByName(&m_iForeignTradeRouteModifier, "iForeignTradeRouteModifier");
 	pXML->GetChildXmlValByName(&m_iTradeRouteCulturePercent, "iTradeRouteCulturePercent");
+	pXML->GetChildXmlValByName(&m_iTradeRouteCultureToCapitalPercent, "iTradeRouteCultureToCapitalPercent");
 	pXML->GetChildXmlValByName(&m_bKeepTradeRoutesDuringWar, "bKeepTradeRoutesDuringWar");
 	pXML->GetChildXmlValByName(&m_iAllCityDefense, "iAllCityDefense");
 	pXML->GetChildXmlValByName(&m_iBombardDefense, "iBombardDefense");

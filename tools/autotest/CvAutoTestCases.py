@@ -2877,6 +2877,145 @@ def naturalSpread(t):
 	t.check('at war', religions(INDIA), [eHinduism, eJudaism])
 
 
+def cultureVictoryType():
+	'The victory by the culture of cities'
+	for eVictory in range(gc.getNumVictoryInfos()):
+		if gc.getVictoryInfo(eVictory).getNumCultureCities() > 0:
+			return eVictory
+	raise ValueError('no culture victory')
+
+
+def cultureVictory(t):
+	"""CultureVictory: 1 city with twice the culture of the last level in place of 3 at that level; ExtraCultureLevels: two more steps after it,
+	each with one more plot of borders; iVictoryLandPercentChange. India without the trait as the control"""
+	eVictory = cultureVictoryType()
+	pPlayer = gc.getPlayer(HUMAN)
+	pCapital = pPlayer.getCapitalCity()
+	iLast = gc.getNumCultureLevelInfos() - 1
+	iFull = gc.getGame().getCultureThreshold(iLast)
+	iBtsCities = gc.getVictoryInfo(eVictory).getNumCultureCities()
+	def rule(iPlayer):
+		return (gc.getPlayer(iPlayer).getCultureVictoryCities(eVictory), gc.getPlayer(iPlayer).getCultureVictoryThreshold(eVictory))
+	def land(iPlayer):
+		return [gc.getPlayer(iPlayer).getVictoryLandPercent(eI) for eI in range(gc.getNumVictoryInfos())]
+	def level(iCulture):
+		'With this culture: the level, the steps after it, the range of the borders, the next goal and the victory'
+		pCapital.setCulture(HUMAN, iCulture, False)
+		return (pCapital.getCultureLevel(), pCapital.getExtraCultureLevel(), pCapital.getCultureRange(), pCapital.getCultureThreshold(), pPlayer.hasCultureVictoryCities(eVictory))
+	aiLand = [gc.getGame().getAdjustedLandPercent(eI) for eI in range(gc.getNumVictoryInfos())]
+	t.check('without the trait: the rule of the game', (rule(HUMAN), land(HUMAN)), ((iBtsCities, iFull), aiLand))
+	t.check('and twice the culture is only the last level', level(2 * iFull), (iLast, 0, iLast, iFull, False))
+	pCapital.setCulture(HUMAN, 0, False)
+	giveTrait(HUMAN, 'TRAIT_TEST_CULTURE_VICTORY')
+	t.check('the rule of the human', rule(HUMAN), (1, 2 * iFull))
+	t.check('that of India stays', rule(INDIA), (iBtsCities, iFull))
+	t.check('10 % less land, only where land counts', land(HUMAN), [(0, iLand - 10)[iLand > 0] for iLand in aiLand])
+	t.check('the land for India', land(INDIA), aiLand)
+	t.check('just below the last level', level(iFull - 1), (iLast - 1, 0, iLast - 1, iFull, False))
+	t.check('the last level', level(iFull), (iLast, 0, iLast, iFull * 140 / 100, False))
+	t.check('the first step', level(iFull * 140 / 100), (iLast, 1, iLast + 1, iFull * 170 / 100, False))
+	t.check('7 plots away in the borders, 8 not', (CyMap().plot(12, 7).isWithinCultureRange(HUMAN), CyMap().plot(13, 7).isWithinCultureRange(HUMAN)), (True, False))
+	t.check('the second step', level(iFull * 170 / 100), (iLast, 2, iLast + 2, 2 * iFull, False))
+	t.check('8 plots away in the borders', CyMap().plot(13, 7).isWithinCultureRange(HUMAN), True)
+	t.check('just below the victory', level(2 * iFull - 1), (iLast, 2, iLast + 2, 2 * iFull, False))
+	t.check('the victory', level(2 * iFull), (iLast, 2, iLast + 2, 2 * iFull, True))
+	gc.getPlayer(INDIA).getCapitalCity().setCulture(INDIA, 2 * iFull, False)
+	t.check('not for India', gc.getPlayer(INDIA).hasCultureVictoryCities(eVictory), False)
+	gc.getPlayer(INDIA).getCapitalCity().setCulture(INDIA, 0, False)
+	level(iFull * 170 / 100)
+	yield RELOAD
+	pCapital = gc.getPlayer(HUMAN).getCapitalCity()
+	t.check('after save and load', (pCapital.getExtraCultureLevel(), pCapital.getCultureRange(), CyMap().plot(13, 7).isWithinCultureRange(HUMAN)), (2, iLast + 2, True))
+	gc.getPlayer(HUMAN).changeFreeTraitCount(findType('TRAIT_TEST_CULTURE_VICTORY'), -1)
+	t.check('the trait lost: the borders of the last level', (pCapital.getExtraCultureLevel(), pCapital.getCultureRange(), CyMap().plot(13, 7).isWithinCultureRange(HUMAN)), (0, iLast, False))
+
+
+def cultureBank(t):
+	'iTradeRouteCultureToCapitalPercent: half of the culture of the foreign city on the trade route also goes to the capital; that city keeps all'
+	noOtherWars()
+	roadToIndia()
+	for iPlayer in (HUMAN, INDIA):
+		giveTech(iPlayer, 'TECH_WRITING')
+	teamOf(HUMAN).signOpenBorders(gc.getPlayer(INDIA).getTeam())
+	yield 1
+	eCulture = CommerceTypes.COMMERCE_CULTURE
+	pCapital = gc.getPlayer(HUMAN).getCapitalCity()
+	pIndia = gc.getPlayer(INDIA).getCapitalCity()
+	t.check('the trade route of the human goes to India', tradePartners(HUMAN), [INDIA])
+	iOwn = pCapital.getCommerceRateTimes100(eCulture)
+	iTheirs = pIndia.getCommerceRateTimes100(eCulture)
+	t.check('India makes culture', iTheirs > 0, True)
+	t.check('without the trait', pCapital.getCultureIncomeTimes100(), iOwn)
+	giveTrait(HUMAN, 'TRAIT_TEST_CULTURE_BANK')
+	t.check('with it', pCapital.getCultureIncomeTimes100(), iOwn + iTheirs / 2)
+	t.check('nothing for India', pIndia.getCultureIncomeTimes100(), iTheirs)
+	(iBefore, iIndia) = (pCapital.getCultureTimes100(HUMAN), pIndia.getCultureTimes100(INDIA))
+	yield 1
+	t.check('one turn: the capital', pCapital.getCultureTimes100(HUMAN) - iBefore, iOwn + iTheirs / 2)
+	t.check('India keeps its own', pIndia.getCultureTimes100(INDIA) - iIndia, iTheirs)
+
+
+def labors(t):
+	"""Actions as labors: the third tech only, two camps on deer at the same time (PlotCondition/Bonuses and iMinPlots), two religions in a city
+	(CityCondition/iMinReligions), and what needs the traits of both (PrereqAndTraits), as an Action and as a ConditionalFreeTrait"""
+	pPlayer = gc.getPlayer(HUMAN)
+	pCapital = pPlayer.getCapitalCity()
+	giveTrait(HUMAN, 'TRAIT_TEST_LABORS')
+	def traits():
+		return [hasTrait(HUMAN, szTrait) for szTrait in ('TRAIT_AGRICULTURAL', 'TRAIT_EQUESTRIAN', 'TRAIT_MARITIME')]
+	aiGold = []
+	for szTech in ('TECH_WRITING', 'TECH_IRON_WORKING', 'TECH_MATHEMATICS', 'TECH_HORSEBACK_RIDING', 'TECH_POLYTHEISM', 'TECH_MONOTHEISM'):
+		if not hasTech(HUMAN, szTech):
+			iGold = pPlayer.getGold()
+			giveTech(HUMAN, szTech)
+			aiGold.append(pPlayer.getGold() - iGold)
+	t.check('gold at the third tech only', (len(aiGold) >= 4, aiGold), (True, [0, 0, 10] + [0] * (len(aiGold) - 3)))
+	eCamp = findType('IMPROVEMENT_CAMP')
+	apPlots = [CyMap().plot(4, 8), CyMap().plot(6, 8), CyMap().plot(4, 6)]
+	for pPlot in apPlots:
+		pPlot.setImprovementType(ImprovementTypes.NO_IMPROVEMENT)
+	for pPlot in apPlots[:2]:
+		pPlot.setBonusType(findType('BONUS_DEER'))
+	apPlots[2].setBonusType(findType('BONUS_FUR'))
+	apPlots[0].setImprovementType(eCamp)
+	t.check('one camp on deer', traits(), [False, False, False])
+	apPlots[0].setImprovementType(ImprovementTypes.NO_IMPROVEMENT)
+	apPlots[0].setImprovementType(eCamp)
+	t.check('the same one built again', traits(), [False, False, False])
+	apPlots[2].setImprovementType(eCamp)
+	t.check('and one on furs', traits(), [False, False, False])
+	apPlots[1].setImprovementType(eCamp)
+	t.check('two camps on deer', traits(), [True, False, False])
+	for iReligion in range(gc.getNumReligionInfos()):
+		pCapital.setHasReligion(iReligion, False, False, False)
+	pCapital.setHasReligion(0, True, True, False)
+	t.check('one religion', traits(), [True, False, False])
+	pCapital.setHasReligion(1, True, True, False)
+	t.check('two religions; both traits give the third', traits(), [True, True, True])
+	iGold = pPlayer.getGold()
+	yield 1
+	iGold1 = pPlayer.getGold()
+	yield 1
+	t.check('all done: the gold once', (iGold1 - iGold > 900, pPlayer.getGold() - iGold1 < 900), (True, True))
+
+
+def newBasicTraits(t):
+	'TRAIT_AGRICULTURAL: food kept, half-price aqueducts and grocers. TRAIT_EQUESTRIAN: Flanking I for mounted units only, half-price stables'
+	pCapital = gc.getPlayer(HUMAN).getCapitalCity()
+	eFlanking = findType('PROMOTION_FLANKING1')
+	def modifiers():
+		return [pCapital.getBuildingProductionModifier(findType('BUILDING_' + szType)) for szType in ('AQUEDUCT', 'GROCER', 'STABLE', 'GRANARY')]
+	aiOld = modifiers()
+	iKept = pCapital.getMaxFoodKeptPercent()
+	giveTrait(HUMAN, 'TRAIT_AGRICULTURAL')
+	t.check('Agricultural: 25 % of the food, two buildings', (pCapital.getMaxFoodKeptPercent() - iKept, [iNew - iOld for iNew, iOld in zip(modifiers(), aiOld)]), (25, [100, 100, 0, 0]))
+	t.check('without Equestrian', addUnit(HUMAN, 'UNIT_HORSE_ARCHER', 5, 7).isHasPromotion(eFlanking), False)
+	giveTrait(HUMAN, 'TRAIT_EQUESTRIAN')
+	t.check('Equestrian: the stable', [iNew - iOld for iNew, iOld in zip(modifiers(), aiOld)], [100, 100, 100, 0])
+	t.check('a horse archer, a swordsman', [addUnit(HUMAN, szUnit, 5, 7).isHasPromotion(eFlanking) for szUnit in ('UNIT_HORSE_ARCHER', 'UNIT_SWORDSMAN')], [True, False])
+	yield 0
+
+
 CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProduction, improvementSpecialists,
 	settledScientist, improvementWeight, ruleChanges, foodProduction, techShare, techShareFriends, freshWater, freeCitizens,
 	greatPeoplePool, timeZones, seaZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
@@ -2884,4 +3023,4 @@ CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProdu
 	pythonApi, coastalCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
 	settlerShip, followBorders, commander,
 	combatLevel, combatLevelActions, oldNames, escort, startBiasLatitude, outpost, claimsPlot, outpostAI, attractImmigrants, warEffort, liberateAI, agenda,
-	tradeCulture, keepTradeRoutes, naturalSpread]
+	tradeCulture, keepTradeRoutes, naturalSpread, cultureVictory, cultureBank, labors, newBasicTraits]

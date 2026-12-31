@@ -14553,7 +14553,7 @@ void CvPlayer::doAdvancedStartAction(AdvancedStartActionTypes eAction, int iX, i
 				{
 					if (getAdvancedStartPoints() >= iCost)
 					{
-						pCity->setCulture(getID(), pCity->getCultureThreshold(), true, true);
+						pCity->setCulture(getID(), CvCity::getCultureThreshold(pCity->getCultureLevel()), true, true);	// without ExtraCultureLevels (changed by Trait Workshop)
 						changeAdvancedStartPoints(-iCost);
 					}
 				}

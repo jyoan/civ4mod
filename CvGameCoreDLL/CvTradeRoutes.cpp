@@ -3,6 +3,10 @@
 // iTradeRouteCulturePercent of the traits: a part of the culture of a city also goes, each turn, to the foreign cities on its
 // trade routes and to the land around them, as far as the culture of the player reaches there. The city itself loses nothing.
 //
+// iTradeRouteCultureToCapitalPercent of the traits: a part of the culture that the foreign cities on the trade routes of all the
+// cities make also goes to the capital of the player. Those cities lose nothing. It is not a part of the commerce rate of the
+// capital: no building or trait multiplies it, and two players with it do not add to each other.
+//
 // bKeepTradeRoutesDuringWar of the traits: a war does not cut the trade routes with foreign cities. CvTeam::declareWar notes the
 // foreign cities on the routes before anything is cancelled (for every player, saved), and CvCity::updateTradeRoutes may choose
 // them although there is neither free trade nor a network with them. No other city of the enemy can be added. A peace leaves the
@@ -36,6 +40,11 @@ void CvCity::doTradeRouteCulture()
 	int iCultureTimes100 = getTradeRouteCultureTimes100();
 	int iI;
 
+	if (getTradeRouteCultureIncomeTimes100() > 0)
+	{
+		receiveTradeCulture(getOwnerINLINE(), getTradeRouteCultureIncomeTimes100());
+	}
+
 	if (iCultureTimes100 <= 0)
 	{
 		return;
@@ -53,14 +62,53 @@ void CvCity::doTradeRouteCulture()
 
 	for (iI = 0; iI < (int)apCities.size(); iI++)
 	{
-		apCities[iI]->receiveForeignCulture(getOwnerINLINE(), iCultureTimes100);
+		apCities[iI]->receiveTradeCulture(getOwnerINLINE(), iCultureTimes100);
 	}
 }
 
 
-// Culture of another player, into the city and the plots around it. Unlike doPlotCulture without the free culture that a city
+// What the capital gets a turn from the foreign cities on the trade routes of all the cities, 0 in the other cities
+int CvCity::getTradeRouteCultureIncomeTimes100() const
+{
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	CvCity* pLoopCity;
+	int iPercent = (isCapital() ? kOwner.sumTraitValues(&CvTraitInfo::getTradeRouteCultureToCapitalPercent) : 0);
+	int iCultureTimes100 = 0;
+	int iLoop;
+	int iI;
+
+	if (iPercent <= 0)
+	{
+		return 0;
+	}
+
+	for (pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+	{
+		for (iI = 0; iI < GC.getDefineINT("MAX_TRADE_ROUTES"); iI++)
+		{
+			CvCity* pTradeCity = pLoopCity->getTradeCity(iI);
+
+			if (pTradeCity != NULL && pTradeCity->getOwnerINLINE() != getOwnerINLINE())
+			{
+				iCultureTimes100 += std::max(0, pTradeCity->getCommerceRateTimes100(COMMERCE_CULTURE)) * iPercent / 100;
+			}
+		}
+	}
+
+	return iCultureTimes100;
+}
+
+
+// The culture that the city gets a turn, for the screens
+int CvCity::getCultureIncomeTimes100() const
+{
+	return (getCommerceRateTimes100(COMMERCE_CULTURE) + getTradeRouteCultureIncomeTimes100());
+}
+
+
+// Culture from trade routes, of ePlayer, into the city and the plots around it. Unlike doPlotCulture without the free culture that a city
 // gives to its plots: those get what the city got, no more
-void CvCity::receiveForeignCulture(PlayerTypes ePlayer, int iCultureTimes100)
+void CvCity::receiveTradeCulture(PlayerTypes ePlayer, int iCultureTimes100)
 {
 	CvPlot* pLoopPlot;
 	int iOldCulture = getCultureTimes100(ePlayer) / 100;
@@ -77,7 +125,11 @@ void CvCity::receiveForeignCulture(PlayerTypes ePlayer, int iCultureTimes100)
 		return;		// less than 1 so far: the city keeps the hundredths
 	}
 
-	for (iI = (GC.getNumCultureLevelInfos() - 1); iI > 0; iI--)
+	if (ePlayer == getOwnerINLINE())
+	{
+		iRange = getCultureRange();
+	}
+	for (iI = (GC.getNumCultureLevelInfos() - 1); iI > 0 && ePlayer != getOwnerINLINE(); iI--)
 	{
 		if (getCultureTimes100(ePlayer) >= 100 * GC.getGameINLINE().getCultureThreshold((CultureLevelTypes)iI))
 		{

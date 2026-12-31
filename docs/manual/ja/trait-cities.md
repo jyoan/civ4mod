@@ -32,6 +32,48 @@
 - 範囲が広がったタイルは、次のターンに文化が加わってから領土になる。
 - Python: `CyCity.getCultureRange()`、`CyPlayer.getCultureRangeChange()`。
 
+### TraitInfo/CultureVictory（v4）
+
+- ノード。持ち主が文化勝利に必要とする都市の数と文化を変える。元の条件（本体では、全盛の都市 3 つ）に代わる。
+
+| タグ | 意味 |
+|---|---|
+| `iNumCities` | 必要な都市の数。省略すると元のまま。 |
+| `iCulturePercent` | 1 都市に必要な文化。勝利条件の文化レベル（全盛）の閾値に対する %。省略すると 100。 |
+
+- 文化の量はゲーム速度に合わせて変わる。通常の速度では、全盛が 50,000 なので、200 は 100,000。
+- チーム戦では、メンバーの誰かの条件を、チーム全員の都市で満たせば勝つ。複数の志向が持つときは、必要な文化の合計が最も少ないもの。
+- AI も自分の条件で文化勝利を狙う。勝利画面には、それぞれの条件が出る。
+- Python: `CyPlayer.getCultureVictoryCities(eVictory)`、`getCultureVictoryThreshold(eVictory)`、`hasCultureVictoryCities(eVictory)`。
+
+### TraitInfo/iVictoryLandPercentChange（v4）
+
+- 値: 整数（マイナスも可）。制覇勝利に必要な陸地の割合に足す（-10 なら、51% が 41% になる）。人口の条件は変わらない。
+- Python: `CyPlayer.getVictoryLandPercent(eVictory)`。
+
+### TraitInfo/ExtraCultureLevels（v4）
+
+- 最後の文化レベル（全盛）の上に、段階を足す。`ExtraCultureLevel` 1 つが 1 段階で、`iCulturePercent` は全盛の閾値に対する %（100 より大きい数）。
+- 1 段階ごとに、都市の文化圏の広がりが +1。名前は「全盛 Lv2」「全盛 Lv3」…になる。都市の防御など、文化レベルで決まるほかのものは全盛のまま。
+- Python: `CyCity.getExtraCultureLevel()`、`CyCity.getCultureLevelName()`。
+
+1 つの都市の 100,000 の文化で勝ち、そこまでに文化圏が 2 段階大きくなる志向:
+
+```xml
+<CultureVictory>
+	<iNumCities>1</iNumCities>
+	<iCulturePercent>200</iCulturePercent>
+</CultureVictory>
+<ExtraCultureLevels>
+	<ExtraCultureLevel>
+		<iCulturePercent>140</iCulturePercent>
+	</ExtraCultureLevel>
+	<ExtraCultureLevel>
+		<iCulturePercent>170</iCulturePercent>
+	</ExtraCultureLevel>
+</ExtraCultureLevels>
+```
+
 ## 都市の建設
 
 ### TraitInfo/iMaxCities、iMaxCitiesPercent
@@ -284,7 +326,7 @@
 ### TraitInfo/CityEffects
 
 - 値: `<CityEffect>` のリスト。各項目は、条件 `<CityCondition>` と効果のタグを持つ。条件を満たす都市にだけ、その項目の効果が出る。
-- `CityCondition`（`iMinPopulation` と `iMaxPopulation` は整数、ほかは真偽。書いたものをすべて満たす都市。`CityCondition` を書かなければ全都市）:
+- `CityCondition`（`iMinPopulation`・`iMaxPopulation`・`iMinReligions` は整数、ほかは真偽。書いたものをすべて満たす都市。`CityCondition` を書かなければ全都市）:
   - `bCapital`: 首都。
   - `bCoastal`: 海に面した都市（港を建てられるのと同じ判定。小さい湖は入らない）。
   - `bFreshWater`: 淡水のある都市（川・湖・オアシス。志向の水道と、下の淡水の効果も）。
@@ -296,6 +338,7 @@
   - `bStateReligion`: 持ち主の国教が広まっている都市。国教がなければ、どの都市も当てはまらない。
   - `iMinPopulation`: 人口が N 以上の都市（0 は条件なし）。
   - `iMaxPopulation`（v3）: 人口が N 以下の都市（0 は条件なし）。
+  - `iMinReligions`（v4）: 宗教が N 個以上ある都市（0 は条件なし）。
 - 効果のタグ（社会制度・建物と同じ名前のものは、効果も同じ）。同じ効果を持つ項目がいくつも当てはまる都市では、値を合計する:
   - `iHappiness`（整数）: 幸福。合計がマイナスなら不満になる。
   - `iHealth`（整数）: 衛生。合計がマイナスなら不衛生になる。

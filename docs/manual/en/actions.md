@@ -170,7 +170,7 @@ The seven yes or no tags have three states: `1` = it must be so, `0` = it must *
 
 ### About the player
 
-All the conditions of [ConditionalFreeTraits](trait-hooks.md#traitinfoconditionalfreetraits) can be written directly in `If`: `bAtWar`, `bAtPeace`, `bDefensiveWar`, `bOutmatched`, `bInvaded`, `StateReligion`, `bNoStateReligion`, `EraMin`, `EraMax`, `PrereqCivic`, `bFavoriteCivic`, `iMinUnitsKilled`, `iMinCitiesConquered`, `PrereqTech`, `bGoldenAge`, `bNoGoldenAge`, `bAnarchy`, `bNoAnarchy`, `iMinCities`, `iMaxCities`, `PrereqBonus`, `PrereqBuildingClass`, `bVassal`, `bHasVassal`, `iMinScoreRank`, `PyCondition` and `PyConditionText`. `PyCondition` has the same names as the hook of the event (`pPlayer`, `pCity`, `pUnit` and so on). It is checked last, when all the other conditions hold.
+All the conditions of [ConditionalFreeTraits](trait-hooks.md#traitinfoconditionalfreetraits) can be written directly in `If`: `bAtWar`, `bAtPeace`, `bDefensiveWar`, `bOutmatched`, `bInvaded`, `StateReligion`, `bNoStateReligion`, `EraMin`, `EraMax`, `PrereqCivic`, `bFavoriteCivic`, `iMinUnitsKilled`, `iMinCitiesConquered`, `PrereqTech`, `bGoldenAge`, `bNoGoldenAge`, `bAnarchy`, `bNoAnarchy`, `iMinCities`, `iMaxCities`, `PrereqBonus`, `PrereqBuildingClass`, `bVassal`, `bHasVassal`, `iMinScoreRank`, `PrereqAndTraits` (v4), `PyCondition` and `PyConditionText`. `PyCondition` has the same names as the hook of the event (`pPlayer`, `pCity`, `pUnit` and so on). It is checked last, when all the other conditions hold.
 
 ### About the city
 
@@ -206,6 +206,8 @@ All the conditions of [ConditionalFreeTraits](trait-hooks.md#traitinfoconditiona
 | `Features` | The feature (`FeatureType`: `FEATURE_FOREST` and so on). |
 | `Improvements` | The improvement that is there (`ImprovementType`). |
 | `Routes` | The route that is there (`RouteType`). |
+| `Bonuses` (v4) | The resource (`BonusType`). A resource that you cannot see yet does not count. |
+| `iMinPlots` (v4) | At least N tiles in your territory meet the condition, the tile of the event among them. Unlike with `iEveryTimes`, building again on the same tile does not count twice. |
 | `bHills` | Hills. |
 | `bRiver` | Next to a river. |
 | `bCoastal` | Land on the coast. |
@@ -344,6 +346,8 @@ Only for the events with a tile (the same as for `PlotCondition`). First things 
 | `Message` | The text key of the message. `%s1` is the name of the trait (or of the unit, or of the promotion), `%s2` the effects and `%s3` the city. `NONE` = no message. Without the tag there is a standard message. It is left out for an Action of `OnTurnStart`, `OnBeginTurn`, `OnEndTurn` or `OnMove` that runs every time (no chance and no count in `If`). |
 
 - Every number can be negative (the units and `iGoldenAgePercent` only positive). A loss takes at most what is there.
+- `<Description>` (a text key, v4) as the first element of `<Action>`, before `When`: the name of the Action. It is at the start of its line in the help, and in the message in place of the name of the trait.
+- The help of a trait shows a player who has it how far the Actions with `iEveryTimes`, `iMinPlots` or `PrereqAndTraits` are ("now 1 of 3"), and "done" for an Action that has reached its `iMaxTimes` (v4).
 - `<bHidden>1</bHidden>` in `<Action>` (next to `Do`): no line in the help.
 - The `Actions` of a unit and of the promotions it has are also in the text that appears when you point at the unit in the game. `OnCreated` and the `OnPromoted` of a promotion are left out there, because they are already over (the Civilopedia shows them).
 

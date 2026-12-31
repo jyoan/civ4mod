@@ -445,10 +445,19 @@
 
 - ファイル: `CIV4TraitInfos.xml`。コードは `CvTradeRoutes.cpp`
 - 2026-12-31。都市が毎ターン生む文化のこの % が、交易路の相手の外国都市（チームの仲間・属国も含む）にも、自分の文化として入る。元の都市の文化は減らない。
-- 都市に入る量は 1/100 単位で貯まる（`CvCity::receiveForeignCulture`）。整数で増えた分だけ、相手の都市の周りのタイルにも足す。範囲は、その都市での自分の文化の文化レベルまで（1 ポイントあれば隣のタイルまで）。BtS の `doPlotCulture` がタイルに足す無料の文化は付けない。
+- 都市に入る量は 1/100 単位で貯まる（`CvCity::receiveTradeCulture`）。整数で増えた分だけ、相手の都市の周りのタイルにも足す。範囲は、その都市での自分の文化の文化レベルまで（1 ポイントあれば隣のタイルまで）。BtS の `doPlotCulture` がタイルに足す無料の文化は付けない。
 - 他国の文化による不満・反乱・タイルの所有は BtS のまま、これで貯まった文化で決まる。
 - 交易路の説明（都市画面）に、相手に入る量の行（`TXT_KEY_TRADE_ROUTE_CULTURE`）。説明文 `TXT_KEY_TRAIT_TRADE_ROUTE_CULTURE`。
 - Python: `CvTraitInfo.getTradeRouteCulturePercent()`
+
+## `TraitInfo/iTradeRouteCultureToCapitalPercent`
+
+- ファイル: `CIV4TraitInfos.xml`。コードは `CvTradeRoutes.cpp`
+- 2026-12-31（コジモ・デ・メディチのため）。全都市の交易路の相手の外国都市が毎ターン生む文化のこの % が、自分の首都にも入る（`CvCity::getTradeRouteCultureIncomeTimes100`）。相手の文化は減らない。
+- 首都の文化の産出（`getCommerceRate`）には含めない。建物や志向の倍率は掛からず、この志向を持つ 2 人が互いに増やし合うこともない。首都の文化と、文化圏のタイルの文化に足す。
+- 1 つの外国都市が 1 人のプレイヤーの交易路に 2 回入ることはないので（BtS）、同じ都市の文化は 1 回だけ数える。
+- 都市画面: 文化の産出の数字とバー（`CyCity.getCultureIncomeTimes100`）、文化の説明（`TXT_KEY_TRADE_ROUTE_CULTURE_INCOME`）、交易路の説明（`TXT_KEY_TRADE_ROUTE_CULTURE_TO_CAPITAL`）に出る。説明文 `TXT_KEY_TRAIT_TRADE_ROUTE_CULTURE_TO_CAPITAL`。
+- Python: `CvTraitInfo.getTradeRouteCultureToCapitalPercent()`
 
 ## `TraitInfo/bKeepTradeRoutesDuringWar`
 

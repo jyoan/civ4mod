@@ -587,6 +587,10 @@ bool CvCity::isCityConditionMet(const CityCondition& kCondition) const
 	{
 		return false;
 	}
+	if (getReligionCount() < kCondition.iMinReligions)
+	{
+		return false;
+	}
 	if (kCondition.bStateReligion)
 	{
 		ReligionTypes eStateReligion = GET_PLAYER(getOwnerINLINE()).getStateReligion();
@@ -605,7 +609,7 @@ bool CvCity::isCityConditionMet(const CityCondition& kCondition) const
 // iMaxPopulation, as it begins small
 bool CvCity::isNewCityConditionMet(const CityCondition& kCondition, const CvPlot* pPlot, PlayerTypes ePlayer)
 {
-	if (kCondition.bCapital || kCondition.bFormerCapital || kCondition.bConquered || kCondition.bStateReligion)
+	if (kCondition.bCapital || kCondition.bFormerCapital || kCondition.bConquered || kCondition.bStateReligion || kCondition.iMinReligions > 0)
 	{
 		return false;
 	}
@@ -1696,6 +1700,7 @@ void CvCity::updateCultureRange(bool bUpdatePlotGroups)
 			iNewRange = std::max(1, iNewRange);
 		}
 		iNewRange = std::max(std::min(1, iNewRange), iNewRange + GET_PLAYER(getOwnerINLINE()).getCultureRangeChange());
+		iNewRange += getExtraCultureLevel();	// ExtraCultureLevels of the traits
 	}
 
 	if (iNewRange == iOldRange)

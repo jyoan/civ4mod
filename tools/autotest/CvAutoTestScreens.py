@@ -201,4 +201,28 @@ def screenCommander(t):
 	yield t.click(1062, 209)
 
 
-SCREENS = [screenFoodProduction, screenRuleChanges, screenCongress, screenMessages, screenCommander]
+def screenCultureVictory(t):
+	'The screen of the victories and that of a city with CultureVictory, ExtraCultureLevels and iTradeRouteCultureToCapitalPercent'
+	iFull = gc.getGame().getCultureThreshold(gc.getNumCultureLevelInfos() - 1)
+	noOtherWars()
+	roadToIndia()
+	for iPlayer in (HUMAN, INDIA):
+		giveTech(iPlayer, 'TECH_WRITING')
+	teamOf(HUMAN).signOpenBorders(gc.getPlayer(INDIA).getTeam())
+	yield 1
+	for szTrait in ('TRAIT_TEST_CULTURE_VICTORY', 'TRAIT_TEST_CULTURE_BANK'):
+		giveTrait(HUMAN, szTrait)
+	pCapital = gc.getPlayer(HUMAN).getCapitalCity()
+	pCapital.setCulture(HUMAN, iFull * 140 / 100, False)
+	gc.getPlayer(INDIA).getCapitalCity().setCulture(INDIA, 1234, False)
+	yield endTalks(t)
+	CvScreensInterface.showVictoryScreen()
+	yield t.wait(1.0)
+	yield t.picture('culture_victory_1')
+	CyGInterfaceScreen('VictoryScreen', CvScreenEnums.VICTORY_SCREEN).hideScreen()
+	yield openCity(t, pCapital)
+	yield t.picture('culture_victory_2_city')
+	yield closeCity(t)
+
+
+SCREENS = [screenFoodProduction, screenRuleChanges, screenCongress, screenMessages, screenCommander, screenCultureVictory]

@@ -436,6 +436,13 @@
 - 都市画面の交易路の説明に、相手に入る量が出る。
 - Python: `CvTraitInfo.getTradeRouteCulturePercent()`。
 
+### TraitInfo/iTradeRouteCultureToCapitalPercent（v4）
+
+- 値: 整数（%）。全都市の交易路の相手の外国都市が毎ターン生む文化のこの割合が、自分の首都にも入る。相手の文化は減らない。
+- 首都の文化の倍率（大聖堂など）は掛からない。
+- 都市画面の首都の文化の数字に含まれ、内訳は文化のバーの説明と交易路の説明に出る。
+- Python: `CvTraitInfo.getTradeRouteCultureToCapitalPercent()`、`CyCity.getCultureIncomeTimes100()`（首都に入る分も含めた 1 ターンの文化）。
+
 ### TraitInfo/bKeepTradeRoutesDuringWar（v4）
 
 - 値: 真偽。戦争になっても、宣戦の時点であった外国都市との交易路が切れない。志向を持つ側の交易路だけで、相手側の交易路は切れる。
@@ -445,6 +452,7 @@
 
 ```xml
 <iTradeRouteCulturePercent>20</iTradeRouteCulturePercent>
+<iTradeRouteCultureToCapitalPercent>20</iTradeRouteCultureToCapitalPercent>
 <bKeepTradeRoutesDuringWar>1</bKeepTradeRoutesDuringWar>
 ```
 

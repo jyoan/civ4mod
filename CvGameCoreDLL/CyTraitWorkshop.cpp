@@ -306,6 +306,26 @@ int CyPlayer::getPeaceAngerPercentAnger()
 	return m_pPlayer ? m_pPlayer->getPeaceAngerPercentAnger() : 0;
 }
 
+int CyPlayer::getCultureVictoryCities(int /*VictoryTypes*/ eVictory)
+{
+	return m_pPlayer ? m_pPlayer->getCultureVictoryCities((VictoryTypes)eVictory) : 0;
+}
+
+int CyPlayer::getCultureVictoryThreshold(int /*VictoryTypes*/ eVictory)
+{
+	return m_pPlayer ? m_pPlayer->getCultureVictoryThreshold((VictoryTypes)eVictory) : 0;
+}
+
+bool CyPlayer::hasCultureVictoryCities(int /*VictoryTypes*/ eVictory)
+{
+	return (m_pPlayer && m_pPlayer->getCultureVictoryCities((VictoryTypes)eVictory) > 0) ? GET_TEAM(m_pPlayer->getTeam()).hasCultureVictoryCities((VictoryTypes)eVictory) : false;
+}
+
+int CyPlayer::getVictoryLandPercent(int /*VictoryTypes*/ eVictory)
+{
+	return m_pPlayer ? GET_TEAM(m_pPlayer->getTeam()).getVictoryLandPercent((VictoryTypes)eVictory) : 0;
+}
+
 int CyPlayer::getCultureRangeChange()
 {
 	return m_pPlayer ? m_pPlayer->getCultureRangeChange() : 0;
@@ -1530,6 +1550,21 @@ int CyCity::getDynamicBuildingYieldByBuilding(int /*YieldTypes*/ eIndex, int /*B
 int CyCity::getCultureRange()
 {
 	return m_pCity ? m_pCity->getCultureRange() : -1;
+}
+
+int CyCity::getExtraCultureLevel()
+{
+	return m_pCity ? m_pCity->getExtraCultureLevel() : 0;
+}
+
+std::wstring CyCity::getCultureLevelName()
+{
+	return m_pCity ? std::wstring(m_pCity->getCultureLevelName()) : std::wstring(L"");
+}
+
+int CyCity::getCultureIncomeTimes100()
+{
+	return m_pCity ? m_pCity->getCultureIncomeTimes100() : 0;
 }
 
 int CyCity::getMiseryYieldByBuilding(int /*YieldTypes*/ eIndex, int /*BuildingTypes*/ iBuilding)

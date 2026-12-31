@@ -66,6 +66,29 @@
 - Python は `CyCity.getCultureRange()`・`CyPlayer.getCultureRangeChange()`。
 - 説明文は `TXT_KEY_TRAIT_CULTURE_RANGE_CHANGE`
 
+## `TraitInfo/CultureVictory`（`iNumCities`・`iCulturePercent`）・`iVictoryLandPercentChange`
+
+- ファイル: `CIV4TraitInfos.xml`。コードは `CvCultureVictory.cpp`
+- 2026-12-31（フィレンツェ共和国のため）。勝利条件を持ち主だけ変える。
+- `CultureVictory`: 文化勝利（`iNumCultureCities` のある勝利条件）に要る都市の数 `iNumCities` と、1 都市に要る文化 `iCulturePercent`（勝利条件の文化レベルの閾値に対する %）。省略した子は元のまま。元の条件に**代わる**（足すのではない）。
+  - 複数の志向が持つときは、都市の数 × 文化が最も小さいもの（`CvPlayer::applyCultureVictoryRule`）。
+  - チームは、メンバーの誰かの条件を、チーム全員の都市で満たせば勝つ（`CvTeam::hasCultureVictoryCities`。`CvGame::testVictory` から）。
+- `iVictoryLandPercentChange`: 制覇勝利に要る陸地の割合に足す（ポイント）。1〜100% に収める。チームではメンバーの中で最も小さい変化を使う（`CvTeam::getVictoryLandPercent`）。人口の条件は変えない。
+- AI: 文化勝利の都市数と文化の目標を、持ち主の値で見る（`CvPlayer::getNumCultureVictoryCities`・`getCultureVictoryGoal`）。元より楽な条件（合計の文化が少ない）なら、文化勝利を狙う評価に 10 足すので、必ず候補になる（`AI_getCultureVictoryStage`）。首都を失った、開始時代が遅いなどの BtS の除外はそのまま。
+- 勝利画面（`CvVictoryScreen.py`）: 自分の条件を出し、相手は達成の割合が最も高い文明を出す。相手の条件が違うときは「文化 / 必要な文化」と書く。
+- 説明文 `TXT_KEY_TRAIT_CULTURE_VICTORY`（ゲーム中は文化の量、開始前は %）・`TXT_KEY_TRAIT_VICTORY_LAND_PERCENT`。
+- Python: `CyPlayer.getCultureVictoryCities(eVictory)`・`getCultureVictoryThreshold(eVictory)`・`hasCultureVictoryCities(eVictory)`・`getVictoryLandPercent(eVictory)`、`CvTraitInfo.getCultureVictoryCities()`・`getCultureVictoryPercent()`・`getVictoryLandPercentChange()`
+
+## `TraitInfo/ExtraCultureLevels`（`ExtraCultureLevel/iCulturePercent`）
+
+- ファイル: `CIV4TraitInfos.xml`。コードは `CvCultureVictory.cpp`
+- 2026-12-31（フィレンツェ共和国のため）。最後の文化レベル（全盛）の上に段階を足す。1 項目が 1 段階で、`iCulturePercent` は最後の文化レベルの閾値に対する %（100 以下の項目は読み捨てる）。1 段階ごとに文化圏の広がり +1。
+- `CIV4CultureLevelInfo.xml` には足さない。`getCultureLevel()` は最後のレベルのままで、段階は文化から毎回数える（`CvCity::getExtraCultureLevel`。セーブしない）ので、ほかの文明・都市の防御・文化レベルを見るほかのタグには影響しない。
+- 名前は「全盛 Lv2」「全盛 Lv3」（`CvCity::getCultureLevelName`、`TXT_KEY_CULTURE_LEVEL_EXTRA`）。都市画面・都市バーに出る。次の段階の文化が「次の目標」（`CvCity::getCultureThreshold`）になり、段階が終わると文化勝利の文化が目標になる。
+- 段階が上がると、BtS の全盛と同じメッセージが全員に出る。`PyOnCultureExpansion` は呼ばない。
+- 説明文 `TXT_KEY_TRAIT_EXTRA_CULTURE_LEVELS`。
+- Python: `CyCity.getExtraCultureLevel()`・`getCultureLevelName()`、`CvTraitInfo.getNumExtraCultureLevels()`・`getExtraCultureLevelPercent(i)`
+
 ## `TraitInfo/iNewCityPopulation`、`bNewCityStateReligion`、`iOccupationTimeModifier`（`BuildingInfo` にも同名タグ）
 
 - ファイル: `CIV4TraitInfos.xml`、`CIV4BuildingInfos.xml`
@@ -245,6 +268,7 @@
   - `bStateReligion`: 持ち主の国教が広まっている都市。国教がなければどの都市も入らない
   - `iMinPopulation`: 人口が N 以上の都市（0 は条件なし）
   - `iMaxPopulation`: 人口が N 以下の都市（0 は条件なし。2026-12-24、五賢帝のネルウァ）
+  - `iMinReligions`: 宗教が N 個以上ある都市（0 は条件なし。2026-12-31、ヘラクレスの功業）
   - `bCapital` は建物の Schema の BtS のタグ（宮殿の印）と同じ名前だが、別の Schema なので衝突しない（意味も違う）
 - 効果のタグ（社会制度・建物と同じ名前のタグも、`CityEffect` の中にだけは置く。ノードに入れない規則の例外）。どれも、条件を満たす項目の値を合計してから使う（+4 と -7 なら -3）:
   - `iHappiness`・`iHealth`: 都市の幸福・衛生。合計がマイナスなら不満・不衛生（`happyLevel`・`unhappyLevel`・`goodHealth`・`badHealth`）

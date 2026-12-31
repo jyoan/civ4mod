@@ -977,7 +977,7 @@ int CvTeamAI::AI_startWarVal(TeamTypes eTeam, bool bIgnoreCloseness) const
 	{
 		if (GC.getVictoryInfo((VictoryTypes)iI).getLandPercent() > 0)
 		{
-			iPercentOfDomination = 100 * iOurLandPercent / std::max(1, GC.getGameINLINE().getAdjustedLandPercent((VictoryTypes)iI));
+			iPercentOfDomination = 100 * iOurLandPercent / std::max(1, getVictoryLandPercent((VictoryTypes)iI));
 		}
 	}
 	
@@ -1816,11 +1816,11 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier, b
 			}
 
 			bool bLandThreat = true;
-			if (GC.getGameINLINE().getAdjustedLandPercent((VictoryTypes)i) > 0)
+			if (getVictoryLandPercent((VictoryTypes)i) > 0)
 			{
 				bLandThreat = false;
 
-				int iThreshold = GC.getMapINLINE().getLandPlots() * GC.getGameINLINE().getAdjustedLandPercent((VictoryTypes)i);
+				int iThreshold = GC.getMapINLINE().getLandPlots() * getVictoryLandPercent((VictoryTypes)i);
 				if (400 * getTotalLand(!isAVassal()) > 3 * iThreshold)
 				{
 					return DENIAL_VICTORY;
@@ -1835,7 +1835,7 @@ DenialTypes CvTeamAI::AI_surrenderTrade(TeamTypes eTeam, int iPowerMultiplier, b
 				}
 			}
 
-			if (GC.getGameINLINE().getAdjustedPopulationPercent((VictoryTypes)i) > 0 || GC.getGameINLINE().getAdjustedLandPercent((VictoryTypes)i) > 0)
+			if (GC.getGameINLINE().getAdjustedPopulationPercent((VictoryTypes)i) > 0 || getVictoryLandPercent((VictoryTypes)i) > 0)
 			{
 				if (bLandThreat && bPopulationThreat)
 				{

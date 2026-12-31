@@ -235,6 +235,7 @@ enum ActionInfoTypes
 	ACTION_INFO_DOMAIN,
 	ACTION_INFO_TERRAIN,
 	ACTION_INFO_FEATURE,
+	ACTION_INFO_BONUS,
 	ACTION_INFO_LEADER
 };
 
@@ -473,9 +474,11 @@ struct ActionPlotCondition
 	ActionTypeList kFeatures;
 	ActionTypeList kImprovements;
 	ActionTypeList kRoutes;
+	ActionTypeList kBonuses;
+	int iMinPlots;			// the player owns this many tiles or more that meet the condition, with that of the event; 0 when not set
 	int aiFlags[NUM_ACTION_PLOT_FLAGS];		// -1 when not set
 
-	ActionPlotCondition()
+	ActionPlotCondition() : iMinPlots(0)
 	{
 		int iI;
 
@@ -496,7 +499,7 @@ struct ActionPlotCondition
 				return false;
 			}
 		}
-		return (!kTerrains.isSet() && !kFeatures.isSet() && !kImprovements.isSet() && !kRoutes.isSet());
+		return (!kTerrains.isSet() && !kFeatures.isSet() && !kImprovements.isSet() && !kRoutes.isSet() && !kBonuses.isSet() && iMinPlots <= 0);
 	}
 };
 
@@ -505,6 +508,7 @@ struct CvAction
 	// When
 	CvString szWhen;
 	ActionOwnerTypes eOwner;			// the kind of the info it belongs to
+	CvString szDescription;				// a text key: the name of the Action in the help and the messages, empty for none
 	const ActionEventInfo* pEvent;		// NULL when the Action cannot run (a mistake in the XML)
 	bool bHidden;			// no line in the help
 	int iAIValue;			// for AI_getValue()
@@ -748,6 +752,8 @@ static int getNumActionInfos(ActionInfoTypes eInfo)
 		return GC.getNumTerrainInfos();
 	case ACTION_INFO_FEATURE:
 		return GC.getNumFeatureInfos();
+	case ACTION_INFO_BONUS:
+		return GC.getNumBonusInfos();
 	case ACTION_INFO_LEADER:
 		return GC.getNumLeaderHeadInfos();
 	default:
@@ -787,6 +793,8 @@ static CvInfoBase& getActionInfo(ActionInfoTypes eInfo, int iType)
 		return GC.getTerrainInfo((TerrainTypes)iType);
 	case ACTION_INFO_FEATURE:
 		return GC.getFeatureInfo((FeatureTypes)iType);
+	case ACTION_INFO_BONUS:
+		return GC.getBonusInfo((BonusTypes)iType);
 	case ACTION_INFO_LEADER:
 		return GC.getLeaderHeadInfo((LeaderHeadTypes)iType);
 	default:
@@ -849,6 +857,8 @@ static void readActionPlotCondition(CvXMLLoadUtility* pXML, ActionPlotCondition&
 		readTypeList(pXML, "Features", kCondition.kFeatures.aszTypes);
 		readTypeList(pXML, "Improvements", kCondition.kImprovements.aszTypes);
 		readTypeList(pXML, "Routes", kCondition.kRoutes.aszTypes);
+		readTypeList(pXML, "Bonuses", kCondition.kBonuses.aszTypes);
+		pXML->GetChildXmlValByName(&kCondition.iMinPlots, "iMinPlots");
 		for (iI = 0; iI < NUM_ACTION_PLOT_FLAGS; iI++)
 		{
 			kCondition.aiFlags[iI] = readActionFlag(pXML, g_aActionPlotFlags[iI].szTag);
@@ -943,6 +953,7 @@ void CvActionList::read(CvXMLLoadUtility* pXML)
 				CvAction* pAction = new CvAction;
 
 				pXML->GetChildXmlValByName(pAction->szWhen, "When");
+				pXML->GetChildXmlValByName(pAction->szDescription, "Description");
 				pXML->GetChildXmlValByName(&pAction->bHidden, "bHidden");
 				pXML->GetChildXmlValByName(&pAction->iAIValue, "iAIValue");
 				readActionIf(pXML, *pAction);
@@ -1035,6 +1046,10 @@ struct ActionStream
 		{
 			value(kCondition.iMaxPopulation);
 		}
+		if (iVersion > 5)
+		{
+			value(kCondition.iMinReligions);
+		}
 	}
 
 	void value(ActionUnitCondition& kCondition)
@@ -1058,6 +1073,11 @@ struct ActionStream
 		for (iI = 0; iI < NUM_ACTION_PLOT_FLAGS; iI++)
 		{
 			value(kCondition.aiFlags[iI]);
+		}
+		if (iVersion > 5)
+		{
+			value(kCondition.kBonuses);
+			value(kCondition.iMinPlots);
 		}
 	}
 
@@ -1086,6 +1106,10 @@ struct ActionStream
 		{
 			value(kCondition.bOutmatched);
 			value(kCondition.bInvaded);
+		}
+		if (iVersion > 5)
+		{
+			value(kCondition.aszPrereqAndTraitTypes);
 		}
 	}
 
@@ -1149,6 +1173,10 @@ struct ActionStream
 		if (iVersion > 2)
 		{
 			value(kAction.kLeader);
+		}
+		if (iVersion > 5)
+		{
+			value(kAction.szDescription);
 		}
 	}
 };
@@ -1411,6 +1439,7 @@ void CvActionList::resolveTypes(ActionOwnerTypes eOwner, int iInfo, const char* 
 		bValid = resolveActionTypes(kAction.kPlotCondition.kFeatures, ACTION_INFO_FEATURE, "Features", szOwner, kAction) && bValid;
 		bValid = resolveActionTypes(kAction.kPlotCondition.kImprovements, ACTION_INFO_IMPROVEMENT, "Improvements", szOwner, kAction) && bValid;
 		bValid = resolveActionTypes(kAction.kPlotCondition.kRoutes, ACTION_INFO_ROUTE, "Routes", szOwner, kAction) && bValid;
+		bValid = resolveActionTypes(kAction.kPlotCondition.kBonuses, ACTION_INFO_BONUS, "Bonuses", szOwner, kAction) && bValid;
 		kAction.kPlayerCondition.resolveConditions(kAction.aszPlayerConditionTypes, 0, CvString::format("Actions of %s", szOwner).GetCString());
 		kAction.kPlayerCondition.iTrait = ((eOwner == ACTION_OWNER_TRAIT) ? iInfo : NO_TRAIT);
 
@@ -1708,6 +1737,8 @@ static bool isActionCityEffect(const CvAction& kAction)
 	return (isActionScope(kAction, ACTION_SCOPE_CITY) || (isActionScope(kAction, ACTION_SCOPE_NEW_UNITS) && !isActionUnitsAtUnit(kAction)));
 }
 
+static bool isActionPlotConditionMet(const CvPlot* pPlot, TeamTypes eTeam, const ActionPlotCondition& kCondition);
+
 // "Mounted Units, Combat I, wounded"
 static CvWString getActionUnitConditionText(const ActionUnitCondition& kCondition)
 {
@@ -1739,6 +1770,7 @@ static CvWString getActionPlotConditionText(const ActionPlotCondition& kConditio
 	appendActionTypes(szList, kCondition.kFeatures, ACTION_INFO_FEATURE, "TXT_KEY_ACTION_PLOT_IS", "TXT_KEY_ACTION_OR", true);
 	appendActionTypes(szList, kCondition.kImprovements, ACTION_INFO_IMPROVEMENT, "TXT_KEY_ACTION_PLOT_IS", "TXT_KEY_ACTION_OR", true);
 	appendActionTypes(szList, kCondition.kRoutes, ACTION_INFO_ROUTE, "TXT_KEY_ACTION_PLOT_IS", "TXT_KEY_ACTION_OR", false);
+	appendActionTypes(szList, kCondition.kBonuses, ACTION_INFO_BONUS, "TXT_KEY_ACTION_PLOT_IS", "TXT_KEY_ACTION_OR", true);
 	for (iI = 0; iI < NUM_ACTION_PLOT_FLAGS; iI++)
 	{
 		if (kCondition.aiFlags[iI] != -1)
@@ -1750,9 +1782,65 @@ static CvWString getActionPlotConditionText(const ActionPlotCondition& kConditio
 	return szList;
 }
 
-// The conditions as a list: "Capital, at war, 20% chance"
-static CvWString getActionConditionText(const CvAction& kAction, bool bShowRecord)
+// The tiles of the player that meet a PlotCondition, for iMinPlots
+static int countActionPlots(const CvPlayer& kPlayer, const ActionPlotCondition& kCondition)
 {
+	int iCount = 0;
+	int iI;
+
+	for (iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
+	{
+		const CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
+
+		if (pLoopPlot->getOwnerINLINE() == kPlayer.getID() && isActionPlotConditionMet(pLoopPlot, kPlayer.getTeam(), kCondition))
+		{
+			iCount++;
+		}
+	}
+
+	return iCount;
+}
+
+// What the active player has done for an Action of a trait, in the help of the trait: true when it has happened as often as it can.
+// iCount and iNeeded: the times or the tiles on the way to the next one, iNeeded 0 when it does not count
+static bool isActionDone(const CvAction& kAction, int iAction, int& iCount, int& iNeeded)
+{
+	const CvPlayer& kPlayer = GET_PLAYER(GC.getGameINLINE().getActivePlayer());
+	const CvActionRecord* pRecord;
+
+	iCount = 0;
+	iNeeded = 0;
+	if (kAction.eOwner != ACTION_OWNER_TRAIT || isActionCountedPerCity(kAction))
+	{
+		return false;
+	}
+
+	pRecord = kPlayer.getActionRecords().find(kAction.eOwner, kAction.kPlayerCondition.iTrait, iAction);
+	if (kAction.iMaxTimes > 0 && pRecord != NULL && pRecord->iDone >= kAction.iMaxTimes)
+	{
+		return true;
+	}
+
+	if (kAction.iEveryTimes > 1)
+	{
+		iCount = ((pRecord != NULL) ? pRecord->iMet % kAction.iEveryTimes : 0);
+		iNeeded = kAction.iEveryTimes;
+	}
+	else if (kAction.kPlotCondition.iMinPlots > 1)
+	{
+		iCount = std::min(countActionPlots(kPlayer, kAction.kPlotCondition), kAction.kPlotCondition.iMinPlots);
+		iNeeded = kAction.kPlotCondition.iMinPlots;
+	}
+
+	return false;
+}
+
+// The conditions as a list: "Capital, at war, 20% chance". iAction: its index, for the records
+static CvWString getActionConditionText(const CvAction& kAction, int iAction, bool bShowRecord)
+{
+	int iCount = 0;
+	int iNeeded = 0;
+	bool bDone = (bShowRecord && isActionDone(kAction, iAction, iCount, iNeeded));
 	const ActionEventInfo& kEvent = kAction.getEvent();
 	CvWString szList;
 	CvWString szText;
@@ -1794,6 +1882,10 @@ static CvWString getActionConditionText(const CvAction& kAction, bool bShowRecor
 	if (!kAction.kPlotCondition.isEmpty())
 	{
 		appendActionText(szList, getActionPlotConditionText(kAction.kPlotCondition));
+		if (kAction.kPlotCondition.iMinPlots > 1)
+		{
+			appendActionText(szList, gDLL->getText("TXT_KEY_ACTION_PLOT_MIN_PLOTS", kAction.kPlotCondition.iMinPlots));
+		}
 	}
 	if (!kAction.kCityCondition.isEmpty())
 	{
@@ -1801,7 +1893,7 @@ static CvWString getActionConditionText(const CvAction& kAction, bool bShowRecor
 	}
 	ConditionalFreeTrait kPlayerCondition = kAction.kPlayerCondition;
 	kPlayerCondition.szPyCondition = kAction.szPyCondition;
-	szText = getConditionalFreeTraitConditions(kPlayerCondition, bShowRecord, GC.getGameINLINE().getActivePlayer(), NO_CIVIC);
+	szText = getConditionalFreeTraitConditions(kPlayerCondition, bShowRecord && !bDone, GC.getGameINLINE().getActivePlayer(), NO_CIVIC);
 	if (!szText.empty())
 	{
 		appendActionText(szList, szText);
@@ -1812,7 +1904,7 @@ static CvWString getActionConditionText(const CvAction& kAction, bool bShowRecor
 	}
 	if (kAction.iEveryTimes > 1)
 	{
-		appendActionText(szList, gDLL->getText("TXT_KEY_ACTION_IF_EVERY_TIMES", kAction.iEveryTimes));
+		appendActionText(szList, gDLL->getText((kAction.iMaxTimes == 1) ? "TXT_KEY_ACTION_IF_THIS_TIME" : "TXT_KEY_ACTION_IF_EVERY_TIMES", kAction.iEveryTimes));
 	}
 	if (kAction.iChance > 0)
 	{
@@ -1825,6 +1917,15 @@ static CvWString getActionConditionText(const CvAction& kAction, bool bShowRecor
 	if (kAction.iMaxTimes > 0)
 	{
 		appendActionText(szList, gDLL->getText(isActionCountedPerCity(kAction) ? "TXT_KEY_ACTION_IF_MAX_TIMES_CITY" : ((kAction.eOwner == ACTION_OWNER_UNIT || kAction.eOwner == ACTION_OWNER_PROMOTION) ? "TXT_KEY_ACTION_IF_MAX_TIMES_UNIT" : "TXT_KEY_ACTION_IF_MAX_TIMES"), kAction.iMaxTimes));
+	}
+	// The way to it so far
+	if (bDone)
+	{
+		appendActionText(szList, gDLL->getText("TXT_KEY_ACTION_VOYAGE_DONE"));
+	}
+	else if (iNeeded > 0)
+	{
+		appendActionText(szList, gDLL->getText("TXT_KEY_ACTION_PROGRESS", iCount, iNeeded));
 	}
 
 	return szList;
@@ -1906,7 +2007,11 @@ CvWString CvActionList::getHelpText(int i, bool bShowRecord) const
 	}
 
 	szWhen = getActionWhenText(kAction);
-	szConditions = getActionConditionText(kAction, bShowRecord);
+	if (!kAction.szDescription.empty())
+	{
+		szWhen = gDLL->getText("TXT_KEY_ACTION_NAMED", gDLL->getText(kAction.szDescription).GetCString(), szWhen.GetCString());
+	}
+	szConditions = getActionConditionText(kAction, i, bShowRecord);
 	if (szConditions.empty())
 	{
 		return gDLL->getText("TXT_KEY_ACTION_LINE", szWhen.GetCString(), szEffects.GetCString());
@@ -2076,7 +2181,8 @@ static bool isActionPlotConditionMet(const CvPlot* pPlot, TeamTypes eTeam, const
 	if ((kCondition.kTerrains.isSet() && !kCondition.kTerrains.has(pPlot->getTerrainType()))
 		|| (kCondition.kFeatures.isSet() && !kCondition.kFeatures.has(pPlot->getFeatureType()))
 		|| (kCondition.kImprovements.isSet() && !kCondition.kImprovements.has(pPlot->getImprovementType()))
-		|| (kCondition.kRoutes.isSet() && !kCondition.kRoutes.has(pPlot->getRouteType())))
+		|| (kCondition.kRoutes.isSet() && !kCondition.kRoutes.has(pPlot->getRouteType()))
+		|| (kCondition.kBonuses.isSet() && !kCondition.kBonuses.has(pPlot->getBonusType(eTeam))))
 	{
 		return false;
 	}
@@ -2135,6 +2241,10 @@ static bool isActionConditionMet(CvPlayer& kPlayer, const CvAction& kAction, int
 
 	if (!isActionUnitConditionMet(kEvent.pUnit, kAction.kUnitCondition) || !isActionUnitConditionMet(kEvent.pOpponentUnit, kAction.kOpponentCondition)
 		|| !isActionPlotConditionMet(kEvent.pPlot, kPlayer.getTeam(), kAction.kPlotCondition))
+	{
+		return false;
+	}
+	if (kAction.kPlotCondition.iMinPlots > 1 && countActionPlots(kPlayer, kAction.kPlotCondition) < kAction.kPlotCondition.iMinPlots)
 	{
 		return false;
 	}
@@ -2890,7 +3000,7 @@ void CvActionList::doActions(CvPlayer& kPlayer, ActionOwnerTypes eOwner, int iIn
 
 		if (isActionConditionMet(kPlayer, kAction, iInfo, kEvent, kArgs) && isActionCountMet(kPlayer, kAction, kEvent, iInfo, iI))
 		{
-			doActionEffects(kPlayer, kAction, kEvent, getActionOwnerName(eOwner, iInfo, kEvent).GetCString());
+			doActionEffects(kPlayer, kAction, kEvent, (kAction.szDescription.empty() ? getActionOwnerName(eOwner, iInfo, kEvent) : gDLL->getText(kAction.szDescription)).GetCString());
 
 			if (!kAction.szPython.empty())
 			{

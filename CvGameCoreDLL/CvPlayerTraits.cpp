@@ -250,11 +250,8 @@ void CvPlayer::changeFreeTraitCount(TraitTypes eTrait, int iChange)
 			GET_TEAM(getTeam()).updateTraitTechShare();
 		}
 
-		// The traits this trait gives while their conditions hold
-		if (GC.getTraitInfo(eTrait).getNumConditionalFreeTraits() > 0)
-		{
-			updateConditionalTraits();
-		}
+		// The traits this trait gives while their conditions hold, and those that have it as a condition (PrereqAndTraits)
+		updateConditionalTraits();
 
 		doTraitGainedPythonHook(eTrait, hasTrait(eTrait));	// PyOnGained / PyOnLost (added by Trait Workshop)
 	}
@@ -572,6 +569,20 @@ int CvPlayer::getConditionalTraitCount(TraitTypes eTrait) const
 	return ((m_paiConditionalTraitCount != NULL) ? m_paiConditionalTraitCount[eTrait] : 0);
 }
 
+// How many of the PrereqAndTraits of a condition the player has (added by Trait Workshop)
+int CvPlayer::countPrereqAndTraits(const ConditionalFreeTrait& kCondition) const
+{
+	int iCount = 0;
+	int iI;
+
+	for (iI = 0; iI < (int)kCondition.aiPrereqAndTraits.size(); iI++)
+	{
+		iCount += (hasTrait((TraitTypes)kCondition.aiPrereqAndTraits[iI]) ? 1 : 0);
+	}
+
+	return iCount;
+}
+
 // All the conditions of an item of ConditionalFreeTraits hold for the player
 bool CvPlayer::isConditionalFreeTraitActive(const ConditionalFreeTrait& kCondition) const
 {
@@ -672,6 +683,12 @@ bool CvPlayer::isConditionalFreeTraitActive(const ConditionalFreeTrait& kConditi
 
 	// iMinScoreRank (added by Trait Workshop): the rank of the last update of the scores (CvGame::updateScore), 1 for the top
 	if (kCondition.iMinScoreRank > 0 && GC.getGameINLINE().getPlayerRank(getID()) + 1 < kCondition.iMinScoreRank)
+	{
+		return false;
+	}
+
+	// PrereqAndTraits (added by Trait Workshop)
+	if (countPrereqAndTraits(kCondition) < (int)kCondition.aiPrereqAndTraits.size())
 	{
 		return false;
 	}

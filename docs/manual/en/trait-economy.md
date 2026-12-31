@@ -436,6 +436,13 @@ A node about golden ages. All its tags are optional.
 - The help of a trade route in the city screen shows how much culture goes to the other city.
 - Python: `CvTraitInfo.getTradeRouteCulturePercent()`.
 
+### TraitInfo/iTradeRouteCultureToCapitalPercent (v4)
+
+- Value: int (%). This part of the culture that the foreign cities on the trade routes of all your cities make each turn also goes to your capital. Those cities lose nothing.
+- The culture modifiers of the capital (cathedrals and so on) do not multiply it.
+- The number of the culture in the city screen of the capital has it; the help of the culture bar and that of a trade route show where it comes from.
+- Python: `CvTraitInfo.getTradeRouteCultureToCapitalPercent()`, `CyCity.getCultureIncomeTimes100()` (the culture a turn, with what goes to the capital).
+
 ### TraitInfo/bKeepTradeRoutesDuringWar (v4)
 
 - Value: boolean. A war does not cut the trade routes with foreign cities that existed when it was declared. This holds only for the routes of the player with the trait; the other side loses its own.
@@ -445,6 +452,7 @@ A node about golden ages. All its tags are optional.
 
 ```xml
 <iTradeRouteCulturePercent>20</iTradeRouteCulturePercent>
+<iTradeRouteCultureToCapitalPercent>20</iTradeRouteCultureToCapitalPercent>
 <bKeepTradeRoutesDuringWar>1</bKeepTradeRoutesDuringWar>
 ```
 
