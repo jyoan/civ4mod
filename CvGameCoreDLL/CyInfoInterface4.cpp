@@ -11,7 +11,10 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 {
 	kTraitInfo
 		.def("getStartBiasLake", &CvTraitInfo::getStartBiasLake, "int () - StartBias/iLake (added by Trait Workshop)")
-		.def("getStartBiasSouth", &CvTraitInfo::getStartBiasSouth, "int () - StartBias/iSouth (added by Trait Workshop)")
+		.def("getNumStartBiasLatitudes", &CvTraitInfo::getNumStartBiasLatitudes, "int () - StartBias/Latitudes (added by Trait Workshop)")
+		.def("getStartBiasLatitudeMin", &CvTraitInfo::getStartBiasLatitudeMin, "int (int i) - StartBias/Latitudes/iMinLatitude (added by Trait Workshop)")
+		.def("getStartBiasLatitudeMax", &CvTraitInfo::getStartBiasLatitudeMax, "int (int i) - StartBias/Latitudes/iMaxLatitude (added by Trait Workshop)")
+		.def("getStartBiasLatitudePercent", &CvTraitInfo::getStartBiasLatitudePercent, "int (int i) - StartBias/Latitudes/iStartBias (added by Trait Workshop)")
 		.def("isFreePromotionSetAllUnitCombats", &CvTraitInfo::isFreePromotionSetAllUnitCombats, "bool (int iSet) - bFreePromotionAllUnitCombats (added by Trait Workshop)")
 		.def("getTerritoryRouteType", &CvTraitInfo::getTerritoryRouteType, "int (int iTerrain) - TerritoryRoutes, NO_ROUTE if none (added by Trait Workshop)")
 		.def("getCommercePercentPerReligion", &CvTraitInfo::getCommercePercentPerReligion, "int (int eCommerce) - (added by Trait Workshop)")

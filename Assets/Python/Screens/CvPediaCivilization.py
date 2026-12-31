@@ -119,12 +119,24 @@ class CvPediaCivilization:
 		for iTrait in self.getCivTraits():
 			lInfos.append(gc.getTraitInfo(iTrait))
 		lszItems = []
-		for (szGetter, szKey) in (("getStartBiasCoastal", "TXT_KEY_START_BIAS_COASTAL"), ("getStartBiasRiver", "TXT_KEY_START_BIAS_RIVER"), ("getStartBiasLake", "TXT_KEY_START_BIAS_LAKE"), ("getStartBiasSouth", "TXT_KEY_START_BIAS_SOUTH")):
+		for (szGetter, szKey) in (("getStartBiasCoastal", "TXT_KEY_START_BIAS_COASTAL"), ("getStartBiasRiver", "TXT_KEY_START_BIAS_RIVER"), ("getStartBiasLake", "TXT_KEY_START_BIAS_LAKE")):
 			iValue = 0
 			for info in lInfos:
 				iValue += getattr(info, szGetter)()
 			if iValue != 0:
 				lszItems.append(localText.getText(szKey, (iValue, )))
+		# the same latitudes of the civilization and a trait are one item
+		lRanges = []
+		dPercents = {}
+		for info in lInfos:
+			for i in range(info.getNumStartBiasLatitudes()):
+				tRange = (info.getStartBiasLatitudeMin(i), info.getStartBiasLatitudeMax(i))
+				if not dPercents.has_key(tRange):
+					lRanges.append(tRange)
+				dPercents[tRange] = dPercents.get(tRange, 0) + info.getStartBiasLatitudePercent(i)
+		for tRange in lRanges:
+			if dPercents[tRange] != 0:
+				lszItems.append(CyGameTextMgr().getStartBiasLatitudeText(tRange[0], tRange[1], dPercents[tRange]))
 		for (iNum, szGetter, getInfo) in ((gc.getNumTerrainInfos(), "getStartBiasTerrain", gc.getTerrainInfo), (gc.getNumFeatureInfos(), "getStartBiasFeature", gc.getFeatureInfo), (gc.getNumBonusInfos(), "getStartBiasBonus", gc.getBonusInfo)):
 			for i in range(iNum):
 				iValue = 0

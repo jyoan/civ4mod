@@ -56,10 +56,10 @@ CvWString getStartBiasText(const T& kInfo)
 		szList += (szList.empty() ? L"" : L", ");
 		szList += gDLL->getText("TXT_KEY_START_BIAS_LAKE", kInfo.getStartBiasLake());
 	}
-	if (kInfo.getStartBiasSouth() != 0)
+	for (iI = 0; iI < kInfo.getNumStartBiasLatitudes(); iI++)
 	{
 		szList += (szList.empty() ? L"" : L", ");
-		szList += gDLL->getText("TXT_KEY_START_BIAS_SOUTH", kInfo.getStartBiasSouth());
+		szList += CvGameTextMgr::GetInstance().getStartBiasLatitudeText(kInfo.getStartBiasLatitudeMin(iI), kInfo.getStartBiasLatitudeMax(iI), kInfo.getStartBiasLatitudePercent(iI));
 	}
 	for (iI = 0; iI < GC.getNumTerrainInfos(); iI++)
 	{

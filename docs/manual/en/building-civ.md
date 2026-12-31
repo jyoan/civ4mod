@@ -325,7 +325,7 @@ The start position of each player is the tile where a city is the most valuable 
 |---|---|---|
 | `iStartBiasCoastal` | `iCoastal` | The start tile touches the ocean (not a lake; `MIN_WATER_SIZE_FOR_OCEAN`). |
 | `iStartBiasRiver` | `iRiver` | The start tile is next to a river. |
-| `iStartBiasSouth` | `iSouth` | When the start tile is in the southern hemisphere (latitude below 0). A negative value prefers the north. A positive value only counts on land of 21 tiles or more, and on maps that choose the continent first (Continents and so on) the share of the continent south of the equator counts too. No effect on a map without a southern hemisphere. |
+| `StartBiasLatitudes` (v4): `<StartBiasLatitude>` (`<iMinLatitude>`, `<iMaxLatitude>`, `<iStartBias>`) | `Latitudes`: `<StartBiasLatitude>` | When the latitude of the start tile is in this range (both ends included). The south is negative and the north positive (-90 to 90). `iMinLatitude` is -90 when left out, `iMaxLatitude` 90: for the whole southern hemisphere write only `iMaxLatitude` -1. A tile in several ranges adds them up. A positive value only counts on land of 21 tiles or more, and on maps that choose the continent first (Continents and so on) the average of the tiles of the continent counts too. No effect on a map without these latitudes. |
 | `iStartBiasLake` | `iLake` | For each lake tile in the city area (the 21 tiles of the default radius). Lakes and the coast of the sea have the same terrain (`TERRAIN_COAST`), so `StartBiasTerrains` cannot tell them apart. |
 | `StartBiasTerrains`: `<StartBiasTerrain>` (`<TerrainType>`, `<iStartBias>`) | `Terrains`: `<StartBiasTerrain>` | For each such tile in the city area (the 21 tiles of the default radius). |
 | `StartBiasFeatures`: `<StartBiasFeature>` (`<FeatureType>`, `<iStartBias>`) | `Features`: `<StartBiasFeature>` | The same, for features. |
@@ -346,6 +346,16 @@ The start position of each player is the tile where a city is the most valuable 
 		<iStartBias>10</iStartBias>
 	</StartBiasTerrain>
 </StartBiasTerrains>
+```
+
+```xml
+<StartBiasLatitudes>
+	<StartBiasLatitude>	<!-- 10 to 45 degrees south -->
+		<iMinLatitude>-45</iMinLatitude>
+		<iMaxLatitude>-10</iMaxLatitude>
+		<iStartBias>200</iStartBias>
+	</StartBiasLatitude>
+</StartBiasLatitudes>
 ```
 
 And in a trait:

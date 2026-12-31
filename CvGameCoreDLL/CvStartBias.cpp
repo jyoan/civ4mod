@@ -1,17 +1,20 @@
 // CvStartBias.cpp (added by Trait Workshop)
 //
-// The start bias of the civilizations and the traits (iStartBiasCoastal, iStartBiasSouth, StartBiasTerrains...): the % it adds to the found
+// The start bias of the civilizations and the traits (iStartBiasCoastal, StartBiasLatitudes, StartBiasTerrains...): the % it adds to the found
 // value of a plot, for CvPlayer::findStartingPlot and for the map scripts that look for the plot in Python.
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
 #include "CvArea.h"
+#include "CvDLLXMLIFaceBase.h"
 #include "CvGameCoreUtils.h"
+#include "CvGameTextMgr.h"
 #include "CvInfos.h"
 #include "CvMap.h"
 #include "CvPlayerAI.h"
 #include "CvPlot.h"
 #include "CvStartBias.h"
+#include "CvXMLLoadUtility.h"
 
 // SeaStart of the traits (added by Trait Workshop): whether the map has an ocean (a water area that is not a lake) to start in
 static bool hasSeaStartOcean()
@@ -39,7 +42,7 @@ bool buildStartBias(const CvPlayer& kPlayer, StartBias& kBias)
 	kBias.iCoastal = 0;
 	kBias.iRiver = 0;
 	kBias.iLake = 0;
-	kBias.iSouth = 0;
+	kBias.aLatitudes.clear();
 	kBias.iHillTerrain = getHillTerrain();
 	kBias.iPeakTerrain = getPeakTerrain();
 	kBias.aiTerrain.assign(GC.getNumTerrainInfos(), 0);
@@ -71,7 +74,7 @@ bool buildStartBias(const CvPlayer& kPlayer, StartBias& kBias)
 			kBias.iCoastal += kCiv.getStartBiasCoastal();
 			kBias.iRiver += kCiv.getStartBiasRiver();
 			kBias.iLake += kCiv.getStartBiasLake();
-			kBias.iSouth += kCiv.getStartBiasSouth();
+			kBias.aLatitudes.insert(kBias.aLatitudes.end(), kCiv.getStartBiasLatitudes().begin(), kCiv.getStartBiasLatitudes().end());
 			for (iJ = 0; iJ < GC.getNumTerrainInfos(); iJ++)
 			{
 				kBias.aiTerrain[iJ] += kCiv.getStartBiasTerrain(iJ);
@@ -91,7 +94,7 @@ bool buildStartBias(const CvPlayer& kPlayer, StartBias& kBias)
 			kBias.iCoastal += kTrait.getStartBiasCoastal();
 			kBias.iRiver += kTrait.getStartBiasRiver();
 			kBias.iLake += kTrait.getStartBiasLake();
-			kBias.iSouth += kTrait.getStartBiasSouth();
+			kBias.aLatitudes.insert(kBias.aLatitudes.end(), kTrait.getStartBiasLatitudes().begin(), kTrait.getStartBiasLatitudes().end());
 			for (iJ = 0; iJ < GC.getNumTerrainInfos(); iJ++)
 			{
 				kBias.aiTerrain[iJ] += kTrait.getStartBiasTerrain(iJ);
@@ -107,7 +110,7 @@ bool buildStartBias(const CvPlayer& kPlayer, StartBias& kBias)
 		}
 	}
 
-	bAny = (kBias.iCoastal != 0 || kBias.iRiver != 0 || kBias.iLake != 0 || kBias.iSouth != 0);
+	bAny = (kBias.iCoastal != 0 || kBias.iRiver != 0 || kBias.iLake != 0 || !kBias.aLatitudes.empty());
 	for (iJ = 0; iJ < GC.getNumTerrainInfos() && !bAny; iJ++)
 	{
 		bAny = (kBias.aiTerrain[iJ] != 0);
@@ -124,8 +127,8 @@ bool buildStartBias(const CvPlayer& kPlayer, StartBias& kBias)
 	return bAny;
 }
 
-// South of the equator: the latitude of CvPlot::getLatitude, before it takes the absolute value
-static bool isSouthernPlot(const CvPlot* pPlot)
+// The latitude of CvPlot::getLatitude before it takes the absolute value: south of the equator is negative
+static int getSignedLatitude(const CvPlot* pPlot)
 {
 	CvMap& kMap = GC.getMapINLINE();
 	bool bAlongY = (kMap.isWrapXINLINE() || !(kMap.isWrapYINLINE()));
@@ -133,18 +136,38 @@ static bool isSouthernPlot(const CvPlot* pPlot)
 	int iSize = (bAlongY ? kMap.getGridHeightINLINE() : kMap.getGridWidthINLINE());
 	double fLatitude = (iPosition * 1.0) / (iSize - 1) * (kMap.getTopLatitude() - kMap.getBottomLatitude());
 
-	return (((int)(fLatitude + 0.5) + kMap.getBottomLatitude()) < 0);
+	return ((int)(fLatitude + 0.5) + kMap.getBottomLatitude());
 }
 
-// A bonus for the south only on land that can hold a city, so that a small island is not chosen for it
-static bool isSouthBiasArea(const CvArea* pArea, const StartBias& kBias)
+// The % of the latitudes for a plot. A bonus only on land that can hold a city, so that a small island is not chosen for it
+static int getLatitudePercent(const CvPlot* pPlot, const CvArea* pArea, const StartBias& kBias)
 {
-	return (kBias.iSouth < 0 || pArea->getNumTiles() >= NUM_DEFAULT_CITY_PLOTS);
+	int iLatitude;
+	int iPercent = 0;
+	uint uiI;
+
+	if (kBias.aLatitudes.empty())
+	{
+		return 0;
+	}
+
+	iLatitude = getSignedLatitude(pPlot);
+	for (uiI = 0; uiI < kBias.aLatitudes.size(); uiI++)
+	{
+		const StartBiasLatitude& kLatitude = kBias.aLatitudes[uiI];
+
+		if (iLatitude >= kLatitude.iMin && iLatitude <= kLatitude.iMax && (kLatitude.iPercent < 0 || pArea->getNumTiles() >= NUM_DEFAULT_CITY_PLOTS))
+		{
+			iPercent += kLatitude.iPercent;
+		}
+	}
+
+	return iPercent;
 }
 
 // The % the bias adds to the found value of a plot: coast (an ocean, not a lake) and river at the plot; lakes, terrains (hills and
 // peaks count as TERRAIN_HILL and TERRAIN_PEAK, hills also as the terrain below), features and bonuses for each plot of the
-// default city radius; south of the equator at the plot
+// default city radius; the latitude of the plot
 int getStartBiasPercent(const CvPlot* pPlot, const StartBias& kBias)
 {
 	int iBias = 0;
@@ -159,10 +182,7 @@ int getStartBiasPercent(const CvPlot* pPlot, const StartBias& kBias)
 		iBias += kBias.iRiver;
 	}
 
-	if (kBias.iSouth != 0 && isSouthernPlot(pPlot) && isSouthBiasArea(pPlot->area(), kBias))
-	{
-		iBias += kBias.iSouth;
-	}
+	iBias += getLatitudePercent(pPlot, pPlot->area(), kBias);
 
 	for (iI = 0; iI < NUM_DEFAULT_CITY_PLOTS; iI++)
 	{
@@ -225,25 +245,96 @@ int CvPlayer::getStartBiasValue(const CvPlot* pPlot, int iFoundValue) const
 	return (iFoundValue * std::max(0, 100 + getStartBiasPercent(pPlot, kStartBias))) / 100;
 }
 
-// The value of a land area for CvPlayer::findStartingArea, which chooses the continent before the plot: the bias to the south
-// or the north times the share of the area south of the equator
+// The value of a land area for CvPlayer::findStartingArea, which chooses the continent before the plot: the bias of the latitudes
+// is the average of its plots
 int CvPlayer::getStartBiasAreaValue(const CvArea* pArea, int iValue) const
 {
 	StartBias kStartBias;
-	if (!buildStartBias(*this, kStartBias) || kStartBias.iSouth == 0 || !isSouthBiasArea(pArea, kStartBias))
+	if (!buildStartBias(*this, kStartBias) || kStartBias.aLatitudes.empty())
 	{
 		return iValue;
 	}
 
-	int iSouthTiles = 0;
+	int iPercent = 0;
 	for (int iI = 0; iI < GC.getMapINLINE().numPlotsINLINE(); iI++)
 	{
 		CvPlot* pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
-		if (pLoopPlot->getArea() == pArea->getID() && isSouthernPlot(pLoopPlot))
+		if (pLoopPlot->getArea() == pArea->getID())
 		{
-			iSouthTiles++;
+			iPercent += getLatitudePercent(pLoopPlot, pArea, kStartBias);
 		}
 	}
 
-	return (iValue * std::max(0, 100 + (kStartBias.iSouth * iSouthTiles) / std::max(1, pArea->getNumTiles()))) / 100;
+	return (iValue * std::max(0, 100 + iPercent / std::max(1, pArea->getNumTiles()))) / 100;
+}
+
+
+// The list szList under the current node: StartBiasLatitude with iMinLatitude (-90), iMaxLatitude (90) and iStartBias
+void StartBiasLatitude::read(CvXMLLoadUtility* pXML, const char* szList, const char* szOwner, std::vector<StartBiasLatitude>& aLatitudes)
+{
+	char szMessage[1024];
+
+	aLatitudes.clear();
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), szList))
+	{
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "StartBiasLatitude"))
+		{
+			do
+			{
+				StartBiasLatitude kLatitude;
+				pXML->GetChildXmlValByName(&kLatitude.iMin, "iMinLatitude", -90);
+				pXML->GetChildXmlValByName(&kLatitude.iMax, "iMaxLatitude", 90);
+				pXML->GetChildXmlValByName(&kLatitude.iPercent, "iStartBias");
+
+				if (kLatitude.iMin > kLatitude.iMax)
+				{
+					sprintf(szMessage, "%s of %s: iMinLatitude %d is north of iMaxLatitude %d (the south is negative)", szList, szOwner, kLatitude.iMin, kLatitude.iMax);
+					gDLL->MessageBox(szMessage, "XML Error");
+				}
+				else if (kLatitude.iPercent != 0)
+				{
+					aLatitudes.push_back(kLatitude);
+				}
+			}
+			while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "StartBiasLatitude"));
+
+			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+		}
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+}
+
+static CvWString getLatitudeText(int iLatitude)
+{
+	if (iLatitude == 0)
+	{
+		return gDLL->getText("TXT_KEY_LATITUDE_EQUATOR");
+	}
+
+	return gDLL->getText((iLatitude < 0) ? "TXT_KEY_LATITUDE_SOUTH" : "TXT_KEY_LATITUDE_NORTH", abs(iLatitude));
+}
+
+// "Southern hemisphere +200%", "10 S to 45 S +200%": the end that is nearer to the equator comes first in the south
+CvWString CvGameTextMgr::getStartBiasLatitudeText(int iMin, int iMax, int iPercent)
+{
+	CvWString szRange;
+
+	if (iMin <= -90 && (iMax == 0 || iMax == -1))
+	{
+		szRange = gDLL->getText("TXT_KEY_LATITUDE_SOUTHERN_HEMISPHERE");
+	}
+	else if (iMax >= 90 && (iMin == 0 || iMin == 1))
+	{
+		szRange = gDLL->getText("TXT_KEY_LATITUDE_NORTHERN_HEMISPHERE");
+	}
+	else
+	{
+		CvWString szMin = getLatitudeText(iMin);
+		CvWString szMax = getLatitudeText(iMax);
+		bool bSouth = (iMax <= 0);
+		szRange = gDLL->getText("TXT_KEY_LATITUDE_RANGE", (bSouth ? szMax : szMin).GetCString(), (bSouth ? szMin : szMax).GetCString());
+	}
+
+	return gDLL->getText("TXT_KEY_START_BIAS_LATITUDE", szRange.GetCString(), iPercent);
 }

@@ -94,6 +94,7 @@ XML を書いたことがなくても大丈夫です。この 2 つから始め�
 | `CityFoundedTerrains/iRange` | 1 |
 | `CityFoundedUnit/iNumUnits` | 1 |
 | `SeaStart/iMinLandDistance`, `iMaxLandDistance` | 2, 5 |
+| `StartBias/Latitudes/StartBiasLatitude/iMinLatitude`, `iMaxLatitude` | -90, 90 |
 | `FoundingVassal/iRange` | 5 |
 | `FoundingOverlord/iMinAreaPlots`, `iPeaceGoldenAgePercent`, `iCityGoldenAgePercent`, `iEliminateGoldenAgePercent` | 20, 100, 200, 300 |
 | `PersonalUnion/iMinRange`, `iRange` | 3, 5 |

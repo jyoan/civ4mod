@@ -325,7 +325,7 @@
 |---|---|---|
 | `iStartBiasCoastal` | `iCoastal` | 開始タイルが海（湖でない。`MIN_WATER_SIZE_FOR_OCEAN`）に面していれば。 |
 | `iStartBiasRiver` | `iRiver` | 開始タイルが川沿いなら。 |
-| `iStartBiasSouth` | `iSouth` | 開始タイルが南半球（緯度が負）なら。マイナスは北寄り。プラスは 21 タイル以上の陸地だけに掛かり、大陸を先に選ぶ地図（Continents など）では大陸選びにも南半球の割合が効きます。南半球のない地図では効きません。 |
+| `StartBiasLatitudes`（v4）: `<StartBiasLatitude>`（`<iMinLatitude>`・`<iMaxLatitude>`・`<iStartBias>`） | `Latitudes`: `<StartBiasLatitude>` | 開始タイルの緯度がこの範囲（両端を含む）なら。緯度は南が負、北が正（-90〜90）です。`iMinLatitude` は省略すると -90、`iMaxLatitude` は 90。南半球全体なら `iMaxLatitude` を -1 だけ書きます。複数の範囲に入れば、値を足します。プラスは 21 タイル以上の陸地だけに掛かり、大陸を先に選ぶ地図（Continents など）では、大陸のタイルの平均が大陸選びにも効きます。その緯度のない地図では効きません。 |
 | `iStartBiasLake` | `iLake` | 都市圏（既定の半径の 21 タイル）の湖のタイル 1 つごとに。湖と海の沿岸は同じ地形（`TERRAIN_COAST`）なので、`StartBiasTerrains` では分けられません。 |
 | `StartBiasTerrains`: `<StartBiasTerrain>`（`<TerrainType>`・`<iStartBias>`） | `Terrains`: `<StartBiasTerrain>` | 都市圏（既定の半径の 21 タイル）の、その地形のタイル 1 つごとに。 |
 | `StartBiasFeatures`: `<StartBiasFeature>`（`<FeatureType>`・`<iStartBias>`） | `Features`: `<StartBiasFeature>` | 地形の特徴について同じ。 |
@@ -346,6 +346,16 @@
 		<iStartBias>10</iStartBias>
 	</StartBiasTerrain>
 </StartBiasTerrains>
+```
+
+```xml
+<StartBiasLatitudes>
+	<StartBiasLatitude>	<!-- 南緯 10〜45 度 -->
+		<iMinLatitude>-45</iMinLatitude>
+		<iMaxLatitude>-10</iMaxLatitude>
+		<iStartBias>200</iStartBias>
+	</StartBiasLatitude>
+</StartBiasLatitudes>
 ```
 
 志向では次のように書きます。
