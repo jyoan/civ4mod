@@ -34,7 +34,7 @@
 | `CyPlayer.makeLabyrinth(iOpenPercent, iGateEdges)` | そのプレイヤーの国土を今すぐ迷宮にする（宣戦されたときの `raiseLabyrinth` と同じ）。国土にもう壁があれば何もせず `False` を返す。 |
 | `CyPlayer.hasLabyrinth()` | そのプレイヤーのタイルに壁があれば真。 |
 | `CyPlayer.clearLabyrinth()` | そのプレイヤーのすべてのタイルの迷宮の壁を消す。志向の `Borders/Wall` の壁は残る。 |
-| `CyPlot.getOutpostPlayer()` | 施設の `Outpost` でそのタイルを領土にしている文明。なければ -1。 |
+| `CyPlot.getOutpostPlayer()` | 施設の `bClaimsPlot` でそのタイルを領土にしている文明。なければ -1。 |
 | `CyPlot.getLabyrinthWalls()` | そのタイルの壁をビットで返す。北 1、東 2、南 4、西 8（`1 << CardinalDirectionTypes`）。 |
 | `CyPlot.isLabyrinthWall(eEdge)` | そのタイルのその辺に壁があれば真。 |
 | `CyPlot.setLabyrinthWall(eEdge, bValue)` | そのタイルのその辺に壁を置く（`True`）・消す（`False`）。 |

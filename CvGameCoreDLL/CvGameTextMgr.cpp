@@ -930,10 +930,10 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szString, const CvUnit* pUnit, 
 				szString.append(gDLL->getText("TXT_KEY_UNIT_ATTITUDE_COMBAT_NOW", pUnit->getAttitudeCombatPercent()));
 			}
 
-			// GreatGeneralLevel of the traits (added by Trait Workshop)
-			if (GET_PLAYER(pUnit->getOwnerINLINE()).getGreatGeneralLevelCombatPercent() != 0)
+			// CombatLevel of the traits (added by Trait Workshop)
+			if (GET_PLAYER(pUnit->getOwnerINLINE()).getCombatLevelPercent() != 0)
 			{
-				szString.append(gDLL->getText("TXT_KEY_UNIT_GENERAL_LEVEL_COMBAT_NOW", GET_PLAYER(pUnit->getOwnerINLINE()).getGreatGeneralLevelCombatPercent()));
+				szString.append(gDLL->getText("TXT_KEY_UNIT_COMBAT_LEVEL_COMBAT_NOW", GET_PLAYER(pUnit->getOwnerINLINE()).getCombatLevelPercent()));
 			}
 		}
 
@@ -1844,7 +1844,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 
 			// AttitudeCombatPercents, iAnarchy and iGoldenAge of the promotions (added by Trait Workshop): shown on their own lines
 			iModifier = pAttacker->getExtraCombatPercent() - pAttacker->getAttitudeCombatPercent() - pAttacker->getAnarchyCombatModifier() - pAttacker->getGoldenAgeCombatModifier()
-				- GET_PLAYER(pAttacker->getOwnerINLINE()).getGreatGeneralLevelCombatPercent();
+				- GET_PLAYER(pAttacker->getOwnerINLINE()).getCombatLevelPercent();
 
 			if (iModifier != 0)
 			{
@@ -2044,7 +2044,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 
 			// AttitudeCombatPercents, iAnarchy and iGoldenAge of the promotions (added by Trait Workshop): shown on their own lines
 			iModifier = pDefender->getExtraCombatPercent() - pDefender->getAttitudeCombatPercent() - pDefender->getAnarchyCombatModifier() - pDefender->getGoldenAgeCombatModifier()
-				- GET_PLAYER(pDefender->getOwnerINLINE()).getGreatGeneralLevelCombatPercent();
+				- GET_PLAYER(pDefender->getOwnerINLINE()).getCombatLevelPercent();
 
 			if (iModifier != 0)
 			{
@@ -8364,7 +8364,7 @@ void CvGameTextMgr::setBadHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 
 			for (iI = 0; iI < city.getNumCityPlots(); ++iI)
 			{
-				pLoopPlot = city.getCityIndexPlot(iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+				pLoopPlot = city.getCityIndexPlot(iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 				if (pLoopPlot != NULL)
 				{
@@ -8477,7 +8477,7 @@ void CvGameTextMgr::setGoodHealthHelp(CvWStringBuffer &szBuffer, CvCity& city)
 
 			for (iI = 0; iI < city.getNumCityPlots(); ++iI)
 			{
-				pLoopPlot = city.getCityIndexPlot(iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+				pLoopPlot = city.getCityIndexPlot(iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 				if (pLoopPlot != NULL)
 				{
@@ -12477,7 +12477,7 @@ void CvGameTextMgr::parseGreatPeopleHelp(CvWStringBuffer &szBuffer, CvCity& city
 	}
 	CvPlayer& owner = GET_PLAYER(city.getOwnerINLINE());
 
-	// The bar and the turns of the pool, with iGreatPeoplePoolPercent of the traits (changed by Trait Workshop)
+	// The bar and the turns of the pool, with iGreatPeopleToCapitalPercent of the traits (changed by Trait Workshop)
 	szBuffer.assign(gDLL->getText("TXT_KEY_MISC_GREAT_PERSON", city.getGreatPeoplePoolProgress(), owner.greatPeopleThreshold(false)));
 
 	if (city.getGreatPeopleBarRate() > 0)

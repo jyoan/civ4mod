@@ -416,11 +416,11 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - Python: `CvTraitInfo.getNonAggressionTurns()`、`CyPlayer.getNonAggressionTurns(ePlayer)`、`CyTeam.getNonAggressionTurnsLeft(eTeam)`・`isNonAggressionPact(eTeam)`、`TradeableItems.TRADE_NON_AGGRESSION`
 - 検証: `TRAIT_TEST_WAR_DIPLOMACY`
 
-## `TraitInfo/ProvokeWar`（`bProvokeWar`・`OptionText`・`MessageText`）
+## `TraitInfo/ProvokeWar`（`OptionText`・`MessageText`）
 
 - ファイル: `CIV4TraitInfos.xml`（`iNonAggressionTurns` の次）
 - 2026-12-24（ビスマルクのエムス電報）。AI の指導者との会話で「話題を変えよう...」の中に選択肢が出て、選ぶとその文明がこちらに宣戦布告する。
-- `bProvokeWar`: 1 で有効。`OptionText`: 選択肢のテキストキー（省略時 `TXT_KEY_USER_DIPLO_PROVOKE_WAR_DEFAULT`）。`MessageText`: 全員に出すメッセージのテキストキー（`%s1` がこのプレイヤー、`%s2` が相手。省略時 `TXT_KEY_MISC_PROVOKED_WAR`）。複数の志向にあるときは、キーを書いた最初の志向のものを使う。
+- ノードがあれば有効（3.0 の `bProvokeWar` は不要になった。今も読み、0 なら無効）。`OptionText`: 選択肢のテキストキー（省略時 `TXT_KEY_USER_DIPLO_PROVOKE_WAR_DEFAULT`）。`MessageText`: 全員に出すメッセージのテキストキー（`%s1` がこのプレイヤー、`%s2` が相手。省略時 `TXT_KEY_MISC_PROVOKED_WAR`）。複数の志向にあるときは、キーを書いた最初の志向のものを使う。
 - 使える相手（`CvPlayer::canProvokeWar`）: 出会っている別のチームの AI。相手が今こちらに宣戦布告できること（`canDeclareWar`）が条件なので、和平条約・貢ぎ物の後の和平・相互不可侵条約の間、戦争中、開戦できないオプションでは選択肢が出ない。人間、属国、蛮族、小文明は不可。自分が属国の間も使えない。
 - 費用も、回数や間隔の制限もない。宣戦の計画は `WARPLAN_LIMITED`（BtS の「要求を断られて宣戦」と同じ）。
 - 宣戦したのは相手なので、BtS の規則がそのまま働く: こちらの防衛協定の相手が参戦し、相手の防衛協定は消え、宣戦した側への態度の悪化（`iDenounceAttitudeChange` も）は相手に付く。相手の属国も参戦する。

@@ -101,27 +101,34 @@
 - `iCulture` が 0 なら `iCultureRange` も働かない。
 - キャッシュの形式: `CvImprovementInfo` `uiFlag=7`
 
-### `ImprovementInfo/Outpost`（`iCityDistance`・`iForeignCityDistance`・`iLostGold`）、`bUpgradeUnworked`
+### `ImprovementInfo/bClaimsPlot`、`Outpost`（`bOutsideCityRadius`・`iMaxCityDistance`・`iForeignCityExclusionRange`・`iCompensationGold`）、`bUpgradeUnworked`
 
 - ファイル: `CIV4ImprovementInfos.xml`（コードは `CvOutposts.cpp`）
-- 2026-12-31（オーストラリアのアウトバック）。都市から離れた場所に建て、そのタイルだけを領土にする施設。
-- `iCityDistance`（1 以上で Outpost）: 建てる文明の**どの都市の都市圏の外**でもあり、どれかの都市の中心から `plotDistance` でこの値以内（`CvPlot::isOutpostSite`。`canBuild` の `bTestVisible` でないとき）。他の文明（蛮族を除く）の都市が `iForeignCityDistance` 以内にある場所にも建てられない。押せないボタンの説明に赤字で出る。
+- 2026-12-31（オーストラリアのアウトバック）。同じ日のレビューで、領土にする `bClaimsPlot` と、場所を絞る `Outpost` に分けた。どちらか片方だけでも使える。
+- `bClaimsPlot`: 1 なら、建てたタイルが都市なしで領土になる。
+- `Outpost` の子（どれも省略でき、省略した制限はかからない）:
+  - `bOutsideCityRadius`: 建てる文明の**どの都市の都市圏の外**でもあること
+  - `iMaxCityDistance`: 自国のどれかの都市の中心から `plotDistance` でこの値以内
+  - `iForeignCityExclusionRange`: 他の文明（蛮族を除く）の都市がこの値以内にないこと。あとから都市ができたら、`bClaimsPlot` の施設を失う（下）
+  - `iCompensationGold`: 失ったときの金銭（下）
+- 場所の判定は `CvPlot::getOutpostSiteLimit`（どの制限で建てられないかを返す。`canBuild` の `bTestVisible` でないとき）。押せないボタンの説明には、当てはまらない制限の文だけが赤字で出る。
 - どのタイルに建てられるかは BtS のタグで決める。**資源の上だけ**にするなら、`TerrainMakesValids` などを書かず、`BonusTypeStructs` に資源を並べる（`bBonusMakesValid`・`bBonusTrade`）。`bOutsideBorders` 1 も要る（中立地に建てるため）。
 - 建てた文明をタイルが覚え（`CvPlot::m_eOutpostPlayer`。セーブする）、そのタイルは都市がなくてもその文明の文化圏の内側に数える（`isImprovementCultureRange`）。完成したその場で領土になる。資源は**ふつうの資源と同じく、道路（か川・海岸）で首都につながると使える**。
 - 無所属のタイルに建てたときは、領土になった直後に、志向の `OnImprovementChanged`（`PyOnImprovementChanged`）を呼ぶ（2026-12-31）。
-- 失う条件（どれも施設が消える）:
-  - 他のチーム（蛮族を除く）が `iForeignCityDistance` 以内に都市を建てる・都市を移す（`CvPlayer::removeOutpostsNear`）→ `iLostGold` を得る
-  - 他のチームの文化がタイルを取る（`CvPlot::checkOutpost`）→ `iLostGold` を得る（蛮族に取られたときはなし）
+- `bClaimsPlot` の施設を失う条件（どれも施設が消える）:
+  - 他のチーム（蛮族を除く）が `iForeignCityExclusionRange` 以内に都市を建てる・都市を移す（`CvPlayer::removeOutpostsNear`）→ `iCompensationGold` を得る
+  - 他のチームの文化がタイルを取る（`CvPlot::checkOutpost`）→ `iCompensationGold` を得る（蛮族に取られたときはなし）
   - 略奪される → **金銭なし**
   - 建てた文明が滅びる
-- `iLostGold` はゲーム速度の `iTrainPercent` で伸び縮みする。
+- `iCompensationGold` はゲーム速度の `iTrainPercent` で伸び縮みする。
 - 自国の都市があとから近くにできても残る。別の施設に建て替えると領土の主張もなくなる。
 - `bUpgradeUnworked`: 市民が働かなくても `ImprovementUpgrade` の施設に育つ（志向の `bImprovementUpgradeUnworked` は全施設、こちらはこの施設だけ）。
-- **上位の施設（育ったあと）にも `Outpost` を書く**（書かないと、育ったときに領土の主張がなくなる）。文化圏の広がりは施設ごとの `iCulture`・`iCultureRange`。
+- **上位の施設（育ったあと）にも `bClaimsPlot` を書く**（書かないと、育ったときに領土の主張がなくなる）。文化圏の広がりは施設ごとの `iCulture`・`iCultureRange`。
 - AI: 労働者が、都市圏の外の見えている資源を選んで向かう（`CvUnitAI::AI_outpost`、`AI_workerMove`）。道路はあとから `AI_connectBonus` がつなぐ。人間の自動労働者は使わない。
-- 説明文 `TXT_KEY_IMPROVEMENT_OUTPOST_SITE`・`_BONUS_ONLY`・`_CLAIM`・`_LOST`、`TXT_KEY_IMPROVEMENT_UPGRADE_UNWORKED`。メッセージは `TXT_KEY_MISC_OUTPOST_LOST_CITY`・`_CULTURE`・`_BARBARIAN`。
-- Python: `CvImprovementInfo.isOutpost()`・`getOutpostCityDistance()`・`getOutpostForeignCityDistance()`・`getOutpostLostGold()`・`isUpgradeUnworked()`、`CyPlot.getOutpostPlayer()`。
-- キャッシュの形式: `CvImprovementInfo` `uiFlag=19`
+- 説明文 `TXT_KEY_IMPROVEMENT_OUTPOST_OUTSIDE_RADIUS`・`_MAX_DISTANCE`・`_FOREIGN_CITY`・`_BONUS_ONLY`・`_CLAIM`・`_LOST`（`iForeignCityExclusionRange` があれば `_LOST_CITY`）・`_COMPENSATION`、`TXT_KEY_IMPROVEMENT_UPGRADE_UNWORKED`。メッセージは `TXT_KEY_MISC_OUTPOST_LOST_CITY`・`_CULTURE`・`_BARBARIAN` と、金銭があるときだけ続く `TXT_KEY_MISC_OUTPOST_COMPENSATION`。
+- Python: `CvImprovementInfo.isClaimsPlot()`・`isOutpostOutsideCityRadius()`・`getOutpostMaxCityDistance()`・`getOutpostForeignCityExclusionRange()`・`getOutpostCompensationGold()`・`isUpgradeUnworked()`、`CyPlot.getOutpostPlayer()`。
+- キャッシュの形式: `CvImprovementInfo` `uiFlag=19`、`bClaimsPlot` と `bOutsideCityRadius` は `uiFlag=21`
+- 検証: `IMPROVEMENT_TEST_OUTPOST`（全部入り）、`IMPROVEMENT_TEST_CLAIM`（`bClaimsPlot` だけ）。自動テスト `outpost`・`claimsPlot`・`outpostAI`
 
 ### `ImprovementInfo/bTunnel`
 

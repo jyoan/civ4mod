@@ -5453,7 +5453,7 @@ void CvPlayer::takeConquestCulture(CvCity* pNewCity, PlayerTypes eOldOwner)
 				{
 					if (pNewCity->cultureDistance(iDX, iDY) <= iRange)
 					{
-						pLoopPlot = GC.getMapINLINE().plotXYForUnits(pNewCity->getOwnerINLINE(), pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+						pLoopPlot = GC.getMapINLINE().plotXYForUnits(pNewCity->getOwnerINLINE(), pNewCity->getX_INLINE(), pNewCity->getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 						if (pLoopPlot != NULL)
 						{

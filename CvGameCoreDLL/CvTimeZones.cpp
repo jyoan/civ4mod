@@ -4,7 +4,7 @@
 // the player the capital gets the YieldModifiers and CommerceModifiers (in CvCity::getCityEffectYieldModifier). The number of these zones is kept
 // (CvPlayer::getNumCityTimeZones, not saved) and counted again when the player gains, loses or moves a city (updateTimeZones).
 //
-// With TimeZones/iSeaZoneLand a zone with little land is a sea zone: it also counts once a ship of the player has been in it
+// With TimeZones/iMinLandPlots a zone with little land is a sea zone: it also counts once a ship of the player has been in it
 // (visitTimeZone, m_iSeaZonesVisited). isTimeZoneHeld is the test for a zone that counts.
 //
 // PyOnTimeZones of the traits (and OnTimeZones of their Actions) runs when the player has cities in more zones than ever before
@@ -75,11 +75,11 @@ bool CvPlayer::isCityTimeZone(int iZone, const CvCity* pIgnoreCity) const
 	return false;
 }
 
-// A zone with fewer land plots than iSeaZoneLand of the traits (peaks not counted)
+// A zone with fewer land plots than iMinLandPlots of the traits (peaks not counted)
 bool CvPlayer::isSeaTimeZone(int iZone) const
 {
 	int iNumZones = getNumTimeZones();
-	int iSeaZoneLand = 0;
+	int iMinLandPlots = 0;
 	int iI;
 
 	if (iNumZones == 0)
@@ -90,9 +90,9 @@ bool CvPlayer::isSeaTimeZone(int iZone) const
 	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
 	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		iSeaZoneLand = std::max(iSeaZoneLand, GC.getTraitInfo(aeTraits[iI]).getSeaZoneLand());
+		iMinLandPlots = std::max(iMinLandPlots, GC.getTraitInfo(aeTraits[iI]).getSeaZoneLand());
 	}
-	if (iSeaZoneLand == 0)
+	if (iMinLandPlots == 0)
 	{
 		return false;
 	}
@@ -113,7 +113,7 @@ bool CvPlayer::isSeaTimeZone(int iZone) const
 		}
 	}
 
-	return (m_aiTimeZoneLand[iZone] < iSeaZoneLand);
+	return (m_aiTimeZoneLand[iZone] < iMinLandPlots);
 }
 
 // The zone counts: a city of the player in it, or a sea zone a ship of the player has been in

@@ -48,6 +48,7 @@ Several nodes are shared with other chapters: `Conquest` and `Borders` have more
 | `StackUnitClasses` | Needed. A list of `<UnitClassType>`. The set is active when at least one of your units of these classes is on the tile. |
 | `StackPromotionTypes` | Needed. A list of `<PromotionType>`. All the promotions are given. |
 | `StackUnitCombats` | A list of `<UnitCombatType>`: the units that get the promotions. If it is left out, all the units that have a unit combat type. |
+| `bStackHeldOnly` (v4) | If 1, the units on the tile get only the promotions that a unit of `StackUnitClasses` has itself. Its own promotions do not change. |
 | `bStackUnitsToo` | If 1, the units of `StackUnitClasses` also get the promotions while an other unit of yours that the set applies to is on the tile (so it works for a great general, who has no unit combat type, to keep him in step with the army). |
 
 - A target unit has the promotions while a unit of those classes (not the unit itself) is on the same tile, and loses them when it is not.
@@ -74,25 +75,57 @@ Several nodes are shared with other chapters: `Conquest` and `Borders` have more
 - Python: `CvTraitInfo.getNumStackPromotionSets()`, `getStackPromotionSetNumUnitClasses(i)`, `getStackPromotionSetUnitClass(i, j)`, `getStackPromotionSetNumPromotions(i)`, `getStackPromotionSetPromotion(i, j)`, `getStackPromotionSetNumUnitCombats(i)`, `getStackPromotionSetUnitCombat(i, j)`, `isStackPromotionSetStackUnitsToo(i)`.
 - The AI keeps one great general or commander (a unit that does not fight) of each class in `StackUnitClasses` with its main attacking army, instead of spending it.
 
-### TraitInfo/GreatGeneralLevel
+### TraitInfo/CombatLevel (v4)
 
-- Value: a node. Optional. Each great general raises a level, and all your units have more combat strength.
+- Value: a node. Optional. All your units have more combat strength for each combat level of the civilization.
 
 | Tag | Meaning |
 |---|---|
-| `iGeneralLevelCombatPercent` | Needed. +X% combat strength of all units for each level. |
-| `iMaxGeneralLevel` | The highest level. Left out or -1: no cap. |
-| `bNoGeneralUnit` | If 1, no great general appears when the level goes up. |
-| `bAfterTactics` | If 1, only the great generals that do not become a right of `Commander` to spread a tactic count. |
+| `iCombatPercent` | Needed. +X% combat strength of all units for each level. |
+| `iMaxLevel` | The highest level. Left out or -1: no cap. |
+| `bGreatGenerals` | If 1, each great general is a level. |
+| `bNoGreatGeneralUnit` | With `bGreatGenerals`. If 1, no great general appears when the level goes up. |
+| `bAfterTactics` | With `bGreatGenerals`. If 1, only the great generals that do not become a right of `Commander` to spread a tactic count. |
+
+- `iCombatLevel` of the `Actions` ([actions.md](actions.md)) raises or lowers the level too, at any event: a technology, a victory, a building. With several traits that have `CombatLevel`, `iCombatLevel` counts for all of them.
 
 ```xml
-<GreatGeneralLevel>
-	<iGeneralLevelCombatPercent>5</iGeneralLevelCombatPercent>
-	<bNoGeneralUnit>1</bNoGeneralUnit>
-</GreatGeneralLevel>
+<CombatLevel>
+	<iCombatPercent>5</iCombatPercent>
+	<bGreatGenerals>1</bGreatGenerals>
+	<bNoGreatGeneralUnit>1</bNoGreatGeneralUnit>
+</CombatLevel>
 ```
 
-- Python: `CyPlayer.getGreatGeneralLevel()`, `getGreatGeneralLevelCombatPercent()`, `CvTraitInfo.getGeneralLevelCombatPercent()`, `getMaxGeneralLevel()`, `isNoGeneralUnit()`, `isGeneralLevelAfterTactics()`.
+- Python: `CyPlayer.getCombatLevel()`, `getCombatLevelPercent()`, `CvTraitInfo.getCombatLevelPercent()`, `getMaxCombatLevel()`, `isCombatLevelGreatGenerals()`, `isCombatLevelNoGreatGeneralUnit()`, `isCombatLevelAfterTactics()`.
+
+### TraitInfo/Commander (v4)
+
+- Value: a node. Optional. Instead of great generals, the tactics that a commander unit has learned spread to the whole army.
+
+| Tag | Meaning |
+|---|---|
+| `UnitClassType` | Needed. The unit class of the commander. |
+| `iMaxExperiencePerCombat` | The commander gets the experience that your land units on its tile get in combat, at most this much for one combat. Left out or -1: no cap. 0: none. |
+| `TacticTraits` | Needed. A list of `<TraitType>`. One tactic is one trait, and the promotions of its `FreePromotionSets` are the promotions of the tactic. |
+
+- The commander has learned a tactic when it has all the promotions of it. When a great general would be born, the civilization gets a right to spread a tactic instead. Using the right gives it the trait of a tactic that is learned. A human chooses it on a screen, the AI follows the order of the list. When no tactic is left to spread, great generals are born as normally.
+- With `bFreePromotionExistingUnits` 1 in the `FreePromotionSet` of the tactic, the units you already have get the promotions too when it spreads.
+- To let the tactic work first for the units on the tile of the commander only, write its unit class and the promotions of the tactic in `StackPromotions`, with `bStackHeldOnly` 1.
+- You give the commander yourself, for example with `UnitClasses` of the `Actions`. If you make a unit combat type for the commander alone and write it in the `UnitCombats` of the promotions, no other unit can choose them.
+
+```xml
+<Commander>
+	<UnitClassType>UNITCLASS_EXAMPLE_COMMANDER</UnitClassType>
+	<iMaxExperiencePerCombat>1</iMaxExperiencePerCombat>
+	<TacticTraits>
+		<TraitType>TRAIT_EXAMPLE_SIEGE_TACTIC</TraitType>
+		<TraitType>TRAIT_EXAMPLE_HOME_TACTIC</TraitType>
+	</TacticTraits>
+</Commander>
+```
+
+- Python: `CyPlayer.isCommanderPlayer()`, `getCommanderRights()`, `countCommanderTacticsLeft()`, `countCommanderTacticsReady()`, `showCommanderPopup()`.
 
 ## Experience, production and upgrades by unit type
 
@@ -282,7 +315,7 @@ Your units surround an enemy city and starve it out. The city is besieged when u
 
 | Tag | When left out | Meaning |
 |---|---|---|
-| `iMaxGap` | 1 | How many tiles side by side may stay open. With 1, every second tile is enough: 4 tiles for a city on open land. With 0, all 8 tiles. |
+| `iMaxOpenPlots` | 1 | How many tiles side by side may stay open. With 1, every second tile is enough: 4 tiles for a city on open land. With 0, all 8 tiles. |
 | `iFoodPercent` | 0 | The food that comes into a besieged city (%). With 0, none at all. |
 | `iSurrenderTurns` | 5 | The turns without food until the city surrenders, longer or shorter with the game speed. With 0, it never does. |
 | `iGarrisonDamage` | 10 | The HP the garrison loses each turn without food (% of the maximum HP). |
@@ -292,7 +325,7 @@ Your units surround an enemy city and starve it out. The city is besieged when u
 - At least one land combat unit of yours has to stand there.
 - A besieged city works only its own tile, and its units do not heal. Without food it loses 1 population each turn.
 - When the city surrenders, the garrison is disbanded. You conquer the city, but it keeps the population that is left and its buildings. The strongest unit beside it marches in.
-- The siege is over, and the turns start from 0 again, when there is a gap larger than `iMaxGap`. The owner of the city has its own turn to break it.
+- The siege is over, and the turns start from 0 again, when there is a gap larger than `iMaxOpenPlots`. The owner of the city has its own turn to break it.
 - The mouse over a city shows who besieges it and the turns until it surrenders. A player with the trait also sees how many tiles are still open around the cities of its enemies.
 - With several traits, all the numbers of the one that makes the city surrender first are used.
 - **AI:** an AI with the trait spreads its army around a city it cannot storm, and waits. The garrison of a besieged AI city fights its way out.
@@ -300,7 +333,7 @@ Your units surround an enemy city and starve it out. The city is besieged when u
 
 ```xml
 <Siege>
-	<iMaxGap>1</iMaxGap>
+	<iMaxOpenPlots>1</iMaxOpenPlots>
 	<iSurrenderTurns>5</iSurrenderTurns>
 	<iGarrisonDamage>10</iGarrisonDamage>
 </Siege>

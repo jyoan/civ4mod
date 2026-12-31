@@ -246,6 +246,7 @@ The counts are saved. An Action of a trait counts for each player, and the count
 | `iResearch` | Research for the current technology. |
 | `iGoldenAgePercent` | A golden age of this percentage of the normal length (100 = a normal one). It adds to a golden age that is going on. |
 | `iGreatGeneralPoints` | Points for a great general. |
+| `iCombatLevel` (v4) | Combat levels of the civilization. They change the combat strength of all its units while it has a trait with [CombatLevel](trait-military.md). A negative number lowers the level, not below 0 in all. |
 | `FreeTraits` | The player gains these traits (a list of `TraitType`): for good, or for some turns with `iTraitTurns`. |
 | `iTraitTurns` | The number of turns of `FreeTraits`. For a trait that already has turns left, the longer of the two. |
 | `LeaderType` (v3) | This leader (`LEADER_...`) takes over. See below. |

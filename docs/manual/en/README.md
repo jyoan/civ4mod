@@ -78,7 +78,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 
 These rules are the same in all the chapters.
 
-- **Every tag is optional.** A tag that you leave out is 0, false, or an empty list. Write only the tags that are not at the default value. Write "none" as `NONE` (for example, there is no `UPKEEP_NONE`).
+- **Every tag is optional.** A tag that you leave out is 0, false, or an empty list (some tags in nodes are not: see "Tags that are not 0 when left out" below). Write only the tags that are not at the default value. Write "none" as `NONE` (for example, there is no `UPKEEP_NONE`).
 - **The order of the tags** is the order of the schema (`CIV4*Schema.xml`). The schemas of the mod are in `Assets\XML\`. A new tag is `minOccurs="0"` in the schema. The schemas have headings in comments (for example "Happiness and health") that show where a tag goes.
 - **Lists.** In a list of `<iYield>`, the order is food, production, commerce. In a list of `<iCommerce>`, the order is gold, research, culture, espionage. A list can be shorter than the number of entries; the rest is 0.
 - **A file of the mod replaces the file of the base game with the same name.** To change an XML or Python file of the base game, copy it first to the same relative path under `Assets\`, and then edit the copy. The XML files are ASCII with CRLF; keep that. The Python of the base game is Python 2.4, so there is no `with`, no `a if c else b`, no `except E as e` and no `str.format`.
@@ -89,3 +89,41 @@ These rules are the same in all the chapters.
 - **Existing saved games.** A value that is added to the player when the game starts (marked "start" in the tables of the trait chapters) is not given to a saved game that was started without it. Test such a tag in a new game. Everything else is computed each time and works in an old save.
 - **(v2) and (v3).** With this mark, a tag or a rule came with version 2.0 or 3.0 of the mod. An XML file with a tag of 3.0 does not load in an older version. Not everything that came with 2.0 has the mark.
 - **Examples.** The XML examples use names such as `TRAIT_EXAMPLE`. Replace them with the names of your Infos. An example shows only the tags of the section; a real Info also needs the tags of the base game.
+
+## Tags that are not 0 when left out
+
+When you write the parent node and leave out only one of these tags, it has this value. Besides these, a tag for an upper limit (`iMaxLevel`, `iMaxColonies`, `iMaxPercent` and the like) means "no limit" when it is left out or -1. The chapters describe each tag.
+
+| Tag of a trait | Value when left out |
+|---|---|
+| `iMaxAnarchy` | -1 |
+| `CityFoundedTerrains/iRange` | 1 |
+| `CityFoundedUnit/iNumUnits` | 1 |
+| `SeaStart/iMinLandDistance`, `iMaxLandDistance` | 2, 5 |
+| `FoundingVassal/iRange` | 5 |
+| `FoundingOverlord/iMinAreaPlots`, `iPeaceGoldenAgePercent`, `iCityGoldenAgePercent`, `iEliminateGoldenAgePercent` | 20, 100, 200, 300 |
+| `PersonalUnion/iMinRange`, `iRange` | 3, 5 |
+| `TechShare/iTeams` | 1 |
+| `Conquest/Knowledge/bTech`, `iResearchPerPopulation`, `iResearchBuildingCostPercent`, `iResearchCulturePercent` | 1, 20, 20, 10 |
+| `PeaceTribute/iPayments`, `iPopulation`, `iMinWarSuccess` | 1, 1, 1 |
+| `TimeZones/iNumZones` | 12 |
+| `Borders/Wall/iGateEdges` | 4 |
+| `Borders/Occupation/iTurnsAfterPeace` | 10 (`PEACE_TREATY_LENGTH`) |
+| `Borders/EnemyAttrition/iLimit` | 100 |
+| `Siege/iMaxOpenPlots`, `iSurrenderTurns`, `iGarrisonDamage`, `iGarrisonDamageLimit` | 1, 5, 10, 90 |
+
+## Tags with a new name
+
+After 3.0 these tags got names that say what they do. An XML file with the names of 3.0 still works (if both are there, the new one counts). Use the new names in what you write from now on.
+
+| Name in 3.0 (traits) | New name |
+|---|---|
+| `MapWrap/bUnitsWrapX` | `bOwnerWrapX` |
+| `MapWrap/bUnitsWrapY` | `bOwnerWrapY` |
+| `Siege/iMaxGap` | `iMaxOpenPlots` |
+| `FoodSharing/iCappedPercent` | `iFullCityPercent` |
+| `TimeZones/iSeaZoneLand` | `iMinLandPlots` |
+| `Borders/Occupation/iKeepTurns` | `iTurnsAfterPeace` |
+| `Borders/Occupation/iUnheldTurns` | `iTurnsWithoutUnit` |
+| `iGreatPeoplePoolPercent` | `iGreatPeopleToCapitalPercent` |
+| `ProvokeWar/bProvokeWar` | Not needed any more: `ProvokeWar` by itself turns it on (0 still turns it off). |

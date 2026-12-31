@@ -517,7 +517,7 @@
   - `CyPlayer.getGreatPeopleHurryGold()`・`getGreatPeopleHurryUnit()`（-1 は割合）
   - `CyCity.getTotalGreatPeopleUnitProgress()`・`getGreatPeopleHurryPoints()`・`getGreatPeopleHurryCost()`・`canHurryGreatPeople()`・`hurryGreatPeople()`（最後は全員のコンピューターで呼ぶこと）
 
-## `TraitInfo/iGreatPeoplePoolPercent`
+## `TraitInfo/iGreatPeopleToCapitalPercent`
 
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-12-25。首都以外の都市の偉人ポイントの N% が、首都の偉人のバーに集まる。BtS では都市ごとに別々にたまる。コードは `CvGreatPeople.cpp`。使う指導者（`civ-design`）: ルイ14世（ヴェルサイユの宮廷）。

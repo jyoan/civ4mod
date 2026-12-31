@@ -271,11 +271,12 @@ m_iOccupationUnheldTurns(0),
 m_bOccupationRetakeOnEnter(false),
 m_iFollowBorderRange(0),
 m_iCommanderUnitClass(NO_UNITCLASS),
-m_iCommanderExperiencePerCombat(-1),
-m_iGeneralLevelCombatPercent(0),
-m_iMaxGeneralLevel(-1),
-m_bNoGeneralUnit(false),
-m_bGeneralLevelAfterTactics(false),
+m_iCommanderMaxExperiencePerCombat(-1),
+m_iCombatLevelPercent(0),
+m_iMaxCombatLevel(-1),
+m_bCombatLevelGreatGenerals(false),
+m_bCombatLevelNoGreatGeneralUnit(false),
+m_bCombatLevelAfterTactics(false),
 m_bSiege(false),
 m_iSiegeMaxGap(0),
 m_iSiegeFoodPercent(0),
@@ -968,7 +969,7 @@ bool CvTraitInfo::isMeltIceY() const
 	return m_bMeltIce && m_bWrapY;
 }
 
-// MapWrap/bUnitsWrapX, bUnitsWrapY (added by Trait Workshop): the units of the player cross the east and west edges / the north and
+// MapWrap/bOwnerWrapX, bOwnerWrapY (added by Trait Workshop): the units of the player cross the east and west edges / the north and
 // south edges of the map, which stay disconnected for everything else and everyone else (CvMap::updateUnitsWrap)
 bool CvTraitInfo::isUnitsWrapX() const
 {
@@ -1398,7 +1399,7 @@ bool CvTraitInfo::isWonderReplicaDefeatedOnly() const
 	return m_bWonderReplicaDefeatedOnly;
 }
 
-// iGreatPeoplePoolPercent (added by Trait Workshop): this share of the great people points of the other cities goes to the bar of
+// iGreatPeopleToCapitalPercent (added by Trait Workshop): this share of the great people points of the other cities goes to the bar of
 // the capital (CvCity::doGreatPeoplePool)
 int CvTraitInfo::getGreatPeoplePoolPercent() const
 {
@@ -1974,9 +1975,9 @@ int CvTraitInfo::getCommanderUnitClass() const
 	return m_iCommanderUnitClass;
 }
 
-int CvTraitInfo::getCommanderExperiencePerCombat() const
+int CvTraitInfo::getCommanderMaxExperiencePerCombat() const
 {
-	return m_iCommanderExperiencePerCombat;
+	return m_iCommanderMaxExperiencePerCombat;
 }
 
 int CvTraitInfo::getNumCommanderTactics() const
@@ -2011,6 +2012,16 @@ int CvTraitInfo::getStackPromotionSetUnitCombat(int i, int j) const
 }
 
 // StackPromotions: unit classes and promotions are loaded before the traits
+// A tag of 3.0 with a new name: the XML may still have the old one, and the new one wins (added by Trait Workshop)
+template <class T>
+static void readRenamedValue(CvXMLLoadUtility* pXML, T* pValue, const TCHAR* szName, const TCHAR* szOldName, T tDefault)
+{
+	T tOld;
+
+	pXML->GetChildXmlValByName(&tOld, szOldName, tDefault);
+	pXML->GetChildXmlValByName(pValue, szName, tOld);
+}
+
 static void readStackPromotions(CvXMLLoadUtility* pXML, std::vector<StackPromotionSet>& aSets)
 {
 	aSets.clear();
@@ -2423,7 +2434,7 @@ int CvTraitInfo::getBorderWallGateEdges() const
 }
 
 // Borders/Occupation (added by Trait Workshop): the land units of the player occupy the enemy land they stand on at the end of the
-// turn (CvOccupation.cpp). iKeepTurns: it goes back so many turns after the peace, -1 never
+// turn (CvOccupation.cpp). iTurnsAfterPeace: it goes back so many turns after the peace, -1 never
 bool CvTraitInfo::isOccupation() const
 {
 	return m_bOccupation;
@@ -2434,7 +2445,7 @@ int CvTraitInfo::getOccupationKeepTurns() const
 	return m_iOccupationKeepTurns;
 }
 
-// iUnheldTurns: it goes back after so many turns without a unit of the player on it, 0 never
+// iTurnsWithoutUnit: it goes back after so many turns without a unit of the player on it, 0 never
 int CvTraitInfo::getOccupationUnheldTurns() const
 {
 	return m_iOccupationUnheldTurns;
@@ -2446,7 +2457,7 @@ bool CvTraitInfo::isOccupationRetakeOnEnter() const
 	return m_bOccupationRetakeOnEnter;
 }
 
-// Borders/Follow (added by Trait Workshop): the borders go on beyond the culture range along these features and routes
+// Borders/ExtendAlong (added by Trait Workshop): the borders go on beyond the culture range along these features and routes
 // (CvBorderFollow.cpp). iRange: so many plots, 0 as many as the culture range of the city
 bool CvTraitInfo::isFollowBorders() const
 {
@@ -2468,29 +2479,34 @@ int CvTraitInfo::getFollowBorderRange() const
 	return m_iFollowBorderRange;
 }
 
-// GreatGeneralLevel (added by Trait Workshop, CvCommander.cpp)
-int CvTraitInfo::getGeneralLevelCombatPercent() const
+// CombatLevel (added by Trait Workshop, CvCommander.cpp)
+int CvTraitInfo::getCombatLevelPercent() const
 {
-	return m_iGeneralLevelCombatPercent;
+	return m_iCombatLevelPercent;
 }
 
-int CvTraitInfo::getMaxGeneralLevel() const
+int CvTraitInfo::getMaxCombatLevel() const
 {
-	return m_iMaxGeneralLevel;
+	return m_iMaxCombatLevel;
 }
 
-bool CvTraitInfo::isNoGeneralUnit() const
+bool CvTraitInfo::isCombatLevelGreatGenerals() const
 {
-	return m_bNoGeneralUnit;
+	return m_bCombatLevelGreatGenerals;
 }
 
-bool CvTraitInfo::isGeneralLevelAfterTactics() const
+bool CvTraitInfo::isCombatLevelNoGreatGeneralUnit() const
 {
-	return m_bGeneralLevelAfterTactics;
+	return m_bCombatLevelNoGreatGeneralUnit;
+}
+
+bool CvTraitInfo::isCombatLevelAfterTactics() const
+{
+	return m_bCombatLevelAfterTactics;
 }
 
 // Siege (added by Trait Workshop): the units of the player starve an enemy city out when they close the plots around it, but for gaps
-// of iMaxGap plots (CvSiege.cpp). iFoodPercent % of the food still comes in; with an empty store the garrison loses iGarrisonDamage %
+// of iMaxOpenPlots plots (CvSiege.cpp). iFoodPercent % of the food still comes in; with an empty store the garrison loses iGarrisonDamage %
 // of its health a turn, down to iGarrisonDamageLimit, and the city surrenders after iSurrenderTurns turns (0: never)
 bool CvTraitInfo::isSiege() const
 {
@@ -3201,7 +3217,7 @@ int CvTraitInfo::getNumTimeZones() const
 	return m_iNumTimeZones;
 }
 
-// iSeaZoneLand: a zone with fewer land plots than this (peaks not counted) is a sea zone, counted once a ship of the player
+// iMinLandPlots: a zone with fewer land plots than this (peaks not counted) is a sea zone, counted once a ship of the player
 // has been in it
 int CvTraitInfo::getSeaZoneLand() const
 {
@@ -5140,7 +5156,7 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 	m_iSeaStartUnitClass = NO_UNITCLASS;
 	m_iSeaStartMinLandDistance = 0;
 	m_iSeaStartMaxLandDistance = 0;
-	// MapWrap (added by Trait Workshop): bWrapX, bWrapY, bMeltIce, bUnitsWrapX, bUnitsWrapY, bNoWrapX, bNoWrapY
+	// MapWrap (added by Trait Workshop): bWrapX, bWrapY, bMeltIce, bOwnerWrapX, bOwnerWrapY, bNoWrapX, bNoWrapY
 	m_bWrapX = false;
 	m_bWrapY = false;
 	m_bMeltIce = false;
@@ -5153,8 +5169,8 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_bWrapX, "bWrapX");
 		pXML->GetChildXmlValByName(&m_bWrapY, "bWrapY");
 		pXML->GetChildXmlValByName(&m_bMeltIce, "bMeltIce");
-		pXML->GetChildXmlValByName(&m_bUnitsWrapX, "bUnitsWrapX");
-		pXML->GetChildXmlValByName(&m_bUnitsWrapY, "bUnitsWrapY");
+		readRenamedValue(pXML, &m_bUnitsWrapX, "bOwnerWrapX", "bUnitsWrapX", false);
+		readRenamedValue(pXML, &m_bUnitsWrapY, "bOwnerWrapY", "bUnitsWrapY", false);
 		pXML->GetChildXmlValByName(&m_bNoWrapX, "bNoWrapX");
 		pXML->GetChildXmlValByName(&m_bNoWrapY, "bNoWrapY");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
@@ -5350,7 +5366,7 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
-	pXML->GetChildXmlValByName(&m_iGreatPeoplePoolPercent, "iGreatPeoplePoolPercent");
+	readRenamedValue(pXML, &m_iGreatPeoplePoolPercent, "iGreatPeopleToCapitalPercent", "iGreatPeoplePoolPercent", 0);
 
 	// TechShare (CvTeamTags.cpp; the attitudes are loaded before the traits)
 	m_iTechShare = 0;
@@ -5468,10 +5484,10 @@ void CvTraitInfo::readCityAndEconomyValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iDenounceAttitudeChange, "iDenounceAttitudeChange");
 	pXML->GetChildXmlValByName(&m_iTributeDemandTurns, "iTributeDemandTurns");
 	pXML->GetChildXmlValByName(&m_iNonAggressionTurns, "iNonAggressionTurns");
-	// ProvokeWar: bProvokeWar, OptionText, MessageText
+	// ProvokeWar: OptionText, MessageText. The node turns it on (bProvokeWar of 3.0, not needed any more, can still turn it off)
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ProvokeWar"))
 	{
-		pXML->GetChildXmlValByName(&m_bProvokeWar, "bProvokeWar");
+		pXML->GetChildXmlValByName(&m_bProvokeWar, "bProvokeWar", true);
 		pXML->GetChildXmlValByName(m_szProvokeWarOptionText, "OptionText");
 		pXML->GetChildXmlValByName(m_szProvokeWarMessageText, "MessageText");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
@@ -6314,11 +6330,11 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iLargestCityHappiness, "iLargestCityHappiness");
 	pXML->GetChildXmlValByName(&m_iHappyPerMilitaryUnit, "iHappyPerMilitaryUnit");
 	pXML->GetChildXmlValByName(&m_iFoodKept, "iFoodKept");
-	// FoodSharing: iPercent, iCappedPercent (added by Trait Workshop). Without iCappedPercent, all cities give the same part
+	// FoodSharing: iPercent, iFullCityPercent (added by Trait Workshop). Without iFullCityPercent, all cities give the same part
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "FoodSharing"))
 	{
 		pXML->GetChildXmlValByName(&m_iFoodSharingPercent, "iPercent");
-		pXML->GetChildXmlValByName(&m_iFoodSharingCappedPercent, "iCappedPercent", m_iFoodSharingPercent);
+		readRenamedValue(pXML, &m_iFoodSharingCappedPercent, "iFullCityPercent", "iCappedPercent", m_iFoodSharingPercent);
 		pXML->GetChildXmlValByName(&m_iFoodSharingDeliveryBonus, "iDeliveryBonus");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
@@ -6472,7 +6488,7 @@ void CvTraitInfo::readCityEffects(CvXMLLoadUtility* pXML)
 	{
 		pXML->GetChildXmlValByName(&m_iNumTimeZones, "iNumZones", 12);
 		m_iNumTimeZones = std::max(0, std::min(31, m_iNumTimeZones));	// the zones sailed are bits of an int
-		pXML->GetChildXmlValByName(&m_iSeaZoneLand, "iSeaZoneLand", 0);
+		readRenamedValue(pXML, &m_iSeaZoneLand, "iMinLandPlots", "iSeaZoneLand", 0);
 		readCityEffectArray(pXML, "YieldModifiers", false, m_aiTimeZoneYieldModifiers);
 		readCityEffectArray(pXML, "CommerceModifiers", true, m_aiTimeZoneCommerceModifiers);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
@@ -6635,13 +6651,13 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
 
-		// Occupation: iKeepTurns (as long as a peace treaty when left out), iUnheldTurns, bRetakeOnEnter
+		// Occupation: iTurnsAfterPeace (as long as a peace treaty when left out), iTurnsWithoutUnit, bRetakeOnEnter
 		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Occupation"))
 		{
 			m_bOccupation = true;
-			pXML->GetChildXmlValByName(&m_iOccupationKeepTurns, "iKeepTurns", GC.getDefineINT("PEACE_TREATY_LENGTH"));
+			readRenamedValue(pXML, &m_iOccupationKeepTurns, "iTurnsAfterPeace", "iKeepTurns", GC.getDefineINT("PEACE_TREATY_LENGTH"));
 			m_iOccupationKeepTurns = std::max(-1, m_iOccupationKeepTurns);
-			pXML->GetChildXmlValByName(&m_iOccupationUnheldTurns, "iUnheldTurns");
+			readRenamedValue(pXML, &m_iOccupationUnheldTurns, "iTurnsWithoutUnit", "iUnheldTurns", 0);
 			pXML->GetChildXmlValByName(&m_bOccupationRetakeOnEnter, "bRetakeOnEnter");
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
@@ -6654,11 +6670,11 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}
 
-		// Follow: FollowedFeatures, FollowedRoutes (the route types are loaded after the traits: readPass3()), iRange
-		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Follow"))
+		// ExtendAlong: Features, Routes (the route types are loaded after the traits: readPass3()), iRange
+		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "ExtendAlong"))
 		{
-			readTypeList(pXML, "FollowedFeatures", m_aiFollowedBorderFeatures);
-			readTypeList(pXML, "FollowedRoutes", m_aszFollowedBorderRouteTypes);
+			readTypeList(pXML, "Features", m_aiFollowedBorderFeatures);
+			readTypeList(pXML, "Routes", m_aszFollowedBorderRouteTypes);
 			pXML->GetChildXmlValByName(&m_iFollowBorderRange, "iRange");
 			m_iFollowBorderRange = std::max(0, m_iFollowBorderRange);
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
@@ -6671,20 +6687,21 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Commander"))
 	{
 		CvString szUnitClass;
-		pXML->GetChildXmlValByName(szUnitClass, "CommanderUnitClass");
+		pXML->GetChildXmlValByName(szUnitClass, "UnitClassType");
 		m_iCommanderUnitClass = pXML->FindInInfoClass(szUnitClass);
-		pXML->GetChildXmlValByName(&m_iCommanderExperiencePerCombat, "iCommanderExperiencePerCombat", -1);
-		readTypeList(pXML, "CommanderTactics", m_aszCommanderTacticTypes);
+		pXML->GetChildXmlValByName(&m_iCommanderMaxExperiencePerCombat, "iMaxExperiencePerCombat", -1);
+		readTypeList(pXML, "TacticTraits", m_aszCommanderTacticTypes);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
-	// GreatGeneralLevel (added by Trait Workshop)
-	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "GreatGeneralLevel"))
+	// CombatLevel (added by Trait Workshop)
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CombatLevel"))
 	{
-		pXML->GetChildXmlValByName(&m_iGeneralLevelCombatPercent, "iGeneralLevelCombatPercent");
-		pXML->GetChildXmlValByName(&m_iMaxGeneralLevel, "iMaxGeneralLevel", -1);
-		pXML->GetChildXmlValByName(&m_bNoGeneralUnit, "bNoGeneralUnit");
-		pXML->GetChildXmlValByName(&m_bGeneralLevelAfterTactics, "bAfterTactics");
+		pXML->GetChildXmlValByName(&m_iCombatLevelPercent, "iCombatPercent");
+		pXML->GetChildXmlValByName(&m_iMaxCombatLevel, "iMaxLevel", -1);
+		pXML->GetChildXmlValByName(&m_bCombatLevelGreatGenerals, "bGreatGenerals");
+		pXML->GetChildXmlValByName(&m_bCombatLevelNoGreatGeneralUnit, "bNoGreatGeneralUnit");
+		pXML->GetChildXmlValByName(&m_bCombatLevelAfterTactics, "bAfterTactics");
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 
@@ -6692,7 +6709,7 @@ void CvTraitInfo::readNodes2(CvXMLLoadUtility* pXML)
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "Siege"))
 	{
 		m_bSiege = true;
-		pXML->GetChildXmlValByName(&m_iSiegeMaxGap, "iMaxGap", 1);
+		readRenamedValue(pXML, &m_iSiegeMaxGap, "iMaxOpenPlots", "iMaxGap", 1);
 		pXML->GetChildXmlValByName(&m_iSiegeFoodPercent, "iFoodPercent");
 		pXML->GetChildXmlValByName(&m_iSiegeSurrenderTurns, "iSurrenderTurns", 5);
 		pXML->GetChildXmlValByName(&m_iSiegeGarrisonDamage, "iGarrisonDamage", 10);
@@ -6992,7 +7009,7 @@ bool CvTraitInfo::readPass3()
 	int iRoute;
 	int i;
 
-	// Commander/CommanderTactics (added by Trait Workshop): traits, also those after this one
+	// Commander/TacticTraits (added by Trait Workshop): traits, also those after this one
 	m_aiCommanderTactics.clear();
 	for (i = 0; i < (int)m_aszCommanderTacticTypes.size(); i++)
 	{
@@ -7003,7 +7020,7 @@ bool CvTraitInfo::readPass3()
 		}
 		else
 		{
-			sprintf(szMessage, "Tag: %s in Commander/CommanderTactics of CIV4TraitInfos.xml was incorrect", m_aszCommanderTacticTypes[i].GetCString());
+			sprintf(szMessage, "Tag: %s in Commander/TacticTraits of CIV4TraitInfos.xml was incorrect", m_aszCommanderTacticTypes[i].GetCString());
 			gDLL->MessageBox(szMessage, "XML Error");
 		}
 	}
@@ -7087,7 +7104,7 @@ bool CvTraitInfo::readPass3()
 		m_aszTerritoryRouteTypes.clear();
 	}
 
-	// Borders/Follow (added by Trait Workshop)
+	// Borders/ExtendAlong (added by Trait Workshop)
 	if (!m_aszFollowedBorderRouteTypes.empty())
 	{
 		m_aiFollowedBorderRoutes.clear();
@@ -7100,7 +7117,7 @@ bool CvTraitInfo::readPass3()
 			}
 			else if (!m_aszFollowedBorderRouteTypes[i].empty() && m_aszFollowedBorderRouteTypes[i] != "NONE")
 			{
-				sprintf(szMessage, "Tag: %s in Borders/Follow of CIV4TraitInfos.xml was incorrect", m_aszFollowedBorderRouteTypes[i].GetCString());
+				sprintf(szMessage, "Tag: %s in Borders/ExtendAlong of CIV4TraitInfos.xml was incorrect", m_aszFollowedBorderRouteTypes[i].GetCString());
 				gDLL->MessageBox(szMessage, "XML Error");
 			}
 		}

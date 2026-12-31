@@ -377,7 +377,7 @@
 </GreatPeopleHurry>
 ```
 
-### TraitInfo/iGreatPeoplePoolPercent（v3）
+### TraitInfo/iGreatPeopleToCapitalPercent（v3）
 
 - 値: 整数（%）。複数の志向は合計。
 - 首都以外の都市の偉人ポイントの N% が、毎ターン首都に集まる。偉人は首都で生まれる。元のゲームでは、都市ごとに別々にたまる。
@@ -390,7 +390,7 @@
 - Python: `CvTraitInfo.getGreatPeoplePoolPercent()`、`CyCity.getGreatPeoplePoolProgress()`、`getGreatPeopleBarRate()`。
 
 ```xml
-<iGreatPeoplePoolPercent>100</iGreatPeoplePoolPercent>
+<iGreatPeopleToCapitalPercent>100</iGreatPeopleToCapitalPercent>
 ```
 
 ### TraitInfo/bUnsettleGreatPeople、UnsettleSpecialists

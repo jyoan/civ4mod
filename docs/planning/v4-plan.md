@@ -90,7 +90,7 @@
 | コード | 新しいファイル `CvBorderFollow.cpp` |
 | AI | 受け身で効くので、最初は足さない。国境を伸ばすために道や森を使わせるのは後で考える |
 
-**試作の形**（2026-12-30。仕様は `master` の `docs/tags/trait-territory.md` の `Borders/Follow`）
+**試作の形**（2026-12-30。仕様は `master` の `docs/tags/trait-territory.md` の `Borders/ExtendAlong`。2026-12-31 に `Borders/Follow` から改名）
 
 - 文化圏の中の区間も、森か道でつながっている必要がある
 - 伸びるのは次のターン、失うのは即時

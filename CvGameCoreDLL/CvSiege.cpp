@@ -1,7 +1,7 @@
 // CvSiege.cpp (added by Trait Workshop)
 //
 // Siege of the traits: a player with the trait starves the cities of its enemies out. A city is besieged when the 8 plots around it
-// are closed, but for gaps of at most iMaxGap plots side by side (getSiegeClosedPlots), and when a land unit of the player
+// are closed, but for gaps of at most iMaxOpenPlots plots side by side (getSiegeClosedPlots), and when a land unit of the player
 // stands on one of them. Closed is a plot with a unit at war with the city (of any player, ships on the water), a plot nobody can
 // enter, a lake, water that ships blockade and the edge of the map.
 //
@@ -563,7 +563,7 @@ bool CvUnitAI::AI_besiege(CvCity* pCity)
 	CvPlot* pCityPlot = pCity->plot();
 	CvPlot* apPlots[NUM_DIRECTION_TYPES];
 	int aiValues[NUM_DIRECTION_TYPES];
-	int iMaxGap = kOwner.getSiegeTrait()->getSiegeMaxGap();
+	int iMaxOpenPlots = kOwner.getSiegeTrait()->getSiegeMaxGap();
 	int iGarrison = pCityPlot->getNumVisibleEnemyDefenders(this);
 	int iClosedPlots;
 	int iBestPlots = -1;
@@ -581,7 +581,7 @@ bool CvUnitAI::AI_besiege(CvCity* pCity)
 
 	iClosedPlots = pCity->getSiegeClosedPlots(getOwnerINLINE());
 
-	if (getLongestGap(iClosedPlots) <= iMaxGap)
+	if (getLongestGap(iClosedPlots) <= iMaxOpenPlots)
 	{
 		if (AI_bombardCity())
 		{
@@ -647,7 +647,7 @@ bool CvUnitAI::AI_besiege(CvCity* pCity)
 			}
 		}
 
-		if (iI == NUM_DIRECTION_TYPES && getLongestGap(iClosedPlots | iMask) <= iMaxGap)
+		if (iI == NUM_DIRECTION_TYPES && getLongestGap(iClosedPlots | iMask) <= iMaxOpenPlots)
 		{
 			if (iBestPlots == -1 || iCount < iBestCount || (iCount == iBestCount && iValue > iBestValue))
 			{

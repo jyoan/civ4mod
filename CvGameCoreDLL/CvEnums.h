@@ -2820,6 +2820,26 @@ enum ImprovementLimitTypes
 	IMPROVEMENT_LIMIT_PLAYER,
 };
 
+// Agendas of a leader (added by Trait Workshop): what the leader likes or dislikes in another player, see CvLiberation.cpp. A new
+// one needs its name in getAgendaType (CvInfoTags.cpp), its cities in CvPlayer::getAgendaCityNames and its texts (CvGameTextMgr::getAttitudeString, setLeaderPreferenceHelp)
+enum AgendaTypes
+{
+	NO_AGENDA = -1,
+
+	AGENDA_LIBERATED_CITIES,	// the cities the other player took by conquest and gave back
+	AGENDA_OCCUPIED_CITIES,		// the cities it holds that it took by conquest from enemies it is at war with
+
+	NUM_AGENDA_TYPES
+};
+
+enum OutpostSiteTypes						// CvPlot::getOutpostSiteLimit (added by Trait Workshop): Outpost of the improvements
+{
+	OUTPOST_SITE_OK,
+	OUTPOST_SITE_CITY_RADIUS,
+	OUTPOST_SITE_TOO_FAR,
+	OUTPOST_SITE_FOREIGN_CITY
+};
+
 // Python hooks of traits (added by Trait Workshop): Python expressions of CIV4TraitInfos.xml, evaluated in CvTraitInterface.py.
 // One entry per hook: the end of the TRAIT_PYHOOK_ name and the tag in the XML. To add a hook: add a line here (at the
 // end), the names of its arguments in CvTraitInterface.py, the element in CIV4CivilizationsSchema.xml, and call

@@ -32663,17 +32663,19 @@
 					<iValuePercent>200</iValuePercent>
 				</BonusPreference>
 			</BonusPreferences>
-			<LiberationAgenda>
-				<Liberator>
+			<Agendas>
+				<Agenda>
+					<AgendaType>AGENDA_LIBERATED_CITIES</AgendaType>
 					<iAttitudeChange>2</iAttitudeChange>
 					<iMaxAttitudeChange>3</iMaxAttitudeChange>
-				</Liberator>
-				<Occupier>
+				</Agenda>
+				<Agenda>
+					<AgendaType>AGENDA_OCCUPIED_CITIES</AgendaType>
 					<iAttitudeChange>-3</iAttitudeChange>
 					<iMaxAttitudeChange>-4</iMaxAttitudeChange>
-				</Occupier>
-				<LiberateAttitudeThreshold>ATTITUDE_PLEASED</LiberateAttitudeThreshold>
-			</LiberationAgenda>
+				</Agenda>
+			</Agendas>
+			<LiberateAttitudeThreshold>ATTITUDE_PLEASED</LiberateAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_TEST_TECH_SECRET</TraitType>
@@ -35385,17 +35387,19 @@
 			<FavoriteCivic>CIVIC_MERCANTILISM</FavoriteCivic>
 			<FavoriteReligion>RELIGION_BUDDHISM</FavoriteReligion>
 			<StartLeader>LEADER_TEST_SUCCESSION_1</StartLeader>
-			<!-- The other signs and the texts of its own, for the autotest of LiberationAgenda -->
-			<LiberationAgenda>
-				<Liberator>
+			<!-- The other signs and the texts of its own, for the autotest of Agendas -->
+			<Agendas>
+				<Agenda>
+					<AgendaType>AGENDA_LIBERATED_CITIES</AgendaType>
 					<iAttitudeChange>-1</iAttitudeChange>
-				</Liberator>
-				<Occupier>
+				</Agenda>
+				<Agenda>
+					<AgendaType>AGENDA_OCCUPIED_CITIES</AgendaType>
 					<iAttitudeChange>1</iAttitudeChange>
 					<AttitudeText>TXT_KEY_TEST_AGENDA_ATTITUDE</AttitudeText>
 					<PediaText>TXT_KEY_TEST_AGENDA_PEDIA</PediaText>
-				</Occupier>
-			</LiberationAgenda>
+				</Agenda>
+			</Agendas>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_ORGANIZED</TraitType>

@@ -9973,7 +9973,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 
 		pNewPlot->addUnit(this, bUpdate && !hasCargo());
 
-		// TimeZones/iSeaZoneLand (added by Trait Workshop): a ship sails the sea zone
+		// TimeZones/iMinLandPlots (added by Trait Workshop): a ship sails the sea zone
 		if (getDomainType() == DOMAIN_SEA)
 		{
 			GET_PLAYER(getOwnerINLINE()).visitTimeZone(pNewPlot);
@@ -10897,7 +10897,7 @@ int CvUnit::getExtraCombatPercent() const
 	}
 
 	iPercent += getConditionalCombatPercent();	// the conditions of the promotions (added by Trait Workshop)
-	iPercent += GET_PLAYER(getOwnerINLINE()).getGreatGeneralLevelCombatPercent();	// GreatGeneralLevel of the traits (added by Trait Workshop)
+	iPercent += GET_PLAYER(getOwnerINLINE()).getCombatLevelPercent();	// CombatLevel of the traits (added by Trait Workshop)
 
 	return iPercent;
 }

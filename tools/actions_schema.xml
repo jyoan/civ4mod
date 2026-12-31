@@ -242,6 +242,7 @@
 		<element type="iExperience"/>
 		<element type="iHeal"/>
 		<element type="iMoves"/>
+		<element type="iCombatLevel"/>
 		<element type="FreeTraits"/>
 		<element type="LeaderType"/>
 		<element type="GreatPersonClassType"/>
@@ -301,6 +302,7 @@
 	<ElementType name="iExperience" content="textOnly" dt:type="int"/>
 	<ElementType name="iGold" content="textOnly" dt:type="int"/>
 	<ElementType name="iMoves" content="textOnly" dt:type="int"/>
+	<ElementType name="iCombatLevel" content="textOnly" dt:type="int"/>
 	<ElementType name="iPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="iProduction" content="textOnly" dt:type="int"/>
 	<ElementType name="UnitClassType" content="textOnly"/>

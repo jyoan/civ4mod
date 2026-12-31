@@ -176,7 +176,7 @@ public:
 	int getNumTimeZones() const;		// Exposed to Python: 0 without the tag
 	int getTimeZone(int iX) const;		// Exposed to Python: from 0, or -1 without the tag
 	bool isCityTimeZone(int iZone, const CvCity* pIgnoreCity = NULL) const;	// Exposed to Python
-	bool isSeaTimeZone(int iZone) const;	// Exposed to Python: fewer land plots than TimeZones/iSeaZoneLand
+	bool isSeaTimeZone(int iZone) const;	// Exposed to Python: fewer land plots than TimeZones/iMinLandPlots
 	bool isTimeZoneHeld(int iZone, const CvCity* pIgnoreCity = NULL) const;	// Exposed to Python: a city, or a sea zone a ship has been in
 	void visitTimeZone(const CvPlot* pPlot);	// from CvUnit::setXY of a ship
 	int getNumCityTimeZones() const;	// Exposed to Python
@@ -389,10 +389,10 @@ public:
 	void doLiberationTraits(PlayerTypes eLiberatedPlayer);	// added by Trait Workshop
 	int getLiberationAttitude(PlayerTypes ePlayer) const;	// Exposed to Python (added by Trait Workshop)
 	void changeLiberationAttitude(PlayerTypes ePlayer, int iChange);	// added by Trait Workshop
-	// Liberation and occupation, for the traits and LiberationAgenda of the leaders (CvLiberation.cpp, added by Trait Workshop)
+	// Liberation and occupation, for the traits and Agendas of the leaders (CvLiberation.cpp, added by Trait Workshop)
 	void doCityLiberated(CvCity* pCity, PlayerTypes eLiberatedPlayer, bool bConquest);
 	int getNumLiberations() const;			// Exposed to Python
-	const std::vector<CvWString>& getLiberatedCityNames() const;
+	void getAgendaCityNames(AgendaTypes eAgenda, std::vector<CvWString>& aszNames) const;	// Agendas of the leaders
 	void getOccupiedCityNames(std::vector<CvWString>& aszNames) const;
 	int getNumOccupiedCities() const;		// Exposed to Python
 	AttitudeTypes getExcommunicationAttitude() const;	// Exposed to Python (added by Trait Workshop)
@@ -457,8 +457,8 @@ public:
 	bool hasBorderWalls() const;	// added by Trait Workshop
 	void updateBorderWalls();	// added by Trait Workshop: puts the walls on the border as it is now
 	bool isOccupation() const;	// added by Trait Workshop: Borders/Occupation of the traits (CvOccupation.cpp)
-	int getOccupationKeepTurns() const;	// added by Trait Workshop: Borders/Occupation/iKeepTurns, -1 for ever, 0 without it
-	int getOccupationUnheldTurns() const;	// added by Trait Workshop: Borders/Occupation/iUnheldTurns, 0 never
+	int getOccupationKeepTurns() const;	// added by Trait Workshop: Borders/Occupation/iTurnsAfterPeace, -1 for ever, 0 without it
+	int getOccupationUnheldTurns() const;	// added by Trait Workshop: Borders/Occupation/iTurnsWithoutUnit, 0 never
 	bool isOccupationRetakeOnEnter() const;	// added by Trait Workshop: Borders/Occupation/bRetakeOnEnter
 	bool isBorderFollower() const;	// added by Trait Workshop: Borders/Follow of the traits (CvBorderFollow.cpp)
 	bool isFollowedByBorders(FeatureTypes eFeature, RouteTypes eRoute) const;	// added by Trait Workshop
@@ -485,10 +485,11 @@ public:
 	int countCommanderTacticsReady() const;			// Exposed to Python
 	bool isCommanderTacticReady(TraitTypes eTactic) const;
 	bool takeGreatGeneral(UnitTypes eGreatPerson, bool bIncrementExperience);
-	bool countGreatGeneralLevel(bool bRight);		// GreatGeneralLevel
-	int getTraitGeneralLevel(TraitTypes eTrait) const;
-	int getGreatGeneralLevel() const;				// Exposed to Python
-	int getGreatGeneralLevelCombatPercent() const;	// Exposed to Python
+	bool countGreatGeneralCombatLevel(bool bRight);		// CombatLevel
+	void changeActionCombatLevel(int iChange);
+	int getTraitCombatLevel(TraitTypes eTrait) const;
+	int getCombatLevel() const;				// Exposed to Python
+	int getCombatLevelPercent() const;	// Exposed to Python
 	void checkCommanderRights();
 	void showCommanderPopup();						// Exposed to Python
 	bool launchCommanderPopup(CvPopup* pPopup) const;
@@ -826,7 +827,7 @@ public:
 	bool isWorldWonderMaxedOut(BuildingClassTypes eBuildingClass, int iMaking) const;
 	bool isWonderReplica(BuildingTypes eBuilding) const;	// Exposed to Python
 	int getWonderReplicaCostModifier(BuildingTypes eBuilding) const;
-	int getGreatPeoplePoolPercent() const;			// iGreatPeoplePoolPercent of the traits (added by Trait Workshop, CvGreatPeople.cpp)
+	int getGreatPeoplePoolPercent() const;			// iGreatPeopleToCapitalPercent of the traits (added by Trait Workshop, CvGreatPeople.cpp)
 	void doGreatPeoplePoolBirth();					// added by Trait Workshop
 	int getGreatPeopleHurryGold() const;			// Exposed to Python
 	UnitTypes getGreatPeopleHurryUnit() const;		// Exposed to Python: GreatPeopleHurry of the traits (added by Trait Workshop)
@@ -1954,8 +1955,9 @@ protected:
 	bool m_bFoundedFirstCity;
 	bool m_bStackPromotionsDeferred;	// StackPromotions are not updated while a group moves (not saved, added by Trait Workshop)
 	int m_iCommanderRights;	// Commander of the traits: the rights to spread a tactic (added by Trait Workshop)
-	int m_iGreatGeneralLevel;	// GreatGeneralLevel of the traits: the great generals that have counted (added by Trait Workshop)
-	int m_iGreatGeneralLevelNoRight;	// and those of them that did not become a right of Commander, for bAfterTactics
+	int m_iCombatLevelGenerals;	// CombatLevel of the traits: the great generals that have counted (added by Trait Workshop)
+	int m_iActionCombatLevel;	// CombatLevel: the levels from Do/iCombatLevel of the Actions
+	int m_iCombatLevelGeneralsNoRight;	// and those of them that did not become a right of Commander, for bAfterTactics
 	std::vector<CvWString> m_aszLiberatedCities;	// the name keys of the cities taken by conquest that were given back (added by Trait Workshop)
 	bool m_bDebt;	// the treasury went below 0 by iDebtTurns of the traits and is not paid back yet (added by Trait Workshop)
 	bool m_bFoundingVassalDone;	// FoundingVassal of the traits was tried (added by Trait Workshop)

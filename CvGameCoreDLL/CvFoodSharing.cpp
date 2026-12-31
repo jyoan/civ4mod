@@ -2,7 +2,7 @@
 //
 // FoodSharing of the traits: the cities of the player that a trade network joins share their food, as the stores of a palace.
 //
-// What they give: the cities where another citizen would be angry give iCappedPercent % of their surplus, the others iPercent % of theirs.
+// What they give: the cities where another citizen would be angry give iFullCityPercent % of their surplus, the others iPercent % of theirs.
 // Both are counted together and taken from the cities with the most surplus. The smallest city that can grow gives nothing.
 // Who gets it: first the cities that would starve, then the cities that can grow, the smallest one before the others, each no more
 // than it needs to grow this turn. What nobody needs stays where it is. With iDeliveryBonus what arrives is that much % more than what is
@@ -89,7 +89,7 @@ int CvPlayer::getFoodSharingCappedPercent() const
 int CvPlayer::calculateSharedFood(const CvCity* pCity) const
 {
 	int iPercent = getFoodSharingPercent();
-	int iCappedPercent = getFoodSharingCappedPercent();
+	int iFullCityPercent = getFoodSharingCappedPercent();
 	std::vector<SharedFoodCity> aCities;
 	SharedFoodCity kCity;
 	CvPlotGroup* pNetwork;
@@ -105,7 +105,7 @@ int CvPlayer::calculateSharedFood(const CvCity* pCity) const
 	int iLoop;
 	int iI;
 
-	if ((iPercent <= 0 && iCappedPercent <= 0) || getNumCities() < 2)
+	if ((iPercent <= 0 && iFullCityPercent <= 0) || getNumCities() < 2)
 	{
 		return 0;
 	}
@@ -173,7 +173,7 @@ int CvPlayer::calculateSharedFood(const CvCity* pCity) const
 	iDelivery = 100 + std::max(0, sumTraitValues(&CvTraitInfo::getFoodSharingDeliveryBonus));
 	iNeed = (iRoom * 100 + iDelivery - 1) / iDelivery;
 
-	iCappedFood = std::min(iNeed, (iCappedFood * iCappedPercent) / 100);
+	iCappedFood = std::min(iNeed, (iCappedFood * iFullCityPercent) / 100);
 	iFood = std::min(iNeed - iCappedFood, (iFood * iPercent) / 100);
 	if (iCappedFood + iFood <= 0)
 	{

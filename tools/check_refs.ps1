@@ -28,6 +28,8 @@
 #            sendModNetMessage of the Python without such a constant
 #   error    a character that is not ASCII, or a line that does not end with CRLF, in the XML, Python, C++ sources,
 #            Makefile, build.bat, Trait_Workshop.ini and tools
+#   warning  a tag new since the last release that breaks the naming rules, or a tag of 3.0 under its old name
+#            (tools\check_names.py; skipped when Python 3 or git is not installed)
 # A file the mod copied from the base game keeps the mistakes of the original: a reference the base game file also
 # has is only counted, not shown.
 # Exit code: 0 = no errors, 1 = errors.
@@ -166,8 +168,9 @@ foreach ($rel in $xmlFiles.Keys) {
 	}
 }
 
-# Names of a C++ enum that the DLL of the mod reads by name and that no XML file defines (PlotChanges of the improvements)
-foreach ($name in @('PLOT_LAND', 'PLOT_HILLS', 'PLOT_PEAK')) {
+# Names of a C++ enum that the DLL of the mod reads by name and that no XML file defines (PlotChanges of the improvements,
+# Agendas of the leaders)
+foreach ($name in @('PLOT_LAND', 'PLOT_HILLS', 'PLOT_PEAK', 'AGENDA_LIBERATED_CITIES', 'AGENDA_OCCUPIED_CITIES')) {
 	[void]$defined.Add($name)
 }
 
@@ -510,6 +513,12 @@ if ($python -ne $null) {
 		$hookErrors = 1
 	}
 	$errors += $hookErrors
+	# The names of the tags that are new since the last release
+	if ($Assets -eq '') {
+		$nameLines = @(& $python -I (Join-Path $PSScriptRoot 'check_names.py'))
+		$nameLines | ForEach-Object { Write-Output $_ }
+		$warnings += @($nameLines | Where-Object { $_ -match '^warning: ' }).Count
+	}
 }
 else {
 	Write-Output 'check_hooks: Python 3 is not installed; the Python expressions of the XML are not checked'

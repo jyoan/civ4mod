@@ -295,7 +295,8 @@ enum ActionScopeTypes
 	ACTION_SCOPE_PLOT			// the tile of the event, or where the unit is
 };
 
-// The numbers of Do: the end of the name ACTION_EFFECT_, the XML tag, the text key, whether SpeedScale changes it and who gets it
+// The numbers of Do: the end of the name ACTION_EFFECT_, the XML tag, the text key, whether SpeedScale changes it and who gets it.
+// Keep COMBAT_LEVEL last: see CvActionStream
 #define ACTION_EFFECT_LIST(X) \
 	X(GOLD, "iGold", "TXT_KEY_ACTION_DO_GOLD", true, ACTION_SCOPE_PLAYER) \
 	X(RESEARCH, "iResearch", "TXT_KEY_ACTION_DO_RESEARCH", true, ACTION_SCOPE_PLAYER) \
@@ -314,7 +315,8 @@ enum ActionScopeTypes
 	X(EXECUTIVES, "iExecutives", "TXT_KEY_ACTION_DO_EXECUTIVES", false, ACTION_SCOPE_NEW_UNITS) \
 	X(EXPERIENCE, "iExperience", "TXT_KEY_ACTION_DO_EXPERIENCE", false, ACTION_SCOPE_UNIT) \
 	X(HEAL, "iHeal", "TXT_KEY_ACTION_DO_HEAL", false, ACTION_SCOPE_UNIT) \
-	X(MOVES, "iMoves", "TXT_KEY_ACTION_DO_MOVES", false, ACTION_SCOPE_UNIT)
+	X(MOVES, "iMoves", "TXT_KEY_ACTION_DO_MOVES", false, ACTION_SCOPE_UNIT) \
+	X(COMBAT_LEVEL, "iCombatLevel", "TXT_KEY_ACTION_DO_COMBAT_LEVEL", false, ACTION_SCOPE_PLAYER)
 
 enum ActionEffectTypes
 {
@@ -1119,7 +1121,7 @@ struct ActionStream
 		value(kAction.szTarget);
 		value(kAction.kTargetCondition);
 		value(kAction.szSpeedScale);
-		for (iI = 0; iI < NUM_ACTION_EFFECT_TYPES; iI++)
+		for (iI = 0; iI < ((iVersion > 4) ? NUM_ACTION_EFFECT_TYPES : NUM_ACTION_EFFECT_TYPES - 1); iI++)	// iCombatLevel is the last one
 		{
 			value(kAction.aiEffects[iI]);
 		}
@@ -2340,6 +2342,9 @@ static void doPlayerEffects(CvPlayer& kPlayer, const CvAction& kAction)
 			break;
 		case ACTION_EFFECT_GREAT_GENERAL_POINTS:
 			kPlayer.changeCombatExperience(limitActionLoss(iValue, kPlayer.getCombatExperience()));
+			break;
+		case ACTION_EFFECT_COMBAT_LEVEL:
+			kPlayer.changeActionCombatLevel(iValue);
 			break;
 		case ACTION_EFFECT_TRAIT_TURNS:
 			// As gainTraitForTurns: the longer of the two counts

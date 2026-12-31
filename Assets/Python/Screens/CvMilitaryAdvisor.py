@@ -38,7 +38,7 @@ class CvMilitaryAdvisor:
 		self.GREAT_GENERAL_BAR_ID = "MilitaryAdvisorGreatGeneralBar"
 		self.GREAT_GENERAL_LABEL_ID = "MilitaryAdvisorGreatGeneralLabel"
 		self.SPREAD_TACTIC_ID = "MilitaryAdvisorSpreadTactic"	# added by Trait Workshop
-		self.GENERAL_LEVEL_ID = "MilitaryAdvisorGeneralLevel"	# added by Trait Workshop
+		self.COMBAT_LEVEL_ID = "MilitaryAdvisorCombatLevel"	# added by Trait Workshop
 
 		self.Z_BACKGROUND = -2.1
 		self.Z_CONTROLS = self.Z_BACKGROUND - 0.2
@@ -151,7 +151,7 @@ class CvMilitaryAdvisor:
 
 		self.drawCombatExperience()
 		self.drawCommanderTactics()	# added by Trait Workshop
-		self.drawGeneralLevel()	# added by Trait Workshop
+		self.drawCombatLevel()	# added by Trait Workshop
 
 		self.refresh(true)
 		
@@ -185,17 +185,17 @@ class CvMilitaryAdvisor:
 			# nothing learned yet
 			screen.setLabel(self.SPREAD_TACTIC_ID, "", localText.getText("TXT_KEY_COMMANDER_SPREAD_WAITING", (pPlayer.getCommanderRights(), )), CvUtil.FONT_LEFT_JUSTIFY, iX, self.Y_GREAT_GENERAL_BAR + 6, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
-	# GreatGeneralLevel of the traits (added by Trait Workshop): after the great general bar and the button of the commander
-	def drawGeneralLevel(self):
+	# CombatLevel of the traits (added by Trait Workshop): after the great general bar and the button of the commander
+	def drawCombatLevel(self):
 		pPlayer = gc.getPlayer(self.iActivePlayer)
-		if pPlayer.getGreatGeneralLevel() <= 0:
+		if pPlayer.getCombatLevel() <= 0:
 			return
 
 		iX = self.X_GREAT_GENERAL_BAR + self.W_GREAT_GENERAL_BAR + 10
 		if pPlayer.isCommanderPlayer() and pPlayer.getCommanderRights() > 0:
 			iX += 270
 		screen = self.getScreen()
-		screen.setLabel(self.GENERAL_LEVEL_ID, "", localText.getText("TXT_KEY_GENERAL_LEVEL_LABEL", (pPlayer.getGreatGeneralLevel(), pPlayer.getGreatGeneralLevelCombatPercent())), CvUtil.FONT_LEFT_JUSTIFY, iX, self.Y_GREAT_GENERAL_BAR + 6, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabel(self.COMBAT_LEVEL_ID, "", localText.getText("TXT_KEY_COMBAT_LEVEL_LABEL", (pPlayer.getCombatLevel(), pPlayer.getCombatLevelPercent())), CvUtil.FONT_LEFT_JUSTIFY, iX, self.Y_GREAT_GENERAL_BAR + 6, 0, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
 
 	# returns a unique ID for a widget in this screen
 	def getNextWidgetName(self):

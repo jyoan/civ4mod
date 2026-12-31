@@ -19,6 +19,27 @@ CLAUDE.md の「XML」の補足。タグを足すとき、キャッシュを疑�
 - 志向と昇進の Schema は見出しのコメントで分野ごとに並べてあるので、新しいタグは該当する見出しの下に置く（志向は `ElementType` の宣言と `TRAIT_TEST` の値も同じ見出しで分けてある）
 - 後に読み込まれる Info を参照するタグは、次の「読み込み順」に従う
 
+タグの名前（2026-12-31 のレビューで決めた。`tools\check_names.py` が、最後のリリースのタグより新しいものだけを調べ、check_refs の警告に出す）:
+
+1. **型の頭文字**: 数値は `i`、真偽は `b`、ノードとテキスト・種類は大文字
+2. **子は親の名前を繰り返さない**: `Commander/CommanderUnitClass` ではなく `Commander/UnitClassType`。一覧の項目（`Agendas/Agenda`）とその種類（`Agenda/AgendaType`）はよい
+3. **上限・下限の数値には `iMax`・`iMin` を付ける**: `iCityDistance` ではなく `iMaxCityDistance`
+4. **逆に読める語を使わない**: 得る金銭を `iLostGold` と書かない（`iCompensationGold`）
+5. **出来事や逸話ではなく、働きを書く**: `goldRush` ではなく `attractImmigrants`。文明ごとの味付けは、テキストのタグや引数で付ける（機械では調べられない）
+6. **省略したら、その効果はない**: 省略時の値が 0・偽・なし以外になるのは、ノードを書いた時点で必要になる数値だけにして、マニュアルの「省略したときに 0 にならないタグ」に足す。入り口のスイッチ（`ProvokeWar/bProvokeWar` のような）は作らず、ノードがあれば有効にする
+
+汎用のタグにするための確かめ方:
+
+- 1 つのタグ（ノード）に、別々に使える働きを 2 つ入れない（領土にする `bClaimsPlot` と、場所を絞る `Outpost`）
+- 値を増やすきっかけを 1 つに決めない（`CombatLevel` のレベルは、大将軍でも `Actions` でも上がる）
+- 似たものが増えそうなら、専用の子ではなく種類の一覧にする（`Agendas`）
+- わざと規則から外すときは、`check_names.py` の `ALLOWED` に理由と一緒に足す
+
+名前を変えるとき:
+
+- **公開していないタグ**（最後のリリースのタグにない）: そのまま変える
+- **公開したタグ**: 旧名も読み続ける。`readRenamedValue` で両方を読み、Schema に旧名を残し（コメント付き）、`TRAIT_TEST_OLD_NAMES` に旧名の値を足し、`check_names.py` の `OLD_NAMES`、`docs/xml-tags.md`、マニュアルの README の表に足す
+
 ## 読み込み順
 
 - XML は `CvXMLLoadUtility::LoadPreMenuGlobals`（`CvXMLLoadUtilitySet.cpp`）に書かれた順に読み込まれ、`FindInInfoClass` で引けるのは**先に読み込まれた Info だけ**
@@ -64,7 +85,7 @@ CLAUDE.md の「XML」の補足。タグを足すとき、キャッシュを疑�
 
 - `CvCivilizationInfo` などストリーム版 `read` / `write` を持つ Info クラスは、exe が XML キャッシュ（`%LOCALAPPDATA%\My Games\Beyond the Sword(J)\cache`）経由でも読み込む。exe は `CvGlobals::read/write*InfoArray` を呼び、そこから各 Info の `read` / `write` が使われる
 - v3 から、これらのクラスの `write` は BtS のデータを BtS と同じ形で書き、クラスの `uiFlag` を `SAVE_FLAG_TRAIT_WORKSHOP_BLOCK` にして、最後に Mod のデータを 1 つのブロックとして書く（`CvInfoBlocks.cpp` の `writeTraitWorkshop`。ブロックは自分の `uiFlag` を持つ）。BtS のキャッシュ（クラスの `uiFlag` が 0）や 3.0 より前のキャッシュでは、Mod のデータがフラグなしで BtS のデータの直後にあるので、`readTraitWorkshop(stream, uiFlag)` はクラスの `uiFlag` をブロックの `uiFlag` の代わりに使って読む
-- これらのクラスに項目を足したら、ブロックの `uiFlag` を上げ、`readTraitWorkshop` では `uiFlag` を見て古いキャッシュも読めるようにする。ブロックの `uiFlag` は 3.0 より前のクラスの `uiFlag` の続きの番号。現在の値: `CvCivilizationInfo`=5、`CvCivicInfo`=17、`CvBuildingInfo`=27、`CvUnitInfo`=14、`CvPromotionInfo`=46、`CvTechInfo`=8、`CvImprovementInfo`=20、`CvEventTriggerInfo`=2、`CvBonusInfo`=3、`CvLeaderHeadInfo`=3（上げたらここも直す）
+- これらのクラスに項目を足したら、ブロックの `uiFlag` を上げ、`readTraitWorkshop` では `uiFlag` を見て古いキャッシュも読めるようにする。ブロックの `uiFlag` は 3.0 より前のクラスの `uiFlag` の続きの番号。現在の値: `CvCivilizationInfo`=5、`CvCivicInfo`=18、`CvBuildingInfo`=28、`CvUnitInfo`=15、`CvPromotionInfo`=47、`CvTechInfo`=9、`CvImprovementInfo`=21、`CvEventTriggerInfo`=2、`CvBonusInfo`=3、`CvLeaderHeadInfo`=3（上げたらここも直す）
 - Info の数が変わるとキャッシュを消す理由: ユニット・建物・指導者・文明などのキャッシュは「志向の数」などの数だけ配列を読むため、XML を変えていないファイルの古いキャッシュがずれて読まれ、データ破損や強制終了の原因になる
 - キャッシュを消すときは、Civ4 が起動していないことを確認してから、cache フォルダ内の `*.dat` だけを消す（フォルダは残す。次回起動時に作り直される。BtS 本体や他の Mod も次回の起動が少し遅くなるだけ）
 - 観察（2026-10-31）: cache フォルダにあるのは `catalogCiv4BeyondSword*.dat`（ファイル一覧のキャッシュ）だけで、XML の Info ごとのキャッシュは見当たらなかった。Mod 実行時は XML キャッシュが使われていない可能性が高い。ただし確証はないので、`uiFlag` による形式の区別とキャッシュ削除のルールは守る。2026-12-31 も、何も変えずに起動し直して `xml.log` は `Wrote ... to cache` だけで、`Read ... from cache` は出なかった（`DisableCaching = 0`、`DisableFileCaching = 1`）。キャッシュを読む側は、この環境のゲームでは確かめられない

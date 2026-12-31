@@ -2372,7 +2372,7 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 			}
 
 			// Outpost of the improvements (added by Trait Workshop)
-			if (!isOutpostSite(eImprovement, ePlayer))
+			if (getOutpostSiteLimit(eImprovement, ePlayer) != OUTPOST_SITE_OK)
 			{
 				return false;
 			}
@@ -3032,7 +3032,7 @@ bool CvPlot::isWithinCultureRange(PlayerTypes ePlayer) const
 		return true;
 	}
 
-	// Borders/Follow of the traits (added by Trait Workshop)
+	// Borders/ExtendAlong of the traits (added by Trait Workshop)
 	if (isFollowedBorder(ePlayer))
 	{
 		return true;
@@ -3116,7 +3116,7 @@ PlayerTypes CvPlot::calculateCulturalOwner(bool bOccupation) const	// bOccupatio
 
 			for (iI = 0; iI < NUM_MAX_CITY_PLOTS; ++iI)
 			{
-				pLoopPlot = GC.getMapINLINE().plotCityForAnyUnits(getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+				pLoopPlot = GC.getMapINLINE().plotCityForAnyUnits(getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 				if (pLoopPlot != NULL)
 				{
@@ -4648,7 +4648,7 @@ void CvPlot::updatePotentialCityWork()
 	// Any city could work this plot: the largest radius the XML allows (changed by Trait Workshop)
 	for (iI = 0; iI < calculateNumCityPlots(GC.getMaxCityPlotRadius()); ++iI)
 	{
-		pLoopPlot = GC.getMapINLINE().plotCityForAnyUnits(getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+		pLoopPlot = GC.getMapINLINE().plotCityForAnyUnits(getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 		if (pLoopPlot != NULL)
 		{
@@ -4686,7 +4686,7 @@ void CvPlot::updateShowCitySymbols()
 
 	for (iI = 0; iI < NUM_MAX_CITY_PLOTS; ++iI)
 	{
-		pLoopPlot = GC.getMapINLINE().plotCityForAnyUnits(getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+		pLoopPlot = GC.getMapINLINE().plotCityForAnyUnits(getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 		if (pLoopPlot != NULL)
 		{
@@ -5110,7 +5110,7 @@ void CvPlot::setPlotType(PlotTypes eNewValue, bool bRecalculate, bool bRebuildGr
 
 			for (iI = 0; iI < NUM_MAX_CITY_PLOTS; ++iI)
 			{
-				pLoopPlot = GC.getMapINLINE().plotCityForAnyUnits(getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+				pLoopPlot = GC.getMapINLINE().plotCityForAnyUnits(getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 				if (pLoopPlot != NULL)
 				{
@@ -5408,7 +5408,7 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 
 		for (iI = 0; iI < NUM_MAX_CITY_PLOTS; ++iI)
 		{
-			pLoopPlot = GC.getMapINLINE().plotCityForAnyUnits(getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			pLoopPlot = GC.getMapINLINE().plotCityForAnyUnits(getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 			if (pLoopPlot != NULL)
 			{
@@ -5433,7 +5433,7 @@ void CvPlot::setFeatureType(FeatureTypes eNewValue, int iVariety)
 			}
 		}
 
-		doBorderElementChanged(eOldFeature, getRouteType());	// Borders/Follow of the traits (added by Trait Workshop)
+		doBorderElementChanged(eOldFeature, getRouteType());	// Borders/ExtendAlong of the traits (added by Trait Workshop)
 	}
 }
 
@@ -5669,7 +5669,7 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue)
 
 		for (iI = 0; iI < NUM_MAX_CITY_PLOTS; ++iI)
 		{
-			CvPlot* pLoopPlot = GC.getMapINLINE().plotCityForAnyUnits(getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			CvPlot* pLoopPlot = GC.getMapINLINE().plotCityForAnyUnits(getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 			if (pLoopPlot != NULL)
 			{
@@ -5784,7 +5784,7 @@ void CvPlot::setRouteType(RouteTypes eNewValue, bool bUpdatePlotGroups)
 			CvEventReporter::getInstance().routeBuilt(getRouteType(), getX_INLINE(), getY_INLINE());
 		}
 
-		doBorderElementChanged(getFeatureType(), eOldRoute);	// Borders/Follow of the traits (added by Trait Workshop)
+		doBorderElementChanged(getFeatureType(), eOldRoute);	// Borders/ExtendAlong of the traits (added by Trait Workshop)
 	}
 }
 
@@ -5827,7 +5827,7 @@ void CvPlot::setPlotCity(CvCity* pNewValue)
 		{
 			for (iI = 0; iI < getPlotCity()->getNumCityPlots(); ++iI)
 			{
-				pLoopPlot = GC.getMapINLINE().plotCityForUnits(getPlotCity()->getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+				pLoopPlot = GC.getMapINLINE().plotCityForUnits(getPlotCity()->getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 				if (pLoopPlot != NULL)
 				{
@@ -5878,7 +5878,7 @@ void CvPlot::setPlotCity(CvCity* pNewValue)
 		{
 			for (iI = 0; iI < getPlotCity()->getNumCityPlots(); ++iI)
 			{
-				pLoopPlot = GC.getMapINLINE().plotCityForUnits(getPlotCity()->getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+				pLoopPlot = GC.getMapINLINE().plotCityForUnits(getPlotCity()->getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 				if (pLoopPlot != NULL)
 				{
@@ -5925,7 +5925,7 @@ void CvPlot::updateWorkingCity()
 
 		for (iI = 0; iI < NUM_MAX_CITY_PLOTS; ++iI)
 		{
-			pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 			if (pLoopPlot != NULL)
 			{
@@ -6924,7 +6924,7 @@ void CvPlot::updatePlotGroup(PlayerTypes ePlayer, bool bRecalculate)
 
 				for (iI = 0; iI < NUM_DIRECTION_TYPES; ++iI)
 				{
-					pAdjacentPlot = GC.getMapINLINE().plotXYForUnits(ePlayer, getX_INLINE(), getY_INLINE(), GC.getPlotDirectionX()[iI], GC.getPlotDirectionY()[iI]);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+					pAdjacentPlot = GC.getMapINLINE().plotXYForUnits(ePlayer, getX_INLINE(), getY_INLINE(), GC.getPlotDirectionX()[iI], GC.getPlotDirectionY()[iI]);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 					if (pAdjacentPlot != NULL)
 					{
@@ -6961,7 +6961,7 @@ void CvPlot::updatePlotGroup(PlayerTypes ePlayer, bool bRecalculate)
 	{
 		for (iI = 0; iI < NUM_DIRECTION_TYPES; ++iI)
 		{
-			pAdjacentPlot = GC.getMapINLINE().plotXYForUnits(ePlayer, getX_INLINE(), getY_INLINE(), GC.getPlotDirectionX()[iI], GC.getPlotDirectionY()[iI]);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			pAdjacentPlot = GC.getMapINLINE().plotXYForUnits(ePlayer, getX_INLINE(), getY_INLINE(), GC.getPlotDirectionX()[iI], GC.getPlotDirectionY()[iI]);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 			if (pAdjacentPlot != NULL)
 			{

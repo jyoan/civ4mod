@@ -816,7 +816,7 @@ bool CvUnitAI::AI_bestCityBuild(CvCity* pCity, CvPlot** ppBestPlot, BuildTypes* 
 	{
 		for (iI = 0; iI < pCity->getNumCityPlots(); iI++)
 		{
-			CvPlot* pLoopPlot = GC.getMapINLINE().plotCityForUnits(pCity->getOwnerINLINE(), pCity->getX_INLINE(), pCity->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			CvPlot* pLoopPlot = GC.getMapINLINE().plotCityForUnits(pCity->getOwnerINLINE(), pCity->getX_INLINE(), pCity->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 			if (pLoopPlot != NULL)
 			{
@@ -16748,7 +16748,7 @@ bool CvUnitAI::AI_plotValid(CvPlot* pPlot)
 		{
 			return true;
 		}
-		// Added by Trait Workshop: the city plots across the edges (MapWrap/bUnitsWrapX of the traits), for the workers
+		// Added by Trait Workshop: the city plots across the edges (MapWrap/bOwnerWrapX of the traits), for the workers
 		else if (pPlot->isPlayerCityRadius(getOwnerINLINE()) && GC.getMapINLINE().isAreaAcrossEdges(getOwnerINLINE(), getArea(), pPlot->getArea()))
 		{
 			return true;

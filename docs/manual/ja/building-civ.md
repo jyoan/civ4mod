@@ -413,35 +413,43 @@ Python: `CvLeaderHeadInfo.getNumPreferences(iList)`・`getPreferenceType(iList, 
 </BonusPreferences>
 ```
 
-### LeaderHeadInfo/LiberationAgenda（v4）
+### LeaderHeadInfo/Agendas, LiberateAttitudeThreshold（v4）
 
-AI が操作する指導者の、都市の解放と占領への態度です。`BonusPreferences` の後ろ、`Traits` の前に書きます。
+AI が操作する指導者が、相手のどんな行いを好み、嫌うかです。`BonusPreferences` の後ろ、`Traits` の前に、この順で書きます。`Agendas` は `Agenda` のリストで、同じ種類は 1 つだけ書けます。
 
-| 要素 | 型 | 初期値 | 内容 |
+| `Agenda` の要素 | 型 | 初期値 | 内容 |
 |---|---|---|---|
-| `Liberator/iAttitudeChange` | int | 0 | 征服した都市を解放した相手への態度に、解放した都市 1 つごとに足す値。 |
-| `Occupier/iAttitudeChange` | int | 0 | 交戦中の敵から征服した都市を持っている相手への態度に、その都市 1 つごとに足す値。嫌うなら負の値。講和すれば消えます。 |
-| `Liberator`・`Occupier` の `iMaxAttitudeChange` | int | 0 | 合計の上限（`-4` なら -4 より下がらない）。0 なら上限なし。 |
-| `Liberator`・`Occupier` の `AttitudeText` | テキストキー | なし | 態度の内訳の文を指導者ごとに変えるとき。`%D1` が態度の値、`%s2` が都市の名前。 |
-| `Liberator`・`Occupier` の `PediaText` | テキストキー | なし | ペディアの行を変えるとき。`%D1` が 1 都市あたりの値、`%D2` が上限（なければ 0）。 |
-| `LiberateAttitudeThreshold` | 態度 | なし | AI が、この態度以上の相手に、征服した都市を解放します。 |
+| `AgendaType` | 名前 | 必須 | 何を数えるか。下の表から選びます。 |
+| `iAttitudeChange` | int | 必須 | 1 つごとに、相手への態度に足す値。嫌うなら負の値。 |
+| `iMaxAttitudeChange` | int | 0 | 合計の上限（`-4` なら -4 より下がらない）。0 なら上限なし。 |
+| `AttitudeText` | テキストキー | なし | 態度の内訳の文を指導者ごとに変えるとき。`%D1` が態度の値、`%s2` が都市の名前。 |
+| `PediaText` | テキストキー | なし | ペディアの行を変えるとき。`%D1` が 1 つあたりの値、`%D2` が上限（なければ 0）。 |
+
+| `AgendaType` | 数えるもの |
+|---|---|
+| `AGENDA_LIBERATED_CITIES` | 相手が、征服したあとで解放した都市。 |
+| `AGENDA_OCCUPIED_CITIES` | 相手が、交戦中の敵から征服して持っている都市。講和すれば数えません。 |
+
+`LiberateAttitudeThreshold`（態度の名前）を書くと、AI がこの態度以上の相手に、征服した都市を解放します。
 
 - 態度の内訳には「+3: 都市を解放した（デリー、トンブクトゥ）ことを評価している」「-3: 他国の都市（ガオ）を占領している（講和まで）」のように、理由の都市の名前が出ます。
 - ペディアの指導者のページの「好き嫌い」に、「都市の解放を好む（1都市につき+2、最大+3）」のように出ます。
 - AI が解放するのは、人間が解放を選べる相手だけです（同じチーム・属国・通行条約の相手）。通行条約の相手には、`LiberateAttitudeThreshold` 以上の態度が要ります。解放に反応する志向（`OnCityLiberated` など）を持つ AI は、`LiberateAttitudeThreshold` がなくても、「普通」以上の相手に解放します。
 
 ```xml
-<LiberationAgenda>
-	<Liberator>
+<Agendas>
+	<Agenda>
+		<AgendaType>AGENDA_LIBERATED_CITIES</AgendaType>
 		<iAttitudeChange>1</iAttitudeChange>
 		<iMaxAttitudeChange>3</iMaxAttitudeChange>
-	</Liberator>
-	<Occupier>
+	</Agenda>
+	<Agenda>
+		<AgendaType>AGENDA_OCCUPIED_CITIES</AgendaType>
 		<iAttitudeChange>-1</iAttitudeChange>
 		<iMaxAttitudeChange>-4</iMaxAttitudeChange>
-	</Occupier>
-	<LiberateAttitudeThreshold>ATTITUDE_CAUTIOUS</LiberateAttitudeThreshold>
-</LiberationAgenda>
+	</Agenda>
+</Agendas>
+<LiberateAttitudeThreshold>ATTITUDE_CAUTIOUS</LiberateAttitudeThreshold>
 ```
 
 ### LeaderHeadInfo/StartLeader（v3）

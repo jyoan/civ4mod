@@ -208,7 +208,7 @@ XML の Python の式（志向・建物・昇進・技術・社会制度・ユ�
 | `startGoldenAge(pPlayer, iPercent = 100)` | 通常の長さのこの割合の黄金時代を始める（ゲーム速度などの補正込み。最低 1 ターン）。進行中なら延びる（`PyOnGoldenAgeStart` は呼ばれない）。偉人を消費した回数に数えないので、次に必要な偉人の数は増えない。 |
 | `extendGoldenAge(pPlayer, eTrait, iTurns)` | 黄金時代のあいだなら `iTurns` ターン延ばす（黄金時代でなければ何もしない）。1 回の黄金時代で延ばす合計は、通常の黄金時代の長さまで。延ばした合計は志向のカウンターに入れるので、`<PyOnGoldenAgeStart>pPlayer.setTraitCounter(eTrait, 0)</PyOnGoldenAgeStart>` で 0 に戻します。延ばしたら本人にメッセージを出し、延ばしたターン数を返す。（都市の偉人はプレイヤーのターンの終わりの、黄金時代の残りを 1 減らす前に生まれるので、画面の残りターンは減らずに同じ数のままになる。） |
 | `gainCircumnavigationMoves(pPlayer)` | そのプレイヤーのチームが、1 番目に世界一周したチームと同じ移動力のボーナスと通知を得る。 |
-| `goldRush(pPlayer, pPlot, iPopulation, iUnhappyPopulation, lszBonuses, iMinPopulation, bOncePerBonus, szTextKey, szLeftTextKey)` | `OnImprovementChanged` 用。`pPlot` の資源を目当てに、出会った各文明の最大の都市から `iPopulation`、不満な市民のいる都市から `iUnhappyPopulation` の人口が移る（`iMinPopulation` は残る。省略は 1）。移った人口は `pPlot` に近い都市から 1 ずつ。`lszBonuses`（省略か `[]` はどの資源でも）で資源を、`bOncePerBonus`（省略は True）で資源の種類ごとに 1 回かを決める。移った人数を返す。 |
+| `attractImmigrants(pPlayer, pPlot, iPopulation, iUnhappyPopulation, lszBonuses, iMinPopulation, bOncePerBonus, szTextKey, szLeftTextKey)` | `OnImprovementChanged` 用。`pPlot` の資源を目当てに、出会った各文明の最大の都市から `iPopulation`、不満な市民のいる都市から `iUnhappyPopulation` の人口が移る（`iMinPopulation` は残る。省略は 1）。移った人口は `pPlot` に近い都市から 1 ずつ。`lszBonuses`（省略か `[]` はどの資源でも）で資源を、`bOncePerBonus`（省略は True）で資源の種類ごとに 1 回かを決める。`szTextKey`・`szLeftTextKey` で、受け入れた側と出て行かれた側のメッセージを変えられる。移った人数を返す。 |
 | `playerData(pPlayer)`、`savePlayerData(pPlayer, dData)` | フックがプレイヤーごとに覚えておく辞書（セーブされる）。 |
 | `playerCities(pPlayer)` | プレイヤーの都市の一覧。 |
 | `forceGameOption(pPlayer, eTrait, 'GAMEOPTION_X')` | ゲームオプションを有効にする（下記）。 |

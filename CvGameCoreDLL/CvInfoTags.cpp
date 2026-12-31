@@ -2861,25 +2861,31 @@ int CvImprovementInfo::getPassageMoveCost() const
 	return m_iPassageMoveCost;
 }
 
-// Outpost (added by Trait Workshop): an improvement away from the cities that claims its plot (CvOutposts.cpp)
-bool CvImprovementInfo::isOutpost() const
+// bClaimsPlot (added by Trait Workshop): the plot belongs to the player that built the improvement, without a city near (CvOutposts.cpp)
+bool CvImprovementInfo::isClaimsPlot() const
 {
-	return (m_iOutpostCityDistance > 0);
+	return m_bClaimsPlot;
 }
 
-int CvImprovementInfo::getOutpostCityDistance() const
+// Outpost (added by Trait Workshop): where the improvement can be built, by the cities, and the gold for one that is lost (CvOutposts.cpp)
+bool CvImprovementInfo::isOutpostOutsideCityRadius() const
 {
-	return m_iOutpostCityDistance;
+	return m_bOutpostOutsideCityRadius;
 }
 
-int CvImprovementInfo::getOutpostForeignCityDistance() const
+int CvImprovementInfo::getOutpostMaxCityDistance() const
 {
-	return m_iOutpostForeignCityDistance;
+	return m_iOutpostMaxCityDistance;
 }
 
-int CvImprovementInfo::getOutpostLostGold() const
+int CvImprovementInfo::getOutpostForeignCityExclusionRange() const
 {
-	return m_iOutpostLostGold;
+	return m_iOutpostForeignCityExclusionRange;
+}
+
+int CvImprovementInfo::getOutpostCompensationGold() const
+{
+	return m_iOutpostCompensationGold;
 }
 
 // bUpgradeUnworked (added by Trait Workshop): the improvement also grows when no citizen works the plot
@@ -4079,28 +4085,44 @@ const char* CvLeaderHeadInfo::getStartLeader() const
 	return m_szStartLeader;
 }
 
+AgendaTypes CvLeaderHeadInfo::getAgendaType(const char* szType)
+{
+	static const char* const aszTypes[NUM_AGENDA_TYPES] = { "AGENDA_LIBERATED_CITIES", "AGENDA_OCCUPIED_CITIES" };
+	int iI;
+
+	for (iI = 0; iI < NUM_AGENDA_TYPES; iI++)
+	{
+		if (strcmp(szType, aszTypes[iI]) == 0)
+		{
+			return (AgendaTypes)iI;
+		}
+	}
+
+	return NO_AGENDA;
+}
+
 int CvLeaderHeadInfo::getAgendaAttitudeChange(int iAgenda) const
 {
-	FAssertMsg(iAgenda >= 0 && iAgenda < NUM_LIBERATION_AGENDA_TYPES, "Index out of bounds");
-	return m_aLiberationAgenda[iAgenda].iAttitudeChange;
+	FAssertMsg(iAgenda >= 0 && iAgenda < NUM_AGENDA_TYPES, "Index out of bounds");
+	return m_aAgendas[iAgenda].iAttitudeChange;
 }
 
 int CvLeaderHeadInfo::getAgendaMaxAttitudeChange(int iAgenda) const
 {
-	FAssertMsg(iAgenda >= 0 && iAgenda < NUM_LIBERATION_AGENDA_TYPES, "Index out of bounds");
-	return m_aLiberationAgenda[iAgenda].iMaxAttitudeChange;
+	FAssertMsg(iAgenda >= 0 && iAgenda < NUM_AGENDA_TYPES, "Index out of bounds");
+	return m_aAgendas[iAgenda].iMaxAttitudeChange;
 }
 
 const char* CvLeaderHeadInfo::getAgendaAttitudeText(int iAgenda) const
 {
-	FAssertMsg(iAgenda >= 0 && iAgenda < NUM_LIBERATION_AGENDA_TYPES, "Index out of bounds");
-	return m_aLiberationAgenda[iAgenda].szAttitudeText;
+	FAssertMsg(iAgenda >= 0 && iAgenda < NUM_AGENDA_TYPES, "Index out of bounds");
+	return m_aAgendas[iAgenda].szAttitudeText;
 }
 
 const char* CvLeaderHeadInfo::getAgendaPediaText(int iAgenda) const
 {
-	FAssertMsg(iAgenda >= 0 && iAgenda < NUM_LIBERATION_AGENDA_TYPES, "Index out of bounds");
-	return m_aLiberationAgenda[iAgenda].szPediaText;
+	FAssertMsg(iAgenda >= 0 && iAgenda < NUM_AGENDA_TYPES, "Index out of bounds");
+	return m_aAgendas[iAgenda].szPediaText;
 }
 
 int CvLeaderHeadInfo::getLiberateAttitudeThreshold() const

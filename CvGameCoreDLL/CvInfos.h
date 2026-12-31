@@ -3803,10 +3803,11 @@ public:
 	bool isTunnel() const;					// Exposed to Python: bTunnel (added by Trait Workshop)
 	bool isRequiresLake() const;			// Exposed to Python: bRequiresLake (added by Trait Workshop)
 	int getPassageMoveCost() const;				// Exposed to Python: iPassageMoveCost (added by Trait Workshop)
-	bool isOutpost() const;					// Exposed to Python: Outpost (added by Trait Workshop)
-	int getOutpostCityDistance() const;		// Exposed to Python: Outpost/iCityDistance (added by Trait Workshop)
-	int getOutpostForeignCityDistance() const;	// Exposed to Python: Outpost/iForeignCityDistance (added by Trait Workshop)
-	int getOutpostLostGold() const;			// Exposed to Python: Outpost/iLostGold (added by Trait Workshop)
+	bool isClaimsPlot() const;				// Exposed to Python: bClaimsPlot (added by Trait Workshop)
+	bool isOutpostOutsideCityRadius() const;	// Exposed to Python: Outpost/bOutsideCityRadius (added by Trait Workshop)
+	int getOutpostMaxCityDistance() const;		// Exposed to Python: Outpost/iMaxCityDistance (added by Trait Workshop)
+	int getOutpostForeignCityExclusionRange() const;	// Exposed to Python: Outpost/iForeignCityExclusionRange (added by Trait Workshop)
+	int getOutpostCompensationGold() const;			// Exposed to Python: Outpost/iCompensationGold (added by Trait Workshop)
 	bool isUpgradeUnworked() const;			// Exposed to Python: bUpgradeUnworked (added by Trait Workshop)
 	int getReplacedImprovement() const;				// Exposed to Python: ReplacedImprovement (added by Trait Workshop)
 	void setImprovementUpgrade(int i);
@@ -3913,9 +3914,11 @@ protected:
 	bool m_bEnemyTerritory;	// added by Trait Workshop
 	bool m_bTunnel;	// added by Trait Workshop
 	bool m_bRequiresLake;	// added by Trait Workshop
-	int m_iOutpostCityDistance;	// added by Trait Workshop
-	int m_iOutpostForeignCityDistance;	// added by Trait Workshop
-	int m_iOutpostLostGold;	// added by Trait Workshop
+	bool m_bClaimsPlot;	// added by Trait Workshop
+	bool m_bOutpostOutsideCityRadius;	// added by Trait Workshop
+	int m_iOutpostMaxCityDistance;	// added by Trait Workshop
+	int m_iOutpostForeignCityExclusionRange;	// added by Trait Workshop
+	int m_iOutpostCompensationGold;	// added by Trait Workshop
 	bool m_bUpgradeUnworked;	// added by Trait Workshop
 	int m_iPassageMoveCost;
 	int m_iUniqueChance;
@@ -4550,16 +4553,8 @@ struct LeaderPreference
 	int iValuePercent;	// the value it has for the AI leader; 100: no change
 };
 
-// LiberationAgenda of a leader (added by Trait Workshop): see CvLiberation.cpp
-enum LiberationAgendaTypes
-{
-	LIBERATION_AGENDA_LIBERATOR,	// toward a player that has given back cities it took by conquest
-	LIBERATION_AGENDA_OCCUPIER,		// toward a player that holds cities it took by conquest from enemies it is at war with
-
-	NUM_LIBERATION_AGENDA_TYPES
-};
-
-struct LiberationAgenda
+// An entry of Agendas of a leader (added by Trait Workshop)
+struct LeaderAgenda
 {
 	int iAttitudeChange;		// for each city
 	int iMaxAttitudeChange;		// no further from 0 than this in all; 0: no limit
@@ -4682,11 +4677,12 @@ public:
 	int getPreferenceAttitude(int iList, int i) const;				// Exposed to Python
 	int getPreferenceValuePercent(int iList, int iType) const;				// Exposed to Python: 100 if iType is not in the list
 	const char* getStartLeader() const;		// added by Trait Workshop: StartLeader, a leader type or empty
-	// LiberationAgenda (added by Trait Workshop): iAgenda is a LiberationAgendaTypes
+	// Agendas (added by Trait Workshop): iAgenda is an AgendaTypes
 	int getAgendaAttitudeChange(int iAgenda) const;				// Exposed to Python
 	int getAgendaMaxAttitudeChange(int iAgenda) const;			// Exposed to Python
 	const char* getAgendaAttitudeText(int iAgenda) const;		// Exposed to Python
 	const char* getAgendaPediaText(int iAgenda) const;			// Exposed to Python
+	static AgendaTypes getAgendaType(const char* szType);		// AGENDA_...; NO_AGENDA for another name
 	int getLiberateAttitudeThreshold() const;					// Exposed to Python: an AttitudeTypes, NO_ATTITUDE without it
 
 	void write(FDataStreamBase* stream);
@@ -4797,7 +4793,7 @@ protected:
 
 	std::vector<LeaderPreference> m_aPreferences[NUM_LEADER_PREFERENCE_TYPES];	// added by Trait Workshop
 	CvString m_szStartLeader;	// added by Trait Workshop
-	LiberationAgenda m_aLiberationAgenda[NUM_LIBERATION_AGENDA_TYPES];	// added by Trait Workshop
+	LeaderAgenda m_aAgendas[NUM_AGENDA_TYPES];	// added by Trait Workshop
 	int m_iLiberateAttitudeThreshold;	// added by Trait Workshop
 
 };
@@ -5707,8 +5703,8 @@ public:
 	bool isMeltIce() const;							// MapWrap/bMeltIce (added by Trait Workshop)
 	bool isMeltIceX() const;						// bMeltIce with bWrapX
 	bool isMeltIceY() const;						// bMeltIce with bWrapY
-	bool isUnitsWrapX() const;						// MapWrap/bUnitsWrapX (added by Trait Workshop)
-	bool isUnitsWrapY() const;						// MapWrap/bUnitsWrapY (added by Trait Workshop)
+	bool isUnitsWrapX() const;						// MapWrap/bOwnerWrapX (added by Trait Workshop)
+	bool isUnitsWrapY() const;						// MapWrap/bOwnerWrapY (added by Trait Workshop)
 	bool isNoWrapX() const;							// MapWrap/bNoWrapX (added by Trait Workshop)
 	bool isNoWrapY() const;							// MapWrap/bNoWrapY (added by Trait Workshop)
 	bool isAnyMapWrap() const;						// any edge in MapWrap (added by Trait Workshop)
@@ -5786,14 +5782,14 @@ public:
 	bool isWonderReplica() const;					// Exposed to Python: WonderReplica is there (added by Trait Workshop)
 	int getWonderReplicaCostModifier() const;		// Exposed to Python: WonderReplica/iCostModifier
 	bool isWonderReplicaDefeatedOnly() const;		// Exposed to Python: WonderReplica/bDefeatedOnly
-	int getGreatPeoplePoolPercent() const;			// Exposed to Python: iGreatPeoplePoolPercent (added by Trait Workshop)
+	int getGreatPeoplePoolPercent() const;			// Exposed to Python: iGreatPeopleToCapitalPercent (added by Trait Workshop)
 	int getTechShare() const;						// Exposed to Python: TechShare/iTeams, 0 without the node (added by Trait Workshop)
 	int getTechShareAttitude() const;				// Exposed to Python: TechShare/AttitudeThreshold, NO_ATTITUDE when not set
 	int getTechShareMaxPerTurn() const;				// Exposed to Python: TechShare/iMaxPerTurn, 0 for no limit
 	bool isTechShareTurn() const;					// TechShare with one of the two: at the start of a turn, not at once
 	int getTributeDemandTurns() const;				// Exposed to Python: iTributeDemandTurns (added by Trait Workshop)
 	int getNonAggressionTurns() const;				// Exposed to Python: iNonAggressionTurns (added by Trait Workshop)
-	bool isProvokeWar() const;						// Exposed to Python: ProvokeWar/bProvokeWar (added by Trait Workshop)
+	bool isProvokeWar() const;						// Exposed to Python: ProvokeWar is there (added by Trait Workshop)
 	const TCHAR* getProvokeWarOptionText() const;	// Exposed to Python: ProvokeWar/OptionText (added by Trait Workshop)
 	const TCHAR* getProvokeWarMessageText() const;	// Exposed to Python: ProvokeWar/MessageText (added by Trait Workshop)
 	bool isHireWarIgnoreAttitude() const;			// Exposed to Python: HireWar/bIgnoreAttitude (added by Trait Workshop)
@@ -5923,24 +5919,25 @@ public:
 	bool isBorderWall() const;					// Exposed to Python (added by Trait Workshop): Borders/Wall
 	int getBorderWallGateEdges() const;			// Exposed to Python (added by Trait Workshop): Borders/Wall/iGateEdges
 	bool isOccupation() const;					// Exposed to Python (added by Trait Workshop): Borders/Occupation is there
-	int getOccupationKeepTurns() const;			// Exposed to Python (added by Trait Workshop): Borders/Occupation/iKeepTurns
-	int getOccupationUnheldTurns() const;		// Exposed to Python (added by Trait Workshop): Borders/Occupation/iUnheldTurns
+	int getOccupationKeepTurns() const;			// Exposed to Python (added by Trait Workshop): Borders/Occupation/iTurnsAfterPeace
+	int getOccupationUnheldTurns() const;		// Exposed to Python (added by Trait Workshop): Borders/Occupation/iTurnsWithoutUnit
 	bool isOccupationRetakeOnEnter() const;		// Exposed to Python (added by Trait Workshop): Borders/Occupation/bRetakeOnEnter
-	bool isFollowBorders() const;				// added by Trait Workshop: Borders/Follow has a feature or a route
-	bool isFollowedBorderFeature(int iFeature) const;	// added by Trait Workshop: Borders/Follow/FollowedFeatures
-	bool isFollowedBorderRoute(int iRoute) const;		// added by Trait Workshop: Borders/Follow/FollowedRoutes
-	int getFollowBorderRange() const;			// added by Trait Workshop: Borders/Follow/iRange, 0 the culture range of the city
+	bool isFollowBorders() const;				// added by Trait Workshop: Borders/ExtendAlong has a feature or a route
+	bool isFollowedBorderFeature(int iFeature) const;	// added by Trait Workshop: Borders/ExtendAlong/Features
+	bool isFollowedBorderRoute(int iRoute) const;		// added by Trait Workshop: Borders/ExtendAlong/Routes
+	int getFollowBorderRange() const;			// added by Trait Workshop: Borders/ExtendAlong/iRange, 0 the culture range of the city
 	bool isCommander() const;					// Exposed to Python (added by Trait Workshop): Commander has a unit class
-	int getCommanderUnitClass() const;			// Exposed to Python: Commander/CommanderUnitClass
-	int getCommanderExperiencePerCombat() const;	// Exposed to Python: Commander/iCommanderExperiencePerCombat, -1 without a cap
-	int getNumCommanderTactics() const;			// Exposed to Python: Commander/CommanderTactics
+	int getCommanderUnitClass() const;			// Exposed to Python: Commander/UnitClassType
+	int getCommanderMaxExperiencePerCombat() const;	// Exposed to Python: Commander/iMaxExperiencePerCombat, -1 without a cap
+	int getNumCommanderTactics() const;			// Exposed to Python: Commander/TacticTraits
 	int getCommanderTactic(int i) const;		// Exposed to Python: a trait
-	int getGeneralLevelCombatPercent() const;	// Exposed to Python (added by Trait Workshop): GreatGeneralLevel/iGeneralLevelCombatPercent
-	int getMaxGeneralLevel() const;				// Exposed to Python: GreatGeneralLevel/iMaxGeneralLevel, -1 without a cap
-	bool isNoGeneralUnit() const;				// Exposed to Python: GreatGeneralLevel/bNoGeneralUnit
-	bool isGeneralLevelAfterTactics() const;	// Exposed to Python: GreatGeneralLevel/bAfterTactics
+	int getCombatLevelPercent() const;	// Exposed to Python (added by Trait Workshop): CombatLevel/iCombatPercent
+	int getMaxCombatLevel() const;			// Exposed to Python: CombatLevel/iMaxLevel, -1 without a cap
+	bool isCombatLevelGreatGenerals() const;	// Exposed to Python: CombatLevel/bGreatGenerals
+	bool isCombatLevelNoGreatGeneralUnit() const;	// Exposed to Python: CombatLevel/bNoGreatGeneralUnit
+	bool isCombatLevelAfterTactics() const;	// Exposed to Python: CombatLevel/bAfterTactics
 	bool isSiege() const;						// Exposed to Python (added by Trait Workshop): Siege is there
-	int getSiegeMaxGap() const;					// Exposed to Python: Siege/iMaxGap
+	int getSiegeMaxGap() const;					// Exposed to Python: Siege/iMaxOpenPlots
 	int getSiegeFoodPercent() const;			// Exposed to Python: Siege/iFoodPercent
 	int getSiegeSurrenderTurns() const;			// Exposed to Python: Siege/iSurrenderTurns
 	int getSiegeScaledSurrenderTurns() const;	// iSurrenderTurns by the game speed (CvSiege.cpp)
@@ -6075,7 +6072,7 @@ public:
 	int getRelocateWaterPlots(int iTech) const;				// Exposed to Python
 	bool isTerrainTrade(int iTerrain) const;	// Exposed to Python (added by Trait Workshop)
 	int getNumTimeZones() const;	// Exposed to Python (added by Trait Workshop): TimeZones/iNumZones, 0 without the tag
-	int getSeaZoneLand() const;	// Exposed to Python (added by Trait Workshop): TimeZones/iSeaZoneLand
+	int getSeaZoneLand() const;	// Exposed to Python (added by Trait Workshop): TimeZones/iMinLandPlots
 	int getTimeZoneYieldModifier(int iYield) const;	// Exposed to Python (added by Trait Workshop)
 	int getTimeZoneCommerceModifier(int iCommerce) const;	// Exposed to Python (added by Trait Workshop)
 	// SeaCities (added by Trait Workshop): all exposed to Python
@@ -6132,7 +6129,7 @@ public:
 	int getHappyPerMilitaryUnit() const;	// Exposed to Python (added by Trait Workshop)
 	int getFoodKept() const;	// Exposed to Python (added by Trait Workshop)
 	int getFoodSharingPercent() const;	// Exposed to Python: FoodSharing/iPercent (added by Trait Workshop)
-	int getFoodSharingCappedPercent() const;	// Exposed to Python: FoodSharing/iCappedPercent (added by Trait Workshop)
+	int getFoodSharingCappedPercent() const;	// Exposed to Python: FoodSharing/iFullCityPercent (added by Trait Workshop)
 	int getFoodSharingDeliveryBonus() const;	// Exposed to Python: FoodSharing/iDeliveryBonus (added by Trait Workshop)
 	bool isNoUnhealthyPopulation() const;	// Exposed to Python (added by Trait Workshop)
 	bool isBuildingOnlyHealthy() const;	// Exposed to Python (added by Trait Workshop)
@@ -6390,8 +6387,8 @@ protected:
 	bool m_bWrapX;							// MapWrap/bWrapX (added by Trait Workshop)
 	bool m_bWrapY;							// MapWrap/bWrapY (added by Trait Workshop)
 	bool m_bMeltIce;						// MapWrap/bMeltIce (added by Trait Workshop)
-	bool m_bUnitsWrapX;						// MapWrap/bUnitsWrapX (added by Trait Workshop)
-	bool m_bUnitsWrapY;						// MapWrap/bUnitsWrapY (added by Trait Workshop)
+	bool m_bUnitsWrapX;						// MapWrap/bOwnerWrapX (added by Trait Workshop)
+	bool m_bUnitsWrapY;						// MapWrap/bOwnerWrapY (added by Trait Workshop)
 	bool m_bNoWrapX;						// MapWrap/bNoWrapX (added by Trait Workshop)
 	bool m_bNoWrapY;						// MapWrap/bNoWrapY (added by Trait Workshop)
 	std::vector<int> m_aiCityFoundedUnitClasses;	// CityFoundedUnits (added by Trait Workshop)
@@ -6592,16 +6589,17 @@ protected:
 	int m_iOccupationKeepTurns;
 	int m_iOccupationUnheldTurns;	// added by Trait Workshop
 	bool m_bOccupationRetakeOnEnter;	// added by Trait Workshop
-	std::vector<int> m_aiFollowedBorderFeatures;	// added by Trait Workshop: Borders/Follow
+	std::vector<int> m_aiFollowedBorderFeatures;	// added by Trait Workshop: Borders/ExtendAlong
 	std::vector<int> m_aiFollowedBorderRoutes;	// added by Trait Workshop
 	std::vector<CvString> m_aszFollowedBorderRouteTypes;	// added by Trait Workshop: the routes until readPass3()
 	int m_iFollowBorderRange;	// added by Trait Workshop
 	int m_iCommanderUnitClass;	// added by Trait Workshop: Commander
-	int m_iGeneralLevelCombatPercent;	// GreatGeneralLevel (added by Trait Workshop)
-	int m_iMaxGeneralLevel;
-	bool m_bNoGeneralUnit;
-	bool m_bGeneralLevelAfterTactics;
-	int m_iCommanderExperiencePerCombat;	// added by Trait Workshop
+	int m_iCombatLevelPercent;	// CombatLevel (added by Trait Workshop)
+	int m_iMaxCombatLevel;
+	bool m_bCombatLevelGreatGenerals;
+	bool m_bCombatLevelNoGreatGeneralUnit;
+	bool m_bCombatLevelAfterTactics;
+	int m_iCommanderMaxExperiencePerCombat;	// added by Trait Workshop
 	std::vector<CvString> m_aszCommanderTacticTypes;	// added by Trait Workshop: the traits until readPass3()
 	std::vector<int> m_aiCommanderTactics;	// added by Trait Workshop
 	bool m_bSiege;	// Siege (added by Trait Workshop)
@@ -6710,7 +6708,7 @@ protected:
 	int m_iNonStateReligionHappiness;	// added by Trait Workshop
 	bool* m_pabTerrainTrade;	// added by Trait Workshop: TerrainTrades, [terrain]
 	int m_iNumTimeZones;	// added by Trait Workshop: TimeZones
-	int m_iSeaZoneLand;	// added by Trait Workshop: TimeZones/iSeaZoneLand
+	int m_iSeaZoneLand;	// added by Trait Workshop: TimeZones/iMinLandPlots
 	std::vector<int> m_aiTimeZoneYieldModifiers;	// added by Trait Workshop: TimeZones/YieldModifiers [yield], empty when not set
 	std::vector<int> m_aiTimeZoneCommerceModifiers;	// added by Trait Workshop: TimeZones/CommerceModifiers [commerce], empty when not set
 	bool m_bFoundInOcean;	// added by Trait Workshop: SeaCities

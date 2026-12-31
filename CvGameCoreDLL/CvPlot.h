@@ -116,7 +116,7 @@ public:
 
 	// Outpost of the improvements (added by Trait Workshop, CvOutposts.cpp)
 	PlayerTypes getOutpostPlayer() const;	// Exposed to Python: the player that claims the plot with an outpost
-	bool isOutpostSite(ImprovementTypes eImprovement, PlayerTypes ePlayer) const;
+	OutpostSiteTypes getOutpostSiteLimit(ImprovementTypes eImprovement, PlayerTypes ePlayer) const;
 	void claimOutpost(BuildTypes eBuild, PlayerTypes ePlayer);
 	void updateOutpost();
 	void doOutpost();
@@ -200,7 +200,7 @@ public:
 	bool countOccupationUnheld(bool bHeld);	// true: it goes back
 	int getOccupationUnheldTurns() const;
 	void doOccupationEntered(CvUnit* pUnit);
-	// Borders/Follow of the traits (added by Trait Workshop): see CvBorderFollow.cpp
+	// Borders/ExtendAlong of the traits (added by Trait Workshop): see CvBorderFollow.cpp
 	bool isFollowedBorder(PlayerTypes ePlayer) const;
 	int getFollowedBorders() const;
 	void setFollowedBorders(int iPlayers);
@@ -358,7 +358,7 @@ public:
 	bool isPotentialCityWork() const;																																						// Exposed to Python
 	bool isPotentialCityWorkForArea(CvArea* pArea) const;																												// Exposed to Python
 	bool isPotentialCityWorkForArea(CvArea* pArea, int iRadius) const;	// added by Trait Workshop: for a city with iRadius
-	bool isPotentialCityWorkAcrossEdges(PlayerTypes ePlayer, int iArea, int iRadius) const;	// added by Trait Workshop: MapWrap/bUnitsWrapX
+	bool isPotentialCityWorkAcrossEdges(PlayerTypes ePlayer, int iArea, int iRadius) const;	// added by Trait Workshop: MapWrap/bOwnerWrapX
 	void updatePotentialCityWork();
 
 	bool isShowCitySymbols() const;
@@ -690,7 +690,7 @@ protected:
 	PlayerTypes m_eOccupier;	// added by Trait Workshop: Borders/Occupation of the traits, the player that occupies the plot
 	int m_iOccupationTurns;	// added by Trait Workshop: the turns it stays occupied after the peace, -1 for ever
 	int m_iOccupationUnheldTurns;	// added by Trait Workshop: the turns without a unit of the occupier
-	int m_iFollowedBorders;	// added by Trait Workshop: Borders/Follow, the players whose borders reach the plot (a bit each)
+	int m_iFollowedBorders;	// added by Trait Workshop: Borders/ExtendAlong, the players whose borders reach the plot (a bit each)
 	PlayerTypes m_eOutpostPlayer;	// added by Trait Workshop: Outpost of the improvements, the player that built it
 
 	void doFeature();

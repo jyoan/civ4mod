@@ -35,7 +35,7 @@ def says(t, szWhere, szText, szKey, tArgs = (), bExpected = True):
 
 
 def textsGreatPeople(t):
-	'iGreatPeoplePoolPercent: the bar of the capital names the points of the other cities, that of another city the capital'
+	'iGreatPeopleToCapitalPercent: the bar of the capital names the points of the other cities, that of another city the capital'
 	giveTrait(HUMAN, 'TRAIT_TEST_GREAT_PEOPLE_POOL')
 	pCapital = gc.getPlayer(HUMAN).getCapitalCity()
 	pCity = gc.getPlayer(HUMAN).initCity(8, 3)
@@ -157,7 +157,7 @@ def textsTechs(t):
 
 
 def textsFollowBorders(t):
-	'Borders/Follow: the help of a trait names the features and routes, and iRange when it has one'
+	'Borders/ExtendAlong: the help of a trait names the features and routes, and iRange when it has one'
 	def name(pInfo):
 		return pInfo.getDescription()
 	for szTrait, szKey, tArgs in (
@@ -180,11 +180,13 @@ def textsCommander(t):
 			('TRAIT_TEST_COMMANDER', 'TXT_KEY_TRAIT_COMMANDER_EXPERIENCE_CAP', (szUnit, 1)),
 			('TRAIT_TEST_COMMANDER', 'TXT_KEY_TRAIT_STACK_PROMOTION_HELD_ONLY', (szUnit, )),
 			('TRAIT_TEST_TACTIC_CITY', 'TXT_KEY_TRAIT_FREE_PROMOTION_EXISTING_UNITS', ()),
-			('TRAIT_TEST_COMMANDER', 'TXT_KEY_TRAIT_GENERAL_LEVEL', (5, )),
-			('TRAIT_TEST_COMMANDER', 'TXT_KEY_TRAIT_GENERAL_LEVEL_AFTER_TACTICS', ()),
-			('TRAIT_TEST_COMMANDER', 'TXT_KEY_TRAIT_GENERAL_LEVEL_NO_UNIT', ()),
-			('TRAIT_TEST_GENERAL_LEVEL', 'TXT_KEY_TRAIT_GENERAL_LEVEL', (10, )),
-			('TRAIT_TEST_GENERAL_LEVEL', 'TXT_KEY_TRAIT_GENERAL_LEVEL_MAX', (2, ))):
+			('TRAIT_TEST_COMMANDER', 'TXT_KEY_TRAIT_COMBAT_LEVEL_GENERALS', (5, )),
+			('TRAIT_TEST_COMMANDER', 'TXT_KEY_TRAIT_COMBAT_LEVEL_AFTER_TACTICS', ()),
+			('TRAIT_TEST_COMMANDER', 'TXT_KEY_TRAIT_COMBAT_LEVEL_NO_UNIT', ()),
+			('TRAIT_TEST_COMBAT_LEVEL', 'TXT_KEY_TRAIT_COMBAT_LEVEL_GENERALS', (10, )),
+			('TRAIT_TEST_COMBAT_LEVEL_ACTIONS', 'TXT_KEY_TRAIT_COMBAT_LEVEL', (3, )),
+			('TRAIT_TEST_COMBAT_LEVEL_ACTIONS', 'TXT_KEY_ACTION_DO_COMBAT_LEVEL', (3, )),
+			('TRAIT_TEST_COMBAT_LEVEL', 'TXT_KEY_TRAIT_COMBAT_LEVEL_MAX', (2, ))):
 		szHelp = re.sub(u'<[^>]*>', u'', texts.parseTraits(findType(szTrait), -1, False))
 		says(t, 'the help of ' + szTrait, szHelp, szKey, tArgs)
 	t.note(re.sub(u'<[^>]*>', u'', texts.parseTraits(findType('TRAIT_TEST_COMMANDER'), -1, False)).encode('unicode_escape'))

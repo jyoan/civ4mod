@@ -1233,7 +1233,7 @@ void CvPlayerAI::AI_conquerCity(CvCity* pCity)
 	int iRazeValue;
 	int iI;
 
-	// The city may go back to whom it belongs (LiberationAgenda of the leader, or the traits; added by Trait Workshop)
+	// The city may go back to whom it belongs (LiberateAttitudeThreshold of the leader, or the traits; added by Trait Workshop)
 	if (!isPromisedCity(pCity) && AI_liberateCity(pCity))
 	{
 		return;
@@ -1756,7 +1756,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 		{
 			for (iI = 0; iI < iNumCityPlots; iI++)
 			{
-				pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+				pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 				if (pLoopPlot != NULL)
 				{
 					for (int iJ = 0; iJ < AI_getNumCitySites(); iJ++)
@@ -1812,7 +1812,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 
 		for (iI = 0; iI < iNumCityPlots; iI++)
 		{
-			pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 			if (pLoopPlot == NULL)
 			{
@@ -1825,7 +1825,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 
 	for (iI = 0; iI < iNumCityPlots; iI++)
 	{
-		pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+		pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 		if (pLoopPlot == NULL)
 		{
@@ -1849,7 +1849,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 
 	for (iI = 0; iI < iNumCityPlots; iI++)
 	{
-		pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+		pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 		if (iI != CITY_HOME_PLOT)
 		{
@@ -1891,7 +1891,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 
 			for (iI = 0; iI < iNumCityPlots; iI++)
 			{
-				pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+				pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 				if (pLoopPlot != NULL)
 				{
@@ -1968,7 +1968,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 
 	for (iI = 0; iI < iNumCityPlots; iI++)
 	{
-		pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+		pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 		bSharedTile = (bDenseCities && pLoopPlot != NULL && !abCitySiteRadius[iI] && pLoopPlot->isCityRadius() && pLoopPlot->getOwnerINLINE() == getID());
 
 		if (pLoopPlot == NULL)
@@ -2361,7 +2361,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 		
 		for (iI = 0; iI < iNumCityPlots; iI++)
 		{
-		    pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+		    pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
             
             if (pLoopPlot != NULL)
 		    {
@@ -2604,7 +2604,7 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 
 		for (iI = 0; iI < iNumCityPlots; iI++)
 		{
-			pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), iX, iY, iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 			if ((pLoopPlot == NULL) || !(pLoopPlot->isWater() || pLoopPlot->area() == pArea))
 			{
@@ -2738,7 +2738,7 @@ int CvPlayerAI::AI_targetCityValue(CvCity* pCity, bool bRandomize, bool bIgnoreA
 
 	for (iI = 0; iI < pCity->getNumCityPlots(); iI++)
 	{
-		pLoopPlot = GC.getMapINLINE().plotCityForUnits(pCity->getOwnerINLINE(), pCity->getX_INLINE(), pCity->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+		pLoopPlot = GC.getMapINLINE().plotCityForUnits(pCity->getOwnerINLINE(), pCity->getX_INLINE(), pCity->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 		if (pLoopPlot != NULL)
 		{
@@ -5060,8 +5060,7 @@ int CvPlayerAI::AI_getAttitudeVal(PlayerTypes ePlayer, bool bForced) const
 	iAttitude += AI_getDenounceAttitude(ePlayer);	// iDenounceAttitudeChange of the traits (added by Trait Workshop)
 	iAttitude += AI_getPreferenceAttitude(ePlayer);	// DislikedCivics, DislikedReligions and BonusPreferences of the leader (added by Trait Workshop)
 	iAttitude += getLiberationAttitude(ePlayer);	// Liberation/iAttitudeChange of the traits of ePlayer (added by Trait Workshop)
-	iAttitude += AI_getLiberatorAttitude(ePlayer);	// LiberationAgenda of the leader (added by Trait Workshop)
-	iAttitude += AI_getOccupierAttitude(ePlayer);	// the same for the occupation
+	iAttitude += AI_getAgendaAttitude(ePlayer);	// Agendas of the leader (added by Trait Workshop)
 	iAttitude += GET_PLAYER(ePlayer).getExcommunicatedAttitude(getID());	// ePlayer is excommunicated from our state religion (added by Trait Workshop)
 	iAttitude += GET_PLAYER(ePlayer).getCrusadeAttitude(getID());	// we are on a crusade against ePlayer (added by Trait Workshop)
 	iAttitude += getMarriageAttitude(ePlayer);	// Marriage/iAttitudeChange of the traits (added by Trait Workshop)
@@ -7281,7 +7280,7 @@ int CvPlayerAI::AI_cityTradeVal(CvCity* pCity) const
 
 	for (iI = 0; iI < pCity->getNumCityPlots(); iI++)
 	{
-		pLoopPlot = GC.getMapINLINE().plotCityForUnits(pCity->getOwnerINLINE(), pCity->getX_INLINE(), pCity->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+		pLoopPlot = GC.getMapINLINE().plotCityForUnits(pCity->getOwnerINLINE(), pCity->getX_INLINE(), pCity->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 		if (pLoopPlot != NULL)
 		{
@@ -11818,7 +11817,7 @@ void CvPlayerAI::AI_doDiplo()
 
 													for (iJ = 0; iJ < pLoopCity->getNumCityPlots(); iJ++)
 													{
-														pLoopPlot = GC.getMapINLINE().plotCityForUnits(pLoopCity->getOwnerINLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), iJ);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+														pLoopPlot = GC.getMapINLINE().plotCityForUnits(pLoopCity->getOwnerINLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), iJ);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 														if (pLoopPlot != NULL)
 														{
@@ -15098,7 +15097,7 @@ int CvPlayerAI::AI_countDeadlockedBonuses(CvPlot* pPlot) const
                             //look for a city site within a city radius
                             for (iI = 0; iI < calculateNumCityPlots(getNextCityRadius()); iI++)
                             {
-                                pLoopPlot2 = GC.getMapINLINE().plotCityForUnits(getID(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+                                pLoopPlot2 = GC.getMapINLINE().plotCityForUnits(getID(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
                                 if (pLoopPlot2 != NULL)
                                 {
                                     //canFound usually returns very quickly
@@ -16144,7 +16143,7 @@ bool CvPlayerAI::AI_advancedStartPlaceCity(CvPlot* pPlot)
 	{
 		if (iI != CITY_HOME_PLOT)
 		{
-			CvPlot* pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), pPlot->getX_INLINE(), pPlot->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			CvPlot* pLoopPlot = GC.getMapINLINE().plotCityForUnits(getID(), pPlot->getX_INLINE(), pPlot->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 			if ((pLoopPlot != NULL) && (pLoopPlot->getWorkingCity() == pCity))
 			{
 				if (pLoopPlot->getImprovementType() != NO_IMPROVEMENT)
@@ -16173,7 +16172,7 @@ bool CvPlayerAI::AI_advancedStartPlaceCity(CvPlot* pPlot)
 					ImprovementTypes eImprovement = (ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement();
 					if (eImprovement != NO_IMPROVEMENT)
 					{
-						CvPlot* pLoopPlot = GC.getMapINLINE().plotCityForUnits(pCity->getOwnerINLINE(), pCity->getX_INLINE(), pCity->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+						CvPlot* pLoopPlot = GC.getMapINLINE().plotCityForUnits(pCity->getOwnerINLINE(), pCity->getX_INLINE(), pCity->getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 						if ((pLoopPlot != NULL) && (pLoopPlot->getImprovementType() != eImprovement))
 						{
 							eBestImprovement = eImprovement;

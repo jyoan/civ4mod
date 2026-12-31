@@ -664,7 +664,7 @@
   - 嫌いな社会制度: 検証用社会制度（維持費）`CIVIC_TEST_UNIT_UPKEEP`（態度 -3、価値 0%）
   - 嫌いな宗教: 仏教（態度 -4、価値 25%）
   - 嫌いな資源: 小麦（態度 -5、価値 50%）。好きな資源: トウモロコシ（態度 +6、価値 200%）
-- `LiberationAgenda`（2026-12-31）: 解放した都市 1 つごとに態度 +2（最大 +3）、占領している都市 1 つごとに -3（最大 -4）。`LiberateAttitudeThreshold` は `ATTITUDE_PLEASED`。
+- `Agendas`（2026-12-31）: 解放した都市 1 つごとに態度 +2（最大 +3）、占領している都市 1 つごとに -3（最大 -4）。`LiberateAttitudeThreshold` は `ATTITUDE_PLEASED`。
 - 確認（AI の枠に検証用 AI 文明とこの指導者。人間は検証用文明。出会ってから）:
   - ペディアの指導者のページの、志向の下に「好き嫌い（AI が操作するとき）」と 6 行。
   - 人間が検証用社会制度（維持費）を採用すると、この AI の態度の内訳に「-3: 嫌いな社会制度（検証用社会制度（維持費））を採用している」。やめると消える。
@@ -845,7 +845,7 @@
 
 - 検証用社会制度 `CIVIC_TEST_FOOD_SHARING` は、動作確認の後に削除した（2026-12-26）。志向は残すので、下の社会制度を使う手順は、同じように `FreeTraits` で志向を与える社会制度を作れば再現できる。
 - 2026-12-24（複製元なし / 検証用社会制度（時間帯））。志向の `FoodSharing` の確認用。社会制度は経済の区分で、採用の条件は上と同じ。
-- 値: `FoodSharing`（`iPercent` 40、`iCappedPercent` 90、`iDeliveryBonus` 50）。
+- 値: `FoodSharing`（`iPercent` 40、`iFullCityPercent` 90、`iDeliveryBonus` 50）。
 - 確認（説明文）: 「毎ターン、交易網でつながった都市の余った食料の40%を、飢えている都市へ、残りを成長できる都市へ小さい順に送る」と「次の市民が怒る都市からは90%を送る」。
 - 確認（分配）: 道でつながった都市 3 つで、幸福に余裕のある大きい 2 つの余りの合計が +10 なら、いちばん小さい都市に +4 が来る。大きい都市の人口のバーのマウスオーバーに「ほかの都市へ: -2」など、小さい都市に「ほかの都市から: +4」。全都市の増減を足すと 0 になる。
 - 確認（限界の都市）: 都市の幸福の余裕を 0 にすると、その都市の余り +10 のうち 9 が出ていく。
@@ -919,7 +919,7 @@
 - 確認（ペディア）: 二代目が指導者の一覧と検証用文明のページに出る。
 - 確認（自由な組み合わせ）: ゲームオプションを付けて二代目を選ぶと、初代で始まる。
 - 確認（セーブ）: ロードしても二代目のまま、志向の値が同じ。
-- 二代目の `LiberationAgenda`（2026-12-31）: 解放者に -1（上限なし）、占領者に +1（専用の文 `TXT_KEY_TEST_AGENDA_ATTITUDE`・`_PEDIA`）。自動テスト `agenda` が、別の指導者の性格をこの指導者に差し替えて使う。
+- 二代目の `Agendas`（2026-12-31）: 解放者に -1（上限なし）、占領者に +1（専用の文 `TXT_KEY_TEST_AGENDA_ATTITUDE`・`_PEDIA`）。自動テスト `agenda` が、別の指導者の性格をこの指導者に差し替えて使う。
 
 ## `TRAIT_TEST_JUST_WAR`（検証用志向（正戦））・`CIVIC_TEST_JUST_WAR`（検証用社会制度（正戦））
 
@@ -1074,7 +1074,7 @@
 ## `TRAIT_TEST_EDGE`（検証用志向（端を越えるユニット））
 
 - 検証用社会制度 `CIVIC_TEST_EDGE` は、動作確認の後に削除した（2026-12-26）。志向は残すので、下の社会制度を使う手順は、同じように `FreeTraits` で志向を与える社会制度を作れば再現できる。
-- 2026-12-25。`MapWrap/bUnitsWrapX`・`bUnitsWrapY` の確認用（複製元なし / 検証用社会制度（端のループ））。艦船に、氷に入れる昇進 `PROMOTION_TEST_PASSAGE` を配る。社会制度（法律の区分）を採用している間だけ持つ（`FreeTraits`）。
+- 2026-12-25。`MapWrap/bOwnerWrapX`・`bOwnerWrapY` の確認用（複製元なし / 検証用社会制度（端のループ））。艦船に、氷に入れる昇進 `PROMOTION_TEST_PASSAGE` を配る。社会制度（法律の区分）を採用している間だけ持つ（`FreeTraits`）。
 - 2026-12-27: `bNoWrapX`・`bNoWrapY` を足した。下の手順の「端のつながりなし」の地図では違いは出ない。円筒の地図で社会制度を採用すると、全員の東西の端が切れ、戻しても切れたままになる。開始時の確認（地図の生成と通知）は、civ-design のジウスドラで行った（2026-12-29）。
 - 確認（シナリオ）: シナリオ `Claude_Test_Edge` は削除した。以下はその内容と手順。
   - 地図は `Claude_Test_Wrap` と同じ（24×16、端のつながりなし、北端と南端に氷のある海）。人間は検証用 AI 文明で、都市も同じ（Westgate・Eastgate・Northgate）。インド（志向なし）は、南端の近くの (18,2) に都市 Southgate、南端の (16,0) に戦士。
@@ -1178,7 +1178,7 @@
 
 ## `TRAIT_TEST_GREAT_PEOPLE_POOL`（検証用志向（首都に集まる偉人ポイント））・`CIVIC_TEST_GREAT_PEOPLE_POOL`
 
-- 2026-12-25。`iGreatPeoplePoolPercent`（100）の確認用。社会制度（経済の区分）を採用している間だけ持つ（`FreeTraits`）。
+- 2026-12-25。`iGreatPeopleToCapitalPercent`（100）の確認用。社会制度（経済の区分）を採用している間だけ持つ（`FreeTraits`）。
 - 確認:
   - 首都以外の都市で専門家を働かせると、ターンのたびに首都の偉人のバーが伸びる。
   - 首都以外の都市のバーは首都と同じ中身で、マウスオーバーに「この都市の偉人ポイントは、首都の〜に集まる」と出る。
@@ -1238,7 +1238,7 @@
 ## `TRAIT_TEST_OCCUPATION`（検証用志向（軍事占領））
 
 - 検証用社会制度 `CIVIC_TEST_OCCUPATION` は、動作確認の後に削除した（2026-12-26）。志向は残すので、下の社会制度を使う手順は、同じように `FreeTraits` で志向を与える社会制度を作れば再現できる。
-- 2026-12-25。`Borders/Occupation` の確認用（`iKeepTurns` 3、`iUnheldTurns` 5、`bRetakeOnEnter` 1）。社会制度（法律の区分）を採用している間だけ持つ（`FreeTraits`）。
+- 2026-12-25。`Borders/Occupation` の確認用（`iTurnsAfterPeace` 3、`iTurnsWithoutUnit` 5、`bRetakeOnEnter` 1）。社会制度（法律の区分）を採用している間だけ持つ（`FreeTraits`）。
 - 確認:
   - 戦争中、敵の領土でターンを終えた戦闘ユニットのタイルが、次のターンに自国の色になる。「〜の土地を N タイル占領しました」が 1 行出る。都市・水・無主の土地は変わらない。
   - ユニットが離れても残るが、いないまま 5 回ターンが終わると返る。タイルの説明に残りのターン数。戻ってきて立てば数え直し。
@@ -1253,7 +1253,7 @@
 
 ## `TRAIT_TEST_SIEGE`（検証用志向（包囲））・`CIVIC_TEST_SIEGE`
 
-- 2026-12-25。`Siege` の確認用（`iMaxGap` 1・`iSurrenderTurns` 3・`iGarrisonDamage` 20・`iGarrisonDamageLimit` 50）。社会制度（労働の区分）を採用している間だけ持つ（`FreeTraits`）。
+- 2026-12-25。`Siege` の確認用（`iMaxOpenPlots` 1・`iSurrenderTurns` 3・`iGarrisonDamage` 20・`iGarrisonDamageLimit` 50）。社会制度（労働の区分）を採用している間だけ持つ（`FreeTraits`）。
 - 確認:
   - 戦争中の敵の都市の説明に「周囲で続けて空いているタイル」が出る。内陸の都市の周囲に、1 つおきに 4 部隊を置くと 1 になる。
   - ターンを終えると包囲のメッセージが出る。都市の説明に、包囲している文明と開城までのターン数が出る。
@@ -1361,7 +1361,7 @@
 
 ## `TRAIT_TEST_FOLLOW_BORDERS`（検証用志向（国境の伸び））・`TRAIT_TEST_FOLLOW_RANGE`・`CIVIC_TEST_FOLLOW_BORDERS`
 
-- 2026-12-30。`Borders/Follow` の確認用。`TRAIT_TEST_FOLLOW_BORDERS` は森林・道路・鉄道、長さは文化圏と同じ。`TRAIT_TEST_FOLLOW_RANGE` はジャングル、`iRange` 4（社会制度なし。自動テストだけで使う）。`CIVIC_TEST_FOLLOW_BORDERS`（労働の区分）は、手で確かめるために前者を与える。
+- 2026-12-30。`Borders/ExtendAlong` の確認用。`TRAIT_TEST_FOLLOW_BORDERS` は森林・道路・鉄道、長さは文化圏と同じ。`TRAIT_TEST_FOLLOW_RANGE` はジャングル、`iRange` 4（社会制度なし。自動テストだけで使う）。`CIVIC_TEST_FOLLOW_BORDERS`（労働の区分）は、手で確かめるために前者を与える。
 - 自動テスト: `followBorders`（伸び・切断・ロード・インドとの取り合い・都市の破壊・志向を失う）と `textsFollowBorders`（説明文）。
 - 手で見るとき: 社会制度を採用 → 首都から森林か道路を文化圏の外まで並べる → 次のターンに国境が伸びる。森を切ると、その先がすぐ戻る。
 
@@ -1391,23 +1391,33 @@
 - 2026-12-30。`Commander` の確認用。`CIVIC_TEST_COMMANDER`（労働の区分）が指揮官の志向を与える。
 - 指揮官の志向: `OnGained` で「検証用指揮官」を首都に 1 体（1 ゲームに 1 回）。戦闘経験は 1 回の戦闘につき 1 まで。指揮下の昇進は 2 つの戦術の昇進（陸の兵科。`bStackHeldOnly`）。
 - 普及の志向: 戦術の昇進を陸の兵科に配る（`bFreePromotionExistingUnits`）。城攻め = 都市攻撃 +20%、郷土防衛 = 自国の領土で +20%（値は仮）。
-- 指揮官の志向の `GreatGeneralLevel`: 戦術を配り終えたあと、大将軍の代わりにレベルが上がる（+5%。大将軍は現れない）。
+- 指揮官の志向の `CombatLevel`: 戦術を配り終えたあと、大将軍の代わりにレベルが上がる（+5%。大将軍は現れない）。
 - 自動テスト: `commander`・`textsCommander`、写真は `screenCommander`。
 
-## `TRAIT_TEST_GENERAL_LEVEL`（検証用：戦闘レベル）・`CIVIC_TEST_GENERAL_LEVEL`
+## `TRAIT_TEST_COMBAT_LEVEL`（検証用：戦闘レベル）・`CIVIC_TEST_COMBAT_LEVEL`
 
-- 2026-12-30。`GreatGeneralLevel` と AI の同行の確認用。`CIVIC_TEST_GENERAL_LEVEL`（労働の区分）が志向を与える。
-- `GreatGeneralLevel`: +10%、2 回まで（大将軍は現れる）。`StackPromotions`: 大将軍と同じタイルの陸の兵科に検証用随行（移動力 +1・戦闘力 +25%）。
-- 自動テスト: `generalLevel`、AI の同行は `escort`（指揮官の志向も与え、戦争で行軍させる）。
+- 2026-12-30。`CombatLevel` と AI の同行の確認用。`CIVIC_TEST_COMBAT_LEVEL`（労働の区分）が志向を与える。
+- `CombatLevel`: +10%、2 回まで（大将軍は現れる）。`StackPromotions`: 大将軍と同じタイルの陸の兵科に検証用随行（移動力 +1・戦闘力 +25%）。
+- 自動テスト: `combatLevel`、AI の同行は `escort`（指揮官の志向も与え、戦争で行軍させる）。
+
+## `TRAIT_TEST_COMBAT_LEVEL_ACTIONS`（検証用：戦闘レベル（Actions））
+
+- 2026-12-31。`bGreatGenerals` のない `CombatLevel`（+3%、レベル 4 まで）と、`Actions` の `iCombatLevel`: 志向を得ると +3、技術を得るたびに -2。社会制度は作らない。
+- 自動テスト: `combatLevelActions`（大将軍を数えない・セーブとロード・0 で止まる）、説明文は `textsCommander`。
+
+## `TRAIT_TEST_OLD_NAMES`（検証用：旧名のタグ）
+
+- 2026-12-31。3.0 の名前のままのタグ（`docs/xml-tags.md` の「3.0 のあとで変えた名前」）を今も読めるかの確認用。**新しい名前に直さない**。値はタグごとに違い、`ProvokeWar` は `bProvokeWar` 0（無効）。だれにも与えない。
+- 自動テスト: `oldNames`（読み込んだ値を Python の getter で見る）。
 
 ## `TRAIT_TEST_OUTPOST`（検証用：アウトバック）・`CIVIC_TEST_OUTPOST`
 
-- 2026-12-31。`ImprovementInfo/Outpost` の確認用。志向に効果はなく、`BUILD_TEST_OUTPOST` の `PrereqOrTraits` に名前があるだけ。`CIVIC_TEST_OUTPOST`（労働の区分）が志向を与える。
-- 自動テスト: `outpost`（30 件）、AI が建ててつなぐかは `outpostAI`。
+- 2026-12-31。`ImprovementInfo/bClaimsPlot`・`Outpost` の確認用。志向に効果はなく、`BUILD_TEST_OUTPOST` と `BUILD_TEST_CLAIM` の `PrereqOrTraits` に名前があるだけ。`CIVIC_TEST_OUTPOST`（労働の区分）が志向を与える。
+- 自動テスト: `outpost`、制限のない `bClaimsPlot` は `claimsPlot`、AI が建ててつなぐかは `outpostAI`。
 
 ## `TRAIT_TEST_GOLD_RUSH`（検証用：ゴールドラッシュ）・`TRAIT_TEST_RALLY`（検証用：結束）・`TRAIT_TEST_WAR_EFFORT`（検証用：戦時体制）
 
 - 2026-12-31。社会制度は作らず、自動テストが志向を直接与える。
-- `TRAIT_TEST_GOLD_RUSH`: `Actions` の `OnImprovementChanged`（検証用アウトバック）→ `goldRush(pPlayer, pPlot, 1, 1)`。自動テスト `goldRush`。
+- `TRAIT_TEST_GOLD_RUSH`: `Actions` の `OnImprovementChanged`（検証用アウトバック）→ `attractImmigrants(pPlayer, pPlot, 1, 1, …)`（メッセージはゴールドラッシュの文に替えてある）。自動テスト `attractImmigrants`。
 - `TRAIT_TEST_RALLY`: `Actions` で、宣戦されたら（防衛協定による参戦は除く）6 ターン、征服した都市を解放したら 10 ターン、`TRAIT_TEST_WAR_EFFORT`（生産力 +44%）を得る。自動テスト `warEffort`、AI が解放するかは `liberateAI`。
-- 指導者の性格: `LEADER_TEST_NORMAL` と `LEADER_TEST_SUCCESSION_2` の `LiberationAgenda`。自動テスト `agenda`。
+- 指導者の性格: `LEADER_TEST_NORMAL` と `LEADER_TEST_SUCCESSION_2` の `Agendas`。自動テスト `agenda`。

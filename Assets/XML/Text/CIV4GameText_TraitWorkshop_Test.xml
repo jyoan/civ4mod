@@ -4405,7 +4405,7 @@
 		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#25351;&#25582;&#23448;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_TEST_GENERAL_LEVEL</Tag>
+		<Tag>TXT_KEY_TRAIT_TEST_COMBAT_LEVEL</Tag>
 		<English>Test Combat Level</English>
 		<French>Test Combat Level</French>
 		<German>Test Combat Level</German>
@@ -4414,7 +4414,7 @@
 		<Japanese>&#26908;&#35388;&#29992;&#65306;&#25126;&#38360;&#12524;&#12505;&#12523;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_TEST_GENERAL_LEVEL_SHORT</Tag>
+		<Tag>TXT_KEY_TRAIT_TEST_COMBAT_LEVEL_SHORT</Tag>
 		<English>Lv</English>
 		<French>Lv</French>
 		<German>Lv</German>
@@ -4423,7 +4423,7 @@
 		<Japanese>&#25126;&#20301;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CIVIC_TEST_GENERAL_LEVEL</Tag>
+		<Tag>TXT_KEY_CIVIC_TEST_COMBAT_LEVEL</Tag>
 		<English>Test Civic (Combat Level)</English>
 		<French>Test Civic (Combat Level)</French>
 		<German>Test Civic (Combat Level)</German>
@@ -4538,6 +4538,78 @@
 		<Italian>We</Italian>
 		<Spanish>We</Spanish>
 		<Japanese>&#25126;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_GOLD_RUSH</Tag>
+		<English>Gold rush! %d2 people come from around the world for your %s1_Bonus.</English>
+		<French>Gold rush! %d2 people come from around the world for your %s1_Bonus.</French>
+		<German>Gold rush! %d2 people come from around the world for your %s1_Bonus.</German>
+		<Italian>Gold rush! %d2 people come from around the world for your %s1_Bonus.</Italian>
+		<Spanish>Gold rush! %d2 people come from around the world for your %s1_Bonus.</Spanish>
+		<Japanese>%s1_Bonus&#12398;&#12468;&#12540;&#12523;&#12489;&#12521;&#12483;&#12471;&#12517;&#65281;&#12288;&#19990;&#30028;&#20013;&#12363;&#12425;%d2&#20154;&#12364;&#31227;&#20303;&#12375;&#12390;&#12365;&#12414;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_GOLD_RUSH_LEFT</Tag>
+		<English>%d3 of your people have left for the %s2_Bonus rush of %s1_CivName.</English>
+		<French>%d3 of your people have left for the %s2_Bonus rush of %s1_CivName.</French>
+		<German>%d3 of your people have left for the %s2_Bonus rush of %s1_CivName.</German>
+		<Italian>%d3 of your people have left for the %s2_Bonus rush of %s1_CivName.</Italian>
+		<Spanish>%d3 of your people have left for the %s2_Bonus rush of %s1_CivName.</Spanish>
+		<Japanese>%s1_CivName&#12398;%s2_Bonus&#12398;&#12468;&#12540;&#12523;&#12489;&#12521;&#12483;&#12471;&#12517;&#12395;&#21521;&#12363;&#12387;&#12390;&#12289;%d3&#20154;&#12364;&#20986;&#12390;&#34892;&#12365;&#12414;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_IMPROVEMENT_TEST_CLAIM</Tag>
+		<English>Test Claim</English>
+		<French>Test Claim</French>
+		<German>Test Claim</German>
+		<Italian>Test Claim</Italian>
+		<Spanish>Test Claim</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38936;&#26377;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILD_TEST_CLAIM</Tag>
+		<English>Build Test Claim</English>
+		<French>Build Test Claim</French>
+		<German>Build Test Claim</German>
+		<Italian>Build Test Claim</Italian>
+		<Spanish>Build Test Claim</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#12398;&#38936;&#26377;&#12398;&#24314;&#35373;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_COMBAT_LEVEL_ACTIONS</Tag>
+		<English>Test Combat Level (Actions)</English>
+		<French>Test Combat Level (Actions)</French>
+		<German>Test Combat Level (Actions)</German>
+		<Italian>Test Combat Level (Actions)</Italian>
+		<Spanish>Test Combat Level (Actions)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#25126;&#38360;&#12524;&#12505;&#12523;&#65288;Actions&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_COMBAT_LEVEL_ACTIONS_SHORT</Tag>
+		<English>Ca</English>
+		<French>Ca</French>
+		<German>Ca</German>
+		<Italian>Ca</Italian>
+		<Spanish>Ca</Spanish>
+		<Japanese>&#27573;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_OLD_NAMES</Tag>
+		<English>Test Old Names</English>
+		<French>Test Old Names</French>
+		<German>Test Old Names</German>
+		<Italian>Test Old Names</Italian>
+		<Spanish>Test Old Names</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#26087;&#21517;&#12398;&#12479;&#12464;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_OLD_NAMES_SHORT</Tag>
+		<English>On</English>
+		<French>On</French>
+		<German>On</German>
+		<Italian>On</Italian>
+		<Spanish>On</Spanish>
+		<Japanese>&#26087;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TEST_GOLD_RUSH_PYTHON_TEXT</Tag>

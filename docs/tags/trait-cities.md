@@ -312,7 +312,7 @@
 - AI: `CvPlayerAI::AI_timeZoneValue`。都市を建てる場所の評価（`AI_foundValue`）に、自分の都市がない時間帯なら「% の合計 x 40」を足す（5 + 5 なら 400。海沿いと同じ重み）。征服した都市を破壊するかの判定では、その時間帯でただ 1 つの都市なら、その 1/10 を引く。
 - Python: `CvTraitInfo.getNumTimeZones()`・`getTimeZoneYieldModifier(eYield)`・`getTimeZoneCommerceModifier(eCommerce)`、`CyPlayer.getNumTimeZones()`・`getTimeZone(iX)`・`isCityTimeZone(iZone)`・`getNumCityTimeZones()`・`getTimeZoneRecord()`
 - 検証: `TRAIT_TEST_TIME_ZONES`
-- **海の時間帯**（`iSeaZoneLand`。2026-12-26）: 陸のタイル（山岳を除く）がこの数より少ない時間帯は、自分の艦船が一度入れば、都市がなくても永久に数える（%・`OnTimeZones` の両方）。省略時 0（なし）。陸と水はゲーム中に変わらないので、判定は保存せずに数える。航海した時間帯は `CvPlayer` のブロックの `uiFlag` 16（時間帯は 31 個まで）。`CvUnit::setXY` → `CvPlayer::visitTimeZone`。志向を得たときにすでにその海にいる船は、次に動いたときに数える。
+- **海の時間帯**（`iMinLandPlots`。2026-12-26）: 陸のタイル（山岳を除く）がこの数より少ない時間帯は、自分の艦船が一度入れば、都市がなくても永久に数える（%・`OnTimeZones` の両方）。省略時 0（なし）。陸と水はゲーム中に変わらないので、判定は保存せずに数える。航海した時間帯は `CvPlayer` のブロックの `uiFlag` 16（時間帯は 31 個まで）。`CvUnit::setXY` → `CvPlayer::visitTimeZone`。志向を得たときにすでにその海にいる船は、次に動いたときに数える。
   - 使う志向があると、「陸のない時間帯は、残りすべてに都市があれば数に入る」は働かない。
   - 縞模様は、まだ航海していない海の時間帯が青。タイルの説明は「時間帯7（海の時間帯。まだ航海していない）」。
   - AI はこのためには船を送らない。
@@ -325,7 +325,7 @@
 - 毎ターン、交易網でつながった自分の都市どうしで、余った食料を分け合う。食料は動くだけで、合計は変わらない。
 - 中のタグ（どちらも省略可。複数の志向が持てば、それぞれ合計して 100 まで）:
   - `iPercent`: ふつうの都市の余った食料の合計のうち、集める %。
-  - `iCappedPercent`: 限界の都市（人口が 1 増えると怒る市民が出る都市）の余った食料の合計のうち、集める %。省くと `iPercent` と同じ。
+  - `iFullCityPercent`: 限界の都市（人口が 1 増えると怒る市民が出る都市）の余った食料の合計のうち、集める %。省くと `iPercent` と同じ。
 - `iDeliveryBonus`（2026-12-26）: 届く食料がこの % だけ増える（50 なら 10 を送ると 15 届く。端数は交易網全体で切り捨て）。受け取る側の必要な分を超えては集めない。省略時 0。複数の志向は合計する。説明文は `TXT_KEY_TRAIT_FOOD_SHARING_BONUS`、Python は `CvTraitInfo.getFoodSharingDeliveryBonus()`。
 - 余った食料とは、産出する食料から消費する食料を引いたもの（都市画面の毎ターンの「+N」）。不衛生は消費に入る。
 - 集め方: 2 つの合計に別々に % をかけ、端数は切り捨てる。それぞれ、余りの多い都市から 1 ずつ取る（同じなら人口の多いほうから）。成長できる都市のうちいちばん小さい 1 つからは取らない。
@@ -335,7 +335,7 @@
 - 反乱中・無政府状態の都市は、出しも受け取りもしない。開拓者や労働者を作っている都市は、余りがないものとして数える。
 - 計算（`CvPlayer::calculateSharedFood`）は、聞かれるたびに今の市民の配置で行う。`CvCity::foodDifference(true)`（成長・都市画面・都市の名札）に入り、`foodDifference(false)`（AI の市民の配置と建物の評価）には入らない。
 - ターンの処理では、全都市の分を先に決めてから（`CvPlayer::fixSharedFood`）、都市を順に成長させる。途中で人口が変わっても、食料が消えたり増えたりしない。
-- AI と市民の自動配置: BtS の `CvCityAI::AI_yieldValue` は、限界の都市の食料をほぼ 0 と見るので、市民が鉱山や専門家に移り、送る食料が残らない。そこで、限界の都市で、同じ交易網にほかの成長できる都市がある間（`CvCity::m_bSharedFoodWanted`）は、食料 1 を生産力 1 と同じ価値（15 × `iCappedPercent` %）に数える（`AI_sharedFoodValue`、`CvCityAITags.cpp`）。どの都市も限界なら BtS のまま。
+- AI と市民の自動配置: BtS の `CvCityAI::AI_yieldValue` は、限界の都市の食料をほぼ 0 と見るので、市民が鉱山や専門家に移り、送る食料が残らない。そこで、限界の都市で、同じ交易網にほかの成長できる都市がある間（`CvCity::m_bSharedFoodWanted`）は、食料 1 を生産力 1 と同じ価値（15 × `iFullCityPercent` %）に数える（`AI_sharedFoodValue`、`CvCityAITags.cpp`）。どの都市も限界なら BtS のまま。
   - `m_bSharedFoodWanted` は、そのプレイヤーの都市のターンが終わるたびに 1 回だけ決め直し（`CvCity::updateSharedFoodWanted`）、変わったら市民を配置し直す。
 - セーブ: `m_bSharedFoodWanted` を `CvCity` のブロックに保存（`uiFlag=5`）。分ける量は保存しない。
 - 画面: 都市画面の食料の行が「10[食料] - 8[食べた食料] + 2[食料]」になる。人口のバーのマウスオーバーに「ほかの都市から: [食料]+2」か「ほかの都市へ: [食料]-1」。

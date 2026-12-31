@@ -459,13 +459,16 @@
 	<ElementType name="iPlotVisibilityChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iCulture" content="textOnly" dt:type="int"/>
 	<ElementType name="iCultureRange" content="textOnly" dt:type="int"/>
-	<ElementType name="iCityDistance" content="textOnly" dt:type="int"/>
-	<ElementType name="iForeignCityDistance" content="textOnly" dt:type="int"/>
-	<ElementType name="iLostGold" content="textOnly" dt:type="int"/>
+	<ElementType name="bClaimsPlot" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bOutsideCityRadius" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iMaxCityDistance" content="textOnly" dt:type="int"/>
+	<ElementType name="iForeignCityExclusionRange" content="textOnly" dt:type="int"/>
+	<ElementType name="iCompensationGold" content="textOnly" dt:type="int"/>
 	<ElementType name="Outpost" content="eltOnly">
-		<element type="iCityDistance"/>
-		<element type="iForeignCityDistance" minOccurs="0"/>
-		<element type="iLostGold" minOccurs="0"/>
+		<element type="bOutsideCityRadius" minOccurs="0"/>
+		<element type="iMaxCityDistance" minOccurs="0"/>
+		<element type="iForeignCityExclusionRange" minOccurs="0"/>
+		<element type="iCompensationGold" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="bUpgradeUnworked" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAbsorbBonus" content="textOnly" dt:type="boolean"/>
@@ -785,6 +788,7 @@
 		<element type="iExperience"/>
 		<element type="iHeal"/>
 		<element type="iMoves"/>
+		<element type="iCombatLevel"/>
 		<element type="FreeTraits"/>
 		<element type="LeaderType"/>
 		<element type="GreatPersonClassType"/>
@@ -838,6 +842,7 @@
 	<ElementType name="iExperience" content="textOnly" dt:type="int"/>
 	<ElementType name="iGold" content="textOnly" dt:type="int"/>
 	<ElementType name="iMoves" content="textOnly" dt:type="int"/>
+	<ElementType name="iCombatLevel" content="textOnly" dt:type="int"/>
 	<ElementType name="iPopulation" content="textOnly" dt:type="int"/>
 	<ElementType name="iProduction" content="textOnly" dt:type="int"/>
 	<ElementType name="UnitClassType" content="textOnly"/>
@@ -909,6 +914,7 @@
 		<element type="iPlotVisibilityChange" minOccurs="0"/>
 		<element type="iCulture" minOccurs="0"/>
 		<element type="iCultureRange" minOccurs="0"/>
+		<element type="bClaimsPlot" minOccurs="0"/>
 		<element type="Outpost" minOccurs="0"/>
 		<element type="bUpgradeUnworked" minOccurs="0"/>
 		<element type="Transform" minOccurs="0"/>

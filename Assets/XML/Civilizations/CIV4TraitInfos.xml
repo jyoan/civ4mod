@@ -2589,7 +2589,6 @@
 			<ShortDescription>TXT_KEY_TRAIT_TEST_WAR_DIPLOMACY_SHORT</ShortDescription>
 			<iNonAggressionTurns>7</iNonAggressionTurns>
 			<ProvokeWar>
-				<bProvokeWar>1</bProvokeWar>
 				<OptionText>TXT_KEY_TRAIT_TEST_WAR_DIPLOMACY_OPTION</OptionText>
 				<MessageText>TXT_KEY_TRAIT_TEST_WAR_DIPLOMACY_MESSAGE</MessageText>
 			</ProvokeWar>
@@ -2888,7 +2887,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_TEST_TIME_ZONES_SHORT</ShortDescription>
 			<TimeZones>
 				<iNumZones>6</iNumZones>
-				<iSeaZoneLand>10</iSeaZoneLand>
+				<iMinLandPlots>10</iMinLandPlots>
 				<YieldModifiers>
 					<iYield>0</iYield>
 					<iYield>7</iYield>
@@ -2991,7 +2990,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_TEST_FOOD_SHARING_SHORT</ShortDescription>
 			<FoodSharing>
 				<iPercent>40</iPercent>
-				<iCappedPercent>90</iCappedPercent>
+				<iFullCityPercent>90</iFullCityPercent>
 				<iDeliveryBonus>50</iDeliveryBonus>
 			</FoodSharing>
 		</TraitInfo>
@@ -3115,8 +3114,8 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 			<MapWrap>
-				<bUnitsWrapX>1</bUnitsWrapX>
-				<bUnitsWrapY>1</bUnitsWrapY>
+				<bOwnerWrapX>1</bOwnerWrapX>
+				<bOwnerWrapY>1</bOwnerWrapY>
 				<bNoWrapX>1</bNoWrapX>
 				<bNoWrapY>1</bNoWrapY>
 			</MapWrap>
@@ -3230,7 +3229,7 @@
 			<Type>TRAIT_TEST_GREAT_PEOPLE_POOL</Type>
 			<Description>TXT_KEY_TRAIT_TEST_GREAT_PEOPLE_POOL</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_GREAT_PEOPLE_POOL_SHORT</ShortDescription>
-			<iGreatPeoplePoolPercent>100</iGreatPeoplePoolPercent>
+			<iGreatPeopleToCapitalPercent>100</iGreatPeopleToCapitalPercent>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_TEST_TECH_SHARE</Type>
@@ -3373,8 +3372,8 @@
 			<ShortDescription>TXT_KEY_TRAIT_TEST_OCCUPATION_SHORT</ShortDescription>
 			<Borders>
 				<Occupation>
-					<iKeepTurns>3</iKeepTurns>
-					<iUnheldTurns>5</iUnheldTurns>
+					<iTurnsAfterPeace>3</iTurnsAfterPeace>
+					<iTurnsWithoutUnit>5</iTurnsWithoutUnit>
 					<bRetakeOnEnter>1</bRetakeOnEnter>
 				</Occupation>
 			</Borders>
@@ -3384,7 +3383,7 @@
 			<Description>TXT_KEY_TRAIT_TEST_SIEGE</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_SIEGE_SHORT</ShortDescription>
 			<Siege>
-				<iMaxGap>1</iMaxGap>
+				<iMaxOpenPlots>1</iMaxOpenPlots>
 				<iSurrenderTurns>3</iSurrenderTurns>
 				<iGarrisonDamage>20</iGarrisonDamage>
 				<iGarrisonDamageLimit>50</iGarrisonDamageLimit>
@@ -3467,15 +3466,15 @@
 			<Description>TXT_KEY_TRAIT_TEST_FOLLOW_BORDERS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_FOLLOW_BORDERS_SHORT</ShortDescription>
 			<Borders>
-				<Follow>
-					<FollowedFeatures>
+				<ExtendAlong>
+					<Features>
 						<FeatureType>FEATURE_FOREST</FeatureType>
-					</FollowedFeatures>
-					<FollowedRoutes>
+					</Features>
+					<Routes>
 						<RouteType>ROUTE_ROAD</RouteType>
 						<RouteType>ROUTE_RAILROAD</RouteType>
-					</FollowedRoutes>
-				</Follow>
+					</Routes>
+				</ExtendAlong>
 			</Borders>
 		</TraitInfo>
 		<TraitInfo>
@@ -3483,12 +3482,12 @@
 			<Description>TXT_KEY_TRAIT_TEST_FOLLOW_RANGE</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TEST_FOLLOW_RANGE_SHORT</ShortDescription>
 			<Borders>
-				<Follow>
-					<FollowedFeatures>
+				<ExtendAlong>
+					<Features>
 						<FeatureType>FEATURE_JUNGLE</FeatureType>
-					</FollowedFeatures>
+					</Features>
 					<iRange>4</iRange>
-				</Follow>
+				</ExtendAlong>
 			</Borders>
 		</TraitInfo>
 		<TraitInfo>
@@ -3618,18 +3617,19 @@
 				</StackPromotion>
 			</StackPromotions>
 			<Commander>
-				<CommanderUnitClass>UNITCLASS_TEST_COMMANDER</CommanderUnitClass>
-				<iCommanderExperiencePerCombat>1</iCommanderExperiencePerCombat>
-				<CommanderTactics>
+				<UnitClassType>UNITCLASS_TEST_COMMANDER</UnitClassType>
+				<iMaxExperiencePerCombat>1</iMaxExperiencePerCombat>
+				<TacticTraits>
 					<TraitType>TRAIT_TEST_TACTIC_CITY</TraitType>
 					<TraitType>TRAIT_TEST_TACTIC_HOME</TraitType>
-				</CommanderTactics>
+				</TacticTraits>
 			</Commander>
-			<GreatGeneralLevel>
-				<iGeneralLevelCombatPercent>5</iGeneralLevelCombatPercent>
-				<bNoGeneralUnit>1</bNoGeneralUnit>
+			<CombatLevel>
+				<iCombatPercent>5</iCombatPercent>
+				<bGreatGenerals>1</bGreatGenerals>
+				<bNoGreatGeneralUnit>1</bNoGreatGeneralUnit>
 				<bAfterTactics>1</bAfterTactics>
-			</GreatGeneralLevel>
+			</CombatLevel>
 			<Actions>
 				<Action>
 					<When>OnGained</When>
@@ -3646,9 +3646,9 @@
 			</Actions>
 		</TraitInfo>
 		<TraitInfo>
-			<Type>TRAIT_TEST_GENERAL_LEVEL</Type>
-			<Description>TXT_KEY_TRAIT_TEST_GENERAL_LEVEL</Description>
-			<ShortDescription>TXT_KEY_TRAIT_TEST_GENERAL_LEVEL_SHORT</ShortDescription>
+			<Type>TRAIT_TEST_COMBAT_LEVEL</Type>
+			<Description>TXT_KEY_TRAIT_TEST_COMBAT_LEVEL</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_COMBAT_LEVEL_SHORT</ShortDescription>
 			<StackPromotions>
 				<StackPromotion>
 					<StackUnitClasses>
@@ -3666,10 +3666,11 @@
 					</StackUnitCombats>
 				</StackPromotion>
 			</StackPromotions>
-			<GreatGeneralLevel>
-				<iGeneralLevelCombatPercent>10</iGeneralLevelCombatPercent>
-				<iMaxGeneralLevel>2</iMaxGeneralLevel>
-			</GreatGeneralLevel>
+			<CombatLevel>
+				<iCombatPercent>10</iCombatPercent>
+				<iMaxLevel>2</iMaxLevel>
+				<bGreatGenerals>1</bGreatGenerals>
+			</CombatLevel>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_TEST_OUTPOST</Type>
@@ -3689,7 +3690,7 @@
 						</Improvements>
 					</If>
 					<Do>
-						<Python>goldRush(pPlayer, pPlot, 1, 1)</Python>
+						<Python>attractImmigrants(pPlayer, pPlot, 1, 1, szTextKey = 'TXT_KEY_TEST_GOLD_RUSH', szLeftTextKey = 'TXT_KEY_TEST_GOLD_RUSH_LEFT')</Python>
 						<PythonText>TXT_KEY_TEST_GOLD_RUSH_PYTHON_TEXT</PythonText>
 						<Message>NONE</Message>
 					</Do>
@@ -3739,6 +3740,59 @@
 				<iYield>0</iYield>
 				<iYield>44</iYield>
 			</YieldModifiers>
+		</TraitInfo>
+		<!-- CombatLevel without great generals: the levels come from the Actions -->
+		<TraitInfo>
+			<Type>TRAIT_TEST_COMBAT_LEVEL_ACTIONS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_COMBAT_LEVEL_ACTIONS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_COMBAT_LEVEL_ACTIONS_SHORT</ShortDescription>
+			<CombatLevel>
+				<iCombatPercent>3</iCombatPercent>
+				<iMaxLevel>4</iMaxLevel>
+			</CombatLevel>
+			<Actions>
+				<Action>
+					<When>OnGained</When>
+					<Do>
+						<iCombatLevel>3</iCombatLevel>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnTechAcquired</When>
+					<Do>
+						<iCombatLevel>-2</iCombatLevel>
+					</Do>
+				</Action>
+			</Actions>
+		</TraitInfo>
+		<!-- The names of the tags in 3.0 (docs/xml-tags.md): they are still read. Do not rename them here -->
+		<TraitInfo>
+			<Type>TRAIT_TEST_OLD_NAMES</Type>
+			<Description>TXT_KEY_TRAIT_TEST_OLD_NAMES</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_OLD_NAMES_SHORT</ShortDescription>
+			<iGreatPeoplePoolPercent>25</iGreatPeoplePoolPercent>
+			<FoodSharing>
+				<iPercent>40</iPercent>
+				<iCappedPercent>60</iCappedPercent>
+			</FoodSharing>
+			<TimeZones>
+				<iSeaZoneLand>7</iSeaZoneLand>
+			</TimeZones>
+			<Borders>
+				<Occupation>
+					<iKeepTurns>4</iKeepTurns>
+					<iUnheldTurns>3</iUnheldTurns>
+				</Occupation>
+			</Borders>
+			<Siege>
+				<iMaxGap>2</iMaxGap>
+			</Siege>
+			<ProvokeWar>
+				<bProvokeWar>0</bProvokeWar>
+			</ProvokeWar>
+			<MapWrap>
+				<bUnitsWrapY>1</bUnitsWrapY>
+			</MapWrap>
 		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
@@ -4461,7 +4515,6 @@
 			</UnitCombatProductionModifiers>
 			<iNonAggressionTurns>20</iNonAggressionTurns>
 			<ProvokeWar>
-				<bProvokeWar>1</bProvokeWar>
 				<OptionText>TXT_KEY_USER_DIPLO_EMS_DISPATCH</OptionText>
 				<MessageText>TXT_KEY_MISC_EMS_DISPATCH</MessageText>
 			</ProvokeWar>
@@ -4746,7 +4799,7 @@
 			<Type>TRAIT_SUN_KING</Type>
 			<Description>TXT_KEY_TRAIT_SUN_KING</Description>
 			<ShortDescription>TXT_KEY_TRAIT_SUN_KING_SHORT</ShortDescription>
-			<iGreatPeoplePoolPercent>100</iGreatPeoplePoolPercent>
+			<iGreatPeopleToCapitalPercent>100</iGreatPeopleToCapitalPercent>
 			<iWonderProductionCulturePercent>50</iWonderProductionCulturePercent>
 			<WorldWonderCommerceChanges>
 				<iCommerce>0</iCommerce>
@@ -6821,7 +6874,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_WORLD_NOT_ENOUGH_SHORT</ShortDescription>
 			<TimeZones>
 				<iNumZones>12</iNumZones>
-				<iSeaZoneLand>10</iSeaZoneLand>
+				<iMinLandPlots>10</iMinLandPlots>
 				<YieldModifiers>
 					<iYield>0</iYield>
 					<iYield>5</iYield>
@@ -6994,7 +7047,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_PALACE_STORES_SHORT</ShortDescription>
 			<FoodSharing>
 				<iPercent>30</iPercent>
-				<iCappedPercent>100</iCappedPercent>
+				<iFullCityPercent>100</iFullCityPercent>
 				<iDeliveryBonus>50</iDeliveryBonus>
 			</FoodSharing>
 		</TraitInfo>
@@ -7235,8 +7288,8 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 			<MapWrap>
-				<bUnitsWrapX>1</bUnitsWrapX>
-				<bUnitsWrapY>1</bUnitsWrapY>
+				<bOwnerWrapX>1</bOwnerWrapX>
+				<bOwnerWrapY>1</bOwnerWrapY>
 				<bNoWrapX>1</bNoWrapX>
 				<bNoWrapY>1</bNoWrapY>
 			</MapWrap>
@@ -7354,8 +7407,8 @@
 			<ShortDescription>TXT_KEY_TRAIT_IMPERIAL_PROVINCES_SHORT</ShortDescription>
 			<Borders>
 				<Occupation>
-					<iKeepTurns>10</iKeepTurns>
-					<iUnheldTurns>5</iUnheldTurns>
+					<iTurnsAfterPeace>10</iTurnsAfterPeace>
+					<iTurnsWithoutUnit>5</iTurnsWithoutUnit>
 				</Occupation>
 			</Borders>
 		</TraitInfo>
@@ -7364,7 +7417,7 @@
 			<Description>TXT_KEY_TRAIT_SIEGE_OF_BABYLON</Description>
 			<ShortDescription>TXT_KEY_TRAIT_SIEGE_OF_BABYLON_SHORT</ShortDescription>
 			<Siege>
-				<iMaxGap>1</iMaxGap>
+				<iMaxOpenPlots>1</iMaxOpenPlots>
 				<iSurrenderTurns>5</iSurrenderTurns>
 				<iGarrisonDamage>10</iGarrisonDamage>
 				<iGarrisonDamageLimit>90</iGarrisonDamageLimit>

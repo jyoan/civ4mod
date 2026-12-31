@@ -2542,14 +2542,14 @@ class CvMainInterface:
 					screen.show( "CultureText" )
 
 				if ((pHeadSelectedCity.getGreatPeopleProgress() > 0) or (pHeadSelectedCity.getGreatPeopleRate() > 0)):
-					# iGreatPeoplePoolPercent of the traits (changed by Trait Workshop): in the capital with the points of the other cities, as the bar
+					# iGreatPeopleToCapitalPercent of the traits (changed by Trait Workshop): in the capital with the points of the other cities, as the bar
 					szBuffer = localText.getText("INTERFACE_CITY_GREATPEOPLE_RATE", (CyGame().getSymbolID(FontSymbols.GREAT_PEOPLE_CHAR), max(pHeadSelectedCity.getGreatPeopleRate(), pHeadSelectedCity.getGreatPeopleBarRate())))
 
 					screen.setLabel( "GreatPeopleText", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, xResolution - 146, yResolution - 176, -1.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 					screen.setHitTest( "GreatPeopleText", HitTestTypes.HITTEST_NOHIT )
 					screen.show( "GreatPeopleText" )
 
-					# iGreatPeoplePoolPercent of the traits (changed by Trait Workshop): the bar that the points of the city go to
+					# iGreatPeopleToCapitalPercent of the traits (changed by Trait Workshop): the bar that the points of the city go to
 					iFirst = float(pHeadSelectedCity.getGreatPeoplePoolProgress()) / float( gc.getPlayer( pHeadSelectedCity.getOwner() ).greatPeopleThreshold(false) )
 					screen.setBarPercentage( "GreatPeopleBar", InfoBarTypes.INFOBAR_STORED, min(iFirst, 1.0) )
 					if ( iFirst >= 1 ):

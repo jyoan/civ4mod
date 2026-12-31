@@ -4,9 +4,9 @@
 
 | ファイル | 内容 |
 |---|---|
-| `docs/tags/trait-economy.md` | 志向: 産出・商業・幸福・健康・偉人・黄金時代・交易路、離れた水源まで届く水道橋 `Water/LongAqueduct`、資源の個数による産出 `BonusCountYields`、軍事ユニット以外のユニットの生産 `iNonMilitaryProductionModifier`、施設の数による無償の専門家 `ImprovementSpecialistThresholds`、専門家ごとの偉人ポイント `SpecialistGreatPeoplePoints`、偉人ポイントを首都に集める `iGreatPeoplePoolPercent`、建てたあとに時代が進むごとの建物の産出と商業 `BuildingEraChanges`、ほかの都市の建物が首都に与える専門家・幸福・衛生・産出・商業 `CapitalBuildingEffects`、借金 `iDebtTurns` |
-| `docs/tags/trait-military.md` | 志向: ユニット・戦闘・征服・昇進・経験値・維持費・生産コスト（建物ごとの値段 `BuildingCosts` も）・都市の包囲と開城 `Siege`・征服した都市の技術と研究 `Conquest/Knowledge`・指揮官と戦術の普及 `Commander`・大将軍で全ユニットの戦闘力 `GreatGeneralLevel` |
-| `docs/tags/trait-territory.md` | 志向: 地形・地形の特徴・国境・移動・運河・道・蛮族・資源の発見・地図の端のつながり `MapWrap`・国境の壁 `Borders/Wall`・敵の土地の占領 `Borders/Occupation`・国境の伸び `Borders/Follow` |
+| `docs/tags/trait-economy.md` | 志向: 産出・商業・幸福・健康・偉人・黄金時代・交易路、離れた水源まで届く水道橋 `Water/LongAqueduct`、資源の個数による産出 `BonusCountYields`、軍事ユニット以外のユニットの生産 `iNonMilitaryProductionModifier`、施設の数による無償の専門家 `ImprovementSpecialistThresholds`、専門家ごとの偉人ポイント `SpecialistGreatPeoplePoints`、偉人ポイントを首都に集める `iGreatPeopleToCapitalPercent`、建てたあとに時代が進むごとの建物の産出と商業 `BuildingEraChanges`、ほかの都市の建物が首都に与える専門家・幸福・衛生・産出・商業 `CapitalBuildingEffects`、借金 `iDebtTurns` |
+| `docs/tags/trait-military.md` | 志向: ユニット・戦闘・征服・昇進・経験値・維持費・生産コスト（建物ごとの値段 `BuildingCosts` も）・都市の包囲と開城 `Siege`・征服した都市の技術と研究 `Conquest/Knowledge`・指揮官と戦術の普及 `Commander`・戦闘レベルで全ユニットの戦闘力 `CombatLevel` |
+| `docs/tags/trait-territory.md` | 志向: 地形・地形の特徴・国境・移動・運河・道・蛮族・資源の発見・地図の端のつながり `MapWrap`・国境の壁 `Borders/Wall`・敵の土地の占領 `Borders/Occupation`・国境の伸び `Borders/ExtendAlong` |
 | `docs/tags/trait-religion.md` | 志向: 宗教の数による効果、宣教師、宗教の伝播（`PyOnOtherReligionFounded` も）、文化による不満 |
 | `docs/tags/trait-cities.md` | 志向: 都市・都市圏・都市の数・文化圏・新しい都市・都市の移動が水を越える `RelocateWaterRanges`・文化による反乱・都市圏の地形による建物の生産・世界遺産の完成時・国家遺産の数・世界遺産の複製 `WonderReplica`・都市の条件ごとの効果 `CityEffects`（首都・海沿い・淡水・川沿い・他国の旧首都・丘陵・海外・占領した都市・国教のある都市・人口の下限と上限。都市の淡水 `bFreshWater`、無償の市民 `iFreeCitizen` も）、都市のある時間帯の数による首都の産出 `TimeZones`（開拓者を選ぶと縞模様が出る）、都市どうしの食料の分配 `FoodSharing`、外洋に島を浮かべて建てる都市と内陸の禁止 `SeaCities` |
 | `docs/tags/trait-rules.md` | 志向: 社会制度・技術・前提技術なしの研究 `IgnoreTechPrereqs`・ほかの文明の研究費の割り増し `RivalTechCosts`・技術の自動共有 `TechShare`（友好的な相手だけ・1 ターンの上限も）・陳腐化・固有ユニット・緊急生産・余った食料による生産 `FoodProduction`（社会制度にも）・ランダムイベント・施設の固定、技術の能力 `Abilities`（取引の許可・橋・灌漑・水上の作業・追加の移動力など）、社会制度の規則 `CivicRules`（外国交易路なし・企業なし・国教など）、企業の競合をなくす `bNoCorporationCompetition`、`GlobalDefines.xml` の定数を持ち主だけ変える `RuleChanges`（回復・食料の消費・渡河・海上封鎖など 30 個）、建物の効果 `BuildingEffects`（無政府期間・空輸・核・海タイルの産出・宇宙船の部品の生産など）、宇宙船の打ち上げ `Spaceship`（到着までのターン数・成功率）、ペディアから隠す `bGraphicalOnly` |
@@ -18,8 +18,8 @@
 | `docs/tags/promotion.md` | 昇進（戦闘の結果・移動・そのほか、蛮族の捕獲 `CombatSpoils/iBarbarianCapturePercent`、蛮族・動物からの経験値の上限と大将軍ポイント `BarbarianExperience`、沈んだ船の積み荷の漂着 `Shipwreck`、AI が動かすユニット `bAIControl`）、昇進・施設・プロジェクト・宗教・企業の AI の重み `iAIWeight` |
 | `docs/tags/promotion-combat.md` | 昇進: 戦闘力（相手・場所・状態による %。かつての宗主国の記録も）、海に面した陸と近海 `iCoastal`、平地での撤退率 `iFlatlandWithdrawal`、正戦 `iJustWar`、正面と背後 `Facing`（向きを変える `COMMAND_TURN`） |
 | `docs/tags/spell.md` | 呪文 |
-| `docs/tags/building-civ.md` | 建物・文明・指導者（AI の好き嫌い `DislikedCivics`・`DislikedReligions`・`BonusPreferences`、途中で就く指導者の最初の指導者 `StartLeader`）、すべての文明との遭遇が条件の建物 `bPrereqMetAllCivs`、都市の解放と占領への態度と AI の解放 `LiberationAgenda` |
-| `docs/tags/improvement.md` | 施設・作業（川を掘る作業 `RiverEdge`、作業の禁止 `DisableTraits`、施設の変化 `Transform`、都市から離れた場所を領土にする `Outpost`・市民なしで育つ `bUpgradeUnworked` も） |
+| `docs/tags/building-civ.md` | 建物・文明・指導者（AI の好き嫌い `DislikedCivics`・`DislikedReligions`・`BonusPreferences`、途中で就く指導者の最初の指導者 `StartLeader`）、すべての文明との遭遇が条件の建物 `bPrereqMetAllCivs`、相手の行い（都市の解放・占領）への態度 `Agendas` と AI の解放 `LiberateAttitudeThreshold` |
+| `docs/tags/improvement.md` | 施設・作業（川を掘る作業 `RiverEdge`、作業の禁止 `DisableTraits`、施設の変化 `Transform`、建てたタイルを領土にする `bClaimsPlot`・場所を都市との距離で絞る `Outpost`・市民なしで育つ `bUpgradeUnworked` も） |
 | `docs/tags/civic.md` | 専門家・社会制度（社会制度と技術の禁止 `DisableTraits` も）・資源（移動する資源 `Wander` も）・イベント（連続イベントの `bNoIgnore`・`canDoUnchosen` も）・生産の種類・プロジェクト（都市を動かす `RelocateDirection`、ユニットの Python フック `PyOnCreated`・`PyOnDeath` も）。2026-12-07 に `improvement-civic.md` を 2 つに分けた |
 | `docs/tags/unit.md` | ユニット（前提・駐留・アップグレードの割引・傑作の反乱の期間） |
 | `docs/tags/corporation.md` | 企業（`PrereqOrTraits`）、宗教・企業のフォントの記号（`FontSymbolOf`） |
@@ -86,6 +86,20 @@
   - `RiverEdgeYieldPercents` → `Water/RiverEdgeYieldPercents`
   - `LakePlotYieldChanges` → `Water/LakeYieldChanges`
   - `LakePlotYieldChangesPerEra` → `Water/LakeYieldChangesPerEra`
+
+## 3.0 のあとで変えた名前（2026-12-31）
+
+- 3.0 で公開したタグのうち、働きが名前からわからないものを変えた。**旧名も読み続ける**（`CvTraitInfo.cpp` の `readRenamedValue`。両方あれば新しい名前）。C++・Python の getter の名前は旧名のまま。
+- 旧名の一覧は `tools\check_names.py` の `OLD_NAMES` にもあり、この Mod の XML が旧名を使うと check_refs が警告する（旧名の確認用の `TRAIT_TEST_OLD_NAMES` を除く）。利用者向けの表は `docs/manual/ja/README.md`・`en/README.md`。
+- 旧名と新しい名前:
+  - `MapWrap/bUnitsWrapX`・`bUnitsWrapY` → `bOwnerWrapX`・`bOwnerWrapY`（つながって見えるのは、志向を持つプレイヤー。ユニットだけではない）
+  - `Siege/iMaxGap` → `iMaxOpenPlots`
+  - `FoodSharing/iCappedPercent` → `iFullCityPercent`
+  - `TimeZones/iSeaZoneLand` → `iMinLandPlots`
+  - `Borders/Occupation/iKeepTurns` → `iTurnsAfterPeace`、`iUnheldTurns` → `iTurnsWithoutUnit`
+  - `iGreatPeoplePoolPercent` → `iGreatPeopleToCapitalPercent`
+  - `ProvokeWar/bProvokeWar` → 不要（ノードがあれば有効。0 なら無効のまま）
+- 3.0 より後に作ったタグ（公開していない）も同じ日に直した。旧名は読まない: `Borders/Follow`（`FollowedFeatures`・`FollowedRoutes`）→ `Borders/ExtendAlong`（`Features`・`Routes`）、`GreatGeneralLevel` → `CombatLevel`、`Commander/CommanderUnitClass` → `UnitClassType`、`CommanderTactics` → `TacticTraits`、`Outpost` の `iCityDistance`・`iForeignCityDistance`・`iLostGold` → `iMaxCityDistance`・`iForeignCityExclusionRange`・`iCompensationGold`、`LiberationAgenda` → `Agendas`、Python の `goldRush` → `attractImmigrants`。
 
 ## 都市の条件ごとの効果 `CityEffects` と v1.0 の旧タグ（v2、2026-12-09）
 

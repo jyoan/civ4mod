@@ -377,7 +377,7 @@ A node about golden ages. All its tags are optional.
 </GreatPeopleHurry>
 ```
 
-### TraitInfo/iGreatPeoplePoolPercent (v3)
+### TraitInfo/iGreatPeopleToCapitalPercent (v3)
 
 - Value: an integer (%). Several traits add up.
 - Each turn this share of the great person points of the other cities goes to the capital, and the great people are born there. In the base game each city stores its own points.
@@ -390,7 +390,7 @@ A node about golden ages. All its tags are optional.
 - Python: `CvTraitInfo.getGreatPeoplePoolPercent()`, `CyCity.getGreatPeoplePoolProgress()`, `getGreatPeopleBarRate()`.
 
 ```xml
-<iGreatPeoplePoolPercent>100</iGreatPeoplePoolPercent>
+<iGreatPeopleToCapitalPercent>100</iGreatPeopleToCapitalPercent>
 ```
 
 ### TraitInfo/bUnsettleGreatPeople, UnsettleSpecialists

@@ -220,23 +220,23 @@
 - Python: `CvTraitInfo.isBorderWall()`・`getBorderWallGateEdges()`、`CyPlayer.getBorderWallGateEdges()`（壁の志向がなければ -1）・`hasBorderWalls()`
 - 検証: `TRAIT_TEST_BORDER_WALL`
 
-## `TraitInfo/Borders/Occupation`（`iKeepTurns`・`iUnheldTurns`・`bRetakeOnEnter`）
+## `TraitInfo/Borders/Occupation`（`iTurnsAfterPeace`・`iTurnsWithoutUnit`・`bRetakeOnEnter`）
 
 - ファイル: `CIV4TraitInfos.xml`（`Borders` の中、`Wall` の後）
 - 2026-12-25。コードは `CvOccupation.cpp`。使う指導者: ティグラト・ピレセル3世（`civ-design`）。
 - 戦争中の相手の領土のタイルで、志向を持つプレイヤーの陸の戦闘ユニットがターンを終えると、そのタイルを占領する。占領したタイルは、文化に関係なく自国の領土になる（`CvPlot::calculateCulturalOwner` が占領者を返す）。ユニットが離れても残る。
 - 領土と同じに扱われるもの: 自国の都市が働ける、資源と道が自国の交易網に入る、自国の領土としての回復と移動、制覇勝利と得点の土地。施設は壊れない。自国の都市も建てられる（都市になったタイルは返さない）。
 - タイルの文化の数値は変えない。元の持ち主（文化での持ち主）は `calculateCulturalOwner(false)`。
-- `iUnheldTurns`（2026-12-26）: 占領者の戦闘ユニット（`canOccupyLand`）がそのタイルにいない状態でターンの終わりを続けてこの回数迎えると、元の持ち主に戻る（戦争中でも）。省略時と 0 は戻らない。占領したターンは数えない。複数の志向が持つときは、1 つでも 0 なら戻らず、そうでなければ一番長いもの。タイルの説明に残りのターン数（`TXT_KEY_PLOT_OCCUPIED_UNHELD`）。
+- `iTurnsWithoutUnit`（2026-12-26）: 占領者の戦闘ユニット（`canOccupyLand`）がそのタイルにいない状態でターンの終わりを続けてこの回数迎えると、元の持ち主に戻る（戦争中でも）。省略時と 0 は戻らない。占領したターンは数えない。複数の志向が持つときは、1 つでも 0 なら戻らず、そうでなければ一番長いもの。タイルの説明に残りのターン数（`TXT_KEY_PLOT_OCCUPIED_UNHELD`）。
 - `bRetakeOnEnter`（同）: 占領者と戦争中の戦闘ユニットがタイルに入った時点（通り抜けるだけでも）で、元の持ち主に戻る（`CvPlot::doOccupationEntered`。`CvUnit::setXY` から）。志向はいらない。ただし元の持ち主が、入ったユニットと戦争中でない別の文明のときは、戻らない（ターンの終わりの判定に任せる）。複数の志向が持つときは、すべてが持つ場合だけ。なくても、敵がそこでターンを終えれば戻る。AI はこの 2 つを考えて占領地を守ることはしない。
 - 占領できないタイル: 都市、水、無主の土地、迷宮の壁があるタイル（`raiseLabyrinth`。持ち主が変わると壁が消えるため）。`Borders/Wall` の壁だけのタイルは占領できる。
 - 占領できるユニット: `CvUnit::canOccupyLand`（陸・戦闘できる・都市を占領できる。動物・国籍を隠すユニット・輸送中を除く）。
 - 占領が終わるとき:
   - 占領者の敵の同じようなユニットが、そのタイルでターンを終えた（占領者のユニットがいないとき）。志向はいらない。元の持ち主に戻る。その敵が志向を持ち、元の持ち主とも戦争中なら、その敵が占領する。
-  - 元の持ち主と講和して、`iKeepTurns` ターンたった。再び戦争になれば、数え直す。
+  - 元の持ち主と講和して、`iTurnsAfterPeace` ターンたった。再び戦争になれば、数え直す。
   - 占領者が志向を失った、または滅んだ。
   - 文化で占領者かそのチームの領土になった、都市が建った（何も言わずに終わる）。
-- `iKeepTurns`: 省略時は平和条約と同じ（`GlobalDefines.xml` の `PEACE_TREATY_LENGTH`、10）。0 で講和のターンの終わりに返す。-1 で返さない。ゲーム速度では変わらない（平和条約も変わらないため）。複数の志向が持つときは、一番長いもの。
+- `iTurnsAfterPeace`: 省略時は平和条約と同じ（`GlobalDefines.xml` の `PEACE_TREATY_LENGTH`、10）。0 で講和のターンの終わりに返す。-1 で返さない。ゲーム速度では変わらない（平和条約も変わらないため）。複数の志向が持つときは、一番長いもの。
 - 判定は全員が動いたあとの 1 回（`CvMap::doTurn` の先頭の `CvMap::doOccupation`）。乱数は使わない。
 - 降伏して属国になった相手も、講和と同じ扱い。
 - データ: `CvPlot::m_eOccupier`・`m_iOccupationTurns`・`m_iOccupationUnheldTurns`（`CvPlot` のブロックの `uiFlag` 3）。World Builder のシナリオには保存しない。
@@ -246,13 +246,13 @@
 - Python: `CvTraitInfo.isOccupation()`・`getOccupationKeepTurns()`、`CyPlot.getOccupier()`（なければ -1）・`getOccupationTurns()`
 - 検証: `TRAIT_TEST_OCCUPATION`
 
-## `TraitInfo/Borders/Follow`（`FollowedFeatures`・`FollowedRoutes`・`iRange`）
+## `TraitInfo/Borders/ExtendAlong`（`Features`・`Routes`・`iRange`）
 
 - ファイル: `CIV4TraitInfos.xml`（`Borders` の中、`Occupation` の後）
 - 2026-12-30（V4 の段階 1 の試作。使う文明は未定）。コードは `CvBorderFollow.cpp`。
 - 都市の国境が、文化圏の外へ、指定した地形の特徴と道に沿って伸びる。都市から、そのタイルが 8 方向につながっている必要がある（文化圏の中の区間も含む）。混ぜてたどれる（道 → 森 → 道）。
 - 伸びる長さは、文化圏の外へ数えて `iRange` マス。省略時と 0 は、その都市の文化圏の広がりと同じマス数。文化圏の中のマスは数えない。伸びたタイルから先へは連鎖しない。
-- `FollowedRoutes` は、並べた道だけをたどる（鉄道も使うなら `ROUTE_ROAD` と `ROUTE_RAILROAD` の両方を書く）。道はだれが作ったものでもよい。
+- `Routes` は、並べた道だけをたどる（鉄道も使うなら `ROUTE_ROAD` と `ROUTE_RAILROAD` の両方を書く）。道はだれが作ったものでもよい。
 - 複数の志向が持つときは、特徴と道は合わせたもの、長さは一番長いもの。
 - 持ち主は、ふつうの国境と同じく文化で決まる。伸びた先のタイルは文化圏の中と同じ扱いになり、都市は毎ターン、文化圏の一番外のマスと同じ量の文化を置く。ほかの文明の土地へは、文化が上回るまで入らない。
 - 伸びるのは次のターン（都市が文化を置くとき）。一度文化を置いたタイルは、つながり直すとすぐ戻る。森を切る・道を壊す・都市がなくなる・志向を失うと、その先はすぐに失う。
@@ -421,7 +421,7 @@
 ## `TraitInfo/MapWrap`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-15。`<MapWrap>` の子 `bWrapX`（東西の端をつなぐ）・`bWrapY`（南北の端をつなぐ）・`bMeltIce`（端をつないでいる間、地図の氷を解かす。下の「氷」）。持ち主のユニットだけが端を越える `bUnitsWrapX`・`bUnitsWrapY` は、次の見出し。書いた方向だけ有効（0 にしても、地図スクリプトのつながりを切ることはない。切るのは `bNoWrapX`・`bNoWrapY`）。
+- 2026-12-15。`<MapWrap>` の子 `bWrapX`（東西の端をつなぐ）・`bWrapY`（南北の端をつなぐ）・`bMeltIce`（端をつないでいる間、地図の氷を解かす。下の「氷」）。持ち主のユニットだけが端を越える `bOwnerWrapX`・`bOwnerWrapY` は、次の見出し。書いた方向だけ有効（0 にしても、地図スクリプトのつながりを切ることはない。切るのは `bNoWrapX`・`bNoWrapY`）。
 - **ゲームの全員に効く**: 地図は志向を持つプレイヤーより先に作られるので、新しい地図を作るとき（`CvMap::reset` の `pInitInfo` なし）に、ゲーム設定の枠（`SS_TAKEN`・`SS_COMPUTER`）の指導者と文明の志向を調べる（`CvGame::isMapWrapInGame`。判定は `isStartingTrait` と同じなので、「文明の志向なし」「指導者の志向なし」のオプションが効く）。持つ枠が 1 つでもあれば、地図スクリプトの設定に加えて、その方向の端がつながる。
 - **ゲームの途中で得た志向**（2026-12-15。実験版）: `FreeTraits`・`TraitGain`・`ConditionalFreeTraits` などで志向を得るか失うとき（`CvPlayer::changeFreeTraitCount`）、志向を持つプレイヤーが滅ぶか生き返るとき（`CvPlayer::setAlive`）と、ゲームの開始時（`CvGame::setFinalInitialized`）に、生きているプレイヤーの志向から端のつながりを計算し直す（`CvMap::updateTraitWrap`）。地図を作ったときのつながり（地図スクリプトと最初から持つ志向。`m_bBaseWrapX`・`m_bBaseWrapY` に保存）は残り、その上に、志向を持つ生きているプレイヤーがいる方向の端がつながる。持つプレイヤーがいなくなれば（志向を失うか滅ぶ）、地図を作ったときのつながりに戻る。
   - 切り替え（`CvMap::setWrap`）: 視界をいったん全部外して戻す（`CvTeam::changeExtraWaterSeeFromCount` と同じ形）。都市圏が切り替わる端に届く都市は、市民がタイルを離れ、都市圏の数を数え直してから付け直す（`CvCity::beginMapWrapChange`・`endMapWrapChange`。都市の移動と同じ手順）。
@@ -445,10 +445,10 @@
 - 説明文: `TXT_KEY_TRAIT_MAP_WRAP_X`・`TXT_KEY_TRAIT_MAP_WRAP_Y`・`TXT_KEY_TRAIT_MAP_MELT_ICE`（`CvGameTextMgrTrait.cpp`）。
 - Python は公開していない（`CvTraitInfo::isWrapX()`・`isWrapY()`・`isMeltIce()` は DLL の中だけ）
 
-## `TraitInfo/MapWrap` の `bUnitsWrapX`・`bUnitsWrapY`
+## `TraitInfo/MapWrap` の `bOwnerWrapX`・`bOwnerWrapY`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-25（国境・都市圏・交易網は 2026-12-26。ユニットの移動・攻撃とあわせてゲーム内で確認）。`<MapWrap>` の子。この志向を持つプレイヤーの**ユニット・都市圏・国境・交易網だけ**が、つながっていない東西の端（`bUnitsWrapX`）・南北の端（`bUnitsWrapY`）を越える（名前は `Units` だが、ユニットに限らない）。始めからつながっている端には何も足さない（普通の円筒の地図では、効くのは `bUnitsWrapY` だけ）。`bWrapX`・`bWrapY` と違い、ほかのプレイヤーには効かない。
+- 2026-12-25（国境・都市圏・交易網は 2026-12-26。ユニットの移動・攻撃とあわせてゲーム内で確認）。`<MapWrap>` の子。この志向を持つプレイヤーの**ユニット・都市圏・国境・交易網だけ**が、つながっていない東西の端（`bOwnerWrapX`）・南北の端（`bOwnerWrapY`）を越える（名前は `Units` だが、ユニットに限らない）。始めからつながっている端には何も足さない（普通の円筒の地図では、効くのは `bOwnerWrapY` だけ）。`bWrapX`・`bWrapY` と違い、ほかのプレイヤーには効かない。
 - **越えるもの**: 移動と経路、端をまたぐ攻撃・上陸、ユニットの視界、このプレイヤーの画面のスクロールと継ぎ目の地形。このプレイヤーの都市の**都市圏**（市民の配置、産出、資源のないタイルと同じ扱いの衛生・幸福、都市圏の数）と**文化圏**（国境。`iCulture` の施設の文化も）。端の向こうの都市圏のすぐそばには、自分の都市を作れない。このプレイヤーの**交易網**（道路・鉄道・沿岸と海）。端の向こうの資源がつながり、都市どうしの交易路ができる。
 - **越えないもの**（このプレイヤーも）: 川による交易のつながり、都市の視界、交易の利益などの距離（首都からの距離の維持費だけは、持ち主は端を越えて数える。2026-12-27。`CvMap::getUnitsPlotDistance`）、大陸と海の区分、航空ユニットの航続距離、端をまたぐ川・囲み・向きの効果。ほかのプレイヤーのユニット・都市圏・文化圏・交易網は、端をまたがない。交易の利益の距離は端を越えずに数える（端の向こうの隣の都市も遠い都市の扱い）。ほかの文明の交易網は端を越えないので、端の向こうでしかつながらない相手とは、資源の取引や交易路が片方だけになることがある（未確認）。
 - 仕組み（`CvMapWrap.cpp`）: 地図のデータ（`m_bWrapX`・`m_bWrapY`）は切れたままにし、次の場所だけが端の向こうを見る。
@@ -470,12 +470,12 @@
 ## `TraitInfo/MapWrap` の `bNoWrapX`・`bNoWrapY`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-27。端がつながったシナリオで確認（2026-12-29、自動テストの `worldEdges`。初めからいるとき・途中で参加したとき・ロードのあと・滅んだあと。地図スクリプトの地図は、同じ日にユーザーがジウスドラで確認）。`<MapWrap>` の子。東西の端（`bNoWrapX`）・南北の端（`bNoWrapY`）を、ゲームの全員に対して切る。`bUnitsWrapX`・`bUnitsWrapY` と合わせて「持ち主だけが端を越える世界」にする（ディルムンの岸）。
+- 2026-12-27。端がつながったシナリオで確認（2026-12-29、自動テストの `worldEdges`。初めからいるとき・途中で参加したとき・ロードのあと・滅んだあと。地図スクリプトの地図は、同じ日にユーザーがジウスドラで確認）。`<MapWrap>` の子。東西の端（`bNoWrapX`）・南北の端（`bNoWrapY`）を、ゲームの全員に対して切る。`bOwnerWrapX`・`bOwnerWrapY` と合わせて「持ち主だけが端を越える世界」にする（ディルムンの岸）。
 - 地図を作るとき（`CvMap::applyTraitMapWrap`）: 志向を持つ指導者がいれば、地図スクリプトより優先してつながりを切り、初めからつながらない地図を作らせる。
 - ゲームの開始時と志向の増減（`CvMap::updateTraitWrap`）: 生きているプレイヤーが持てば、`m_bBaseWrapX`・`m_bBaseWrapY` を false にする（指導者がランダムの枠とシナリオはここで切る）。保存される値なので、持ち主が滅んでも志向を失っても、つながりは戻らない。
 - `bWrapX`・`bWrapY` の志向と Python の `setExtraWrap` は、切った地図の上につなぐ（そちらが勝つ）。
 - 通知（`CvMap::addNoWrapMessages`。`CvGame::update` の `getTurnSlice() == 0` から）: ゲームの開始直後に、端を越えられない人間のプレイヤーへ `TXT_KEY_MAP_NOT_CONNECTED`（片方だけなら `_X`・`_Y`。`%s1` 端を切った指導者、`%s2` その志向）。`forceGameOption` の通知と同じ形で、緑のメッセージ（画面とイベントログ）と「OK」のポップアップ（`BUTTONPOPUP_TEXT`）の両方で知らせる（2026-12-29 から。それまでは水色のメッセージだけで、見落としやすかった）。開始時に切ったときは「つながりがなくなりました」を出さない。
-- 東西も南北もつながらない地図では、世界一周（`isCircumnavigationMap`）はない（`bUnitsWrapX`・`bUnitsWrapY` の持ち主にもない。地図のデータは切れたまま）。片方の向きがつながっていれば、その向きで判定する（列か行のすべてに、明らかなタイルが 1 つ以上）。
+- 東西も南北もつながらない地図では、世界一周（`isCircumnavigationMap`）はない（`bOwnerWrapX`・`bOwnerWrapY` の持ち主にもない。地図のデータは切れたまま）。片方の向きがつながっていれば、その向きで判定する（列か行のすべてに、明らかなタイルが 1 つ以上）。
 
 ## `TraitInfo/bImprovementUpgradeUnworked`
 

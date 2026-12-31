@@ -40,6 +40,7 @@
 - 毎回動く `OnTurnStart`・`OnBeginTurn`・`OnEndTurn`・`OnMove` は、標準のメッセージを出さない。
 - 移動の経路（右クリックの予定表示と AI の経路）: `OnMove` の `bFinishMoves` のうち、確率・回数・ターン・`PyCondition` に頼らないものは、`CvUnit::isMoveStopAt(pPlot)`（`CvUnitEvents.cpp`）が経路の計算に教える。`pathCost` と `pathAdd`（`CvGameCoreUtils.cpp`）が、`movementCost` のあとに 3 行ずつ足した呼び出しで、そのタイルに入ると残りの移動力を 0 にする。実際の移動は変えず、止めるのは今までどおり Action。`CvPlot::movementCost` に入れなかったのは、攻撃の移動力の消費（`CvUnit.cpp` の `changeMoves(...movementCost...)`）にも効いてしまうため。
 - 判定は `CvActionList::isMoveStop`（その場の条件を `isActionConditionMet` で評価）。ユニットの種類は `CvUnitEvents::hasMoveStop` の印（`resolveTypes` で作る）、昇進は `CvUnit::m_iMoveStopCount`（`updatePromotionCounts` と `setHasPromotion` で数える。保存しない）で、持たないユニットは経路の計算で何も調べない。
+- `iCombatLevel`（2026-12-31）: 文明の戦闘レベル（`CvPlayer::changeActionCombatLevel`）。志向の `CombatLevel` が使う。`ACTION_EFFECT_LIST` の最後に置く（古いキャッシュは最後の 1 つがない。`ACTION_STREAM_VERSION` 5）。次に効果を足すときは、この下に足して、キャッシュを読む式も直す。
 - `iMoves` の増減は経路に入れていない（1 ターンに 1 回などの回数と、場所の条件が絡むため）。
 - `bKillUnit` は遅延死（`kill(true)`）。移動や戦闘の途中でユニットを消さないため。
 - 説明文: ユニットの種類は `setBasicUnitHelp`、昇進は `parsePromotionHelp`（ペディアも）から `parseActions`。マップ上のユニットを指したときの説明は `setUnitHelp` から `setUnitHelpActions`（`CvGameTextMgrTags.cpp`）で、ユニットの種類と持っている昇進の Action を出す。`OnCreated` と昇進の `OnPromoted` は、もう終わっているので出さない。1 行だけの表示（`bOneLine`）には出ない。
