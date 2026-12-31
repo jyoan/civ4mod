@@ -3155,7 +3155,8 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 
 			if (GC.getImprovementInfo(eImprovement).getImprovementUpgrade() != NO_IMPROVEMENT)
 			{
-				if ((pPlot->getUpgradeProgress() > 0) || pPlot->isBeingWorked())
+				if ((pPlot->getUpgradeProgress() > 0) || pPlot->isBeingWorked()
+				|| GC.getImprovementInfo(eImprovement).isUpgradeUnworked())	// bUpgradeUnworked (added by Trait Workshop)
 				{
 					iTurns = pPlot->getUpgradeTimeLeft(eImprovement, eRevealOwner);
 

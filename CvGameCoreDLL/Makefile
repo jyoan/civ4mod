@@ -129,6 +129,7 @@ OBJS = \
 	$(INTDIR)\CvMessageData.obj \
 	$(INTDIR)\CvMultipleMasters.obj \
 	$(INTDIR)\CvOccupation.obj \
+	$(INTDIR)\CvOutposts.obj \
 	$(INTDIR)\CvPersonalUnion.obj \
 	$(INTDIR)\CvSeaCities.obj \
 	$(INTDIR)\CvSplitEmpire.obj \

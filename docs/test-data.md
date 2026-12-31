@@ -1397,3 +1397,8 @@
 - 2026-12-30。`GreatGeneralLevel` と AI の同行の確認用。`CIVIC_TEST_GENERAL_LEVEL`（労働の区分）が志向を与える。
 - `GreatGeneralLevel`: +10%、2 回まで（大将軍は現れる）。`StackPromotions`: 大将軍と同じタイルの陸の兵科に検証用随行（移動力 +1・戦闘力 +25%）。
 - 自動テスト: `generalLevel`、AI の同行は `escort`（指揮官の志向も与え、戦争で行軍させる）。
+
+## `TRAIT_TEST_OUTPOST`（検証用：アウトバック）・`CIVIC_TEST_OUTPOST`
+
+- 2026-12-31。`ImprovementInfo/Outpost` の確認用。志向に効果はなく、`BUILD_TEST_OUTPOST` の `PrereqOrTraits` に名前があるだけ。`CIVIC_TEST_OUTPOST`（労働の区分）が志向を与える。
+- 自動テスト: `outpost`（30 件）、AI が建ててつなぐかは `outpostAI`。

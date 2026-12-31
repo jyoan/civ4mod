@@ -326,6 +326,7 @@ public:
 	bool isNoInlandCities() const;		// Exposed to Python
 	bool isOceanCityPlot(const CvPlot* pPlot) const;
 	bool isInlandCityForbidden(const CvPlot* pPlot) const;
+	void removeOutpostsNear(int iX, int iY);	// added by Trait Workshop: Outpost of the improvements (CvOutposts.cpp)
 	CvCity* initFoundedCity(int iX, int iY);
 	void found(int iX, int iY);																																			// Exposed to Python			
 

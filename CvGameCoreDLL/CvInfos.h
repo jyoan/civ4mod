@@ -3803,6 +3803,11 @@ public:
 	bool isTunnel() const;					// Exposed to Python: bTunnel (added by Trait Workshop)
 	bool isRequiresLake() const;			// Exposed to Python: bRequiresLake (added by Trait Workshop)
 	int getPassageMoveCost() const;				// Exposed to Python: iPassageMoveCost (added by Trait Workshop)
+	bool isOutpost() const;					// Exposed to Python: Outpost (added by Trait Workshop)
+	int getOutpostCityDistance() const;		// Exposed to Python: Outpost/iCityDistance (added by Trait Workshop)
+	int getOutpostForeignCityDistance() const;	// Exposed to Python: Outpost/iForeignCityDistance (added by Trait Workshop)
+	int getOutpostLostGold() const;			// Exposed to Python: Outpost/iLostGold (added by Trait Workshop)
+	bool isUpgradeUnworked() const;			// Exposed to Python: bUpgradeUnworked (added by Trait Workshop)
 	int getReplacedImprovement() const;				// Exposed to Python: ReplacedImprovement (added by Trait Workshop)
 	void setImprovementUpgrade(int i);
 
@@ -3908,6 +3913,10 @@ protected:
 	bool m_bEnemyTerritory;	// added by Trait Workshop
 	bool m_bTunnel;	// added by Trait Workshop
 	bool m_bRequiresLake;	// added by Trait Workshop
+	int m_iOutpostCityDistance;	// added by Trait Workshop
+	int m_iOutpostForeignCityDistance;	// added by Trait Workshop
+	int m_iOutpostLostGold;	// added by Trait Workshop
+	bool m_bUpgradeUnworked;	// added by Trait Workshop
 	int m_iPassageMoveCost;
 	int m_iUniqueChance;
 	std::vector<int> m_aiPrereqOrTraits;	// added by Trait Workshop

@@ -90,6 +90,27 @@ The mod uses `PrereqOrTraits` in several infos. It is a list of `<TraitType>`: t
 <iCultureRange>2</iCultureRange>
 ```
 
+### ImprovementInfo/Outpost, bUpgradeUnworked
+
+- `Outpost` is a node for an improvement that is built away from the cities and makes its tile, and only that tile, your territory. Its children are `iCityDistance`, `iForeignCityDistance` and `iLostGold` (ints). `bUpgradeUnworked` is a boolean.
+- `iCityDistance`: it can only be built outside the city radius of your cities, at most this many tiles from one of them. As it is built on neutral land, set `bOutsideBorders` to 1 as well.
+- To allow it on resources only, write no `TerrainMakesValids` (or similar) and list the resources in `BonusTypeStructs` (with `bBonusMakesValid` and `bBonusTrade` set to 1). As any resource, the one of the tile can be used once a road or the like connects it to the capital.
+- The improvement is lost when a city of another civilization (not of the barbarians) appears within `iForeignCityDistance` tiles, or when the culture of another civilization takes the tile; the owner then gets `iLostGold` (scaled by the game speed). A pillaged one gives nothing. It cannot be built where a foreign city already is that close.
+- `bUpgradeUnworked`: the improvement grows into its `ImprovementUpgrade` without citizens working it.
+- Give the upgraded improvement an `Outpost` node too, or the tile stops being your territory when it grows. How far the borders reach is set by the `iCulture` and `iCultureRange` of each improvement.
+- The workers of the AI build it too.
+
+```xml
+<iCulture>20</iCulture>
+<iCultureRange>0</iCultureRange>
+<Outpost>
+	<iCityDistance>6</iCityDistance>
+	<iForeignCityDistance>2</iForeignCityDistance>
+	<iLostGold>50</iLostGold>
+</Outpost>
+<bUpgradeUnworked>1</bUpgradeUnworked>
+```
+
 ### ImprovementInfo/bMakesPassable, iPassageMoveCost
 
 - Value: `bMakesPassable` is a boolean, `iPassageMoveCost` is an int.

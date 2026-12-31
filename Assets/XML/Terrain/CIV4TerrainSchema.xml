@@ -459,6 +459,15 @@
 	<ElementType name="iPlotVisibilityChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iCulture" content="textOnly" dt:type="int"/>
 	<ElementType name="iCultureRange" content="textOnly" dt:type="int"/>
+	<ElementType name="iCityDistance" content="textOnly" dt:type="int"/>
+	<ElementType name="iForeignCityDistance" content="textOnly" dt:type="int"/>
+	<ElementType name="iLostGold" content="textOnly" dt:type="int"/>
+	<ElementType name="Outpost" content="eltOnly">
+		<element type="iCityDistance"/>
+		<element type="iForeignCityDistance" minOccurs="0"/>
+		<element type="iLostGold" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="bUpgradeUnworked" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAbsorbBonus" content="textOnly" dt:type="boolean"/>
 	<ElementType name="PlotType" content="textOnly"/>
 	<ElementType name="NewPlotType" content="textOnly"/>
@@ -898,6 +907,8 @@
 		<element type="iPlotVisibilityChange" minOccurs="0"/>
 		<element type="iCulture" minOccurs="0"/>
 		<element type="iCultureRange" minOccurs="0"/>
+		<element type="Outpost" minOccurs="0"/>
+		<element type="bUpgradeUnworked" minOccurs="0"/>
 		<element type="Transform" minOccurs="0"/>
 		<element type="TechYieldChanges"/>
 		<element type="RouteYieldChanges"/>

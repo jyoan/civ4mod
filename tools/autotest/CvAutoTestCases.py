@@ -2204,10 +2204,152 @@ def startBiasSouth(t):
 	yield 0
 
 
+def outpostPlot(x, y):
+	'A plot with gold that everyone knows'
+	pPlot = CyMap().plot(x, y)
+	pPlot.setBonusType(findType('BONUS_GOLD'))
+	return pPlot
+
+
+def buildOutpost(t, x, y):
+	'A worker of the human player builds the test outback there'
+	pWorker = addUnit(HUMAN, 'UNIT_WORKER', x, y)
+	pWorker.getGroup().pushMission(MissionTypes.MISSION_BUILD, findType('BUILD_TEST_OUTPOST'), -1, 0, False, True, MissionAITypes.NO_MISSIONAI, pWorker.plot(), pWorker)
+	iTurns = 0
+	while iTurns < 12 and CyMap().plot(x, y).getImprovementType() < 0:
+		yield 1
+		iTurns += 1
+	t.check('built at (%d, %d) within 12 turns' % (x, y), CyMap().plot(x, y).getImprovementType(), findType('IMPROVEMENT_TEST_OUTPOST'))
+	(pUnit, iIter) = gc.getPlayer(HUMAN).firstUnit(False)
+	aWorkers = []
+	while pUnit:
+		if (pUnit.getX(), pUnit.getY()) == (x, y):
+			aWorkers.append(pUnit)
+		(pUnit, iIter) = gc.getPlayer(HUMAN).nextUnit(iIter, False)
+	for pUnit in aWorkers:
+		pUnit.kill(False, -1)
+
+
+def outpost(t):
+	"""Outpost of the improvements (the test outback): built on a resource outside the city radius and within 6 of a city, it claims its
+	plot; a road connects the resource; it grows without citizens and its borders widen; a foreign city within 2 plots or foreign culture
+	removes it for gold, a pillage without"""
+	eGold = findType('BONUS_GOLD')
+	(eSmall, eGrown) = (findType('IMPROVEMENT_TEST_OUTPOST'), findType('IMPROVEMENT_TEST_OUTPOST_GROWN'))
+	eBuild = findType('BUILD_TEST_OUTPOST')
+	iPercent = gc.getGameSpeedInfo(gc.getGame().getGameSpeedType()).getTrainPercent()
+	def capitalGold():
+		return gc.getPlayer(HUMAN).getCapitalCity().getNumBonuses(eGold)
+	def money():
+		return gc.getPlayer(HUMAN).getGold()
+	def state(x, y):
+		pPlot = CyMap().plot(x, y)
+		return (pPlot.getImprovementType(), pPlot.getOwner(), pPlot.getOutpostPlayer())
+	def can(x, y):
+		return CyMap().plot(x, y).canBuild(eBuild, HUMAN, False)
+	for x in range(0, 13):
+		for y in range(0, 14):
+			CyMap().plot(x, y).setRevealed(teamOf(HUMAN).getID(), True, False, -1)
+	noOtherWars()
+	for eTech in (gc.getBonusInfo(eGold).getTechReveal(), gc.getBonusInfo(eGold).getTechCityTrade()):
+		if eTech >= 0:
+			teamOf(HUMAN).setHasTech(eTech, True, HUMAN, False, False)
+	for x, y in ((5, 12), (5, 13), (5, 0), (6, 9), (2, 12), (5, 11), (4, 12)):
+		outpostPlot(x, y)
+	t.check('without the trait', gc.getPlayer(HUMAN).canBuildByTraits(eBuild), False)
+	t.adopt(HUMAN, 'CIVIC_TEST_OUTPOST')
+	t.check('with it', gc.getPlayer(HUMAN).canBuildByTraits(eBuild), True)
+	t.check('neutral gold 5 and 6 from the capital', (can(5, 12), can(5, 13)), (True, True))
+	t.check('7 from the capital, in the city radius, no resource', (can(5, 0), can(6, 9), can(6, 12)), (False, False, False))
+	szHelp = CyGameTextMgr().getImprovementHelp(eSmall, False)
+	for szKey, aArguments in (('TXT_KEY_IMPROVEMENT_OUTPOST_SITE', (6,)), ('TXT_KEY_IMPROVEMENT_OUTPOST_LOST', (2, 50 * iPercent / 100))):
+		t.check('the help has ' + szKey, szHelp.find(CyTranslator().getText(szKey, aArguments)) >= 0, True)
+	for iSlices in buildOutpost(t, 5, 12):
+		yield iSlices
+	t.check('claimed: improvement, owner, builder', state(5, 12), (eSmall, HUMAN, HUMAN))
+	t.check('the plot next to it is not claimed', CyMap().plot(6, 12).getOwner(), -1)
+	t.check('gold in the capital without a road', capitalGold(), 0)
+	for y in range(8, 13):
+		CyMap().plot(5, y).setRouteType(findType('ROUTE_ROAD'))
+	t.check('gold in the capital with a road', capitalGold(), 1)
+	iProgress = CyMap().plot(5, 12).getUpgradeProgress()
+	yield 1
+	t.check('grows in a turn without citizens', CyMap().plot(5, 12).getUpgradeProgress() > iProgress, True)
+	yield RELOAD
+	t.check('after save and load: improvement, owner, builder', state(5, 12), (eSmall, HUMAN, HUMAN))
+	CyMap().plot(5, 12).setUpgradeProgress(1000)
+	yield 1
+	yield 1
+	t.check('grown: improvement, owner, builder', state(5, 12), (eGrown, HUMAN, HUMAN))
+	t.check('the borders of the grown one', [CyMap().plot(x, y).getOwner() for x, y in ((6, 12), (4, 12), (5, 11), (6, 13), (7, 12))], [HUMAN, HUMAN, HUMAN, HUMAN, -1])
+	t.check('gold in the capital', capitalGold(), 1)
+	# A city of another civilization 2 plots away
+	t.check('India can found at (7, 12)', gc.getPlayer(INDIA).canFound(7, 12), True)
+	iMoney = money()
+	gc.getPlayer(INDIA).found(7, 12)
+	t.check('removed by the city: improvement, builder', (CyMap().plot(5, 12).getImprovementType(), CyMap().plot(5, 12).getOutpostPlayer()), (-1, -1))
+	t.check('gold for the grown one', money() - iMoney, 150 * iPercent / 100)
+	t.note('owner of (5, 12) after the city: %d' % CyMap().plot(5, 12).getOwner())
+	t.check('not 2 plots from a foreign city', (can(5, 12), CyMap().plot(5, 12).getOwner()), (False, -1))
+	# A pillage gives nothing (of the own outpost: a unit of an AI does not act in the turn of the human)
+	for iSlices in buildOutpost(t, 2, 12):
+		yield iSlices
+	pRaider = addUnit(HUMAN, 'UNIT_WARRIOR', 2, 12)
+	iMoney = money()
+	pRaider.getGroup().pushMission(MissionTypes.MISSION_PILLAGE, -1, -1, 0, False, True, MissionAITypes.NO_MISSIONAI, pRaider.plot(), pRaider)
+	yield 0
+	t.check('pillaged: improvement, owner, builder', state(2, 12), (-1, -1, -1))
+	t.check('no gold for a pillage', money() - iMoney, 0)
+	CyMap().plot(2, 12).getUnit(0).kill(False, -1)
+	# An own city does not remove it
+	for iSlices in buildOutpost(t, 2, 12):
+		yield iSlices
+	t.check('the human can found at (2, 10)', gc.getPlayer(HUMAN).canFound(2, 10), True)
+	gc.getPlayer(HUMAN).found(2, 10)
+	t.check('an own city 2 plots away leaves it', state(2, 12), (eSmall, HUMAN, HUMAN))
+	# The culture of the other civilization takes the plot
+	for iSlices in buildOutpost(t, 4, 12):
+		yield iSlices
+	t.check('built 3 plots from the foreign city', state(4, 12), (eSmall, HUMAN, HUMAN))
+	pCity = CyMap().plot(7, 12).getPlotCity()
+	pCity.setCulture(INDIA, 5000, True)
+	iMoney = money()
+	CyMap().plot(4, 12).setCulture(INDIA, 100000, True)
+	t.check('taken by the culture: improvement, owner, builder', state(4, 12), (-1, INDIA, -1))
+	t.check('gold for the small one', money() - iMoney, 50 * iPercent / 100)
+	yield 0
+
+
+def outpostAI(t):
+	'An AI with the trait sends a worker out to the gold and builds the outback (CvUnitAI::AI_outpost)'
+	for x in range(17, 26):
+		for y in range(4, 14):
+			CyMap().plot(x, y).setRevealed(teamOf(MANSA).getID(), True, False, -1)
+	noOtherWars()
+	for eTech in (gc.getBonusInfo(findType('BONUS_GOLD')).getTechReveal(), gc.getBonusInfo(findType('BONUS_GOLD')).getTechCityTrade()):
+		if eTech >= 0:
+			teamOf(MANSA).setHasTech(eTech, True, MANSA, False, False)
+	giveTech(MANSA, 'TECH_THE_WHEEL')
+	outpostPlot(21, 12)
+	giveTrait(MANSA, 'TRAIT_TEST_OUTPOST')
+	addAIUnits(MANSA, 'UNIT_WORKER', UnitAITypes.UNITAI_WORKER, 21, 7, 2)
+	iTurns = 0
+	while iTurns < 20 and CyMap().plot(21, 12).getImprovementType() < 0:
+		yield 1
+		iTurns += 1
+	pPlot = CyMap().plot(21, 12)
+	t.check('the AI built it after %d turns: improvement, builder' % iTurns, (pPlot.getImprovementType(), pPlot.getOutpostPlayer()), (findType('IMPROVEMENT_TEST_OUTPOST'), MANSA))
+	iTurns = 0
+	while iTurns < 15 and gc.getPlayer(MANSA).getCapitalCity().getNumBonuses(findType('BONUS_GOLD')) < 1:
+		yield 1
+		iTurns += 1
+	t.check('and connected it after %d more turns' % iTurns, gc.getPlayer(MANSA).getCapitalCity().getNumBonuses(findType('BONUS_GOLD')), 1)
+
+
 CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProduction, improvementSpecialists,
 	settledScientist, improvementWeight, ruleChanges, foodProduction, techShare, techShareFriends, freshWater, freeCitizens,
 	greatPeoplePool, timeZones, seaZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
 	provokeWar, nonAggression, submission, buyCity, submissionDemand, learnUniques, stackUniques, stackBuildings, vassalState,
 	pythonApi, coastalCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
 	settlerShip, followBorders, commander,
-	generalLevel, escort, startBiasSouth]
+	generalLevel, escort, startBiasSouth, outpost, outpostAI]

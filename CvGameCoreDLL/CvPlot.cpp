@@ -380,6 +380,8 @@ void CvPlot::doTurn()
 
 	doCulture();
 
+	doOutpost();	// Outpost of the improvements (added by Trait Workshop)
+
 	// iCulture and iCultureRange of the improvement (added by Trait Workshop)
 	doImprovementCulture();
 
@@ -387,7 +389,8 @@ void CvPlot::doTurn()
 	// when no citizen works the plot. The worked plots upgrade in CvCity::doTurn (not in disorder) as in BtS
 	if (isOwned() && !isBeingWorked() && getImprovementType() != NO_IMPROVEMENT)
 	{
-		if (GET_PLAYER(getOwnerINLINE()).isImprovementUpgradeUnworked())
+		// bUpgradeUnworked of the improvement (added by Trait Workshop)
+		if (GET_PLAYER(getOwnerINLINE()).isImprovementUpgradeUnworked() || GC.getImprovementInfo(getImprovementType()).isUpgradeUnworked())
 		{
 			doImprovementUpgrade();
 		}
@@ -503,7 +506,8 @@ void CvPlot::doImprovementUpgrade()
 		{
 			// bImprovementUpgradeUnworked of the traits (added by Trait Workshop): also the unworked plots in the borders (CvPlot::doTurn)
 			if (isBeingWorked() || GC.getImprovementInfo(eImprovementUpdrade).isOutsideBorders()
-				|| (isOwned() && GET_PLAYER(getOwnerINLINE()).isImprovementUpgradeUnworked()))
+				|| (isOwned() && GET_PLAYER(getOwnerINLINE()).isImprovementUpgradeUnworked())
+				|| (isOwned() && GC.getImprovementInfo(getImprovementType()).isUpgradeUnworked()))	// added by Trait Workshop
 			{
 				changeUpgradeProgress(GET_PLAYER(getOwnerINLINE()).getImprovementUpgradeRate());
 
@@ -2363,6 +2367,12 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible)
 
 			// iUniqueRange, iMaxPerCity, iMaxPerPlayer (added by Trait Workshop)
 			if (getImprovementLimit(eImprovement, ePlayer) != NO_IMPROVEMENT_LIMIT)
+			{
+				return false;
+			}
+
+			// Outpost of the improvements (added by Trait Workshop)
+			if (!isOutpostSite(eImprovement, ePlayer))
 			{
 				return false;
 			}
@@ -4968,6 +4978,8 @@ void CvPlot::setOwner(PlayerTypes eNewValue, bool bCheckUnits, bool bUpdatePlotG
 		}
 
 		updateSymbols();
+
+		checkOutpost();	// Outpost of the improvements (added by Trait Workshop)
 	}
 }
 

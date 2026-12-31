@@ -148,6 +148,7 @@ public:
 	int getUpgradeProgress();
 	int getUpgradeTimeLeft(int /*ImprovementTypes*/ eImprovement, int /*PlayerTypes*/ ePlayer);
 	int getTransformProgress();	// added by Trait Workshop
+	int getOutpostPlayer();	// added by Trait Workshop
 	bool isAqueduct();	// added by Trait Workshop
 	int getTransformTurnsLeft();	// added by Trait Workshop
 	bool transformImprovement();	// added by Trait Workshop
