@@ -37,7 +37,7 @@
 - 検証用の `TRAIT_TEST`（`CIV4TraitInfos.xml`）にも同じ見出しのコメントを入れてある。値を足すときは該当する見出しの下に置く（`TraitInfo` の直下のコメントは、DLL がタグ名で子要素を探すので読み込みに影響しない）。
 - この Mod 独自の関連するタグはノードにまとめた（`CvTraitInfo::readNodes`・`readNodes2`。getter と Python の名前は旧名のまま）。
 - 社会制度・建物などと同じ名前のタグはノードに入れず、同じ見出しの下でノードの隣に置く。
-- 旧名（`docs/test-log.md` や古いコメントに残る）と新しい書き方:
+- 旧名（`docs/archive/test-log-2026.md` や古いコメントに残る）と新しい書き方:
   - `iHappinessPerReligion` → `Religion/iHappiness`
   - `iHealthPerReligion` → `Religion/iHealth`
   - `CommercePerReligion` → `Religion/Commerces`

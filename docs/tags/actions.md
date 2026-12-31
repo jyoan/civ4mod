@@ -1,6 +1,6 @@
 # Actions（Python なしで書く、出来事の効果）
 
-使い方（出来事・条件・効果の表と例）は `docs/manual/ja/actions.md`。ここには作りと決まりだけを書く。設計と決定は `docs/trigger-design.md`。
+使い方（出来事・条件・効果の表と例）は `docs/manual/ja/actions.md`。ここには作りと決まりだけを書く。設計と決定は `docs/archive/trigger-design.md`。
 
 
 ## `TraitInfo/Actions`
