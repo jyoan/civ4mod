@@ -266,6 +266,10 @@ class CvEventManager:
 			
 			CvCameraControls.g_CameraControls.handleInput( theKey )
 			
+			# Ctrl+Left/Right turns the south-up map back (added by Trait Workshop)
+			if (CvSouthUp.onKbdEvent(theKey, self.bCtrl)):
+				return 1
+
 			# AI observe mode (added by Trait Workshop)
 			if (self.observeKey(theKey)):
 				return 1
