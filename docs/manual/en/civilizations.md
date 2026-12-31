@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **14 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia, Assyria and Ryukyu) and 38 leaders to the 34 civilizations of BtS. It gives each of the 48 civilizations a **civilization trait** (two for Germany, Japan and Byzantium) and each of the 90 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime trait, see `misc.md`) and the unique trait. There are four exceptions: Hannibal has two unique traits, Charles I and Charles V have no basic trait but play two civilizations, and Nerva starts with one basic trait and gains another with each emperor who follows him. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **14 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia, Assyria and Ryukyu) and 39 leaders to the 34 civilizations of BtS. It gives each of the 48 civilizations a **civilization trait** (two for Germany, Japan and Byzantium) and each of the 91 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime, Agricultural and Equestrian traits, see `misc.md`) and the unique trait. There are five exceptions: Hannibal has two unique traits, Charles I and Charles V have no basic trait but play two civilizations, Nerva starts with one basic trait and gains another with each emperor who follows him, and Heracles starts with none and gains one with each labor. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -27,7 +27,7 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 | [Ethiopia](#ethiopia) | **Highland Kingdom**<br>Every city on a hill. Cities that are easy to defend, and fast religious buildings in hilly land. | Zara Yaqob: King of Faith |
 | [France](#france) | **Revolution**<br>Changing civics pays. The price of anarchy becomes a golden age, and the defense holds during it. | Louis XIV: Sun King<br>Napoleon: Grande Armee<br>De Gaulle: Resistance |
 | [Germany](#germany) | **Industrialization, Ruhr Industrial Region**<br>Strategic resources become industry, and railroads bring the production of the whole country together in one city. | Frederick: Miracle of the House of Brandenburg<br>Bismarck: Blood and Iron |
-| [Greece](#greece) | **Agora**<br>Specialist cities are one step stronger. Settling great people pays off better. | Alexander: Cosmopolitanism<br>Pericles: Age of Pericles<br>Philip of Macedon (v3): Golden Donkey |
+| [Greece](#greece) | **Agora**<br>Specialist cities are one step stronger. Settling great people pays off better. | Alexander: Cosmopolitanism<br>Pericles: Age of Pericles<br>Philip of Macedon (v3): Golden Donkey<br>Heracles (v4): The Twelve Labors |
 | [Holy Rome](#holy-rome) | **Imperial Estates**<br>The only civilization that starts with a vassal. Play the emperor who holds the princes together. | Charlemagne: Twelve Paladins<br>Frederick II: Stupor Mundi<br>Charles V (v3): Personal Union |
 | [Inca](#inca) | **People of the Andes**<br>Peaks, which nobody uses, become tiles to work. The more mountainous the land, the better. | Huayna Capac: Qhapaq Nan<br>Pachacuti: Tawantinsuyu |
 | [India](#india) | **Many Faiths**<br>All religions are welcome. The more religions a city has, the richer it is. | Asoka: Edicts of Dhamma<br>Gandhi: Satyagraha |
@@ -111,7 +111,7 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 - Effect: a land unit that defeats an enemy captures it as a worker with a 25% chance.
 - In short: war is a source of labor. The captives work in place of the Macehualli, so the battlefield feeds the Aztec economy.
 
-**Itzcoatl** (Imperialistic, Creative; v3): **City on the Lake** (`TRAIT_LAKE_CAPITAL`)
+**Itzcoatl** (Imperialistic, Agricultural; v3): **City on the Lake** (`TRAIT_LAKE_CAPITAL`)
 - Effect: citizens can work water tiles from the start, without Fishing. +1 food and +1 production on lake tiles. With Construction, workers can build the unique improvement Chinampa on lakes only (+1 food, +1 production, and land units can walk on it).
 - In short: a king who turns lakes into fields and roads. The Macehualli fill a lake from the shore at once, and a city beside it grows on tiles of 4 food and 2 production. Everything depends on holding land with lakes.
 
@@ -190,7 +190,7 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 - Effect: the unique civic Great Leap Forward replaces State Property. It raises the yield of workshops and is not affected by forced civics. While it is adopted: People's Commune (workshops cannot be replaced by other improvements; replacing an improvement with a workshop gives gold and production by the value of the old improvement).
 - In short: a planned economy that turns the country into workshops. Every cottage or farm replaced by a workshop pays back, which rewards a bold change.
 
-**Duke of Zhou** (Spiritual, Organized; v3): **Enfeoffment** (`TRAIT_ENFEOFFMENT`)
+**Duke of Zhou** (Organized, Agricultural; v3): **Enfeoffment** (`TRAIT_ENFEOFFMENT`)
 - Effect: you can choose any city except the capital and make it independent as your vassal, together with your cities within 4 tiles of it. It can be on the landmass of the capital, and there is no limit (the button at the lower right of the domestic advisor). The new country is one of six states of the Zhou lords while it is not in the game yet: Qi under Taigong Wang, Lu under Boqin, Yan under the Duke of Shao, Jin under Shu Yu of Tang, Wey under Kang Shu, or Song under Weizi Qi. From the seventh on, other civilizations take their place. The lords cannot stop being your vassals, and they do not refuse a tribute of resources.
 - In short: a ruler who saves maintenance by leaving distant cities to lords. Each vassal also makes the cities that stay happier by 1. How far do you rule yourself, and where do you let others rule?
 
@@ -290,9 +290,30 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 - Effect: golden ages +50% longer. During a golden age, +100% great person points and +25% culture; a great person (not a great general) born during a golden age extends it by 2 turns.
 - In short: golden ages that call more golden ages. Great people and golden ages feed each other into a long prosperity.
 
-**Philip of Macedon** (Aggressive, Financial; v3): **Golden Donkey** (`TRAIT_GOLDEN_DONKEY`)
+**Philip of Macedon** (Financial, Equestrian; v3): **Golden Donkey** (`TRAIT_GOLDEN_DONKEY`)
 - Effect: a unique espionage mission buys a city of an enemy at war for espionage points, if one of your land units stands next to it (not a capital; the more people and defenders, the higher the price). Your strongest unit there marches in, the garrison has to leave, and the population and the buildings stay. Spearmen, pikemen and phalanxes get the promotion Sarissa: when they defend, +50% strength against attacks on their front (the 3 plots ahead) and -50% against attacks on their back (the 3 plots behind). The front is the direction of the last move, and the promotion has no effect in a city.
 - In short: a king who can storm the gate or buy it. The wall of pikes is as strong as your guess where the enemy comes from.
+
+**Heracles** (no basic trait; v4): **The Twelve Labors** (`TRAIT_TWELVE_LABORS`)
+- Effect: each labor that he completes gives him a basic trait.
+
+| Labor | What to do | Trait |
+|---|---|---|
+| The Nemean Lion | Win 3 fights against barbarians (animals count) | Aggressive |
+| The Lernaean Hydra | Win 5 fights with archery units | Protective |
+| The Ceryneian Hind | Have camps on 2 deer resources in your territory | Industrious |
+| The Erymanthian Boar | Have pastures on 2 pig resources in your territory | Organized |
+| The Augean Stables | Build an aqueduct in a city by a river | Expansive |
+| The Stymphalian Birds | Build a mine on copper | Creative |
+| The Cretan Bull | Get a city overseas, or win 3 fights with ships | Maritime |
+| The Mares of Diomedes | Win 3 fights against mounted units | Equestrian |
+| The Girdle of Hippolyta | Have a unit reach level 5 | Charismatic |
+| The Cattle of Geryon | Sail a ship as far from the capital as 60% of the greatest distance on the map | Financial |
+| The Apples of the Hesperides | Be the first in the world to get 3 technologies | Philosophical |
+| Cerberus | Have 3 religions in one city | Spiritual |
+
+- All twelve labors start a golden age. The text of the trait shows how far each one is.
+- In short: a hero who starts with nothing and can end with everything. Look at the resources and the neighbors on the map, and choose which labor comes first.
 
 ## Holy Rome
 
@@ -372,7 +393,7 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 - Effect: the city tile of the capital and the eight tiles next to it have fresh water, even without a river or a lake. Every city has one Free Citizen beyond its population, who works a farm or a tile without an improvement. Free Citizens eat no food and cause no unhappiness or unhealthiness.
 - In short: a people who master the water to feed themselves. Ring the capital with farms before Civil Service, and work one tile more than the population in every city.
 
-**Suryavarman II** (Expansive, Creative): **Works of the God-King** (`TRAIT_GOD_KING_WORKS`, v3)
+**Suryavarman II** (Expansive, Agricultural): **Works of the God-King** (`TRAIT_GOD_KING_WORKS`, v3)
 - Effect: while a city builds a world wonder, its surplus food also becomes production (1 food is 1 production, without the production modifiers). The city does not grow meanwhile, as when it builds a settler.
 - In short: a king who raises wonders with the food his people do not need. A city that builds one does not grow, so build them in cities that are already large.
 
@@ -386,7 +407,7 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 - Effect: up to 3 Forbidden Palaces. +100% production of the Forbidden Palace in a city that was the capital of another civilization. 50% of the culture of other civilizations in a conquered city becomes yours.
 - In short: a king who makes the capitals he conquers into his second capitals. A large country ruled from several centers.
 
-**Sejong the Great** (Creative, Industrious; v3): **Hall of Worthies** (`TRAIT_HALL_OF_WORTHIES`)
+**Sejong the Great** (Creative, Agricultural; v3): **Hall of Worthies** (`TRAIT_HALL_OF_WORTHIES`)
 - Effect: each settled great person gives +3 great people points of its own kind (Great Spies and Great Military Instructors too). With Paper comes Hunminjeongeum: +0.2 research for each population in all cities.
 - In short: a king whose scholars attract more scholars. Use a great person at once, or settle it in a city and let it call the next one. With the specialists of the Yangban, a city of great people grows early.
 
@@ -563,7 +584,7 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 - Effect: walls and castles never become obsolete and give +1 happiness each. The culture defense and the building defense of a city are added together.
 - In short: a king proud of his walls. The walls serve to the end, for defense and for the happiness of the people.
 
-**Ziusudra** (Spiritual, Expansive; v3): **Shore of Dilmun** (`TRAIT_SHORE_OF_DILMUN`)
+**Ziusudra** (Spiritual, Agricultural; v3): **Shore of Dilmun** (`TRAIT_SHORE_OF_DILMUN`)
 - Effect: in a game with him, every edge of the map is a dead end for everyone else (even a normal map no longer wraps from east to west). Only his units, borders, city tiles and trade routes cross the edges, to the north, south, east and west. His ships can enter ice.
 - In short: the king who outlived the flood in a boat and lives at the end of the world. His fleet comes out of a sea that the others take for the end of everything, and they cannot follow it back.
 
@@ -611,7 +632,7 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 - Effect: at most 3 cities. Projects move a city to the adjacent tile (8 directions), and with Sailing, Optics and Astronomy across 1, 2 and 3 water tiles to the land beyond. For each resource it can use, every city gets +0.25 food (grain, livestock, deer, seafood), +0.5 production (mined resources, stone, marble, oil, horses) and +1 commerce (calendar resources, wine, furs, ivory, whales); the totals are rounded up. Twelve improvements such as farms, mines and pastures are unique, with +1 of their main yield. When citizens have worked one for 10 turns, the city absorbs its resource and the land wears out (grassland to plains to desert and so on). No cottages, workshops, windmills, watermills or forest preserves.
 - In short: a people who eat the land and move on. Moving and plundering form one cycle, so the game plays nothing like a settled civilization.
 
-**Attila** (Aggressive, Charismatic): **Scourge of God** (`TRAIT_SCOURGE_OF_GOD`)
+**Attila** (Aggressive, Equestrian): **Scourge of God** (`TRAIT_SCOURGE_OF_GOD`)
 - Effect: +5% strength for each resource you can use (at most +50%). Mounted units count horses, ivory and iron; melee units copper and iron; armored units and helicopters oil and aluminum.
 - In short: looted resources become the strength of the army. The more you gather by raiding and moving, the stronger you are.
 
@@ -656,7 +677,7 @@ A new civilization of v3.
 - Effect: land units get more strength against an opponent with better technology than yours. The bigger the gap, the more (up to +30%).
 - In short: the further behind, the stronger. Even a great power with better technology finds an equal here.
 
-**Lautaro** (Aggressive, Protective): **Learn from the Enemy** (`TRAIT_LEARN_FROM_ENEMY`)
+**Lautaro** (Protective, Equestrian): **Learn from the Enemy** (`TRAIT_LEARN_FROM_ENEMY`)
 - Effect: when a land unit wins a combat, you get 50% of the production cost of the defeated unit as research, and the winner takes over all its experience and promotions. If your unit could be upgraded to the kind of unit it has defeated, it becomes one on the spot.
 - In short: the young general who learned to ride from the Spanish and then beat them. Every victory over a stronger enemy closes the gap.
 
@@ -671,7 +692,7 @@ A new civilization of v3. Its trait and that of its leader belonged to the Nativ
 - Effect: forests in your territory count as roads, and improvements keep the forest. Starts near forests.
 - In short: living in the forest without cutting it. Move fast through a forest country without building roads.
 
-**Hiawatha** (Industrious, Protective): **Keeper of the Forest** (`TRAIT_FOREST_KEEPER`)
+**Hiawatha** (Protective, Agricultural): **Keeper of the Forest** (`TRAIT_FOREST_KEEPER`)
 - Effect: forests spread more easily (+40%). Land non-combat units get Woodsman II.
 - In short: a chief who grows the forest. New forests become production in the longhouses, and he spreads the land of his people himself.
 
@@ -746,7 +767,7 @@ A new civilization of v3.
 - Effect: iron is visible from the start, and Iron Working can be researched without any prerequisite (and received by trade). Until the Hittites have Iron Working or are gone, it costs every other civilization twice as much to research (also those that have not met them).
 - In short: the civilization that gets hold of iron first. Research it early and attack with swordsmen, or leave it alone and keep the others paying double. Axemen and spearmen can be built with iron without Iron Working.
 
-**Hattusili III** (Spiritual, Charismatic): **Treaty of Kadesh** (`TRAIT_TREATY_OF_KADESH`)
+**Hattusili III** (Spiritual, Equestrian): **Treaty of Kadesh** (`TRAIT_TREATY_OF_KADESH`)
 - Effect: can sign defensive pacts without Military Tradition (the other side does not need it either). At the start of the game, turns on the game option Permanent Alliances for the whole game (a permanent alliance still needs its technology).
 - In short: a king who protects himself with treaties. Cover your back with pacts from early on, and let those friendships grow into permanent alliances.
 
@@ -776,11 +797,11 @@ A new civilization of v3.
 - Effect: when you conquer a city, you take one technology of its civilization (you choose among those you could research now). Without such a technology you get research: 20 per population, 20% of the cost of the buildings and 10% of the culture (the parts for population and buildings scale with the game speed). Both only once per city. The cities of the barbarians give only research. You also get it when you destroy the city.
 - In short: a civilization that does its research by war. The more advanced the enemy, the more it pays. Point at a city to see how many technologies there are to choose from.
 
-**Tiglath-Pileser III** (Imperialistic, Organized): **Provinces of the Empire** (`TRAIT_IMPERIAL_PROVINCES`)
+**Tiglath-Pileser III** (Imperialistic, Equestrian): **Provinces of the Empire** (`TRAIT_IMPERIAL_PROVINCES`)
 - Effect: at war, a land combat unit that ends the turn on enemy land occupies the tile (not cities), which becomes your territory. Occupied land goes back 10 turns after the peace, or when no combat unit of yours has stood on it for 5 turns.
 - In short: a king who takes the land tile by tile. The farms and the resources of the enemy are yours before the city falls.
 
-**Ashurbanipal** (Aggressive, Philosophical): **Siege of Babylon** (`TRAIT_SIEGE_OF_BABYLON`)
+**Ashurbanipal** (Philosophical, Equestrian): **Siege of Babylon** (`TRAIT_SIEGE_OF_BABYLON`)
 - Effect: you besiege an enemy city when your units and ships close the 8 tiles around it without 2 open tiles side by side (peaks and lakes count as closed). A besieged city works only its own tile and gets no food, and its units do not heal. When its food runs out, the garrison loses 10% of its HP each turn, and after 5 turns (scaled by the game speed) the city surrenders: the garrison is disbanded, and you get the city with the population and the buildings that are left.
 - In short: a king who takes cities without storming them. The buildings survive, so there is also more research when there is no technology to take.
 

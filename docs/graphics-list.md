@@ -1204,3 +1204,19 @@ v3 で足した文明・指導者の画像をまとめて Codex に依頼する�
 | Type | {subject} | 注意 |
 |---|---|---|
 | UNIT_BYZANTINE_STRATIOTES | a Byzantine farmer soldier in a padded tunic and simple iron helmet, holding a spear in one hand and a farming mattock over the shoulder | 兵士と農民の両方と分かるように、槍と鍬を大きく描く |
+
+## AV. ヘラクレス（2027-01-01）
+
+`civ-design` のギリシャの 4 人目の指導者の分。仕様と作り方は J・K と同じ。画像は `art-src/heracles/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/heracles/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Heracles_Happy.dds / Heracles_Angry.dds（指導者の一枚絵、2 枚） | `art-src/heracles/handoff/Art/LeaderHeads/Heracles/` | アレクサンドロス（3D） | G の国王と同じ形式と手順 |
+| LEADER_HERACLES（ボタン） | `Buttons/LeaderHeads/` | アレクサンドロス | 縦に縮める前の一枚絵から作る |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of the Greek hero Heracles, broad shouldered man in his thirties with short curly dark hair and a thick beard, the head of a lion skin worn as a hood with its paws tied on his chest, a heavy olive wood club resting on his shoulder, half body, background of rocky hills by the sea with two rivers | 獅子の頭の頭巾と棍棒を大きく描く。ひげのない若いアレクサンドロス、花冠のフィリッポス2世と見分けられるように |
+| Heracles_Angry | 同じ絵で、眉を寄せ、口を結んでいる | 構図は変えない |

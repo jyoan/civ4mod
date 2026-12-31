@@ -17,7 +17,6 @@
 | `iLargestCityHappiness` | 人口の多い都市（マップの目標都市数まで）の幸福 |
 | `iHappyPerMilitaryUnit` | 都市にいる軍事ユニット 1 つごとの幸福 |
 | `bNoUnhealthyPopulation`、`bBuildingOnlyHealthy` | 人口による不衛生、建物による不衛生がなくなる |
-| `iFoodKept` | 成長のあとに食料を % 残す |
 | `iNewCityPopulation` | 建設した都市の人口 |
 | `iMaxCitiesPercent` | 建設できる都市の数の上限（マップの目標都市数の %） |
 | `BuildingHealthChanges` | 決まった建物の衛生 |

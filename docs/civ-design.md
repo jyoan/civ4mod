@@ -218,6 +218,7 @@
 | 織田信長（日本の 4 人目。2026-12-25 に追加） | 比叡山焼き討ち（短縮名「焼討」）: 聖都を征服すると、その宗教を世界から消し去れる（人間は選ぶ。AI は必ず）。信仰・宗教の建造物・宣教師・使徒宮殿が失われ、二度と創始されない。破壊した建造物 1 つにつき金 +10。国教にしていた文明は 1 ターンの無政府状態、態度 -3。固有プロジェクト「聖都焼き討ち」で、すでに持っている聖都の宗教も消せる。自分は国教を持てない | `PyOnCityAcquired`（`offerReligionErasure`）、`Religion/bNoStateReligion`、`PROJECT_BURN_HOLY_CITY`（`bPrereqHolyCity`、`eraseHolyCityReligions`） | 実装済み、ゲームで確認済み `TRAIT_BURNING_OF_HIEI` |
 | グロティウス（オランダの 2 人目。2026-12-25 に追加） | 戦争と平和の法（短縮名「国際法」）: 大義のある戦争（正戦）で、全戦闘ユニットの戦闘力が大義 1 つにつき +10%（最大 +30%）、厭戦感情の不幸なし、宣戦しても相手の友好国に嫌われない。大義は防衛・回復・懲罰。存在するすべての文明に出会うと、世界遺産「平和宮」を建てられ、国際会議の議長として、全員を縛る法を約 10 ターンごとに 1 つ定めるか廃止するよう提案できる | `JustWar`、`FreePromotionSets`（`PROMOTION_JUST_WAR`: `ConditionalCombat/iJustWar` 10）、建造物の `PrereqOrTraits`・`bPrereqMetAllCivs`・`DiploVoteType`（`DIPLOVOTE_CONGRESS`） | 実装済み、自動テストで確認（2026-12-29） `TRAIT_LAW_OF_WAR_AND_PEACE` |
 | フィリッポス2世（ギリシャの 3 人目。2026-12-25 に追加） | 黄金のロバ（短縮名「ロバ」）: 固有の諜報任務「都市買収」。戦争中の相手の都市のうち、自分の陸上ユニットが隣にいるものを諜報ポイントで買う（首都は対象外。人口と守備隊が多いほど高い）。いちばん強い 1 体が入城し、守備隊は外へ出され、人口も建造物も減らない。槍兵・長槍兵・ファランクス（斧兵の代わり）に昇進「サリッサ」（守るとき、正面の 3 タイルから +50%、背後の 3 タイルから -50%。都市の中では効かない） | 諜報任務の `PrereqOrTraits` と `BuyCity`、`FreePromotionSets`（`PROMOTION_SARISSA`: `ConditionalCombat/Facing`） | 実装済み、自動テストで確認（2026-12-29） `TRAIT_GOLDEN_DONKEY` |
+| ヘラクレス（ギリシャの 4 人目。2027-01-01 に追加） | 十二の功業（短縮名「功業」）: 基本志向なしで始まり、功業 1 つごとに基本志向を 1 つ得る（最大 12）。すべて終えると黄金期 | `Actions` | 実装済み `TRAIT_TWELVE_LABORS` |
 | ヒッタイト（文明。2026-12-25 に追加） | 鉄の秘密（短縮名「鉄」）: 鉄が最初から見え、鉄器を前提技術なしで研究できる（取引でも受け取れる）。ヒッタイトが鉄器を持つか滅びるまで、ほかの文明の鉄器の研究費 +100% | `IgnoreTechPrereqs/Techs`、`RivalTechCosts`、`Reveal/Bonuses` | 実装済み、自動テストで確認（2026-12-29） `TRAIT_SECRET_OF_IRON` |
 | ハットゥシリ3世 | カデシュ条約（短縮名「条約」）: 職業軍人がなくても防衛協定を結べる。ゲーム開始時に、ゲーム全体の「永久同盟」を有効にする | `Abilities/bDefensivePactTrading`、`PyOnGameStart`（`forceGameOption`） | 実装済み、自動テストで確認（2026-12-29） `TRAIT_TREATY_OF_KADESH` |
 | インドネシア（文明。2026-12-25 に追加） | ヌサンタラ（短縮名「群島」）: 海に面した都市から、10 マス以内の海に面した自分の都市へ、毎ターン 1 体を空輸できる。外洋は越えられず、天文学で越えられる | `BuildingEffects` の `iAirlift` 1・ノード `Airlift`（`iRange` 10・`CityCondition`・`bNoOcean`・`OceanTech`） | 実装済み、ゲームで確認済み `TRAIT_NUSANTARA` |
@@ -1504,6 +1505,24 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 - メイヴ（2026-12-25 に追加）: 牛を欲しがる（200%）
 - 徳川家康など、まだ付けていない指導者は、案があれば足す
 
+#### v3 の指導者の基本志向の入れ替え（2027-01-01 に決定）
+
+- 農耕志向と騎馬志向ができたので、v3 までに組が被っていた指導者のうち 13 人を替えた。13 人の組は、ほかの誰とも被らない。
+- 騎馬: アッティラ（攻撃・騎馬）、フィリッポス2世（金融・騎馬。ヘタイロイ騎兵）、ラウタロ（防衛・騎馬。スペイン人から馬を学んだ）、ハットゥシリ3世（宗教・騎馬。戦車）、ティグラト・ピレセル3世（帝国主義・騎馬。常備の騎兵）、アッシュールバニパル（哲学・騎馬。獅子狩り）、バシレイオス2世（組織・騎馬。カタフラクト。3.0 から隠してあるまま）
+- 農耕: イツコアトル（帝国主義・農耕。チナンパ）、ジウスドラ（宗教・農耕。灌漑）、世宗大王（創造・農耕。『農事直説』）、周公旦（組織・農耕。井田制）、ハイアワサ（防衛・農耕。三姉妹農法）、スーリヤヴァルマン2世（拡張・農耕。バライ）
+- 創造・拡張は空き、フィレンツェのコジモ・デ・メディチが使う予定
+- 上の各節にある「〜と同じ組」の記述は、決めた当時のもの
+
+#### ギリシャのヘラクレス（2026-12-31 に決定、2027-01-01 に実装。数値は仮）
+
+- ギリシャの 4 人目の指導者。文明の志向（アゴラ）と固有のユニット・建造物はそのまま
+- ユーザーの案: クエストをクリアするごとに基本志向を得る指導者。得られる志向は最大 12（功業の数）
+- 功業と志向: 獅子 蛮族に 3 勝 → 攻撃、ヒュドラ 弓兵で 5 勝 → 防衛、鹿 キャンプ 2 → 勤労、猪 牧場 2 → 組織、家畜小屋 川沿いの都市の用水路 → 拡張、鳥 銅の鉱山 → 創造、牡牛 海外の都市か船で 3 勝 → 海洋、人食い馬 騎乗ユニットに 3 勝 → 騎馬、帯 レベル 5 → カリスマ、ゲリュオン 船が最大距離の 60% → 金融、林檎 世界初の技術 3 つ → 哲学、ケルベロス 1 都市に 3 宗教 → 宗教。全部で黄金期
+- ユーザーの決定: 鹿と豚は 2 か所、家畜小屋は拡張、人食い馬は騎馬（はじめは帝国主義だった）。帝国主義志向は功業では得られない
+- 知っておくこと: 鉱山は、銅が見えるようになってから造ったものだけを数える。開始時の技術は「世界で最初」に数えない。AI は功業を狙って行動しない
+- 強さを変えるところ: 各 `Action` の `iEveryTimes`・`iMinPlots`・`iVoyagePercent`
+- 絵はアレクサンドロスの流用（`docs/graphics-list.md` の AV）
+
 #### 未決定の小さな点
 
 実装のときに決めればよい。
@@ -1567,7 +1586,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `VOTE_CRUSADE`（十字軍を呼びかける） | `iTurns` 10、`PromotionType` `PROMOTION_CRUSADER`、`iCooldownTurns` 20、`PrereqOrTraits` `TRAIT_PLENITUDO_POTESTATIS`。ほかは master の検証用の決議 `VOTE_TEST_CRUSADE` と同じ値（2026-12-10 に分けた。それまでは master の同じ決議の値を書き換えていた） |
 | `BUILDING_VATICAN`（バチカン） | バチカンの固有の使徒宮殿（使徒宮殿の複製で `PrereqTech` NONE）。3D は使徒宮殿のまま、ボタンは専用の `ART_DEF_BUILDING_VATICAN` で Codex の画像 |
 | `CIVILIZATION_HUNS`（フン帝国） | 新しい文明（2026-12-08。モンゴルの複製）。初期技術は狩猟・畜産、色は `PLAYERCOLOR_GREEN_AND_WHITE`（緑と黒は旗が黒地に濃い緑で見づらかったので替えた）、固有ユニットはフンの弓騎兵・フンの重騎兵、固有建物なし、都市名はアッティラの宮廷・アクィンクム・シルミウム・ナイスス・ヴィミナキウム・マルグス（シルミウム・ナイススは本体のキー）。旗とボタンは Codex の画像（`ART_DEF_CIVILIZATION_HUNS`） |
-| `LEADER_ATTILA`（アッティラ） | フンの指導者。チンギス・ハーンの複製（性格・外交の音楽）。絵は 2D の一枚絵（`ART_DEF_LEADER_ATTILA`。国王と同じ `HisHoliness.nif` の複製）。志向は攻撃・カリスマ・神の鞭 |
+| `LEADER_ATTILA`（アッティラ） | フンの指導者。チンギス・ハーンの複製（性格・外交の音楽）。絵は 2D の一枚絵（`ART_DEF_LEADER_ATTILA`。国王と同じ `HisHoliness.nif` の複製）。志向は攻撃・騎馬・神の鞭 |
 | `TRAIT_GREAT_MIGRATION`（民族大移動、短縮名「大移動」） | フンの文明の志向。`iMaxCities` 3、`RelocateWaterRanges`、`BonusCountYields`（32 の資源）。固有の施設と移動のプロジェクトの前提、作れない施設の `DisableTraits` |
 | `TRAIT_SCOURGE_OF_GOD`（神の鞭、短縮名「神の鞭」） | アッティラの志向。`FreePromotionSets` で `PROMOTION_SCOURGE_MOUNTED`（騎乗）・`_MELEE`（白兵戦）・`_ARMOR`（装甲・ヘリコプター） |
 | `PROMOTION_SCOURGE_MOUNTED`・`_MELEE`・`_ARMOR`（神の鞭（騎乗）など） | `ConditionalCombat/BonusCombatPercents` で資源 1 つにつき +5%、`iBonusCombatMaxPercent` 50。騎乗は馬・象牙・鉄、白兵戦は銅・鉄、装甲は石油・アルミニウム。ボタンは Codex の画像 |
@@ -1607,7 +1626,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `LEADER_FREDERICK_II`（フリードリヒ2世） | 神聖ローマの 2 人目の指導者（2026-12-13。シャルルマーニュの複製）。遺産の重み 25（カステル・デル・モンテ）、平和の重み 8（戦わずにエルサレムを得た十字軍）、ほかの宗教への態度 -2 を 0（宗教を問わない宮廷）、好きな社会制度は官僚制（メルフィ憲章）、好きな宗教なし（何度も破門された）。フレーバーは科学 5・文化 2。ほかの性格の値はシャルルマーニュのまま。外交の音楽はシャルルマーニュ、絵は 2D の一枚絵（`ART_DEF_LEADER_FREDERICK_II`）。志向は哲学・海洋・世界の驚異 |
 | `TRAIT_STUPOR_MUNDI`（世界の驚異、短縮名「驚異」） | フリードリヒ2世の志向。`IgnoreTechPrereqs/iEras` 1。`Help` はない |
 | `CIVILIZATION_MAPUCHE`（マプチェ族） | 新しい文明（2026-12-22。Civ6 の施設とユニットを取り入れた）。初期技術は狩猟・農業、色は `PLAYERCOLOR_DARK_GREEN`、旗・都市・ユニットの見た目と声はネイティブ・アメリカン（`ART_DEF_CIVILIZATION_NATIVE_AMERICA`・`ARTSTYLE_SOUTH_AMERICA`）、都市名 14（首都はアラウコ）。固有ユニットはマロン襲撃隊、固有建造物はなし、固有の施設はチェママル |
-| `LEADER_LAUTARO`（ラウタロ） | マプチェの指導者。シャカの複製（AI の性格）で、絵と外交の音楽はシッティング・ブル（`ART_DEF_LEADER_SITTING_BULL`）。好みの社会制度は地方分権。攻撃志向・防衛志向・敵に学ぶ |
+| `LEADER_LAUTARO`（ラウタロ） | マプチェの指導者。シャカの複製（AI の性格）で、絵と外交の音楽はシッティング・ブル（`ART_DEF_LEADER_SITTING_BULL`）。好みの社会制度は地方分権。防衛志向・騎馬志向・敵に学ぶ |
 | `TRAIT_ARAUCO_RESISTANCE`（アラウコの抵抗、短縮名「抵抗」） | マプチェの文明の志向。`FreePromotionSets` で陸の全兵科に `PROMOTION_ARAUCO_RESISTANCE`。`BUILD_CHEMAMULL` の前提 |
 | `TRAIT_LEARN_FROM_ENEMY`（敵に学ぶ、短縮名「学」） | ラウタロの志向。`FreePromotionSets` で陸の全兵科に `PROMOTION_LAUTARO_SPOILS` |
 | `PROMOTION_ARAUCO_RESISTANCE`（アラウコの抵抗） | `ConditionalCombat/TechGap`: `iPerTechCost` 1、`iMax` 30。`UnitCombats` は空。ボタンは戦闘術Ⅰ |
@@ -1631,7 +1650,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `ESPIONAGEMISSION_SILK_SMUGGLERS`（絹の密輸） | ビザンチンの固有の諜報任務（2026-12-24）。`iCost` 75、`iDifficultyMod` -50、`TechPrereq` 暦、`SmuggleBonuses` は暦の資源 6 つ |
 | `TRAIT_RUHR`（ルール工業地帯、短縮名「ルール」）・`PROCESS_RUHR`（ルール工業地帯） | ドイツの文明の志向の 2 つ目と、その固有の生産（2026-12-24）。志向そのものにはタグがない。生産のボタンは鉄道の作業 |
 | `CIVILIZATION_IROQUOIS`（イロコイ連邦） | 新しい文明（2026-12-24。Civ5 がモチーフ）。初期技術は狩猟・農業、色は `PLAYERCOLOR_GREEN_AND_BLACK`、旗・都市・ユニットの見た目と声はネイティブ・アメリカン、都市名 24（首都はオノンドーガ。オノンドーガとオナイダは本体のキー）。文明の志向は `TRAIT_FOREST_PEOPLE` |
-| `LEADER_HIAWATHA`（ハイアワサ） | イロコイの指導者。AI の性格はリンカーンの複製（遺産の重み 20、平和の重み 10、防衛協定は満足から）、絵と外交の音楽はシッティング・ブル。好きな社会制度は代議制、フレーバーは生産 5・成長 2。勤労志向・防衛志向・森を育む |
+| `LEADER_HIAWATHA`（ハイアワサ） | イロコイの指導者。AI の性格はリンカーンの複製（遺産の重み 20、平和の重み 10、防衛協定は満足から）、絵と外交の音楽はシッティング・ブル。好きな社会制度は代議制、フレーバーは生産 5・成長 2。防衛志向・農耕志向・森を育む |
 | `UNIT_IROQUOIS_MOHAWK_WARRIOR`（モホーク戦士） | イロコイの固有の剣士。`BonusType` なし、`FeatureAttacks`・`FeatureDefenses` の森林・ジャングル 33。3D とボタンは犬戦士 |
 | `BUILDING_IROQUOIS_LONGHOUSE`（ロングハウス） | イロコイの固有の溶鉱炉。生産 +10%、`FeatureYieldChanges` の森林で生産 +1。3D とボタンは溶鉱炉 |
 | `CIVILIZATION_BRAZIL`（ブラジル帝国） | 新しい文明（2026-12-24）。初期技術は漁業・農業、色は `PLAYERCOLOR_GOLD_AND_BLACK`、旗・都市・ユニットの見た目と声はポルトガル、都市名 24（首都はリオデジャネイロ。リオデジャネイロ・サンパウロ・ヴィトーリアは本体のキー）。文明の志向は `TRAIT_JUNGLE_PEOPLE` |
@@ -1686,28 +1705,30 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_LAW_OF_WAR_AND_PEACE`（戦争と平和の法、短縮名「国際法」） | グロティウスの志向。`JustWar`（5 つとも 1）、`FreePromotionSets` で全戦闘ユニットに `PROMOTION_JUST_WAR`。平和宮のことは `Help` に手で書いてある |
 | `PROMOTION_JUST_WAR`（正戦） | `ConditionalCombat/iJustWar` 10 |
 | `BUILDINGCLASS_PEACE_PALACE`・`BUILDING_PEACE_PALACE`（平和宮） | 世界遺産。`BUILDING_VATICAN` の複製から宗教と選挙を外したもの。`PrereqOrTraits` は `TRAIT_LAW_OF_WAR_AND_PEACE`、`bPrereqMetAllCivs`、`DiploVoteType` は `DIPLOVOTE_CONGRESS`、コスト 400、`iTeamsPrereq` 3、大科学者のポイント +2、文化 +4 |
-| `LEADER_PHILIP_MACEDON`（フィリッポス2世） | ギリシャの 3 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はアレクサンドロスの複製で、`iBasePeaceWeight` 2、`iMaxWarRand` 70、`iDogpileWarRand` 30、`iEspionageWeight` 150 など。好きな社会制度は世襲制、フレーバーは金 5・軍事 2。攻撃志向・金融志向・`TRAIT_GOLDEN_DONKEY` |
+| `LEADER_PHILIP_MACEDON`（フィリッポス2世） | ギリシャの 3 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はアレクサンドロスの複製で、`iBasePeaceWeight` 2、`iMaxWarRand` 70、`iDogpileWarRand` 30、`iEspionageWeight` 150 など。好きな社会制度は世襲制、フレーバーは金 5・軍事 2。金融志向・騎馬志向・`TRAIT_GOLDEN_DONKEY` |
 | `TRAIT_GOLDEN_DONKEY`（黄金のロバ、短縮名「ロバ」） | フィリッポス2世の志向。`FreePromotionSets` で槍兵・長槍兵・斧兵（ファランクス）に `PROMOTION_SARISSA`。諜報任務のほうは、任務の `PrereqOrTraits` がこの志向を指す（説明文は自動） |
 | `PROMOTION_SARISSA`（サリッサ） | `ConditionalCombat/Facing`: `iFrontPercent` 50、`iRearPercent` -50（真横は 0） |
+| `LEADER_HERACLES`（ヘラクレス） | ギリシャの 4 人目の指導者（2027-01-01）。絵・外交の音楽・AI の性格はアレクサンドロスの複製で、`iBasePeaceWeight` 5、戦争の `Rand` 3 つを 100 にして穏やかにした。好きな社会制度は奴隷制（オンパレに売られた話から）、フレーバーは軍事 5・成長 2。基本志向はなく、`TRAIT_TWELVE_LABORS` だけ |
+| `TRAIT_TWELVE_LABORS`（十二の功業、短縮名「功業」） | ヘラクレスの志向。`Actions` 15 個（牡牛は 3 個）。どれも `iMaxTimes` 1。功業の名前は `TXT_KEY_LABOR_*`。説明文は自動 |
 | `ESPIONAGEMISSION_BUY_CITY`（都市買収） | 検証用の任務（`ESPIONAGEMISSION_TEST_BUY_CITY`）の複製で、`PrereqOrTraits` が `TRAIT_GOLDEN_DONKEY`。`iBuyCityCostFactor` 30000、`BuyCity`（`bNoCapital`、`bArmy`、`iCostPerPopulation` 10、`iCostPerDefender` 25） |
 | `CIVILIZATION_HITTITE`（ヒッタイト帝国） | 新しい文明（2026-12-25）。初期技術は採鉱・車輪、色は `PLAYERCOLOR_BLACK_AND_GREEN`、旗と声はシュメール、都市名 16（首都はハットゥシャ）。文明の志向は `TRAIT_SECRET_OF_IRON` |
-| `LEADER_HATTUSILI`（ハットゥシリ3世） | ヒッタイトの指導者。AI の性格はハンムラビの複製（防衛協定に積極的）、絵と外交の音楽もハンムラビ。好きな社会制度は主従制。宗教志向・カリスマ志向・`TRAIT_TREATY_OF_KADESH` |
+| `LEADER_HATTUSILI`（ハットゥシリ3世） | ヒッタイトの指導者。AI の性格はハンムラビの複製（防衛協定に積極的）、絵と外交の音楽もハンムラビ。好きな社会制度は主従制。宗教志向・騎馬志向・`TRAIT_TREATY_OF_KADESH` |
 | `TRAIT_SECRET_OF_IRON`（鉄の秘密、短縮名「鉄」） | ヒッタイトの文明の志向。`IgnoreTechPrereqs/Techs` 鉄器、`RivalTechCosts` 鉄器 100、`Reveal/Bonuses` 鉄。説明文は自動 |
 | `TRAIT_TREATY_OF_KADESH`（カデシュ条約、短縮名「条約」） | ハットゥシリ3世の志向。`Abilities/bDefensivePactTrading`、`PyOnGameStart` で `forceGameOption`（永久同盟）。永久同盟のことは `Help` に手で書いてある |
 | `UNIT_HITTITE_CHARIOT`（三人乗り戦車） | ヒッタイトの固有のチャリオット兵。戦闘力 5（本体 4）、コスト 35（30）、先制攻撃 1。3D とボタンはチャリオット兵 |
 | `BUILDING_HITTITE_LION_GATE`（獅子の門） | ヒッタイトの固有の防壁。`ObsoleteSafeCommerceChanges` で文化 +2。3D とボタンは防壁 |
-| `LEADER_SEJONG`（世宗大王） | 朝鮮の 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽は王建の複製。好きな社会制度は代議制、宗教は儒教。フレーバーは科学 5・文化 2。創造志向・勤労志向・`TRAIT_HALL_OF_WORTHIES` |
+| `LEADER_SEJONG`（世宗大王） | 朝鮮の 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽は王建の複製。好きな社会制度は代議制、宗教は儒教。フレーバーは科学 5・文化 2。創造志向・農耕志向・`TRAIT_HALL_OF_WORTHIES` |
 | `TRAIT_HALL_OF_WORTHIES`（集賢殿、短縮名「集賢」） | 世宗大王の志向。定住した偉人 7 種の `SpecialistGreatPeoplePoints` 各 3、`TECH_PAPER` で `TRAIT_HUNMINJEONGEUM` |
 | `TRAIT_HUNMINJEONGEUM`（訓民正音、短縮名「正音」） | 集賢殿から紙で得る志向。`CityEffects`（条件なし）の `PopulationCommercePercents` 研究 20 |
 | `LEADER_DIDO`（ディードー） | カルタゴの 2 人目の指導者（2026-12-25）。AI の性格と外交の音楽はハンニバルの複製、絵はハトシェプスト。好きな社会制度は世襲制。フレーバーは成長 5・金 2。金融志向・海洋志向・`TRAIT_OXHIDE` |
 | `TRAIT_OXHIDE`（牛の皮、短縮名「牛皮」） | ディードーの志向。`bFoundInForeignTerritory`、`NewCityCultureLevel` 未熟、`iNonMilitaryProductionModifier` 25。説明文は自動 |
-| `LEADER_BASIL_II`（バシレイオス2世） | ビザンチンの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はユスティニアヌス1世の複製。好きな社会制度は官僚制、宗教はキリスト教。フレーバーは軍事 5・金 2。攻撃志向・組織志向。固有の志向はなし（v4 以降で考える）。**2026-12-30、ユーザーの決定で 3.0 では隠した**（`CIV4CivilizationInfos.xml` のビザンチンの `Leaders` でコメントにした。指導者・絵・テキストは残してある。戻すときはコメントを外し、マニュアルと README の数を直す） |
+| `LEADER_BASIL_II`（バシレイオス2世） | ビザンチンの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はユスティニアヌス1世の複製。好きな社会制度は官僚制、宗教はキリスト教。フレーバーは軍事 5・金 2。組織志向・騎馬志向。固有の志向はなし（v4 以降で考える）。**2026-12-30、ユーザーの決定で 3.0 では隠した**（`CIV4CivilizationInfos.xml` のビザンチンの `Leaders` でコメントにした。指導者・絵・テキストは残してある。戻すときはコメントを外し、マニュアルと README の数を直す） |
 | `TRAIT_THEMATA`（テマ制、短縮名「テマ」） | ビザンチンの文明の志向の 2 つ目（2026-12-28 にバシレイオス2世から移した）。中身はなく、`BUILD_THEME_FORT` の `PrereqOrTraits` の対象（説明文は固有の施設の行が出る） |
 | `IMPROVEMENT_THEME_FORT`・`BUILD_THEME_FORT`（テマの砦） | 要塞とその建設の複製。施設は `ReplacedImprovement`、`AdjacentImprovementYieldChanges`（農場 1 つにつき商業 +1）、`iMaxPerCity` 1、`iRange` 2、`iHealRateChange` 10、`iRangeDefenseModifier` 25、`iPlotVisibilityChange` 1、`iAIWeight` 200。作業は `ReplacedBuild` が要塞で、時間と前提技術（数学）は同じ。3D とボタンは要塞 |
-| `LEADER_ITZCOATL`（イツコアトル） | アステカの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はモンテスマの複製。好きな社会制度は封建制度。フレーバーは成長 5・軍事 2。帝国主義志向・創造志向・`TRAIT_LAKE_CAPITAL` |
+| `LEADER_ITZCOATL`（イツコアトル） | アステカの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はモンテスマの複製。好きな社会制度は封建制度。フレーバーは成長 5・軍事 2。帝国主義志向・農耕志向・`TRAIT_LAKE_CAPITAL` |
 | `TRAIT_LAKE_CAPITAL`（湖上の都、短縮名「湖都」） | イツコアトルの志向。`Water/LakeYieldChanges` 食料 1・生産 1、`Abilities/bWaterWork`。`BUILD_CHINAMPA` の `PrereqOrTraits` の対象。説明文は自動 |
 | `IMPROVEMENT_CHINAMPA`・`BUILD_CHINAMPA`（チナンパ） | 施設は検証用施設（湖）の複製で、食料 1・生産 1、`bWater`・`bRequiresLake`・`bMakesPassable`。作業は農場の建設の複製で、前提技術は建築学（`TECH_CONSTRUCTION`）、`UnitsFromBuild` が農場の建設。3D は漁船、ボタンは農場の建設 |
-| `LEADER_ZIUSUDRA`（ジウスドラ） | シュメールの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はギルガメッシュの複製。好きな社会制度は世襲制。フレーバーは成長 5・宗教 2。宗教志向・拡張志向・`TRAIT_SHORE_OF_DILMUN` |
+| `LEADER_ZIUSUDRA`（ジウスドラ） | シュメールの 2 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はギルガメッシュの複製。好きな社会制度は世襲制。フレーバーは成長 5・宗教 2。宗教志向・農耕志向・`TRAIT_SHORE_OF_DILMUN` |
 | `TRAIT_SHORE_OF_DILMUN`（ディルムンの岸、短縮名「彼岸」） | ジウスドラの志向。`MapWrap/bNoWrapX`・`bNoWrapY`・`bOwnerWrapX`・`bOwnerWrapY`、`FreePromotionSets` で艦船に `PROMOTION_WATERS_OF_DEATH`。説明文は自動 |
 | `PROMOTION_WATERS_OF_DEATH`（死の水の渡し） | 無料の昇進（レベルアップでは選べない）。`Movement/ImpassablePlotPassages` の `FEATURE_ICE`（ダメージ 0）。ボタンは航海術 II |
 | `CIVILIZATION_INDONESIA`（インドネシア帝国） | 新しい文明（2026-12-25）。初期技術は漁業・神秘主義、色は `PLAYERCOLOR_DARK_RED`、旗と声と絵の様式はクメール、都市名 18（首都はマジャパヒト）。文明の志向は `TRAIT_NUSANTARA` |
@@ -1721,14 +1742,14 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_GREEN_ISLAND`（緑の島、短縮名「緑」） | 赤毛のエイリークの志向。`CityFoundedTerrains`（`iRange` 1。ツンドラ → 草原、氷土 → 平原）、`FreePromotionSets` で陸上・海上の全ユニットに `PROMOTION_DRIFT_ICE`。説明文は自動 |
 | `PROMOTION_DRIFT_ICE`（流氷渡り） | 無料の昇進（レベルアップでは選べない）。`PROMOTION_WATERS_OF_DEATH` の複製。ボタンは航海術 II |
 | `CIVILIZATION_ASSYRIA`（アッシリア帝国） | 新しい文明（2026-12-25）。初期技術は農業・狩猟、色は `PLAYERCOLOR_GOLD_AND_BLACK`、旗と声はバビロニア、都市名 23（首都はアッシュール）。文明の志向は `TRAIT_TABLET_SPOILS` |
-| `LEADER_TIGLATH_PILESER`（ティグラト・ピレセル3世） | アッシリアの指導者。AI の性格・絵・外交の音楽はギルガメシュの複製で、より好戦的。好きな社会制度は官僚制。帝国主義志向・組織志向・`TRAIT_IMPERIAL_PROVINCES` |
-| `LEADER_ASHURBANIPAL`（アッシュールバニパル） | アッシリアの 2 人目の指導者。AI の性格・絵・外交の音楽はハンムラビの複製で、より好戦的。好きな社会制度は世襲制。攻撃志向・哲学志向・`TRAIT_SIEGE_OF_BABYLON` |
+| `LEADER_TIGLATH_PILESER`（ティグラト・ピレセル3世） | アッシリアの指導者。AI の性格・絵・外交の音楽はギルガメシュの複製で、より好戦的。好きな社会制度は官僚制。帝国主義志向・騎馬志向・`TRAIT_IMPERIAL_PROVINCES` |
+| `LEADER_ASHURBANIPAL`（アッシュールバニパル） | アッシリアの 2 人目の指導者。AI の性格・絵・外交の音楽はハンムラビの複製で、より好戦的。好きな社会制度は世襲制。哲学志向・騎馬志向・`TRAIT_SIEGE_OF_BABYLON` |
 | `TRAIT_TABLET_SPOILS`（粘土板の戦利品、短縮名「粘土板」） | アッシリアの文明の志向。`Conquest/Knowledge`（20・20・10）。説明文は自動 |
 | `TRAIT_IMPERIAL_PROVINCES`（帝国の属州、短縮名「属州」） | ティグラト・ピレセル3世の志向。`Borders/Occupation`（`iTurnsAfterPeace` 10、`iTurnsWithoutUnit` 5）。説明文は自動 |
 | `TRAIT_SIEGE_OF_BABYLON`（バビロンの包囲、短縮名「包囲」） | アッシュールバニパルの志向。`Siege`（1・5・10・90）。説明文は自動 |
 | `UNIT_ASSYRIA_SIEGE_TOWER`（攻城塔） | アッシリアの固有のカタパルト。`iBombardRate` 16（本体 8）、`bIgnoreBuildingDefense` 1、`bNoDefensiveBonus` 0。3D とボタンはカタパルト |
 | `BUILDING_ASSYRIA_EKAL_MASHARTI`（エカル・マシャルティ） | アッシリアの固有の兵舎。`iOccupationTimeModifierPerCity` -10。3D とボタンは兵舎 |
-| `LEADER_DUKE_OF_ZHOU`（周公旦） | 中国の 3 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽は始皇帝の複製で、より平和的。好きな社会制度は主従制、好きな宗教は儒教。宗教志向・組織志向・`TRAIT_ENFEOFFMENT` |
+| `LEADER_DUKE_OF_ZHOU`（周公旦） | 中国の 3 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽は始皇帝の複製で、より平和的。好きな社会制度は主従制、好きな宗教は儒教。組織志向・農耕志向・`TRAIT_ENFEOFFMENT` |
 | `LEADER_PTOLEMY_III`（プトレマイオス3世） | エジプトの 3 人目の指導者（2026-12-25）。AI の性格と外交の音楽はペリクレスの複製、絵はアレクサンドロス。好きな社会制度は信教の自由。哲学志向・海洋志向・`TRAIT_BOOKS_OF_THE_SHIPS` |
 | `TRAIT_ENFEOFFMENT`（封建、短縮名「封建」） | 周公旦の志向。`SplitEmpire`（1・1・`iRange` 4・`CivilizationTypes` 6 国）と `VassalLoyalty`（`bNoIndependence`）。説明文は自動 |
 | `TRAIT_BOOKS_OF_THE_SHIPS`（船の書物、短縮名「書物」） | プトレマイオス3世の志向。`TechShare`（2・`ATTITUDE_FRIENDLY`・1）。説明文は自動 |

@@ -102,7 +102,7 @@ def secretOfIron(t):
 	aiDouble = [2 * iCost for iCost in aiNormal]
 	pCity = join('LEADER_HATTUSILI', 'CIVILIZATION_HITTITE', 10, 0, NEW, False)		# nobody sees this place
 	pPlayer = gc.getPlayer(NEW)
-	checkTraits(t, 'SPIRITUAL CHARISMATIC TREATY_OF_KADESH SECRET_OF_IRON')
+	checkTraits(t, 'SPIRITUAL EQUESTRIAN TREATY_OF_KADESH SECRET_OF_IRON')
 	t.check('who of the others has met them', [iPlayer for iPlayer in aiOthers if teamOf(iPlayer).isHasMet(pPlayer.getTeam())], [])
 	t.check('research cost for the others, %s before' % aiNormal, costs(), aiDouble)
 	t.check('for the Hittites', teamOf(NEW).getResearchCost(eTech), aiNormal[INDIA])
@@ -201,7 +201,7 @@ def hydraulicCity(t):
 	improvement and needs nothing"""
 	pCapital = join('LEADER_SURYAVARMAN', 'CIVILIZATION_KHMER', 18, 2)
 	pCity = gc.getPlayer(NEW).initCity(18, 11)
-	checkTraits(t, 'EXPANSIVE CREATIVE GOD_KING_WORKS HYDRAULIC_CITY')
+	checkTraits(t, 'EXPANSIVE AGRICULTURAL GOD_KING_WORKS HYDRAULIC_CITY')
 	aCities = [pCapital, pCity, gc.getPlayer(INDIA).getCapitalCity()]
 	t.check('plots with fresh water in and around the capital, another city, the capital of India', [waterValues(pLoopCity)[0] for pLoopCity in aCities], [9, 0, 0])
 	t.check('a farm beside the capital, beside the other city', [bool(CyMap().plot(x, y).canBuild(findType('BUILD_FARM'), NEW, False)) for x, y in ((19, 2), (19, 11))], [True, False])
@@ -460,7 +460,7 @@ def hallOfWorthies(t):
 	'Sejong: each settled great person gives 3 points for another one of the same kind; with Paper 0.2 research for every citizen'
 	pCity = join('LEADER_SEJONG', 'CIVILIZATION_KOREA', 18, 2)
 	pSecond = gc.getPlayer(NEW).initCity(18, 11)
-	checkTraits(t, 'CREATIVE INDUSTRIOUS HALL_OF_WORTHIES YANGBAN')
+	checkTraits(t, 'CREATIVE AGRICULTURAL HALL_OF_WORTHIES YANGBAN')
 	aNames = ['PRIEST', 'ARTIST', 'SCIENTIST', 'MERCHANT', 'ENGINEER', 'GENERAL', 'SPY']
 	aeSpecialists = [findType('SPECIALIST_GREAT_' + szName) for szName in aNames]
 	aeUnits = [findType('UNIT_' + szName) for szName in ('PROPHET', 'ARTIST', 'SCIENTIST', 'MERCHANT', 'ENGINEER', 'GREAT_GENERAL', 'GREAT_SPY')]
@@ -498,7 +498,7 @@ def lakeCapital(t):
 		CyMap().plot(19, y).setPlotType(PlotTypes.PLOT_OCEAN, True, True)
 	pLake = CyMap().plot(19, 2)
 	pCity = join('LEADER_ITZCOATL', 'CIVILIZATION_AZTEC', 18, 2)
-	checkTraits(t, 'IMPERIALIST CREATIVE LAKE_CAPITAL HUMAN_SACRIFICE')
+	checkTraits(t, 'IMPERIALIST AGRICULTURAL LAKE_CAPITAL HUMAN_SACRIFICE')
 	t.check('a lake, and no Fishing', (bool(pLake.isLake()), hasTech(NEW, 'TECH_FISHING')), (True, False))
 	def lake(pPlot, pCity):
 		'If the citizens can work there, and the food, production and commerce'
@@ -763,7 +763,7 @@ def shoreOfDilmun(t):
 	ships cross the ice. The cut edges of a round map are in the case worldEdges"""
 	pCity = join('LEADER_ZIUSUDRA', 'CIVILIZATION_SUMERIA', 0, 0)
 	pOther = join('LEADER_HAMMURABI', 'CIVILIZATION_BABYLON', 0, 11, NEW + 1)
-	checkTraits(t, 'SPIRITUAL EXPANSIVE SHORE_OF_DILMUN MESOPOTAMIA')
+	checkTraits(t, 'SPIRITUAL AGRICULTURAL SHORE_OF_DILMUN MESOPOTAMIA')
 	t.check('the map goes round for nobody else', (bool(CyMap().isWrapX()), bool(CyMap().isWrapY())), (False, False))
 	def plots(pCity):
 		'The columns and the rows of the plots of the city'
@@ -985,7 +985,7 @@ def goldenDonkey(t):
 	city of an enemy with an army beside it"""
 	join('LEADER_PHILIP_MACEDON', 'CIVILIZATION_GREECE', 18, 2)
 	pPlayer = gc.getPlayer(NEW)
-	checkTraits(t, 'AGGRESSIVE FINANCIAL GOLDEN_DONKEY AGORA')
+	checkTraits(t, 'EQUESTRIAN FINANCIAL GOLDEN_DONKEY AGORA')
 	(eSarissa, eIndia) = (findType('PROMOTION_SARISSA'), gc.getPlayer(INDIA).getTeam())
 	aUnits = ['UNIT_SPEARMAN', 'UNIT_PIKEMAN', 'UNIT_GREEK_PHALANX', 'UNIT_ARCHER', 'UNIT_SWORDSMAN']
 	t.check('the sarissa: %s' % aUnits, [bool(addUnit(NEW, szUnit, 18, 2).isHasPromotion(eSarissa)) for szUnit in aUnits], [True, True, True, False, False])
@@ -1491,8 +1491,142 @@ SCENARIOS = {
 		('LeaderType=LEADER_MANSA_MUSA\n\tCivType=CIVILIZATION_TEST_AI', 'LeaderType=LEADER_ZIUSUDRA\n\tCivType=CIVILIZATION_SUMERIA')],
 }
 
+def newPairs(t):
+	'The leaders of v3 who got a new pair of basic traits (2027-01-01): no two leaders of this list, and no other playable one, have the same pair'
+	dPairs = {}
+	for eCiv in range(gc.getNumCivilizationInfos()):
+		pCiv = gc.getCivilizationInfo(eCiv)
+		if pCiv.isPlayable() and pCiv.getType().find('TEST') == -1:
+			for eLeader in range(gc.getNumLeaderHeadInfos()):
+				if pCiv.isLeaders(eLeader):
+					aTraits = [gc.getTraitInfo(eI).getType()[6:] for eI in range(gc.getNumTraitInfos()) if gc.getLeaderHeadInfo(eLeader).hasTrait(eI) and gc.getTraitInfo(eI).isBasicTrait()]
+					aTraits.sort()
+					dPairs.setdefault(' '.join(aTraits), []).append(gc.getLeaderHeadInfo(eLeader).getType()[7:])
+	for (szPair, szLeader) in (('AGGRESSIVE EQUESTRIAN', 'ATTILA'), ('EQUESTRIAN FINANCIAL', 'PHILIP_MACEDON'), ('EQUESTRIAN PROTECTIVE', 'LAUTARO'), ('EQUESTRIAN SPIRITUAL', 'HATTUSILI'),
+			('EQUESTRIAN IMPERIALIST', 'TIGLATH_PILESER'), ('EQUESTRIAN PHILOSOPHICAL', 'ASHURBANIPAL'), ('AGRICULTURAL IMPERIALIST', 'ITZCOATL'),
+			('AGRICULTURAL SPIRITUAL', 'ZIUSUDRA'), ('AGRICULTURAL CREATIVE', 'SEJONG'), ('AGRICULTURAL ORGANIZED', 'DUKE_OF_ZHOU'), ('AGRICULTURAL PROTECTIVE', 'HIAWATHA'), ('AGRICULTURAL EXPANSIVE', 'SURYAVARMAN')):
+		t.check(szPair, dPairs.get(szPair), [szLeader])
+	yield 0
+
+
+def twelveLabors(t):
+	'Heracles: no basic trait at the start, one for each labor, and a golden age after the twelfth'
+	quickFights()
+	noOtherWars()
+	makeSea()
+	changeLeader('LEADER_HERACLES', HUMAN)
+	pPlayer = gc.getPlayer(HUMAN)
+	pCity = pPlayer.getCapitalCity()
+	def basicTraits():
+		return [gc.getTraitInfo(eI).getType()[6:] for eI in range(gc.getNumTraitInfos()) if gc.getTraitInfo(eI).isBasicTrait() and pPlayer.hasTrait(eI)]
+	t.check('no basic trait at the start', (basicTraits(), hasTrait(HUMAN, 'TRAIT_TWELVE_LABORS')), ([], True))
+	eBarbarians = gc.getBARBARIAN_PLAYER()
+	def has(szTrait):
+		return hasTrait(HUMAN, 'TRAIT_' + szTrait)
+	def win(szUnit, iEnemy, szEnemy, iWins, x = 10, y = 2):
+		'The new trait must not come before the last win; the enemy has no chance'
+		pField = CyMap().plot(x, y)
+		for iI in range(iWins):
+			pEnemy = addUnit(iEnemy, szEnemy, x, y)
+			pEnemy.setDamage(90, HUMAN)
+			pUnit = addUnit(HUMAN, szUnit, x - 1, y)
+			pUnit.setBaseCombatStr(200)
+			attack(pUnit, pField)
+			if not pUnit.isDead():
+				pUnit.kill(False, -1)
+	win('UNIT_WARRIOR', eBarbarians, 'UNIT_LION', 2)
+	aBefore = has('AGGRESSIVE')
+	win('UNIT_WARRIOR', eBarbarians, 'UNIT_WARRIOR', 1)
+	t.check('the lion: the third win against barbarians', (aBefore, has('AGGRESSIVE')), (False, True))
+	yield 0
+	win('UNIT_ARCHER', eBarbarians, 'UNIT_WARRIOR', 4)
+	aBefore = has('PROTECTIVE')
+	win('UNIT_ARCHER', eBarbarians, 'UNIT_WARRIOR', 1)
+	t.check('the Hydra: the fifth win of archers', (aBefore, has('PROTECTIVE')), (False, True))
+	yield 0
+	win('UNIT_WARRIOR', eBarbarians, 'UNIT_HORSE_ARCHER', 2)
+	aBefore = has('EQUESTRIAN')
+	win('UNIT_WARRIOR', eBarbarians, 'UNIT_CHARIOT', 1)
+	t.check('the mares: the third mounted unit', (aBefore, has('EQUESTRIAN')), (False, True))
+	yield 0
+	pCity.setCulture(HUMAN, 100, True)
+	for (szImprovement, szBonus, aiPlots, szTrait) in (('IMPROVEMENT_CAMP', 'BONUS_DEER', ((4, 8), (6, 8)), 'INDUSTRIOUS'), ('IMPROVEMENT_PASTURE', 'BONUS_PIG', ((4, 6), (6, 6)), 'ORGANIZED'), ('IMPROVEMENT_MINE', 'BONUS_COPPER', ((5, 8), ), 'CREATIVE')):
+		giveTech(HUMAN, 'TECH_BRONZE_WORKING')
+		aHas = []
+		for (x, y) in aiPlots:
+			pPlot = CyMap().plot(x, y)
+			pPlot.setOwner(HUMAN)
+			pPlot.setImprovementType(ImprovementTypes.NO_IMPROVEMENT)
+			pPlot.setBonusType(findType(szBonus))
+			aHas.append(has(szTrait))
+			pPlot.setImprovementType(findType(szImprovement))
+		aHas.append(has(szTrait))
+		t.check('%s on %s' % (szImprovement, szBonus), aHas, [False] * len(aiPlots) + [True])
+	# The stables: a dry city first, then one by a river
+	eAqueduct = findType('BUILDING_AQUEDUCT')
+	def finish():
+		pCity.pushOrder(OrderTypes.ORDER_CONSTRUCT, eAqueduct, -1, False, False, False, True)
+		pCity.setBuildingProduction(eAqueduct, 9999)
+		pCity.popOrder(0, True, False)
+	giveTech(HUMAN, 'TECH_MATHEMATICS')
+	finish()
+	(bRiver, bBefore) = (pCity.plot().isRiver(), has('EXPANSIVE'))
+	pCity.setNumRealBuilding(eAqueduct, 0)
+	pCity.plot().setNOfRiver(True, CardinalDirectionTypes.CARDINALDIRECTION_EAST)
+	finish()
+	t.check('the stables: an aqueduct in a city by a river', (bool(bRiver), bBefore, bool(pCity.plot().isRiver()), has('EXPANSIVE')), (False, False, True, True))
+	yield 0
+	# The bull: the third win at sea
+	win('UNIT_FRIGATE', eBarbarians, 'UNIT_FRIGATE', 2, 5, 11)
+	aBefore = has('MARITIME')
+	win('UNIT_FRIGATE', eBarbarians, 'UNIT_FRIGATE', 1, 5, 11)
+	t.check('the bull: the third win at sea', (aBefore, has('MARITIME')), (False, True))
+	yield 0
+	# The girdle
+	pUnit = addUnit(HUMAN, 'UNIT_SWORDSMAN', 5, 7)
+	aHas = []
+	for iLevel in (4, 5):
+		pUnit.setLevel(iLevel - 1)
+		pUnit.setExperience(100, -1)
+		pUnit.setPromotionReady(True)
+		pUnit.promote(findType(('PROMOTION_CITY_RAIDER1', 'PROMOTION_CITY_RAIDER2')[iLevel == 5]), -1)
+		aHas.append((pUnit.getLevel(), has('CHARISMATIC')))
+	t.check('the girdle: a unit of level 5', aHas, [(4, False), (5, True)])
+	# Cerberus
+	aHas = []
+	for iReligion in range(gc.getNumReligionInfos()):
+		pCity.setHasReligion(iReligion, False, False, False)
+	for iReligion in range(3):
+		pCity.setHasReligion(iReligion, True, True, False)
+		aHas.append(has('SPIRITUAL'))
+	t.check('Cerberus: three religions', aHas, [False, False, True])
+	# The apples: techs that nobody has, and one that others have
+	aHas = []
+	iFirst = 0
+	for eTech in range(gc.getNumTechInfos()):
+		if iFirst < 3 and CyGame().countKnownTechNumTeams(eTech) == 0:
+			aHas.append(has('PHILOSOPHICAL'))
+			teamOf(HUMAN).setHasTech(eTech, True, HUMAN, True, False)
+			iFirst += 1
+	aHas.append(has('PHILOSOPHICAL'))
+	t.check('the apples: the third tech that nobody has', aHas, [False, False, False, True])
+	yield 1
+	t.check('eleven labors: no golden age', (has('FINANCIAL'), pPlayer.isGoldenAge()), (False, False))
+	# Geryon: a ship in the other corner of the map
+	for x in (24, 25):
+		CyMap().plot(x, 0).setPlotType(PlotTypes.PLOT_OCEAN, True, True)
+	pShip = addUnit(HUMAN, 'UNIT_GALLEY', 24, 0)
+	attack(pShip, CyMap().plot(25, 0))
+	yield 1
+	t.check('Geryon: a ship far away', has('FINANCIAL'), True)
+	yield 1
+	t.check('all twelve: a golden age', bool(pPlayer.isGoldenAge()), True)
+	t.check('the twelve traits', len(basicTraits()), 12)
+	t.note(CyGameTextMgr().parseTraits(findType('TRAIT_TWELVE_LABORS'), findType('CIVILIZATION_GREECE'), False))
+
+
 CIVS = [secretOfIron, bushidoAndKokudaka, astronomicalDiaries, hydraulicCity, ranks, themata, fiveEmperors, imperialEstates, countingCoup, treatyOfKadesh, hallOfWorthies,
 	lakeCapital, greenIsland, corvee, sunKing, emancipation, godKingWorks, bloodAndIron, bankOfEngland, worldNotEnough, shoreOfDilmun, divineWind,
-	lawOfWarAndPeace, goldenDonkey, blackHills, steppeUnity, finestHour, cosmopolitanism, palaceStores, uniqueUnits,
+	lawOfWarAndPeace, goldenDonkey, newPairs, twelveLabors, blackHills, steppeUnity, finestHour, cosmopolitanism, palaceStores, uniqueUnits,
 	tributeShip, uniqueBuildings]
 CASES = CASES + CIVS
