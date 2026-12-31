@@ -4,6 +4,7 @@
 #
 #   python -I tools\make_autotest_mod.py [--ai-turns N] [--ai-seconds N]    make <BtS>\Mods\Trait_Workshop_AutoTest
 #                                              [--cases a,b] [--no-saves]  only these cases, without the quick saves between them
+#                                              [--no-cases]                the game starts and waits for a request
 #                                              [--seed N]                  other random numbers (1 without it)
 #                                              [--scenario NAME]           another start: SCENARIOS in a file with the cases
 #                                              [--world "MAUI HAWAII, .."] the map of the Earth with these leaders instead, where only the
@@ -178,7 +179,7 @@ def main(argv):
 			world = arguments.pop(0)
 		elif option == '--package' and arguments:
 			package = arguments.pop(0)
-		elif option in ('--check', '--remove', '--no-saves'):
+		elif option in ('--check', '--remove', '--no-saves', '--no-cases'):
 			flags.append(option)
 		else:
 			print('unknown option %s: see the comment at the top of this file' % option)
@@ -235,11 +236,12 @@ def main(argv):
 		'CSV_PATH': os.path.join(LOGS, 'AutoTest_ai.csv'),
 		'REQUEST_PATH': os.path.join(LOGS, 'AutoTest_request.py'),
 		'ANSWER_PATH': os.path.join(LOGS, 'AutoTest_answer.txt'),
+		'ALIVE_PATH': os.path.join(LOGS, 'AutoTest_alive.txt'),
 		'BASE_PATH': os.path.join(LOGS, 'AutoTest_start.CivBeyondSwordSave'),
 		'QUICK_FOLDER': os.path.join(USER, 'Saves', 'single', 'quick'),
 		'CASES_PATHS': [os.path.join(SOURCE, name) for name in CASES],
 		'RUNNER_PATH': os.path.join(SOURCE, 'CvAutoTest.py'),
-		'FIRST_CASES': cases or ([] if world else ['CASES']),		# on another map there is only the game of the AI
+		'FIRST_CASES': cases or ([] if world or '--no-cases' in flags else ['CASES']),		# on another map there is only the game of the AI
 		'USE_SAVES': '--no-saves' not in flags and not world,
 		'AI_TURNS': numbers['--ai-turns'],
 		'AI_SECONDS': numbers['--ai-seconds'],
@@ -268,7 +270,7 @@ def main(argv):
 	write(os.path.join(assets, 'Python', 'CvAutoTestConfig.py'), config)
 	write(os.path.join(target, TEST_MOD + '.ini'), ini)
 	write(os.path.join(target, 'PublicMaps', SCENARIO), scenario)
-	for old in (settings['LOG_PATH'], settings['REQUEST_PATH']):
+	for old in (settings['LOG_PATH'], settings['REQUEST_PATH'], settings['ALIVE_PATH']):
 		if os.path.isfile(old):
 			os.remove(old)
 	print('made %s' % target)
