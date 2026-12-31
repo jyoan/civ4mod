@@ -41,7 +41,7 @@
 - 値を「水」や「乾き」に変えれば、氾濫や干ばつにも使える
 - この Mod の下地: 地形の変化に合わせて 3D を作り直す `CvPlot::recreatePlotBuilder`（`docs/tags/misc.md`）
 - 要るもの: 元の地形と値の保存（`CvPlot` のセーブのブロック）、産出への影響の AI の評価、変わった地形に合わない施設の扱い
-- 「北の冬」（`docs/ブレスト/new-civs-rulebreakers-max (2).md` の 8）は海を凍らせる案。こちらは陸を担当する
+- 「北の冬」（`docs/planning/brainstorm/new-civs-rulebreakers-max.md` の 8）は海を凍らせる案。こちらは陸を担当する
 
 ### 都市を建てた文明の固有ユニット
 

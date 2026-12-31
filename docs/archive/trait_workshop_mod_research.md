@@ -1,5 +1,7 @@
 # Trait Workshop — Civ4 MOD開発基盤・機能移植候補の調査
 
+> **保管（2026-12-31）: 実ソースで確かめ直した版が `docs/trait_workshop_mod_research_verified.md` にある。**
+
 ## 1. 目的と前提
 
 Trait Workshop（Civilization IV: Beyond the Sword向けMOD）の拡張にあたり、他のMODの開発基盤となるMOD、文明・指導者の固有能力を柔軟に定義できるMOD、および汎用的なDLL・XML・Python拡張の移植元を調査する。

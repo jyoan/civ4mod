@@ -6,7 +6,7 @@
 
 - **置き換えの仕組み。** `CivicInfo/ReplacedCivic` と、条件に指導者の固有の志向（`PrereqOrTraits`）を使う前提です。採用に要る技術は、置き換える社会制度と同じです。置き換えた側は元の効果を引き継がないので、元の効果を残すものだけ「残す」と書きました。
 - **既存の志向と組み合わせる。** 指導者の固有の志向（`ja/civilizations.md`）とは重ねず、伸ばす向きを変えました。組み合わせが効くものは「一言」に書きました。
-- **これまでの案と重ねない。** MAX 版（[new-civs-rulebreakers-max.md](new-civs-rulebreakers-max.md)）、固有の社会制度の案（[unique-civics-rulebreakers.md](unique-civics-rulebreakers.md)）、標準版（[new-civs-rulebreakers.md](new-civs-rulebreakers.md)）と仕組みが近いものは、後ろの「重なりと組み合わせ」で違いを書きました。
+- **これまでの案と重ねない。** MAX 版（[new-civs-rulebreakers-max.md](../new-civs-rulebreakers-max.md)）、固有の社会制度の案（[unique-civics-rulebreakers.md](unique-civics-rulebreakers.md)）、標準版（[new-civs-rulebreakers.md](../new-civs-rulebreakers.md)）と仕組みが近いものは、後ろの「重なりと組み合わせ」で違いを書きました。
 - **AI。** AI の社会制度の評価はタグの効果しか見ないので、新しい仕組みの効果を評価に足さないと、AI はその社会制度を選びません。足さないものは人間専用と同じ扱いになります。
 - **置き換え先。** 25 の社会制度のうち、奴隷解放だけは使っていません（リンカーンの志向が奴隷解放を扱っているため）。
 - **実装の当たり。** ★1: Python と既存のタグでほぼ足りる。★2: DLL の部分的な改造。★3: DLL の大きな改造で、AI の判断も書き足す必要がある。関数名は BtS 3.19 の SDK の記憶で書いたもので、ソースではまだ確かめていません。

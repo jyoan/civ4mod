@@ -1,6 +1,6 @@
 # Trait Workshop — 他の MOD の調査（実ソースによる検証）
 
-2026-12-07。`docs/trait_workshop_mod_research.md`（ChatGPT の回答をまとめた資料）を、実際のソースとフォーラムの原文で確かめ直したもの。リポジトリの DLL・XML・Python は変更していない。
+2026-12-07。`docs/archive/trait_workshop_mod_research.md`（ChatGPT の回答をまとめた資料）を、実際のソースとフォーラムの原文で確かめ直したもの。リポジトリの DLL・XML・Python は変更していない。
 
 ## 1. 材料
 
