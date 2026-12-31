@@ -5130,6 +5130,7 @@
 			</UniqueBuilds>
 			<iStartBiasCoastal>200</iStartBiasCoastal>
 			<iStartBiasLake>20</iStartBiasLake>
+			<iStartBiasSouth>200</iStartBiasSouth>
 			<DerivativeCiv>NONE</DerivativeCiv>
 			<CivilizationSelectionSound>AS3D_JAPAN_SELECT</CivilizationSelectionSound>
 			<CivilizationActionSound>AS3D_JAPAN_ORDER</CivilizationActionSound>
@@ -5245,6 +5246,7 @@
 				</Trait>
 			</Traits>
 			<UniqueBuilds/>
+			<iStartBiasSouth>200</iStartBiasSouth>
 			<DerivativeCiv>NONE</DerivativeCiv>
 			<CivilizationSelectionSound>AS3D_AZTEC_SELECT</CivilizationSelectionSound>
 			<CivilizationActionSound>AS3D_AZTEC_ORDER</CivilizationActionSound>

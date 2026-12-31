@@ -2160,10 +2160,54 @@ def escort(t):
 	t.check('from the 3rd turn on, both with fighting units on their plot', [min([tUnit[2] for tUnit in aTurn] + [99]) > 0 for aTurn in aSeen[2:]], [True] * 8)
 
 
+def startBiasSouth(t):
+	'iStartBiasSouth of CIVILIZATION_TEST and CIVILIZATION_TEST_AI (200) and StartBias/iSouth of TRAIT_TEST (100): the continent and the plot'
+	# The map is 26 x 14 plots with latitudes from -90 to 90: the rows 0 to 6 are south of the equator
+	def fill(ePlot, aiX, aiY):
+		for x in aiX:
+			for y in aiY:
+				CyMap().plot(x, y).setPlotType(ePlot, True, True)
+	def newPlayer(iPlayer, szCivilization):
+		gc.getGame().addPlayer(iPlayer, findType('LEADER_MANSA_MUSA'), findType(szCivilization))
+		return gc.getPlayer(iPlayer)
+	def difference(pPlayer, x):
+		'The value of the plot in the south less that of the plot that mirrors it in the north'
+		return pPlayer.getStartBiasValue(CyMap().plot(x, 3), 1000) - pPlayer.getStartBiasValue(CyMap().plot(x, 10), 1000)
+	pSouthern = newPlayer(3, 'CIVILIZATION_TEST')
+	pOther = newPlayer(4, 'CIVILIZATION_INDIA')
+	t.check('inland: south less north, 200 % and 100 % of 1000', difference(pSouthern, 2), 3000)
+	t.check('inland, a civilization without the bias', difference(pOther, 2), 0)
+	t.check('inland, the bias of a civilization alone', difference(newPlayer(5, 'CIVILIZATION_TEST_AI'), 2), 2000)
+	# Two islands that mirror each other, of 9 plots and then of 25: a city needs land of 21
+	fill(PlotTypes.PLOT_OCEAN, range(6, 13), range(14))
+	for iRadius, iTiles, iDifference in ((1, 9, 0), (2, 25, 3000)):
+		for iRow in (3, 10):
+			fill(PlotTypes.PLOT_LAND, range(9 - iRadius, 10 + iRadius), range(iRow - iRadius, iRow + iRadius + 1))
+		t.check('the island', CyMap().plot(9, 3).area().getNumTiles(), iTiles)
+		t.check('on the island of %d plots' % iTiles, difference(pSouthern, 9), iDifference)
+	szHelp = CyGameTextMgr().parseTraits(findType('TRAIT_TEST'), -1, False)
+	t.check('the help of TRAIT_TEST has the line', szHelp.find(CyTranslator().getText('TXT_KEY_START_BIAS_SOUTH', (100,))) >= 0, True)
+	yield RESTART
+	# A sea along row 6 makes two continents, the northern one larger. Without the starting plots of the three players of the scenario,
+	# which are in the north and would send anyone to the south
+	fill(PlotTypes.PLOT_OCEAN, range(26), [6])
+	for iPlayer in range(3):
+		gc.getPlayer(iPlayer).setStartingPlot(CyPlot(), True)
+	# Not CIVILIZATION_TEST: the cities of its trait have a radius of 4, so this small map has no plot to start on
+	pSouthern = newPlayer(3, 'CIVILIZATION_TEST_AI')
+	pOther = newPlayer(4, 'CIVILIZATION_INDIA')
+	t.check('the plots of the north and of the south', (CyMap().plot(2, 10).area().getNumTiles(), CyMap().plot(2, 3).area().getNumTiles()), (182, 156))
+	for szWho, pPlayer, bSouth in (('without the bias', pOther, False), ('with it', pSouthern, True)):
+		pPlot = pPlayer.findStartingPlot(False)
+		t.note('%s: the start at (%d, %d)' % (szWho, pPlot.getX(), pPlot.getY()))
+		t.check('%s: a start is found, and it is in the south' % szWho, (not pPlot.isNone(), pPlot.getY() < 6), (True, bSouth))
+	yield 0
+
+
 CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProduction, improvementSpecialists,
 	settledScientist, improvementWeight, ruleChanges, foodProduction, techShare, techShareFriends, freshWater, freeCitizens,
 	greatPeoplePool, timeZones, seaZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
 	provokeWar, nonAggression, submission, buyCity, submissionDemand, learnUniques, stackUniques, stackBuildings, vassalState,
 	pythonApi, coastalCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
 	settlerShip, followBorders, commander,
-	generalLevel, escort]
+	generalLevel, escort, startBiasSouth]

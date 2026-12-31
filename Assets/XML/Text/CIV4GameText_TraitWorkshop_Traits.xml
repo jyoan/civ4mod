@@ -651,6 +651,15 @@
 		<Japanese>&#28246;1&#12479;&#12452;&#12523;&#12372;&#12392;&#12395;%D1_Num%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_START_BIAS_SOUTH</Tag>
+		<English>Southern hemisphere %D1_Num%%</English>
+		<French>Southern hemisphere %D1_Num%%</French>
+		<German>Southern hemisphere %D1_Num%%</German>
+		<Italian>Southern hemisphere %D1_Num%%</Italian>
+		<Spanish>Southern hemisphere %D1_Num%%</Spanish>
+		<Japanese>&#21335;&#21322;&#29699;%D1_Num%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_START_BIAS_PLOT</Tag>
 		<English>%s1_Name %D2_Num%% per tile</English>
 		<French>%s1_Name %D2_Num%% per tile</French>

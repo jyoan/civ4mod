@@ -2233,6 +2233,7 @@ void CvCivilizationInfo::initTraitWorkshop()
 	m_iStartBiasCoastal = 0;
 	m_iStartBiasRiver = 0;
 	m_iStartBiasLake = 0;
+	m_iStartBiasSouth = 0;
 	m_piStartBiasTerrains = NULL;
 	m_piStartBiasFeatures = NULL;
 	m_piStartBiasBonuses = NULL;
@@ -2257,6 +2258,7 @@ void CvCivilizationInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iStartBiasCoastal, "iStartBiasCoastal");
 	pXML->GetChildXmlValByName(&m_iStartBiasRiver, "iStartBiasRiver");
 	pXML->GetChildXmlValByName(&m_iStartBiasLake, "iStartBiasLake");
+	pXML->GetChildXmlValByName(&m_iStartBiasSouth, "iStartBiasSouth");
 	pXML->SetVariableListTagPair(&m_piStartBiasTerrains, "StartBiasTerrains", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos());
 	pXML->SetVariableListTagPair(&m_piStartBiasFeatures, "StartBiasFeatures", sizeof(GC.getFeatureInfo((FeatureTypes)0)), GC.getNumFeatureInfos());
 	pXML->SetVariableListTagPair(&m_piStartBiasBonuses, "StartBiasBonuses", sizeof(GC.getBonusInfo((BonusTypes)0)), GC.getNumBonusInfos());
@@ -2340,11 +2342,18 @@ void CvCivilizationInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClass
 	{
 		stream->Read(&m_iStartBiasLake);
 	}
+
+	// uiFlag < 5: cache written before iStartBiasSouth existed
+	m_iStartBiasSouth = 0;
+	if (uiFlag > 4)
+	{
+		stream->Read(&m_iStartBiasSouth);
+	}
 }
 
 void CvCivilizationInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=4;	// 4: iStartBiasLake
+	uint uiFlag=5;	// 5: iStartBiasSouth
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(GC.getNumTraitInfos(), m_pbTraits);
@@ -2355,6 +2364,7 @@ void CvCivilizationInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(GC.getNumFeatureInfos(), m_piStartBiasFeatures);
 	stream->Write(GC.getNumBonusInfos(), m_piStartBiasBonuses);
 	stream->Write(m_iStartBiasLake);
+	stream->Write(m_iStartBiasSouth);
 }
 
 // --- CvBuildInfo

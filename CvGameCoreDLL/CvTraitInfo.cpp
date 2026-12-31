@@ -93,6 +93,7 @@ m_bBarbarianSpawnInSight(false),
 m_iStartBiasCoastal(0),
 m_iStartBiasRiver(0),
 m_iStartBiasLake(0),
+m_iStartBiasSouth(0),
 m_piStartBiasTerrains(NULL),
 m_piStartBiasFeatures(NULL),
 m_piStartBiasBonuses(NULL),
@@ -876,7 +877,7 @@ bool CvTraitInfo::isInlandCanals() const
 	return m_bInlandCanals;
 }
 
-// StartBias of the trait (added by Trait Workshop), as the civilizations: iCoastal, iRiver, iLake, Terrains, Features, BonusBiases
+// StartBias of the trait (added by Trait Workshop), as the civilizations: iCoastal, iRiver, iLake, iSouth, Terrains, Features, BonusBiases
 int CvTraitInfo::getStartBiasCoastal() const
 {
 	return m_iStartBiasCoastal;
@@ -890,6 +891,11 @@ int CvTraitInfo::getStartBiasRiver() const
 int CvTraitInfo::getStartBiasLake() const
 {
 	return m_iStartBiasLake;
+}
+
+int CvTraitInfo::getStartBiasSouth() const
+{
+	return m_iStartBiasSouth;
 }
 
 int CvTraitInfo::getStartBiasTerrain(int i) const
@@ -5126,7 +5132,7 @@ void CvTraitInfo::readExplorationRewards(CvXMLLoadUtility* pXML)
 // The part of read() for the start bias (added by Trait Workshop)
 void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 {
-	// StartBias (added by Trait Workshop): iCoastal, iRiver, iLake, Terrains, Features, BonusBiases, SeaStart.
+	// StartBias (added by Trait Workshop): iCoastal, iRiver, iLake, iSouth, Terrains, Features, BonusBiases, SeaStart.
 	// The terrains and features are loaded before the traits, the bonuses after them
 	m_aszStartBiasBonusTypes.clear();
 	m_aiStartBiasBonusValues.clear();
@@ -5158,6 +5164,7 @@ void CvTraitInfo::readStartBias(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iStartBiasCoastal, "iCoastal");
 		pXML->GetChildXmlValByName(&m_iStartBiasRiver, "iRiver");
 		pXML->GetChildXmlValByName(&m_iStartBiasLake, "iLake");
+		pXML->GetChildXmlValByName(&m_iStartBiasSouth, "iSouth");
 		pXML->SetVariableListTagPair(&m_piStartBiasTerrains, "Terrains", sizeof(GC.getTerrainInfo((TerrainTypes)0)), GC.getNumTerrainInfos());
 		pXML->SetVariableListTagPair(&m_piStartBiasFeatures, "Features", sizeof(GC.getFeatureInfo((FeatureTypes)0)), GC.getNumFeatureInfos());
 		if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "BonusBiases"))

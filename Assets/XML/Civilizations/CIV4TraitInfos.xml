@@ -1097,6 +1097,7 @@
 			<StartBias>
 				<iRiver>50</iRiver>
 				<iLake>30</iLake>
+				<iSouth>100</iSouth>
 				<Terrains>
 					<StartBiasTerrain>
 						<TerrainType>TERRAIN_DESERT</TerrainType>

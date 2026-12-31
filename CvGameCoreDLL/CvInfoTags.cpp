@@ -2676,6 +2676,11 @@ int CvCivilizationInfo::getStartBiasLake() const
 	return m_iStartBiasLake;
 }
 
+int CvCivilizationInfo::getStartBiasSouth() const
+{
+	return m_iStartBiasSouth;
+}
+
 int CvCivilizationInfo::getStartBiasTerrain(int i) const
 {
 	return (m_piStartBiasTerrains != NULL && i > -1 && i < GC.getNumTerrainInfos()) ? m_piStartBiasTerrains[i] : 0;

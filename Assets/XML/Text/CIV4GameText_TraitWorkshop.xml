@@ -5499,4 +5499,13 @@
 		<Spanish>Combat level %d1 (all units %D2%%)</Spanish>
 		<Japanese>&#25126;&#38360;&#12524;&#12505;&#12523; %d1&#65288;&#20840;&#12518;&#12491;&#12483;&#12488; %D2%%&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_SOUTH_UP</Tag>
+		<English>You are in the Southern Hemisphere: the map turns upside down. (Ctrl+Left/Right turns it back.)</English>
+		<French>You are in the Southern Hemisphere: the map turns upside down. (Ctrl+Left/Right turns it back.)</French>
+		<German>You are in the Southern Hemisphere: the map turns upside down. (Ctrl+Left/Right turns it back.)</German>
+		<Italian>You are in the Southern Hemisphere: the map turns upside down. (Ctrl+Left/Right turns it back.)</Italian>
+		<Spanish>You are in the Southern Hemisphere: the map turns upside down. (Ctrl+Left/Right turns it back.)</Spanish>
+		<Japanese>&#12371;&#12371;&#12399;&#21335;&#21322;&#29699;&#12391;&#12377;&#12290;&#22320;&#22259;&#12364;&#36870;&#36578;&#12375;&#12414;&#12377;&#65288;Ctrl&#65291;&#8592;&#8594;&#12391;&#25147;&#12426;&#12414;&#12377;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -1078,6 +1078,9 @@ int CvPlayer::findStartingArea() const
 				iValue /= 3;
 			}
 
+			// Start bias to the south or the north (added by Trait Workshop)
+			iValue = getStartBiasAreaValue(pLoopArea, iValue);
+
 			if (iValue > iBestValue)
 			{
 				iBestValue = iValue;
