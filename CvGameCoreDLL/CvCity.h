@@ -759,6 +759,12 @@ public:
 	void changeCultureRangeCitiesAround(const CvPlot* pCenter, int iChange);				// added by Trait Workshop: the culture range counted around pCenter
 	void getFollowedBorderPlots(std::vector<CvPlot*>& apPlots) const;						// added by Trait Workshop: Borders/Follow of the traits
 	void doFollowedBorderCulture(bool bUpdate, PlayerTypes ePlayer, int iCultureRate);	// added by Trait Workshop
+	int getTradeRouteCultureTimes100() const;											// added by Trait Workshop: iTradeRouteCulturePercent of the traits
+	void doTradeRouteCulture();															// added by Trait Workshop
+	void receiveForeignCulture(PlayerTypes ePlayer, int iCultureTimes100);				// added by Trait Workshop
+	bool isTradeRoutePossible(const CvCity* pCity) const;									// added by Trait Workshop
+	int calculateReligionSpread(ReligionTypes eReligion);							// added by Trait Workshop (out of doReligion)
+	void doNaturalSpread();																// added by Trait Workshop: Religion/NaturalSpread of the traits
 	int getCultureThreshold() const;																	// Exposed to Python
 	static int getCultureThreshold(CultureLevelTypes eLevel);
 	void setCultureLevel(CultureLevelTypes eNewValue, bool bUpdatePlotGroups);

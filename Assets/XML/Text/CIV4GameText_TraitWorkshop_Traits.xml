@@ -4790,4 +4790,67 @@
 		<Spanish> (up to level %d1)</Spanish>
 		<Japanese>&#65288;&#12524;&#12505;&#12523;%d1&#12414;&#12391;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TRADE_ROUTE_CULTURE</Tag>
+		<English>[ICON_BULLET]%d1%% of the [ICON_CULTURE] of a city also goes each turn to the foreign cities on its trade routes and the land around them</English>
+		<French>[ICON_BULLET]%d1%% of the [ICON_CULTURE] of a city also goes each turn to the foreign cities on its trade routes and the land around them</French>
+		<German>[ICON_BULLET]%d1%% of the [ICON_CULTURE] of a city also goes each turn to the foreign cities on its trade routes and the land around them</German>
+		<Italian>[ICON_BULLET]%d1%% of the [ICON_CULTURE] of a city also goes each turn to the foreign cities on its trade routes and the land around them</Italian>
+		<Spanish>[ICON_BULLET]%d1%% of the [ICON_CULTURE] of a city also goes each turn to the foreign cities on its trade routes and the land around them</Spanish>
+		<Japanese>[ICON_BULLET]&#37117;&#24066;&#12398;[ICON_CULTURE]&#12398;%d1%%&#12364;&#12289;&#27598;&#12479;&#12540;&#12531;&#12289;&#20132;&#26131;&#36335;&#12398;&#30456;&#25163;&#12398;&#22806;&#22269;&#37117;&#24066;&#12392;&#12381;&#12398;&#21608;&#12426;&#12398;&#22303;&#22320;&#12395;&#12418;&#20837;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_KEEP_TRADE_ROUTES_DURING_WAR</Tag>
+		<English>[ICON_BULLET]A war does not cut the trade routes with foreign cities</English>
+		<French>[ICON_BULLET]A war does not cut the trade routes with foreign cities</French>
+		<German>[ICON_BULLET]A war does not cut the trade routes with foreign cities</German>
+		<Italian>[ICON_BULLET]A war does not cut the trade routes with foreign cities</Italian>
+		<Spanish>[ICON_BULLET]A war does not cut the trade routes with foreign cities</Spanish>
+		<Japanese>[ICON_BULLET]&#25126;&#20105;&#12395;&#12394;&#12387;&#12390;&#12418;&#12289;&#22806;&#22269;&#37117;&#24066;&#12392;&#12398;&#20132;&#26131;&#36335;&#12364;&#20999;&#12428;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_NATURAL_SPREAD_OWN_CITIES</Tag>
+		<English>[ICON_BULLET]Religions also spread by themselves into its cities that already have a religion</English>
+		<French>[ICON_BULLET]Religions also spread by themselves into its cities that already have a religion</French>
+		<German>[ICON_BULLET]Religions also spread by themselves into its cities that already have a religion</German>
+		<Italian>[ICON_BULLET]Religions also spread by themselves into its cities that already have a religion</Italian>
+		<Spanish>[ICON_BULLET]Religions also spread by themselves into its cities that already have a religion</Spanish>
+		<Japanese>[ICON_BULLET]&#12377;&#12391;&#12395;&#23447;&#25945;&#12364;&#12354;&#12427;&#33258;&#22269;&#12398;&#37117;&#24066;&#12395;&#12418;&#12289;&#12411;&#12363;&#12398;&#23447;&#25945;&#12364;&#33258;&#28982;&#12395;&#24195;&#12414;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_NATURAL_SPREAD_STATE_RELIGION</Tag>
+		<English>[ICON_BULLET]The state religion also spreads by itself into cities of any civilization that already have a religion</English>
+		<French>[ICON_BULLET]The state religion also spreads by itself into cities of any civilization that already have a religion</French>
+		<German>[ICON_BULLET]The state religion also spreads by itself into cities of any civilization that already have a religion</German>
+		<Italian>[ICON_BULLET]The state religion also spreads by itself into cities of any civilization that already have a religion</Italian>
+		<Spanish>[ICON_BULLET]The state religion also spreads by itself into cities of any civilization that already have a religion</Spanish>
+		<Japanese>[ICON_BULLET]&#12377;&#12391;&#12395;&#23447;&#25945;&#12364;&#12354;&#12427;&#37117;&#24066;&#65288;&#20182;&#22269;&#12418;&#21547;&#12416;&#65289;&#12395;&#12418;&#12289;&#22269;&#25945;&#12364;&#33258;&#28982;&#12395;&#24195;&#12414;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_NATURAL_SPREAD_MAX</Tag>
+		<English>[ICON_BULLET]Only into cities with fewer than %d1 religions</English>
+		<French>[ICON_BULLET]Only into cities with fewer than %d1 religions</French>
+		<German>[ICON_BULLET]Only into cities with fewer than %d1 religions</German>
+		<Italian>[ICON_BULLET]Only into cities with fewer than %d1 religions</Italian>
+		<Spanish>[ICON_BULLET]Only into cities with fewer than %d1 religions</Spanish>
+		<Japanese>[ICON_BULLET]&#23447;&#25945;&#12364;%d1&#12388;&#12424;&#12426;&#23569;&#12394;&#12356;&#37117;&#24066;&#12384;&#12369;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_NATURAL_SPREAD_CHANCE</Tag>
+		<English>[ICON_BULLET]%D1%% chance of this spread</English>
+		<French>[ICON_BULLET]%D1%% chance of this spread</French>
+		<German>[ICON_BULLET]%D1%% chance of this spread</German>
+		<Italian>[ICON_BULLET]%D1%% chance of this spread</Italian>
+		<Spanish>[ICON_BULLET]%D1%% chance of this spread</Spanish>
+		<Japanese>[ICON_BULLET]&#12371;&#12398;&#24195;&#12414;&#12427;&#30906;&#29575;%D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRADE_ROUTE_CULTURE</Tag>
+		<English>%s1[ICON_CULTURE] a turn also goes to this city</English>
+		<French>%s1[ICON_CULTURE] a turn also goes to this city</French>
+		<German>%s1[ICON_CULTURE] a turn also goes to this city</German>
+		<Italian>%s1[ICON_CULTURE] a turn also goes to this city</Italian>
+		<Spanish>%s1[ICON_CULTURE] a turn also goes to this city</Spanish>
+		<Japanese>&#27598;&#12479;&#12540;&#12531;%s1[ICON_CULTURE]&#12364;&#12371;&#12398;&#37117;&#24066;&#12395;&#12418;&#20837;&#12427;</Japanese>
+	</TEXT>
 </Civ4GameText>

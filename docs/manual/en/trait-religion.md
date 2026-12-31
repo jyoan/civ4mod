@@ -19,6 +19,7 @@ A node that gives a bonus **for each religion in a city**. A religion counts if 
 | `iExperience` | int | Experience points of the units trained in the city, for each religion (a drafted unit gets half, as in the base game). |
 | `iGreatPeopleRate` | int (%) | Great person rate modifier of the city for each religion. |
 | `bNoStateReligion` | boolean (v3) | The player cannot have a state religion. This does not depend on the number of religions. |
+| `NaturalSpread` | node (v4) | Religions also spread by themselves into cities that already have a religion. See [NaturalSpread](#traitinforeligionnaturalspread-v4) below. |
 
 - A list can be shorter than the number of entries; the rest is 0.
 - `Commerces` and `Yields` are added to the commerce that religions give in the base game (the holy city shrine and so on), so on the city screen they are shown in the part of religions.
@@ -49,6 +50,32 @@ A node that gives a bonus **for each religion in a city**. A religion counts if 
 
 - `CvTraitInfo`: `getHappinessPerReligion()`, `getHealthPerReligion()`, `getCommercePerReligion(eCommerce)`, `getCommercePercentPerReligion(eCommerce)`, `getYieldPerReligion(eYield)`, `getExperiencePerReligion()`, `getGreatPeopleRatePerReligion()`, `isNoStateReligion()`.
 - `CyPlayer`: `getHappinessPerReligion()`, `getHealthPerReligion()`, `getCommercePerReligion(eCommerce)`, `getYieldPerReligion(eYield)` give the sum of the traits of the player. `isNoStateReligion()`; `getLastStateReligion()` is the state religion, also while the civics or a trait keep it from having an effect (-1 if none).
+
+### TraitInfo/Religion/NaturalSpread (v4)
+
+In the base game a religion spreads by itself (without a missionary) only into a city that has no religion. With this node it also spreads into cities that already have one.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `bIntoOwnCities` | boolean | Every religion spreads into the player's cities. |
+| `bStateReligion` | boolean | The player's state religion spreads into the cities of all civilizations. |
+| `iMaxReligions` | int | A city with this many religions gets no more. No limit when left out. |
+| `iChancePercent` | int (%) | Added to the chance of the base game: -50 is half, 100 is double. |
+
+- `bIntoOwnCities` or `bStateReligion` is needed; you can write both.
+- The other conditions are those of the base game: the city must be connected by the trade network to a city with influence of the religion, such as its holy city, and a shorter distance gives a better chance. A civic that stops the spread of non-state religions (Theocracy) still does. The spread stops when a war cuts the trade network. A city gets at most one religion a turn.
+
+```xml
+<Religion>
+	<NaturalSpread>
+		<bStateReligion>1</bStateReligion>
+		<iMaxReligions>3</iMaxReligions>
+		<iChancePercent>-50</iChancePercent>
+	</NaturalSpread>
+</Religion>
+```
+
+Python: `CvTraitInfo.isNaturalSpreadIntoOwnCities()`, `isNaturalSpreadStateReligion()`, `getNaturalSpreadMaxReligions()`, `getNaturalSpreadChancePercent()`.
 
 ## TraitInfo/SpecialBuildingNotRequireds
 

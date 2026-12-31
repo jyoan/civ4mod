@@ -39,6 +39,20 @@
 - 要素 `bNoStateReligion` の宣言は `ConditionalFreeTraits` の条件と共通。
 - Python: `CvTraitInfo.isNoStateReligion()`、`CyPlayer.isNoStateReligion()`・`getLastStateReligion()`
 
+## `TraitInfo/Religion/NaturalSpread`（`bIntoOwnCities`・`bStateReligion`・`iMaxReligions`・`iChancePercent`）
+
+- ファイル: `CIV4TraitInfos.xml`。コードは `CvReligionSpread.cpp`
+- 2026-12-31。BtS の自然な伝播（`CvCity::doReligion`）は宗教が 1 つもない都市にしか起きない。この志向があると、すでに宗教がある都市にも起きる（`CvCity::doNaturalSpread`）。
+  - `bIntoOwnCities`: 自分の都市に、どの宗教でも
+  - `bStateReligion`: 自分の国教が、どの文明の都市にも（自分の都市も含む）
+  - `iMaxReligions`: 宗教がこの数以上ある都市には広まらない。省略は上限なし
+  - `iChancePercent`: BtS の確率（100%）に足す %。-50 で半分、100 で 2 倍。省略は BtS のまま（`Events/iChancePercent` と同じ書き方）
+- ほかの条件は BtS のまま: 宗教の影響力を持つ都市（聖都など）と交易網でつながっていること、距離、`bNoNonStateReligionSpread` の社会制度、1 つの都市に 1 ターン 1 宗教まで。戦争で交易網が切れると止まる。
+- 確率の元の値（交易網の都市を回るループ）は `doReligion` から `CvCity::calculateReligionSpread` に移した。2 つの志向が当てはまるときは、高いほうの確率を使う（`CvPlayer::getNaturalSpreadPercent`）。
+- どの志向も当てはまらない都市と宗教では、乱数を引かない（BtS と同じ進み方のまま）。セーブデータは変わらない。
+- 説明文 `TXT_KEY_TRAIT_NATURAL_SPREAD_OWN_CITIES`・`_STATE_RELIGION`・`_MAX`・`_CHANCE`。
+- Python: `CvTraitInfo.isNaturalSpreadIntoOwnCities()`・`isNaturalSpreadStateReligion()`・`getNaturalSpreadMaxReligions()`・`getNaturalSpreadChancePercent()`
+
 ## `TraitInfo/SpecialBuildingNotRequireds`（`CivicInfo` にも同名タグ）
 
 - ファイル: `CIV4TraitInfos.xml`

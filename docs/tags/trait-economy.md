@@ -441,6 +441,25 @@
 - 説明文は建物の `TXT_KEY_BUILDING_COASTAL_TRADE_ROUTES`・`TXT_KEY_BUILDING_TRADE_ROUTE_MOD`・`TXT_KEY_BUILDING_FOREIGN_TRADE_ROUTE_MOD`・`TXT_KEY_BUILDING_DEFENSE_MOD_ALL_CITIES`・`TXT_KEY_BUILDING_BOMBARD_DEFENSE_MOD`・`TXT_KEY_BUILDING_ESPIONAGE_DEFENSE_MOD`。
 - Python は `CvTraitInfo` の同名の getter、`CyPlayer` は未公開
 
+## `TraitInfo/iTradeRouteCulturePercent`
+
+- ファイル: `CIV4TraitInfos.xml`。コードは `CvTradeRoutes.cpp`
+- 2026-12-31。都市が毎ターン生む文化のこの % が、交易路の相手の外国都市（チームの仲間・属国も含む）にも、自分の文化として入る。元の都市の文化は減らない。
+- 都市に入る量は 1/100 単位で貯まる（`CvCity::receiveForeignCulture`）。整数で増えた分だけ、相手の都市の周りのタイルにも足す。範囲は、その都市での自分の文化の文化レベルまで（1 ポイントあれば隣のタイルまで）。BtS の `doPlotCulture` がタイルに足す無料の文化は付けない。
+- 他国の文化による不満・反乱・タイルの所有は BtS のまま、これで貯まった文化で決まる。
+- 交易路の説明（都市画面）に、相手に入る量の行（`TXT_KEY_TRADE_ROUTE_CULTURE`）。説明文 `TXT_KEY_TRAIT_TRADE_ROUTE_CULTURE`。
+- Python: `CvTraitInfo.getTradeRouteCulturePercent()`
+
+## `TraitInfo/bKeepTradeRoutesDuringWar`
+
+- ファイル: `CIV4TraitInfos.xml`。コードは `CvTradeRoutes.cpp`
+- 2026-12-31。戦争で、外国都市との交易路が切れない。残るのは志向を持つ側の交易路だけで、相手側の交易路は BtS どおり切れる。
+- 宣戦の始め（取引を破棄する前。`CvTeam::declareWar`）に、交易路の相手だった敵の都市を記録する（`CvPlayer::noteWarTradeCities`）。その都市だけは、国境開放と交易網がなくても交易路の候補になる（`CvCity::isTradeRoutePossible`）。記録のない敵の都市とは、戦争中に新しく始まらない。
+- 記録は志向のないプレイヤーも持つ（戦争で得る `ConditionalFreeTraits` の志向でも効く）。`CvPlayer` のブロックに保存する（`uiFlag` 21）。
+- 講和しても国境開放はないので、記録は残る。国境開放（または自由貿易の決議）で普通の交易が戻ると、次のターンに消える（`dropWarTradeCities`）。そのあとに国境開放を破棄すれば、BtS どおり切れる。
+- 交易路の選び方は BtS のまま: 収入の大きい順なので、もっとよい国内の交易路があれば替わる（戦争で平和の補正はなくなる）。港の封鎖・無秩序・どちらかの `bNoForeignTrade`（重商主義）の間は止まる。都市の持ち主が変わると終わる。
+- 説明文 `TXT_KEY_TRAIT_KEEP_TRADE_ROUTES_DURING_WAR`。Python: `CvTraitInfo.isKeepTradeRoutesDuringWar()`
+
 ## `TraitInfo/iLargestCityHappiness`、`iHappyPerMilitaryUnit`、`bNoUnhealthyPopulation`、`bBuildingOnlyHealthy`、`iFoodKept`
 
 - ファイル: `CIV4TraitInfos.xml`

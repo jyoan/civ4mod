@@ -4638,4 +4638,67 @@
 		<Spanish>[ICON_BULLET]A pedia line of its own (%D1, %D2)</Spanish>
 		<Japanese>[ICON_BULLET]&#26908;&#35388;&#29992;&#12398;&#35500;&#26126;&#65288;%D1&#12289;%D2&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TRADE_CULTURE</Tag>
+		<English>Test Trade Culture</English>
+		<French>Test Trade Culture</French>
+		<German>Test Trade Culture</German>
+		<Italian>Test Trade Culture</Italian>
+		<Spanish>Test Trade Culture</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#20132;&#26131;&#36335;&#12398;&#25991;&#21270;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TRADE_CULTURE_SHORT</Tag>
+		<English>Tc</English>
+		<French>Tc</French>
+		<German>Tc</German>
+		<Italian>Tc</Italian>
+		<Spanish>Tc</Spanish>
+		<Japanese>&#36335;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_NATURAL_SPREAD</Tag>
+		<English>Test Natural Spread</English>
+		<French>Test Natural Spread</French>
+		<German>Test Natural Spread</German>
+		<Italian>Test Natural Spread</Italian>
+		<Spanish>Test Natural Spread</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#23447;&#25945;&#12398;&#33258;&#28982;&#12394;&#20253;&#25773;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_NATURAL_SPREAD_SHORT</Tag>
+		<English>Ns</English>
+		<French>Ns</French>
+		<German>Ns</German>
+		<Italian>Ns</Italian>
+		<Spanish>Ns</Spanish>
+		<Japanese>&#20253;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_STATE_RELIGION_SPREAD</Tag>
+		<English>Test State Religion Spread</English>
+		<French>Test State Religion Spread</French>
+		<German>Test State Religion Spread</German>
+		<Italian>Test State Religion Spread</Italian>
+		<Spanish>Test State Religion Spread</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#22269;&#25945;&#12398;&#33258;&#28982;&#12394;&#20253;&#25773;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_STATE_RELIGION_SPREAD_SHORT</Tag>
+		<English>Ss</English>
+		<French>Ss</French>
+		<German>Ss</German>
+		<Italian>Ss</Italian>
+		<Spanish>Ss</Spanish>
+		<Japanese>&#25945;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_TRADE_CULTURE</Tag>
+		<English>Test Civic (Trade Culture and Religion)</English>
+		<French>Test Civic (Trade Culture and Religion)</French>
+		<German>Test Civic (Trade Culture and Religion)</German>
+		<Italian>Test Civic (Trade Culture and Religion)</Italian>
+		<Spanish>Test Civic (Trade Culture and Religion)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#31038;&#20250;&#21046;&#24230;&#65288;&#20132;&#26131;&#36335;&#12398;&#25991;&#21270;&#12392;&#23447;&#25945;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

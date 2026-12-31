@@ -114,6 +114,7 @@ public:
 
 	// Parts of the functions of BtS moved to the files of the mod (added by Trait Workshop)
 	bool isCrusadePeaceBanned(TeamTypes eTeam) const;
+	void noteWarTradeCities(TeamTypes eTeam);	// added by Trait Workshop: bKeepTradeRoutesDuringWar of the traits (CvTradeRoutes.cpp)
 	void startWarTraits(TeamTypes eTeam);
 	void endWarTraits(TeamTypes eTeam);
 	int getTechCostMembers() const;

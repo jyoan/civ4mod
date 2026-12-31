@@ -3800,6 +3800,39 @@
 				<bUnitsWrapY>1</bUnitsWrapY>
 			</MapWrap>
 		</TraitInfo>
+		<!-- The trade routes with foreign cities: they carry culture, and a war does not cut them -->
+		<TraitInfo>
+			<Type>TRAIT_TEST_TRADE_CULTURE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_TRADE_CULTURE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_TRADE_CULTURE_SHORT</ShortDescription>
+			<iTradeRouteCulturePercent>50</iTradeRouteCulturePercent>
+			<bKeepTradeRoutesDuringWar>1</bKeepTradeRoutesDuringWar>
+		</TraitInfo>
+		<!-- Religion/NaturalSpread: into the own cities up to 2 religions. The chance is so high that it comes at once -->
+		<TraitInfo>
+			<Type>TRAIT_TEST_NATURAL_SPREAD</Type>
+			<Description>TXT_KEY_TRAIT_TEST_NATURAL_SPREAD</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_NATURAL_SPREAD_SHORT</ShortDescription>
+			<Religion>
+				<NaturalSpread>
+					<bIntoOwnCities>1</bIntoOwnCities>
+					<iMaxReligions>2</iMaxReligions>
+					<iChancePercent>99900</iChancePercent>
+				</NaturalSpread>
+			</Religion>
+		</TraitInfo>
+		<!-- Religion/NaturalSpread: the state religion, into the cities of everyone -->
+		<TraitInfo>
+			<Type>TRAIT_TEST_STATE_RELIGION_SPREAD</Type>
+			<Description>TXT_KEY_TRAIT_TEST_STATE_RELIGION_SPREAD</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_STATE_RELIGION_SPREAD_SHORT</ShortDescription>
+			<Religion>
+				<NaturalSpread>
+					<bStateReligion>1</bStateReligion>
+					<iChancePercent>99900</iChancePercent>
+				</NaturalSpread>
+			</Religion>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

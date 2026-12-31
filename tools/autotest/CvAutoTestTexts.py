@@ -193,5 +193,31 @@ def textsCommander(t):
 	yield 0
 
 
-TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsBuyCity, textsTechs, textsFollowBorders, textsCommander]
+def textsTradeAndReligion(t):
+	'The help of the traits for the trade routes and the spread of religions, and a trade route in the screen of the city'
+	for szTrait, szKey, tArgs in (
+			('TRAIT_TEST_TRADE_CULTURE', 'TXT_KEY_TRAIT_TRADE_ROUTE_CULTURE', (50, )),
+			('TRAIT_TEST_TRADE_CULTURE', 'TXT_KEY_TRAIT_KEEP_TRADE_ROUTES_DURING_WAR', ()),
+			('TRAIT_TEST_NATURAL_SPREAD', 'TXT_KEY_TRAIT_NATURAL_SPREAD_OWN_CITIES', ()),
+			('TRAIT_TEST_NATURAL_SPREAD', 'TXT_KEY_TRAIT_NATURAL_SPREAD_MAX', (2, )),
+			('TRAIT_TEST_NATURAL_SPREAD', 'TXT_KEY_TRAIT_NATURAL_SPREAD_CHANCE', (99900, )),
+			('TRAIT_TEST_STATE_RELIGION_SPREAD', 'TXT_KEY_TRAIT_NATURAL_SPREAD_STATE_RELIGION', ())):
+		szHelp = re.sub(u'<[^>]*>', u'', texts.parseTraits(findType(szTrait), -1, False))
+		says(t, 'the help of ' + szTrait, szHelp, szKey, tArgs)
+	roadToIndia()
+	for iPlayer in (HUMAN, INDIA):
+		giveTech(iPlayer, 'TECH_WRITING')
+	teamOf(HUMAN).signOpenBorders(gc.getPlayer(INDIA).getTeam())
+	yield 1
+	pCapital = gc.getPlayer(HUMAN).getCapitalCity()
+	iHalf = pCapital.getCommerceRateTimes100(CommerceTypes.COMMERCE_CULTURE) / 2
+	tCulture = (u'%d.%02d' % (iHalf / 100, iHalf % 100), )
+	yield openCity(t, pCapital)
+	says(t, 'the trade route without the trait', overWidget(WidgetTypes.WIDGET_HELP_TRADE_ROUTE_CITY, 0), 'TXT_KEY_TRADE_ROUTE_CULTURE', tCulture, False)
+	giveTrait(HUMAN, 'TRAIT_TEST_TRADE_CULTURE')
+	says(t, 'the trade route', overWidget(WidgetTypes.WIDGET_HELP_TRADE_ROUTE_CITY, 0), 'TXT_KEY_TRADE_ROUTE_CULTURE', tCulture)
+	yield closeCity(t)
+
+
+TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsBuyCity, textsTechs, textsFollowBorders, textsCommander, textsTradeAndReligion]
 CASES = CASES + TEXTS

@@ -19,6 +19,7 @@
 | `iExperience` | 整数 | 宗教 1 つにつき、その都市で作ったユニットの経験値（徴兵は本体どおり半分）。 |
 | `iGreatPeopleRate` | 整数（%） | 宗教 1 つにつき、都市の偉人率の補正。 |
 | `bNoStateReligion` | 真偽（v3） | プレイヤーは国教を持てない。宗教の数とは関係なく効く。 |
+| `NaturalSpread` | ノード（v4） | すでに宗教がある都市にも、宗教が自然に広まる。下の [NaturalSpread](#traitinforeligionnaturalspreadv4) を参照。 |
 
 - リストは項目の数より短くてよい。残りは 0。
 - `Commerces` と `Yields` は、本体の宗教が与える商業（聖都の聖堂など）に足される。都市画面の内訳では宗教の分に入る。
@@ -49,6 +50,32 @@
 
 - `CvTraitInfo`: `getHappinessPerReligion()`、`getHealthPerReligion()`、`getCommercePerReligion(eCommerce)`、`getCommercePercentPerReligion(eCommerce)`、`getYieldPerReligion(eYield)`、`getExperiencePerReligion()`、`getGreatPeopleRatePerReligion()`、`isNoStateReligion()`。
 - `CyPlayer`: `getHappinessPerReligion()`、`getHealthPerReligion()`、`getCommercePerReligion(eCommerce)`、`getYieldPerReligion(eYield)`。プレイヤーの志向の合計を返す。`isNoStateReligion()`、`getLastStateReligion()`（社会制度や志向のせいで効いていない間も含めた国教。なければ -1）。
+
+### TraitInfo/Religion/NaturalSpread（v4）
+
+本体では、宗教が自然に（宣教師なしで）広まるのは、宗教が 1 つもない都市だけです。このノードがあると、すでに宗教がある都市にも広まります。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `bIntoOwnCities` | 真偽 | 自分の都市に、どの宗教も広まる。 |
+| `bStateReligion` | 真偽 | 自分の国教が、すべての文明の都市に広まる。 |
+| `iMaxReligions` | 整数 | 宗教がこの数以上ある都市には広まらない。省略すると上限なし。 |
+| `iChancePercent` | 整数（%） | 本体の確率に足す %。-50 で半分、100 で 2 倍。 |
+
+- `bIntoOwnCities` と `bStateReligion` のどちらかが要る。両方書いてもよい。
+- ほかの条件は本体のまま: 聖都のように宗教の影響力を持つ都市と交易網でつながっていて、近いほど広まりやすい。国教以外の広まりを止める社会制度（神権政治）も効く。戦争で交易網が切れると止まる。1 つの都市に 1 ターンに 1 つまで。
+
+```xml
+<Religion>
+	<NaturalSpread>
+		<bStateReligion>1</bStateReligion>
+		<iMaxReligions>3</iMaxReligions>
+		<iChancePercent>-50</iChancePercent>
+	</NaturalSpread>
+</Religion>
+```
+
+Python: `CvTraitInfo.isNaturalSpreadIntoOwnCities()`、`isNaturalSpreadStateReligion()`、`getNaturalSpreadMaxReligions()`、`getNaturalSpreadChancePercent()`。
 
 ## TraitInfo/SpecialBuildingNotRequireds
 

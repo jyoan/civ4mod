@@ -1421,3 +1421,10 @@
 - `TRAIT_TEST_GOLD_RUSH`: `Actions` の `OnImprovementChanged`（検証用アウトバック）→ `attractImmigrants(pPlayer, pPlot, 1, 1, …)`（メッセージはゴールドラッシュの文に替えてある）。自動テスト `attractImmigrants`。
 - `TRAIT_TEST_RALLY`: `Actions` で、宣戦されたら（防衛協定による参戦は除く）6 ターン、征服した都市を解放したら 10 ターン、`TRAIT_TEST_WAR_EFFORT`（生産力 +44%）を得る。自動テスト `warEffort`、AI が解放するかは `liberateAI`。
 - 指導者の性格: `LEADER_TEST_NORMAL` と `LEADER_TEST_SUCCESSION_2` の `Agendas`。自動テスト `agenda`。
+
+## `TRAIT_TEST_TRADE_CULTURE`（検証用：交易路の文化）・`TRAIT_TEST_NATURAL_SPREAD`（検証用：宗教の自然な伝播）・`TRAIT_TEST_STATE_RELIGION_SPREAD`（検証用：国教の自然な伝播）・`CIVIC_TEST_TRADE_CULTURE`
+
+- 2026-12-31。`CIVIC_TEST_TRADE_CULTURE`（労働の区分）が 3 つの志向を与える。
+- `TRAIT_TEST_TRADE_CULTURE`: `iTradeRouteCulturePercent` 50、`bKeepTradeRoutesDuringWar`。
+- `TRAIT_TEST_NATURAL_SPREAD`: `Religion/NaturalSpread` の `bIntoOwnCities`、宗教は 2 つまで。`TRAIT_TEST_STATE_RELIGION_SPREAD`: `bStateReligion`。どちらも `iChancePercent` 99900 で、つながっていれば次のターンに広まる。
+- 自動テスト: `tradeCulture`・`keepTradeRoutes`・`naturalSpread`、説明文は `textsTradeAndReligion`。
