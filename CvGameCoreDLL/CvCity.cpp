@@ -197,7 +197,7 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 
 	for (iI = 0; iI < NUM_DIRECTION_TYPES; iI++)
 	{
-		pAdjacentPlot = GC.getMapINLINE().plotXYForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), GC.getPlotDirectionX()[iI], GC.getPlotDirectionY()[iI]);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+		pAdjacentPlot = GC.getMapINLINE().plotXYForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), GC.getPlotDirectionX()[iI], GC.getPlotDirectionY()[iI]);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 		if (pAdjacentPlot != NULL)
 		{
@@ -1368,7 +1368,7 @@ CvPlot* CvCity::getCityIndexPlot(int iIndex) const
 		return NULL;
 	}
 
-	return GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iIndex);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+	return GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iIndex);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 }
 
 
@@ -5821,7 +5821,7 @@ int CvCity::calculateDistanceMaintenanceTimes100() const
 
 	for (pLoopCity = GET_PLAYER(getOwnerINLINE()).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(getOwnerINLINE()).nextCity(&iLoop))
 	{
-		iTempMaintenance = 100 * (GC.getDefineINT("MAX_DISTANCE_CITY_MAINTENANCE") * GC.getMapINLINE().getUnitsPlotDistance(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()));	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+		iTempMaintenance = 100 * (GC.getDefineINT("MAX_DISTANCE_CITY_MAINTENANCE") * GC.getMapINLINE().getUnitsPlotDistance(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()));	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 		iTempMaintenance *= (getPopulation() + 7);
 		iTempMaintenance /= 10;
@@ -11892,7 +11892,7 @@ void CvCity::doPlotCulture(bool bUpdate, PlayerTypes ePlayer, int iCultureRate)
 
 					if (iCultureRange <= iRange)
 					{
-						pLoopPlot = GC.getMapINLINE().plotXYForUnits(ePlayer, getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+						pLoopPlot = GC.getMapINLINE().plotXYForUnits(ePlayer, getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 						if (pLoopPlot != NULL)
 						{
@@ -12266,7 +12266,7 @@ void CvCity::doGreatPeople()
 		return;
 	}
 
-	// iGreatPeoplePoolPercent of the traits (added by Trait Workshop): the points go to the capital
+	// iGreatPeopleToCapitalPercent of the traits (added by Trait Workshop): the points go to the capital
 	if (doGreatPeoplePool())
 	{
 		return;
@@ -12279,7 +12279,7 @@ void CvCity::doGreatPeople()
 		changeGreatPeopleUnitProgress(((UnitTypes)iI), getGreatPeopleUnitRateWithTraits((UnitTypes)iI));	// with GreatPeopleClassRateModifiers (changed by Trait Workshop)
 	}
 
-	// The birth is in CvGreatPeople.cpp. With iGreatPeoplePoolPercent of the traits, the capital waits for the points of the other
+	// The birth is in CvGreatPeople.cpp. With iGreatPeopleToCapitalPercent of the traits, the capital waits for the points of the other
 	// cities (CvPlayer::doGreatPeoplePoolBirth) (changed by Trait Workshop)
 	if (GET_PLAYER(getOwnerINLINE()).getGreatPeoplePoolPercent() <= 0 || !isCapital())
 	{
@@ -14143,7 +14143,7 @@ void CvCity::liberate(bool bConquest)
 			GET_PLAYER(eOwner).doLiberationTraits(ePlayer);	// added by Trait Workshop
 		}
 
-		// OnCityLiberated of the traits and LiberationAgenda of the leaders (added by Trait Workshop): any city given back, with
+		// OnCityLiberated of the traits and Agendas of the leaders (added by Trait Workshop): any city given back, with
 		// whether it had been taken by conquest
 		if (pPlot->getPlotCity() != NULL)
 		{
@@ -14284,7 +14284,7 @@ PlayerTypes CvCity::getLiberationPlayer(bool bConquest) const
 
 		for (int iPlot = 0; iPlot < getNumCityPlots(); ++iPlot)
 		{
-			CvPlot* pLoopPlot = getCityIndexPlot(iPlot);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			CvPlot* pLoopPlot = getCityIndexPlot(iPlot);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 			if (NULL != pLoopPlot)
 			{

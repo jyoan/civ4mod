@@ -109,7 +109,7 @@ void CvGame::updateColoredPlots()
 			{
 				if (pHeadSelectedCity->isWorkingPlot(iI))
 				{
-					pLoopPlot = pHeadSelectedCity->getCityIndexPlot(iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+					pLoopPlot = pHeadSelectedCity->getCityIndexPlot(iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 					if (pLoopPlot != NULL)
 					{

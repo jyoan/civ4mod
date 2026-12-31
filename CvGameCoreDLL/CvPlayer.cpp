@@ -1321,7 +1321,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 			{
 				if (pOldCity->cultureDistance(iDX, iDY) <= iRange)
 				{
-					pLoopPlot = GC.getMapINLINE().plotXYForUnits(pOldCity->getOwnerINLINE(), pOldCity->getX_INLINE(), pOldCity->getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+					pLoopPlot = GC.getMapINLINE().plotXYForUnits(pOldCity->getOwnerINLINE(), pOldCity->getX_INLINE(), pOldCity->getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 					if (pLoopPlot != NULL)
 					{
@@ -1537,7 +1537,7 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bTrade, bool b
 		{
 			for (iDY = -1; iDY <= 1; iDY++)
 			{
-				pLoopPlot	= GC.getMapINLINE().plotXYForUnits(eOldOwner, pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+				pLoopPlot	= GC.getMapINLINE().plotXYForUnits(eOldOwner, pCityPlot->getX_INLINE(), pCityPlot->getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 				if (pLoopPlot != NULL)
 				{
@@ -2557,7 +2557,7 @@ void CvPlayer::doTurn()
 
 	fixSharedFood(false);	// added by Trait Workshop
 
-	doGreatPeoplePoolBirth();	// iGreatPeoplePoolPercent of the traits (added by Trait Workshop), after the points of all cities
+	doGreatPeoplePoolBirth();	// iGreatPeopleToCapitalPercent of the traits (added by Trait Workshop), after the points of all cities
 
 	if (getGoldenAgeTurns() > 0)
 	{
@@ -3416,7 +3416,7 @@ int CvPlayer::countCityFeatures(FeatureTypes eFeature) const
 	{
 		for (iI = 0; iI < pLoopCity->getNumCityPlots(); iI++)
 		{
-			pLoopPlot = pLoopCity->getCityIndexPlot(iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			pLoopPlot = pLoopCity->getCityIndexPlot(iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 			if (pLoopPlot != NULL)
 			{
@@ -16850,7 +16850,7 @@ void CvPlayer::write(FDataStreamBase* pStream)
 
 void CvPlayer::createGreatPeople(UnitTypes eGreatPersonUnit, bool bIncrementThreshold, bool bIncrementExperience, int iX, int iY)
 {
-	// Commander and GreatGeneralLevel of the traits (added by Trait Workshop): the great general may not appear
+	// Commander and CombatLevel of the traits (added by Trait Workshop): the great general may not appear
 	if (takeGreatGeneral(eGreatPersonUnit, bIncrementExperience))
 	{
 		return;
@@ -21890,7 +21890,7 @@ void CvPlayer::getReligionLayerColors(ReligionTypes eSelectedReligion, std::vect
 						// loop through the city's plots
 						for (int iJ = 0; iJ < pLoopCity->getNumCityPlots(); iJ++)
 						{
-							CvPlot* pLoopPlot = pLoopCity->getCityIndexPlot(iJ);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+							CvPlot* pLoopPlot = pLoopCity->getCityIndexPlot(iJ);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 							if (pLoopPlot != NULL)
 							{
 								// visibility query

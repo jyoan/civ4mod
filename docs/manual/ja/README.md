@@ -72,7 +72,7 @@ XML を書いたことがなくても大丈夫です。この 2 つから始め�
 
 次のルールは、どの章でも同じです。
 
-- **タグはすべて省略できます。** 省略したタグは 0・偽・空のリストです。初期値でないタグだけを書いてください。「なし」は `NONE` と書きます（`UPKEEP_NONE` のような値はありません）。
+- **タグはすべて省略できます。** 省略したタグは 0・偽・空のリストです（ノードの中には、違うものがあります。下の「省略したときに 0 にならないタグ」）。初期値でないタグだけを書いてください。「なし」は `NONE` と書きます（`UPKEEP_NONE` のような値はありません）。
 - **タグの順序**は、スキーマ（`CIV4*Schema.xml`）の順です。この Mod のスキーマは `Assets\XML\` にあります。新しいタグは、スキーマで `minOccurs="0"` です。スキーマには見出しのコメント（「幸福と衛生」など）があり、タグを置く場所がわかります。
 - **リスト。** `<iYield>` のリストの順は、食料・生産・商業です。`<iCommerce>` のリストの順は、金・研究・文化・諜報です。リストは項目数より短くてもよく、残りは 0 です。
 - **Mod のファイルは、同じ名前の本体のファイルを置き換えます。** 本体の XML や Python を変えるには、まず `Assets\` の下の同じ相対パスにコピーしてから、そのコピーを編集します。XML は ASCII で、改行は CRLF のまま保ってください。本体の Python は Python 2.4 なので、`with` 文、条件式（`a if c else b`）、`except E as e`、`str.format` は使えません。
@@ -83,3 +83,41 @@ XML を書いたことがなくても大丈夫です。この 2 つから始め�
 - **既存のセーブ。** ゲーム開始時にプレイヤーへ足す値（志向の章の表の「start」の印）は、それなしで始めたセーブには与えられません。そのようなタグは、新しいゲームで確かめてください。そのほかは、そのつど計算するので、古いセーブでも効きます。
 - **（v2）と（v3）の印。** この Mod の 2.0 か 3.0 で入ったタグやルールです。3.0 のタグを書いた XML は、それより前の版では読み込めません。2.0 で入ったもののすべてに印があるわけではありません。
 - **例。** XML の例では `TRAIT_EXAMPLE` のような名前を使っています。自分の Info の名前に置き換えてください。例は、その節のタグだけを示しています。実際の Info には、本体のタグも必要です。
+
+## 省略したときに 0 にならないタグ
+
+次のタグは、親のノードを書いて、そのタグだけを省略すると、この値になります。このほかに、上限のタグ（`iMaxLevel`・`iMaxColonies`・`iMaxPercent` など）は、省略か -1 で「上限なし」です。それぞれの説明は、各章にあります。
+
+| 志向のタグ | 省略したときの値 |
+|---|---|
+| `iMaxAnarchy` | -1 |
+| `CityFoundedTerrains/iRange` | 1 |
+| `CityFoundedUnit/iNumUnits` | 1 |
+| `SeaStart/iMinLandDistance`, `iMaxLandDistance` | 2, 5 |
+| `FoundingVassal/iRange` | 5 |
+| `FoundingOverlord/iMinAreaPlots`, `iPeaceGoldenAgePercent`, `iCityGoldenAgePercent`, `iEliminateGoldenAgePercent` | 20, 100, 200, 300 |
+| `PersonalUnion/iMinRange`, `iRange` | 3, 5 |
+| `TechShare/iTeams` | 1 |
+| `Conquest/Knowledge/bTech`, `iResearchPerPopulation`, `iResearchBuildingCostPercent`, `iResearchCulturePercent` | 1, 20, 20, 10 |
+| `PeaceTribute/iPayments`, `iPopulation`, `iMinWarSuccess` | 1, 1, 1 |
+| `TimeZones/iNumZones` | 12 |
+| `Borders/Wall/iGateEdges` | 4 |
+| `Borders/Occupation/iTurnsAfterPeace` | 10 (`PEACE_TREATY_LENGTH`) |
+| `Borders/EnemyAttrition/iLimit` | 100 |
+| `Siege/iMaxOpenPlots`, `iSurrenderTurns`, `iGarrisonDamage`, `iGarrisonDamageLimit` | 1, 5, 10, 90 |
+
+## 名前が変わったタグ
+
+次のタグは、3.0 のあとで、働きのわかる名前に変えました。3.0 の名前で書いた XML もそのまま読めます（両方を書いたときは、新しい名前が使われます）。新しく書くときは、新しい名前を使ってください。
+
+| 3.0 の名前（志向） | 新しい名前 |
+|---|---|
+| `MapWrap/bUnitsWrapX` | `bOwnerWrapX` |
+| `MapWrap/bUnitsWrapY` | `bOwnerWrapY` |
+| `Siege/iMaxGap` | `iMaxOpenPlots` |
+| `FoodSharing/iCappedPercent` | `iFullCityPercent` |
+| `TimeZones/iSeaZoneLand` | `iMinLandPlots` |
+| `Borders/Occupation/iKeepTurns` | `iTurnsAfterPeace` |
+| `Borders/Occupation/iUnheldTurns` | `iTurnsWithoutUnit` |
+| `iGreatPeoplePoolPercent` | `iGreatPeopleToCapitalPercent` |
+| `ProvokeWar/bProvokeWar` | 不要になりました。`ProvokeWar` を書くだけで有効です（0 と書けば、今までどおり無効です）。 |

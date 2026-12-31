@@ -332,8 +332,8 @@ public:
 	int countCommanderTacticsLeft();
 	int countCommanderTacticsReady();
 	void showCommanderPopup();
-	int getGreatGeneralLevel();
-	int getGreatGeneralLevelCombatPercent();
+	int getCombatLevel();
+	int getCombatLevelPercent();
 	// added by Trait Workshop: liberation and occupation
 	int getNumLiberations();
 	int getNumOccupiedCities();

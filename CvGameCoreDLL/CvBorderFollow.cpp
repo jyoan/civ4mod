@@ -1,6 +1,6 @@
 // CvBorderFollow.cpp (added by Trait Workshop)
 //
-// Borders/Follow of the traits: the borders of a city go on beyond its culture range along the features and routes of the trait.
+// Borders/ExtendAlong of the traits: the borders of a city go on beyond its culture range along the features and routes of the trait.
 // A plot is reached when it has one of them and is joined to the city by such plots (8 directions). The plots within the culture
 // range cost nothing; the city goes on so many plots beyond it: iRange, or its culture range when that is left out. The count
 // starts at the culture range, not at the plots reached this way, so the borders do not chain.

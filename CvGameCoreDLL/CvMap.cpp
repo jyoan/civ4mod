@@ -250,7 +250,7 @@ void CvMap::setup()
 {
 	PROFILE("CvMap::setup");
 
-	// The paths of the units and the trade networks across the edges too (MapWrap/bUnitsWrapX of the traits, added by Trait Workshop):
+	// The paths of the units and the trade networks across the edges too (MapWrap/bOwnerWrapX of the traits, added by Trait Workshop):
 	// pathValid and plotGroupValid stop the others
 	gDLL->getFAStarIFace()->Initialize(&GC.getPathFinder(), getGridWidthINLINE(), getGridHeightINLINE(), isWrapXINLINE() || isAnyUnitsWrapX(), isWrapYINLINE() || isAnyUnitsWrapY(), pathDestValid, pathHeuristic, pathCost, pathValid, pathAdd, NULL, NULL);
 	gDLL->getFAStarIFace()->Initialize(&GC.getInterfacePathFinder(), getGridWidthINLINE(), getGridHeightINLINE(), isWrapXINLINE() || isAnyUnitsWrapX(), isWrapYINLINE() || isAnyUnitsWrapY(), pathDestValid, pathHeuristic, pathCost, pathValid, pathAdd, NULL, NULL);
@@ -338,7 +338,7 @@ void CvMap::doTurn()
 
 	int iI;
 
-	updateFollowedBorders();	// Borders/Follow of the traits (added by Trait Workshop)
+	updateFollowedBorders();	// Borders/ExtendAlong of the traits (added by Trait Workshop)
 	doOccupation();	// Borders/Occupation of the traits (added by Trait Workshop)
 
 	for (iI = 0; iI < numPlotsINLINE(); iI++)
@@ -1061,7 +1061,7 @@ void CvMap::incrementNextRiverID()
 }
 
 
-// isWrapX, isWrapY, isWrap: changed by Trait Workshop, for the exe (MapWrap/bUnitsWrapX of the traits, CvMap.h)
+// isWrapX, isWrapY, isWrap: changed by Trait Workshop, for the exe (MapWrap/bOwnerWrapX of the traits, CvMap.h)
 bool CvMap::isWrapX()
 {
 	return isWrapXINLINE() || isUnitsWrapX(GC.getGameINLINE().getActivePlayer());
@@ -1149,7 +1149,7 @@ CvPlot* CvMap::plotByIndex(int iIndex) const
 }
 
 
-// changed by Trait Workshop, for the exe (MapWrap/bUnitsWrapX of the traits, CvMap.h)
+// changed by Trait Workshop, for the exe (MapWrap/bOwnerWrapX of the traits, CvMap.h)
 CvPlot* CvMap::plot(int iX, int iY) const
 {
 	return plotForUnitsINLINE(GC.getGameINLINE().getActivePlayer(), iX, iY);

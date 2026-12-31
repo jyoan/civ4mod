@@ -210,29 +210,23 @@
 	<ElementType name="BonusPreferences" content="eltOnly">
 		<element type="BonusPreference" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<!-- added by Trait Workshop: LiberationAgenda (iAttitudeChange is also used by the traits) -->
+	<!-- added by Trait Workshop: Agendas (iAttitudeChange is also used by the traits) -->
+	<ElementType name="AgendaType" content="textOnly"/>
 	<ElementType name="iAttitudeChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iMaxAttitudeChange" content="textOnly" dt:type="int"/>
 	<ElementType name="AttitudeText" content="textOnly"/>
 	<ElementType name="PediaText" content="textOnly"/>
-	<ElementType name="Liberator" content="eltOnly">
-		<element type="iAttitudeChange" minOccurs="0"/>
+	<ElementType name="Agenda" content="eltOnly">
+		<element type="AgendaType"/>
+		<element type="iAttitudeChange"/>
 		<element type="iMaxAttitudeChange" minOccurs="0"/>
 		<element type="AttitudeText" minOccurs="0"/>
 		<element type="PediaText" minOccurs="0"/>
 	</ElementType>
-	<ElementType name="Occupier" content="eltOnly">
-		<element type="iAttitudeChange" minOccurs="0"/>
-		<element type="iMaxAttitudeChange" minOccurs="0"/>
-		<element type="AttitudeText" minOccurs="0"/>
-		<element type="PediaText" minOccurs="0"/>
+	<ElementType name="Agendas" content="eltOnly">
+		<element type="Agenda" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="LiberateAttitudeThreshold" content="textOnly"/>
-	<ElementType name="LiberationAgenda" content="eltOnly">
-		<element type="Liberator" minOccurs="0"/>
-		<element type="Occupier" minOccurs="0"/>
-		<element type="LiberateAttitudeThreshold" minOccurs="0"/>
-	</ElementType>
 	<ElementType name="LeaderHeadInfo" content="eltOnly">
 		<element type="Type"/>
 		<element type="Description"/>
@@ -316,7 +310,8 @@
 		<element type="DislikedCivics" minOccurs="0"/>
 		<element type="DislikedReligions" minOccurs="0"/>
 		<element type="BonusPreferences" minOccurs="0"/>
-		<element type="LiberationAgenda" minOccurs="0"/>
+		<element type="Agendas" minOccurs="0"/>
+		<element type="LiberateAttitudeThreshold" minOccurs="0"/>
 		<element type="Traits"/>
 		<element type="Flavors"/>
 		<element type="ContactRands"/>
@@ -771,7 +766,8 @@
 		<element type="iGoldPerPoint" minOccurs="0"/>
 		<element type="UnitClassType" minOccurs="0"/>
 	</ElementType>
-	<ElementType name="iGreatPeoplePoolPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iGreatPeopleToCapitalPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iGreatPeoplePoolPercent" content="textOnly" dt:type="int"/>	<!-- 3.0 name of iGreatPeopleToCapitalPercent, still read -->
 	<!-- Trait tags: Golden ages -->
 	<ElementType name="iGoldenAgeModifier" content="textOnly" dt:type="int"/>
 	<ElementType name="iLandMovesChange" content="textOnly" dt:type="int"/>
@@ -965,10 +961,12 @@
 	</ElementType>
 	<ElementType name="iMinCityRangeChange" content="textOnly" dt:type="int"/>
 	<ElementType name="iFoodKept" content="textOnly" dt:type="int"/>
-	<ElementType name="iCappedPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iFullCityPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iCappedPercent" content="textOnly" dt:type="int"/>	<!-- 3.0 name of iFullCityPercent, still read -->
 	<ElementType name="iDeliveryBonus" content="textOnly" dt:type="int"/>
 	<ElementType name="FoodSharing" content="eltOnly">
 		<element type="iPercent" minOccurs="0"/>
+		<element type="iFullCityPercent" minOccurs="0"/>
 		<element type="iCappedPercent" minOccurs="0"/>
 		<element type="iDeliveryBonus" minOccurs="0"/>
 	</ElementType>
@@ -1040,9 +1038,11 @@
 		<element type="CityEffect" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iNumZones" content="textOnly" dt:type="int"/>
-	<ElementType name="iSeaZoneLand" content="textOnly" dt:type="int"/>
+	<ElementType name="iMinLandPlots" content="textOnly" dt:type="int"/>
+	<ElementType name="iSeaZoneLand" content="textOnly" dt:type="int"/>	<!-- 3.0 name of iMinLandPlots, still read -->
 	<ElementType name="TimeZones" content="eltOnly">
 		<element type="iNumZones" minOccurs="0"/>
+		<element type="iMinLandPlots" minOccurs="0"/>
 		<element type="iSeaZoneLand" minOccurs="0"/>
 		<element type="YieldModifiers" minOccurs="0"/>
 		<element type="CommerceModifiers" minOccurs="0"/>
@@ -1435,25 +1435,26 @@
 	<ElementType name="StackPromotions" content="eltOnly">
 		<element type="StackPromotion" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
-	<ElementType name="iGeneralLevelCombatPercent" content="textOnly" dt:type="int"/>
-	<ElementType name="iMaxGeneralLevel" content="textOnly" dt:type="int"/>
-	<ElementType name="bNoGeneralUnit" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iCombatPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iMaxLevel" content="textOnly" dt:type="int"/>
+	<ElementType name="bGreatGenerals" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoGreatGeneralUnit" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bAfterTactics" content="textOnly" dt:type="boolean"/>
-	<ElementType name="GreatGeneralLevel" content="eltOnly">
-		<element type="iGeneralLevelCombatPercent"/>
-		<element type="iMaxGeneralLevel" minOccurs="0"/>
-		<element type="bNoGeneralUnit" minOccurs="0"/>
+	<ElementType name="CombatLevel" content="eltOnly">
+		<element type="iCombatPercent"/>
+		<element type="iMaxLevel" minOccurs="0"/>
+		<element type="bGreatGenerals" minOccurs="0"/>
+		<element type="bNoGreatGeneralUnit" minOccurs="0"/>
 		<element type="bAfterTactics" minOccurs="0"/>
 	</ElementType>
-	<ElementType name="CommanderUnitClass" content="textOnly"/>
-	<ElementType name="iCommanderExperiencePerCombat" content="textOnly" dt:type="int"/>
-	<ElementType name="CommanderTactics" content="eltOnly">
+	<ElementType name="iMaxExperiencePerCombat" content="textOnly" dt:type="int"/>
+	<ElementType name="TacticTraits" content="eltOnly">
 		<element type="TraitType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="Commander" content="eltOnly">
-		<element type="CommanderUnitClass"/>
-		<element type="iCommanderExperiencePerCombat" minOccurs="0"/>
-		<element type="CommanderTactics"/>
+		<element type="UnitClassType"/>
+		<element type="iMaxExperiencePerCombat" minOccurs="0"/>
+		<element type="TacticTraits"/>
 	</ElementType>
 	<ElementType name="iSummonDuration" content="textOnly" dt:type="int"/>
 	<!-- Trait tags: Combat, war and movement -->
@@ -1522,23 +1523,21 @@
 	<ElementType name="Wall" content="eltOnly">
 		<element type="iGateEdges" minOccurs="0"/>
 	</ElementType>
-	<ElementType name="iKeepTurns" content="textOnly" dt:type="int"/>
-	<ElementType name="iUnheldTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="iTurnsAfterPeace" content="textOnly" dt:type="int"/>
+	<ElementType name="iKeepTurns" content="textOnly" dt:type="int"/>	<!-- 3.0 name of iTurnsAfterPeace, still read -->
+	<ElementType name="iTurnsWithoutUnit" content="textOnly" dt:type="int"/>
+	<ElementType name="iUnheldTurns" content="textOnly" dt:type="int"/>	<!-- 3.0 name of iTurnsWithoutUnit, still read -->
 	<ElementType name="bRetakeOnEnter" content="textOnly" dt:type="boolean"/>
 	<ElementType name="Occupation" content="eltOnly">
+		<element type="iTurnsAfterPeace" minOccurs="0"/>
 		<element type="iKeepTurns" minOccurs="0"/>
+		<element type="iTurnsWithoutUnit" minOccurs="0"/>
 		<element type="iUnheldTurns" minOccurs="0"/>
 		<element type="bRetakeOnEnter" minOccurs="0"/>
 	</ElementType>
-	<ElementType name="FollowedFeatures" content="eltOnly">
-		<element type="FeatureType" minOccurs="0" maxOccurs="*"/>
-	</ElementType>
-	<ElementType name="FollowedRoutes" content="eltOnly">
-		<element type="RouteType" minOccurs="0" maxOccurs="*"/>
-	</ElementType>
-	<ElementType name="Follow" content="eltOnly">
-		<element type="FollowedFeatures" minOccurs="0"/>
-		<element type="FollowedRoutes" minOccurs="0"/>
+	<ElementType name="ExtendAlong" content="eltOnly">
+		<element type="Features" minOccurs="0"/>
+		<element type="Routes" minOccurs="0"/>
 		<element type="iRange" minOccurs="0"/>
 	</ElementType>
 	<ElementType name="Borders" content="eltOnly">
@@ -1551,14 +1550,16 @@
 		<element type="Wall" minOccurs="0"/>
 		<element type="Occupation" minOccurs="0"/>
 		<element type="EnemyAttrition" minOccurs="0"/>
-		<element type="Follow" minOccurs="0"/>
+		<element type="ExtendAlong" minOccurs="0"/>
 	</ElementType>
-	<ElementType name="iMaxGap" content="textOnly" dt:type="int"/>
+	<ElementType name="iMaxOpenPlots" content="textOnly" dt:type="int"/>
+	<ElementType name="iMaxGap" content="textOnly" dt:type="int"/>	<!-- 3.0 name of iMaxOpenPlots, still read -->
 	<ElementType name="iFoodPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iSurrenderTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="iGarrisonDamage" content="textOnly" dt:type="int"/>
 	<ElementType name="iGarrisonDamageLimit" content="textOnly" dt:type="int"/>
 	<ElementType name="Siege" content="eltOnly">
+		<element type="iMaxOpenPlots" minOccurs="0"/>
 		<element type="iMaxGap" minOccurs="0"/>
 		<element type="iFoodPercent" minOccurs="0"/>
 		<element type="iSurrenderTurns" minOccurs="0"/>
@@ -1729,7 +1730,7 @@
 	</ElementType>
 	<ElementType name="iTributeDemandTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="iNonAggressionTurns" content="textOnly" dt:type="int"/>
-	<ElementType name="bProvokeWar" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bProvokeWar" content="textOnly" dt:type="boolean"/>	<!-- of 3.0, not needed any more: ProvokeWar itself turns it on -->
 	<ElementType name="OptionText" content="textOnly"/>
 	<ElementType name="MessageText" content="textOnly"/>
 	<ElementType name="ProvokeWar" content="eltOnly">
@@ -1858,15 +1859,19 @@
 	<ElementType name="bWrapX" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bWrapY" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bMeltIce" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bUnitsWrapX" content="textOnly" dt:type="boolean"/>
-	<ElementType name="bUnitsWrapY" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bOwnerWrapX" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bUnitsWrapX" content="textOnly" dt:type="boolean"/>	<!-- 3.0 name of bOwnerWrapX, still read -->
+	<ElementType name="bOwnerWrapY" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bUnitsWrapY" content="textOnly" dt:type="boolean"/>	<!-- 3.0 name of bOwnerWrapY, still read -->
 	<ElementType name="bNoWrapX" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bNoWrapY" content="textOnly" dt:type="boolean"/>
 	<ElementType name="MapWrap" content="eltOnly">
 		<element type="bWrapX" minOccurs="0"/>
 		<element type="bWrapY" minOccurs="0"/>
 		<element type="bMeltIce" minOccurs="0"/>
+		<element type="bOwnerWrapX" minOccurs="0"/>
 		<element type="bUnitsWrapX" minOccurs="0"/>
+		<element type="bOwnerWrapY" minOccurs="0"/>
 		<element type="bUnitsWrapY" minOccurs="0"/>
 		<element type="bNoWrapX" minOccurs="0"/>
 		<element type="bNoWrapY" minOccurs="0"/>
@@ -2130,6 +2135,7 @@
 	<ElementType name="Message" content="textOnly"/>
 	<ElementType name="iHeal" content="textOnly" dt:type="int"/>
 	<ElementType name="iMoves" content="textOnly" dt:type="int"/>
+	<ElementType name="iCombatLevel" content="textOnly" dt:type="int"/>
 	<ElementType name="GainPromotions" content="eltOnly">
 		<element type="PromotionType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -2163,6 +2169,7 @@
 		<element type="iExperience"/>
 		<element type="iHeal"/>
 		<element type="iMoves"/>
+		<element type="iCombatLevel"/>
 		<element type="FreeTraits"/>
 		<element type="LeaderType"/>
 		<element type="GreatPersonClassType"/>
@@ -2334,6 +2341,7 @@
 		<element type="iDomesticGreatGeneralRateModifier" minOccurs="0"/>
 		<element type="GreatPeopleClassRateModifiers" minOccurs="0"/>
 		<element type="GreatPeopleHurry" minOccurs="0"/>
+		<element type="iGreatPeopleToCapitalPercent" minOccurs="0"/>
 		<element type="iGreatPeoplePoolPercent" minOccurs="0"/>
 		<!-- Golden ages -->
 		<element type="iGoldenAgeModifier" minOccurs="0"/>
@@ -2461,7 +2469,7 @@
 		<element type="FreePromotionSets" minOccurs="0"/>
 		<element type="StackPromotions" minOccurs="0"/>
 		<element type="Commander" minOccurs="0"/>
-		<element type="GreatGeneralLevel" minOccurs="0"/>
+		<element type="CombatLevel" minOccurs="0"/>
 		<element type="iSummonDuration" minOccurs="0"/>
 		<!-- Combat, war and movement -->
 		<element type="iAllCityDefense" minOccurs="0"/>

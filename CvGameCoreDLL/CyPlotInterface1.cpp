@@ -143,7 +143,7 @@ void CyPlotPythonInterface1(python::class_<CyPlot>& x)
 
 		.def("getUpgradeProgress", &CyPlot::getUpgradeProgress, "int ()")
 		.def("getUpgradeTimeLeft", &CyPlot::getUpgradeTimeLeft, "int (int /*ImprovementTypes*/ eImprovement, int /*PlayerTypes*/ ePlayer)")
-		.def("getOutpostPlayer", &CyPlot::getOutpostPlayer, "int () - the player that claims the plot with an outpost, -1 for none (Outpost of the improvements, added by Trait Workshop)")
+		.def("getOutpostPlayer", &CyPlot::getOutpostPlayer, "int () - the player that claims the plot with an improvement, -1 for none (bClaimsPlot of the improvements, added by Trait Workshop)")
 		.def("getTransformProgress", &CyPlot::getTransformProgress, "int () - turns the citizens worked the plot since the improvement was built (Transform of the improvements, added by Trait Workshop)")
 		.def("isAqueduct", &CyPlot::isAqueduct, "bool () - a long aqueduct crosses the plot or ends there (Water/LongAqueduct of the traits, added by Trait Workshop)")
 		.def("getTransformTurnsLeft", &CyPlot::getTransformTurnsLeft, "int () - turns of work before the improvement transforms, -1 if it never does (added by Trait Workshop)")

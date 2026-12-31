@@ -182,7 +182,8 @@ A node with tags about your territory. `iEnemyMoveCost` and `EnemyAttrition` are
 | `PassableTerrains` | list of `<TerrainType>` | Units can enter these impassable tiles in the territory of your team. `TERRAIN_PEAK` is a peak tile. |
 | `PassableFeatures` | list of `<FeatureType>` | The same, for features. |
 | `Wall` (v3) | node | A wall on the land border (see below). It has `iGateEdges` (int): one edge in so many stays open as a gate. 4 when left out, 0 for no gates. |
-| `Occupation` (v3) | node | At war, your units occupy enemy land, which becomes your territory (see below). It has `iKeepTurns` (int): the turns from the peace until the land goes back. When left out it is as long as a peace treaty, 10 (`PEACE_TREATY_LENGTH` of `GlobalDefines.xml`). 0 gives it back at once, -1 never. With `iUnheldTurns` (int) a tile goes back after that many turn ends in a row without a unit of yours on it (never when left out or 0). With `bRetakeOnEnter` (boolean) a tile is retaken as soon as an enemy unit enters it. |
+| `Occupation` (v3) | node | At war, your units occupy enemy land, which becomes your territory (see below). It has `iTurnsAfterPeace` (int): the turns from the peace until the land goes back. When left out it is as long as a peace treaty, 10 (`PEACE_TREATY_LENGTH` of `GlobalDefines.xml`). 0 gives it back at once, -1 never. With `iTurnsWithoutUnit` (int) a tile goes back after that many turn ends in a row without a unit of yours on it (never when left out or 0). With `bRetakeOnEnter` (boolean) a tile is retaken as soon as an enemy unit enters it. |
+| `ExtendAlong` (v4) | node | The borders of your cities go on along forests or roads, beyond the culture range (see below). It holds `Features` (a list of `<FeatureType>`), `Routes` (a list of `<RouteType>`) and `iRange` (an integer: how many tiles beyond the culture range; left out or 0, as far again as the culture range of the city). |
 
 - `PassableTerrains` and `PassableFeatures`: checked in the same order as the base game (peak, feature, terrain). Only for the tiles of the territory of the team, and there is **no damage and no extra movement cost** (the same as `iDamagePercent` 0 of `Movement/ImpassablePlotPassages` of a promotion). All land units can use it (also workers without a unit combat type). The promotion `Movement/ImpassablePlotPassages` lets a unit enter outside the territory too, but with damage.
 - `Wall`: a wall stands on each edge between a land tile of yours and a land tile of another civilization or of nobody, but not next to water or peaks. Units at war with you (barbarians too) can neither move nor attack across it and have to use the gates. Air units fly over it, and all other units pass freely. Each part of your land has at least one gate.
@@ -190,14 +191,18 @@ A node with tags about your territory. `iEnemyMoveCost` and `EnemyAttrition` are
   - The wall is drawn as the Great Wall or as lines ([labyrinth-walls.md](labyrinth-walls.md)).
   - When the player loses the trait, the wall of that moment stays and moves no more. The walls of a tile go when the tile changes its owner.
   - With several traits, the smallest `iGateEdges` is used.
-- `Occupation`: when a land combat unit ends the turn in the territory of a civilization you are at war with, it occupies the tile. The tile becomes your territory, whatever the culture says, and stays yours when the unit leaves (unless `iUnheldTurns` gives it back).
+- `Occupation`: when a land combat unit ends the turn in the territory of a civilization you are at war with, it occupies the tile. The tile becomes your territory, whatever the culture says, and stays yours when the unit leaves (unless `iTurnsWithoutUnit` gives it back).
   - It is like any other land of yours: your cities can work it, its resource and its road join your trade network, your units heal as in your own territory, and it counts for the domination victory. The cities of the enemy cannot use it.
   - Tiles that cannot be occupied: cities, water, land of nobody, and tiles with the walls of a labyrinth (`raiseLabyrinth` in `trait-hooks.md`).
   - The tile goes back to its owner when only enemy combat units of the occupier stand on it at the end of the turn. They do not need the trait.
-  - After a peace the land goes back in `iKeepTurns` turns. If there is war again before that, the count starts anew. An enemy that capitulates and becomes a vassal counts as at peace.
+  - After a peace the land goes back in `iTurnsAfterPeace` turns. If there is war again before that, the count starts anew. An enemy that capitulates and becomes a vassal counts as at peace.
   - A city you found on occupied land stays yours. If you lose the trait, all the occupied land goes back.
-  - With several traits, the longest `iKeepTurns` is used.
+  - With several traits, the longest `iTurnsAfterPeace` is used.
   - **AI:** an AI with the trait spreads its units over the land of the enemy. An AI without it also takes its own land back.
+- `ExtendAlong`: the borders of a city go on along these tiles while they are joined to the city (in 8 directions). Features and routes can be mixed (road, forest, road). For railroads write `ROUTE_RAILROAD` as well as `ROUTE_ROAD`.
+  - Culture decides the owner, as with any border. The borders do not enter the land of another civilization until your culture is higher there. They grow from the next turn on.
+  - When a forest is cut, a road is destroyed, the city is gone or the trait is lost, the land beyond is lost at once. A city in revolt, or one just founded, does not extend its borders.
+  - With several traits, the features and routes are those of all of them, and `iRange` is the longest.
 - The texts show a line for each, for example "Units of other nations cannot pillage in your territory".
 - Python: `CyPlayer.isNoGlobalWarmingInBorders()`, `CvTraitInfo.isNoGlobalWarmingInBorders()`, `CvTraitInfo.isPassableTerrainInBorders(i)`, `isPassableFeatureInBorders(i)`, `CvTraitInfo.isBorderWall()`, `getBorderWallGateEdges()`, `CyPlayer.getBorderWallGateEdges()` (-1 without such a trait), `CyPlayer.hasBorderWalls()`, `CvTraitInfo.isOccupation()`, `getOccupationKeepTurns()`, `getOccupationUnheldTurns()`, `isOccupationRetakeOnEnter()`, `CyPlot.getOccupier()` (the player that occupies the tile, -1 for none), `CyPlot.getOccupationTurns()`.
 
@@ -264,24 +269,24 @@ A node with tags about your territory. `iEnemyMoveCost` and `EnemyAttrition` are
 - The edges of the map. On a normal map (a cylinder) the east and west edges are connected for everyone from the start, and the north and south edges are not. On a flat map neither is.
 - `bWrapX`, `bWrapY`: connect the east and west edges, or the north and south edges, **for everyone in the game**. When a new map is made, the traits of the leaders and civilizations that take part decide it. A trait gained during the game connects them while a player who has it is alive. Movement, sight, city tiles, borders, trade routes and distances all cross the edge.
 - `bMeltIce`: while `bWrapX` or `bWrapY` connects an edge during the game, all the ice of the map melts. When the edge is disconnected the ice comes back, and ships that it would shut in move to the open sea.
-- `bUnitsWrapX`, `bUnitsWrapY`: **only this player** crosses the east and west edges, or the north and south edges. The names say units, but it is not only the units: the borders, city tiles and trade network cross too.
+- `bOwnerWrapX`, `bOwnerWrapY`: **only this player** crosses the east and west edges, or the north and south edges. The names say units, but it is not only the units: the borders, city tiles and trade network cross too.
   - What crosses: the movement of the units, attacks and landings across the edge, and the sight of the units. The city tiles and the culture (borders) of the cities of this player. The trade network of this player (roads, railways, coast and sea). The edges look connected on the screen of this player.
   - The maintenance for the distance to the capital takes the shorter way across the edge.
   - What does not: trade connections by rivers, the sight of cities, the distance for the profit of trade routes, the continents (colony maintenance), and the range of aircraft.
   - The units, city tiles, borders and trade network of the other players cannot cross. Their units cannot strike back across the edge.
   - On a normal map the sea at the north and south edges is all ice. To let ships cross it, give them a promotion that can enter ice (`ImpassablePlotPassages`, [promotion.md](promotion.md)) with `FreePromotionSets` ([trait-military.md](trait-military.md)).
   - The AI crosses with its ships. Apart from its own city tiles (improvements by workers), its land units usually do not choose targets beyond the edge.
-- `bNoWrapX`, `bNoWrapY`: disconnect the east and west edges, or the north and south edges, **for everyone in the game**. Together with `bUnitsWrapX` and `bUnitsWrapY` they make a world where only the holder can cross the edges.
+- `bNoWrapX`, `bNoWrapY`: disconnect the east and west edges, or the north and south edges, **for everyone in the game**. Together with `bOwnerWrapX` and `bOwnerWrapY` they make a world where only the holder can cross the edges.
   - When a new map is made and a leader who has the trait takes part, the map is made without the connection from the start. For slots with a random leader and for scenarios, the edges are cut when the game starts (a continent that lies across the edge is split). An edge that was cut stays cut, also after the holder dies.
   - On the first turn a human player who cannot cross is told that the edges of the map are not connected, and by which leader and trait (a message in the event log and a popup with "OK").
   - A trait with `bWrapX` or `bWrapY` in the same game connects the edges again.
-  - On a map that is connected neither east and west nor north and south, there is no circumnavigation bonus (not even after every tile is revealed, and not for a holder of `bUnitsWrapX` or `bUnitsWrapY` either). While one direction is still connected, that direction decides it.
+  - On a map that is connected neither east and west nor north and south, there is no circumnavigation bonus (not even after every tile is revealed, and not for a holder of `bOwnerWrapX` or `bOwnerWrapY` either). While one direction is still connected, that direction decides it.
 - To change `bWrapX` and `bWrapY` from Python, use `CyMap.setExtraWrap` ([python-api.md](python-api.md)).
 
 ```xml
 <MapWrap>
-	<bUnitsWrapX>1</bUnitsWrapX>
-	<bUnitsWrapY>1</bUnitsWrapY>
+	<bOwnerWrapX>1</bOwnerWrapX>
+	<bOwnerWrapY>1</bOwnerWrapY>
 	<bNoWrapX>1</bNoWrapX>
 	<bNoWrapY>1</bNoWrapY>
 </MapWrap>

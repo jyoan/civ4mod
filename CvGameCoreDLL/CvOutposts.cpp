@@ -1,14 +1,19 @@
 // CvOutposts.cpp (added by Trait Workshop)
 //
-// Outpost of the improvements: an improvement built away from the cities that claims its plot (the outback of Australia).
-// iCityDistance: it is built outside the city radius of the builder, at most this far (plotDistance) from one of its cities
-// (CvPlot::isOutpostSite in canBuild). On which plots, the XML tags of BtS say: only BonusTypeStructs means only on bonuses.
-// The plot remembers the player that built it (m_eOutpostPlayer). That plot counts as within its culture range
-// (isImprovementCultureRange), so the player owns it without a city near, and a road connects its bonus as any other one.
-// iForeignCityDistance and iLostGold: a city of another team (not of the barbarians) founded or moved within this distance
-// removes the outpost, as does another team whose culture takes the plot. The builder gets iLostGold, scaled by the game speed.
-// A pillage removes it as any improvement, without gold.
-// The whole upgrade line of an outpost needs the Outpost node: an improvement without it ends the claim.
+// bClaimsPlot of the improvements: the improvement claims its plot. The plot remembers the player that built it
+// (m_eOutpostPlayer) and counts as within its culture range (isImprovementCultureRange), so the player owns it without a city
+// near, and a road connects its bonus as any other one. The claim, with the improvement, is lost when another team's culture
+// takes the plot. The whole upgrade line needs bClaimsPlot: an improvement without it ends the claim.
+//
+// Outpost of the improvements, each part by itself and also without bClaimsPlot (the outback of Australia has them all):
+// - bOutsideCityRadius: built only outside the city radius of the builder
+// - iMaxCityDistance: at most this far (plotDistance) from one of its cities
+// - iForeignCityExclusionRange: not this near a city of another team (not of the barbarians). One that is founded or moved
+//   there later removes an improvement with bClaimsPlot
+// - iCompensationGold: what the builder gets, scaled by the game speed, when the claim is lost to a city or to culture. A
+//   pillage removes the improvement as any other one, without gold
+// CvPlot::getOutpostSiteLimit is asked by canBuild. On which plots, the XML tags of BtS say: only BonusTypeStructs means only on
+// bonuses.
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -26,10 +31,10 @@
 #include "CvDLLInterfaceIFaceBase.h"
 
 
-// iLostGold for the game speed. Before a game the value of the XML
+// iCompensationGold for the game speed. Before a game the value of the XML
 static int getOutpostGold(ImprovementTypes eImprovement)
 {
-	int iGold = GC.getImprovementInfo(eImprovement).getOutpostLostGold();
+	int iGold = GC.getImprovementInfo(eImprovement).getOutpostCompensationGold();
 
 	if (GC.getGameINLINE().isFinalInitialized())
 	{
@@ -78,59 +83,61 @@ PlayerTypes CvPlot::getOutpostPlayer() const
 	return m_eOutpostPlayer;
 }
 
-// canBuild: whether ePlayer may build the outpost here. True for the other improvements
-bool CvPlot::isOutpostSite(ImprovementTypes eImprovement, PlayerTypes ePlayer) const
+// canBuild: what of Outpost keeps ePlayer from building the improvement here
+OutpostSiteTypes CvPlot::getOutpostSiteLimit(ImprovementTypes eImprovement, PlayerTypes ePlayer) const
 {
 	const CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
 	CvCity* pLoopCity;
-	bool bNearOwnCity = false;
 	int iLoop;
 	int iI;
 
-	if (!kImprovement.isOutpost() || ePlayer == NO_PLAYER)
+	if (ePlayer == NO_PLAYER)
 	{
-		return true;
+		return OUTPOST_SITE_OK;
 	}
 
-	if (isPlayerCityRadius(ePlayer))
+	if (kImprovement.isOutpostOutsideCityRadius() && isPlayerCityRadius(ePlayer))
 	{
-		return false;
+		return OUTPOST_SITE_CITY_RADIUS;
 	}
 
-	for (pLoopCity = GET_PLAYER(ePlayer).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(ePlayer).nextCity(&iLoop))
+	if (kImprovement.getOutpostMaxCityDistance() > 0)
 	{
-		if (GC.getMapINLINE().getUnitsPlotDistance(ePlayer, pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), getX_INLINE(), getY_INLINE()) <= kImprovement.getOutpostCityDistance())
+		bool bNearOwnCity = false;
+
+		for (pLoopCity = GET_PLAYER(ePlayer).firstCity(&iLoop); pLoopCity != NULL && !bNearOwnCity; pLoopCity = GET_PLAYER(ePlayer).nextCity(&iLoop))
 		{
-			bNearOwnCity = true;
-			break;
+			bNearOwnCity = (GC.getMapINLINE().getUnitsPlotDistance(ePlayer, pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), getX_INLINE(), getY_INLINE()) <= kImprovement.getOutpostMaxCityDistance());
+		}
+
+		if (!bNearOwnCity)
+		{
+			return OUTPOST_SITE_TOO_FAR;
 		}
 	}
 
-	if (!bNearOwnCity)
+	if (kImprovement.getOutpostForeignCityExclusionRange() > 0)
 	{
-		return false;
-	}
-
-	// Not where a city that is already there would have removed it
-	for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
-	{
-		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
-
-		if (!kPlayer.isAlive() || kPlayer.getTeam() == GET_PLAYER(ePlayer).getTeam())
+		for (iI = 0; iI < MAX_CIV_PLAYERS; iI++)
 		{
-			continue;
-		}
+			const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
 
-		for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
-		{
-			if (plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()) <= kImprovement.getOutpostForeignCityDistance())
+			if (!kPlayer.isAlive() || kPlayer.getTeam() == GET_PLAYER(ePlayer).getTeam())
 			{
-				return false;
+				continue;
+			}
+
+			for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+			{
+				if (plotDistance(getX_INLINE(), getY_INLINE(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()) <= kImprovement.getOutpostForeignCityExclusionRange())
+				{
+					return OUTPOST_SITE_FOREIGN_CITY;
+				}
 			}
 		}
 	}
 
-	return true;
+	return OUTPOST_SITE_OK;
 }
 
 // CvUnit::build: the unit of ePlayer finished eBuild
@@ -138,7 +145,7 @@ void CvPlot::claimOutpost(BuildTypes eBuild, PlayerTypes ePlayer)
 {
 	ImprovementTypes eImprovement = (ImprovementTypes)GC.getBuildInfo(eBuild).getImprovement();
 
-	if (eImprovement == NO_IMPROVEMENT || eImprovement != getImprovementType() || !GC.getImprovementInfo(eImprovement).isOutpost())
+	if (eImprovement == NO_IMPROVEMENT || eImprovement != getImprovementType() || !GC.getImprovementInfo(eImprovement).isClaimsPlot())
 	{
 		return;
 	}
@@ -161,7 +168,7 @@ void CvPlot::updateOutpost()
 {
 	ImprovementTypes eImprovement = getImprovementType();
 
-	if (eImprovement == NO_IMPROVEMENT || !GC.getImprovementInfo(eImprovement).isOutpost())
+	if (eImprovement == NO_IMPROVEMENT || !GC.getImprovementInfo(eImprovement).isClaimsPlot())
 	{
 		if (m_eOutpostPlayer != NO_PLAYER)
 		{
@@ -238,7 +245,11 @@ void CvPlot::loseOutpost(bool bGold, const char* szTextKey)
 
 	GET_PLAYER(eHolder).changeGold(iGold);
 
-	szBuffer = gDLL->getText(szTextKey, GC.getImprovementInfo(eImprovement).getTextKeyWide(), iGold);
+	szBuffer = gDLL->getText(szTextKey, GC.getImprovementInfo(eImprovement).getTextKeyWide());
+	if (iGold > 0)
+	{
+		szBuffer += gDLL->getText("TXT_KEY_MISC_OUTPOST_COMPENSATION", iGold);
+	}
 	gDLL->getInterfaceIFace()->addMessage(eHolder, false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGED", MESSAGE_TYPE_MINOR_EVENT, GC.getImprovementInfo(eImprovement).getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_WARNING_TEXT"), getX_INLINE(), getY_INLINE(), true, true);
 
 	setImprovementType(NO_IMPROVEMENT);
@@ -268,7 +279,7 @@ void CvPlayer::removeOutpostsNear(int iX, int iY)
 		eImprovement = pLoopPlot->getImprovementType();
 
 		if (eHolder != NO_PLAYER && eImprovement != NO_IMPROVEMENT && GET_PLAYER(eHolder).getTeam() != getTeam()
-			&& plotDistance(iX, iY, pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) <= GC.getImprovementInfo(eImprovement).getOutpostForeignCityDistance())
+			&& plotDistance(iX, iY, pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) <= GC.getImprovementInfo(eImprovement).getOutpostForeignCityExclusionRange())
 		{
 			pLoopPlot->loseOutpost(true, "TXT_KEY_MISC_OUTPOST_LOST_CITY");
 		}
@@ -278,7 +289,7 @@ void CvPlayer::removeOutpostsNear(int iX, int iY)
 
 // --- CvUnitAI
 
-// AI_workerMove: an outpost on a bonus away from the cities. AI_connectBonus builds the road to it afterwards
+// AI_workerMove: an improvement with bClaimsPlot on a bonus away from the cities. AI_connectBonus builds the road to it afterwards
 bool CvUnitAI::AI_outpost()
 {
 	PROFILE_FUNC();
@@ -300,7 +311,7 @@ bool CvUnitAI::AI_outpost()
 	{
 		eImprovement = (ImprovementTypes)GC.getBuildInfo((BuildTypes)iI).getImprovement();
 
-		if (eImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eImprovement).isOutpost() && getUnitInfo().getBuilds(iI) && kPlayer.canBuildByTraits((BuildTypes)iI))
+		if (eImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eImprovement).isClaimsPlot() && getUnitInfo().getBuilds(iI) && kPlayer.canBuildByTraits((BuildTypes)iI))
 		{
 			aeBuilds.push_back((BuildTypes)iI);
 		}
@@ -316,13 +327,13 @@ bool CvUnitAI::AI_outpost()
 		pLoopPlot = GC.getMapINLINE().plotByIndexINLINE(iI);
 		eBonus = pLoopPlot->getNonObsoleteBonusType(getTeam());
 
-		if (eBonus == NO_BONUS || !AI_plotValid(pLoopPlot) || !pLoopPlot->isRevealed(getTeam(), false))
+		if (eBonus == NO_BONUS || pLoopPlot->isPlayerCityRadius(getOwnerINLINE()) || !AI_plotValid(pLoopPlot) || !pLoopPlot->isRevealed(getTeam(), false))
 		{
 			continue;
 		}
 
 		eImprovement = pLoopPlot->getImprovementType();
-		if (eImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eImprovement).isOutpost())
+		if (eImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eImprovement).isClaimsPlot())
 		{
 			continue;
 		}
@@ -377,15 +388,29 @@ bool CvUnitAI::AI_outpost()
 
 // --- CvGameTextMgr
 
-// setImprovementHelp: the lines of Outpost and bUpgradeUnworked
+// setImprovementHelp: the lines of Outpost, bClaimsPlot and bUpgradeUnworked
 void CvGameTextMgr::setOutpostHelp(CvWStringBuffer &szBuffer, ImprovementTypes eImprovement)
 {
 	const CvImprovementInfo& kImprovement = GC.getImprovementInfo(eImprovement);
 
-	if (kImprovement.isOutpost())
+	if (kImprovement.isOutpostOutsideCityRadius())
 	{
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_OUTPOST_SITE", kImprovement.getOutpostCityDistance()));
+		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_OUTPOST_OUTSIDE_RADIUS"));
+	}
+	if (kImprovement.getOutpostMaxCityDistance() > 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_OUTPOST_MAX_DISTANCE", kImprovement.getOutpostMaxCityDistance()));
+	}
+	if (kImprovement.getOutpostForeignCityExclusionRange() > 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_OUTPOST_FOREIGN_CITY", kImprovement.getOutpostForeignCityExclusionRange()));
+	}
+
+	if (kImprovement.isClaimsPlot())
+	{
 		if (isOnlyOnBonuses(eImprovement))
 		{
 			szBuffer.append(NEWLINE);
@@ -394,7 +419,11 @@ void CvGameTextMgr::setOutpostHelp(CvWStringBuffer &szBuffer, ImprovementTypes e
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_OUTPOST_CLAIM"));
 		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_OUTPOST_LOST", kImprovement.getOutpostForeignCityDistance(), getOutpostGold(eImprovement)));
+		szBuffer.append(gDLL->getText((kImprovement.getOutpostForeignCityExclusionRange() > 0) ? "TXT_KEY_IMPROVEMENT_OUTPOST_LOST_CITY" : "TXT_KEY_IMPROVEMENT_OUTPOST_LOST"));
+		if (kImprovement.getOutpostCompensationGold() > 0)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_OUTPOST_COMPENSATION", getOutpostGold(eImprovement)));
+		}
 	}
 
 	if (kImprovement.isUpgradeUnworked())

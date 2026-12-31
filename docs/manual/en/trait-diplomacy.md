@@ -429,7 +429,6 @@ The player can provoke an AI civilization into declaring war. A node with three 
 
 | Tag | Meaning |
 |---|---|
-| `bProvokeWar` | 1 turns it on. |
 | `OptionText` | The text key of the option in the talk. Without it "Provoke them into war. (THEY DECLARE WAR)". |
 | `MessageText` | The text key of the message shown when war is declared. `%s1` is the name of the player and `%s2` the name of the other side. Without it "... has provoked ... into a declaration of war!". |
 
@@ -442,7 +441,6 @@ The player can provoke an AI civilization into declaring war. A node with three 
 
 ```xml
 <ProvokeWar>
-	<bProvokeWar>1</bProvokeWar>
 	<OptionText>TXT_KEY_TRAIT_EXAMPLE_INSULT</OptionText>
 	<MessageText>TXT_KEY_TRAIT_EXAMPLE_INSULT_MESSAGE</MessageText>
 </ProvokeWar>

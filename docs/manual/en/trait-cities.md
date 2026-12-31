@@ -402,7 +402,7 @@ Divides the map from west to east into "time zones" of the same width. The capit
 | Child element | Meaning |
 |---|---|
 | `iNumZones` | How many time zones there are. 12 when left out |
-| `iSeaZoneLand` | A zone with fewer land tiles than this (peaks do not count) is a sea zone: it also counts once a ship of the player has been in it, without a city and for the rest of the game. 0 (no sea zones) when left out. With sea zones, `iNumZones` can be 31 at most |
+| `iMinLandPlots` | A zone with fewer land tiles than this (peaks do not count) is a sea zone: it also counts once a ship of the player has been in it, without a city and for the rest of the game. 0 (no sea zones) when left out. With sea zones, `iNumZones` can be 31 at most |
 | `YieldModifiers` | % added to the yield of the capital for each of these zones: `<iYield>` for food, production and commerce, in this order |
 | `CommerceModifiers` | % added to the commerce of the capital for each of these zones: `<iCommerce>` for gold, research, culture and espionage, in this order |
 
@@ -444,7 +444,7 @@ The cities of the player in a trade network share their surplus food each turn. 
 | Tag | Meaning |
 |---|---|
 | `iPercent` | The share (%) of the surplus food of the cities that is collected |
-| `iCappedPercent` | The same for the cities where another citizen would be angry. As `iPercent` if left out |
+| `iFullCityPercent` | The same for the cities where another citizen would be angry. As `iPercent` if left out |
 | `iDeliveryBonus` | The food that arrives is this % more: with 50, 10 given arrive as 15. 0 if left out |
 
 - The food goes first to the cities that would starve, the smallest one before the others. The rest goes to the cities that can grow, the smallest one first, each no more than it needs to grow this turn.
@@ -458,7 +458,7 @@ The cities of the player in a trade network share their surplus food each turn. 
 ```xml
 <FoodSharing>
 	<iPercent>30</iPercent>
-	<iCappedPercent>100</iCappedPercent>
+	<iFullCityPercent>100</iFullCityPercent>
 </FoodSharing>
 ```
 

@@ -273,7 +273,7 @@ class CvDomesticAdvisor:
 		# Great Person
 		iGreatPersonRate = pLoopCity.getGreatPeopleRate()
 		szGreatPerson = unicode(iGreatPersonRate)
-		# iGreatPeoplePoolPercent of the traits (changed by Trait Workshop): the points that the bar of the city gets
+		# iGreatPeopleToCapitalPercent of the traits (changed by Trait Workshop): the points that the bar of the city gets
 		iGreatPersonBarRate = pLoopCity.getGreatPeopleBarRate()
 		if iGreatPersonBarRate > 0:
 			iGPPLeft = gc.getPlayer(gc.getGame().getActivePlayer()).greatPeopleThreshold(false) - pLoopCity.getGreatPeopleProgress()

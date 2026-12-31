@@ -52,7 +52,7 @@ int plotCityXY(const CvCity* pCity, const CvPlot* pPlot)
 	int iDX = dxWrap(pPlot->getX_INLINE() - pCity->getX_INLINE());
 	int iDY = dyWrap(pPlot->getY_INLINE() - pCity->getY_INLINE());
 
-	GC.getMapINLINE().wrapUnitsDifference(pCity->getOwnerINLINE(), iDX, iDY);	// added by Trait Workshop: MapWrap/bUnitsWrapX
+	GC.getMapINLINE().wrapUnitsDifference(pCity->getOwnerINLINE(), iDX, iDY);	// added by Trait Workshop: MapWrap/bOwnerWrapX
 
 	int iIndex = plotCityXY(iDX, iDY);
 
@@ -150,7 +150,7 @@ DirectionTypes estimateDirection(const CvPlot* pFromPlot, const CvPlot* pToPlot)
 	int iDX = dxWrap(pToPlot->getX_INLINE() - pFromPlot->getX_INLINE());
 	int iDY = dyWrap(pToPlot->getY_INLINE() - pFromPlot->getY_INLINE());
 
-	GC.getMapINLINE().adjustEdgeStep(iDX, iDY);	// added by Trait Workshop: MapWrap/bUnitsWrapX of the traits
+	GC.getMapINLINE().adjustEdgeStep(iDX, iDY);	// added by Trait Workshop: MapWrap/bOwnerWrapX of the traits
 	return estimateDirection(iDX, iDY);
 }
 
@@ -1406,7 +1406,7 @@ int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 			int iGroupAreaID = pSelectionGroup->getArea();
 			if (pToPlot->getArea() != iGroupAreaID)
 			{
-				// The same area across the edges the units cross (MapWrap/bUnitsWrapX of the traits, added by Trait Workshop)
+				// The same area across the edges the units cross (MapWrap/bOwnerWrapX of the traits, added by Trait Workshop)
 				if (!(pToPlot->isAdjacentToArea(iGroupAreaID)) && !GC.getMapINLINE().isAreaAcrossEdges(pSelectionGroup->getHeadOwner(), iGroupAreaID, pToPlot->getArea()))
 				{
 					return FALSE;
@@ -1474,7 +1474,7 @@ int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder)
 
 int pathHeuristic(int iFromX, int iFromY, int iToX, int iToY)
 {
-	return (GC.getMapINLINE().getUnitsStepDistance(iFromX, iFromY, iToX, iToY) * PATH_MOVEMENT_WEIGHT);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+	return (GC.getMapINLINE().getUnitsStepDistance(iFromX, iFromY, iToX, iToY) * PATH_MOVEMENT_WEIGHT);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 }
 
 
@@ -1642,7 +1642,7 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 
 	pSelectionGroup = ((CvSelectionGroup *)pointer);
 
-	// Across an edge of the map only with MapWrap/bUnitsWrapX of the traits (added by Trait Workshop)
+	// Across an edge of the map only with MapWrap/bOwnerWrapX of the traits (added by Trait Workshop)
 	if (GC.getMapINLINE().isEdgeStepBlocked(pSelectionGroup->getHeadOwner(), pFromPlot, pToPlot))
 	{
 		return FALSE;
@@ -1999,7 +1999,7 @@ int plotGroupValid(FAStarNode* parent, FAStarNode* node, int data, const void* p
 	ePlayer = ((PlayerTypes)(gDLL->getFAStarIFace()->GetInfo(finder)));
 	TeamTypes eTeam = GET_PLAYER(ePlayer).getTeam();
 
-	// The trade network of a player who does not cross an edge ends there (MapWrap/bUnitsWrapX of the traits, added by Trait Workshop)
+	// The trade network of a player who does not cross an edge ends there (MapWrap/bOwnerWrapX of the traits, added by Trait Workshop)
 	if (GC.getMapINLINE().isEdgeStepBlocked(ePlayer, pOldPlot, pNewPlot))
 	{
 		return FALSE;

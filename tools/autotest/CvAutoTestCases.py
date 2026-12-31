@@ -425,7 +425,7 @@ def freeCitizens(t):
 
 
 def greatPeoplePool(t):
-	"""iGreatPeoplePoolPercent 100: the points of all cities go to the bar of the capital, and the great people are born there, in the turn
+	"""iGreatPeopleToCapitalPercent 100: the points of all cities go to the bar of the capital, and the great people are born there, in the turn
 	in which the points fill the bar: those of the capital, or those of the other city, which come after the turn of the capital"""
 	pPlayer = gc.getPlayer(HUMAN)
 	(eArtist, eScientist) = (findType('UNIT_ARTIST'), findType('UNIT_SCIENTIST'))
@@ -530,7 +530,7 @@ def timeZones(t):
 
 
 def seaZones(t):
-	"""TimeZones/iSeaZoneLand 10: a zone with fewer than 10 plots of land, mountains not counted, counts once a ship has been in it. The
+	"""TimeZones/iMinLandPlots 10: a zone with fewer than 10 plots of land, mountains not counted, counts once a ship has been in it. The
 	zone at the right edge becomes a sea for that; the players count the land of the zones when they get the trait"""
 	(szTrait, iSea) = ('TRAIT_TEST_TIME_ZONES', 5)
 	aPlots = [CyMap().plot(x, y) for x in range(22, 26) for y in range(14)]
@@ -1613,7 +1613,7 @@ def ruleEffects(t):
 
 
 def occupation(t):
-	"""Borders/Occupation with iKeepTurns 3, iUnheldTurns 5 and bRetakeOnEnter 1: the land of an enemy where a unit ends the turn belongs to
+	"""Borders/Occupation with iTurnsAfterPeace 3, iTurnsWithoutUnit 5 and bRetakeOnEnter 1: the land of an enemy where a unit ends the turn belongs to
 	the player of the unit, until it goes back"""
 	(x, y) = (12, 9)
 	pPlot = CyMap().plot(x, y)
@@ -1635,7 +1635,7 @@ def occupation(t):
 	yield 4
 	t.check('4 turns after the tank has gone', owners(), ours)
 	yield 1
-	t.check('5 turns after it (iUnheldTurns)', owners(), theirs)
+	t.check('5 turns after it (iTurnsWithoutUnit)', owners(), theirs)
 	pTank = enter()
 	yield 1
 	t.check('with another tank', owners(), ours)
@@ -1651,7 +1651,7 @@ def occupation(t):
 	while pPlot.getOccupier() == HUMAN and len(aTurns) < 8:
 		aTurns.append(pPlot.getOccupationTurns())
 		yield 1
-	t.check('after the peace: the turns that are left, turn by turn (iKeepTurns)', aTurns, [3, 2, 1, 0])
+	t.check('after the peace: the turns that are left, turn by turn (iTurnsAfterPeace)', aTurns, [3, 2, 1, 0])
 	t.check('and then', owners(), theirs)
 
 
@@ -1773,7 +1773,7 @@ def settlerShip(t):
 
 
 def followBorders(t):
-	"""Borders/Follow: the borders of a city go on along the forests and roads joined to it, as far again as its culture range (iRange:
+	"""Borders/ExtendAlong: the borders of a city go on along the forests and roads joined to it, as far again as its culture range (iRange:
 	so many plots), and who owns the plots there is decided by the culture as everywhere"""
 	(eForest, eJungle) = (findType('FEATURE_FOREST'), findType('FEATURE_JUNGLE'))
 	(eRoad, eRail) = (findType('ROUTE_ROAD'), findType('ROUTE_RAILROAD'))
@@ -1880,7 +1880,7 @@ def followBorders(t):
 
 def commander(t):
 	"""Commander of the traits: a unit that learns tactics on its level-ups, has them only around it (StackPromotions/bStackHeldOnly),
-	gets the experience of the battles on its plot (iCommanderExperiencePerCombat), and a great general who would be born spreads a
+	gets the experience of the battles on its plot (iMaxExperiencePerCombat), and a great general who would be born spreads a
 	learned tactic to the whole army (bFreePromotionExistingUnits)"""
 	quickFights()
 	(eCity, eHome) = (findType('PROMOTION_TEST_TACTIC_CITY'), findType('PROMOTION_TEST_TACTIC_HOME'))
@@ -2004,13 +2004,13 @@ def commander(t):
 	move(iOnPlot, 8, 1)
 	t.check('both spread: away from her, both', (of(iOnPlot), of(iAway), pHuman.getCommanderRights()), ((True, True), (True, True), 0))
 
-	# Nothing left to spread: GreatGeneralLevel/bAfterTactics, a level of 5 % instead of a great general
-	t.check('no level while there was a tactic to spread', (pHuman.getGreatGeneralLevel(), pHuman.getGreatGeneralLevelCombatPercent()), (0, 0))
+	# Nothing left to spread: CombatLevel/bAfterTactics, a level of 5 % instead of a great general
+	t.check('no level while there was a tactic to spread', (pHuman.getCombatLevel(), pHuman.getCombatLevelPercent()), (0, 0))
 	(iUnits, iGenerals) = (pHuman.getNumUnits(), pHuman.getGreatGeneralsCreated())
 	iBefore = pHuman.getUnit(iOnPlot).getExtraCombatPercent()
 	greatGeneral(HUMAN)
 	t.check('all spread: no great general, no right, the level', (pHuman.getNumUnits() - iUnits, pHuman.getCommanderRights(),
-		pHuman.getGreatGeneralsCreated() - iGenerals, pHuman.getGreatGeneralLevel(), pHuman.getGreatGeneralLevelCombatPercent()), (0, 0, 1, 1, 5))
+		pHuman.getGreatGeneralsCreated() - iGenerals, pHuman.getCombatLevel(), pHuman.getCombatLevelPercent()), (0, 0, 1, 1, 5))
 	t.check('the warrior has 5 % more', pHuman.getUnit(iOnPlot).getExtraCombatPercent() - iBefore, 5)
 
 	# The AI: takes the tactic on its level-up, and spreads at once
@@ -2059,39 +2059,81 @@ def commander(t):
 	t.check('StackPromotions of another trait: away from it', bool(pHuman.getUnit(iID).isHasPromotion(eStack)), False)
 
 
-def generalLevel(t):
-	"""GreatGeneralLevel without a commander: a level and the combat % of all units for each great general, who appears as normally,
-	up to iMaxGeneralLevel"""
+def combatLevel(t):
+	"""CombatLevel without a commander: a level and the combat % of all units for each great general, who appears as normally,
+	up to iMaxLevel"""
 	pHuman = gc.getPlayer(HUMAN)
 	def greatGeneral():
 		pHuman.changeCombatExperience(pHuman.greatPeopleThreshold(True) - pHuman.getCombatExperience())
 
-	t.adopt(HUMAN, 'CIVIC_TEST_GENERAL_LEVEL')
+	t.adopt(HUMAN, 'CIVIC_TEST_COMBAT_LEVEL')
 	yield 1
 	pWarrior = addUnit(HUMAN, 'UNIT_WARRIOR', 8, 1)
 	iBefore = pWarrior.getExtraCombatPercent()
-	t.check('no great general yet', (pHuman.getGreatGeneralLevel(), pHuman.getGreatGeneralLevelCombatPercent()), (0, 0))
+	t.check('no great general yet', (pHuman.getCombatLevel(), pHuman.getCombatLevelPercent()), (0, 0))
 	aSeen = []
 	for iI in range(3):
 		iUnits = pHuman.getNumUnits()
 		greatGeneral()
-		aSeen.append((pHuman.getNumUnits() - iUnits, pHuman.getGreatGeneralLevel(), pWarrior.getExtraCombatPercent() - iBefore))
+		aSeen.append((pHuman.getNumUnits() - iUnits, pHuman.getCombatLevel(), pWarrior.getExtraCombatPercent() - iBefore))
 	t.check('3 great generals: (units born, level, % of a warrior)', aSeen, [(1, 1, 10), (1, 2, 20), (1, 2, 20)])
 	t.check('a new warrior too', addUnit(HUMAN, 'UNIT_WARRIOR', 8, 1).getExtraCombatPercent() - iBefore, 20)
 	pRome = gc.getPlayer(MANSA)
-	t.check('nothing for another player', (pRome.getGreatGeneralLevel(), pRome.getGreatGeneralLevelCombatPercent()), (0, 0))
+	t.check('nothing for another player', (pRome.getCombatLevel(), pRome.getCombatLevelPercent()), (0, 0))
 
 	# with the commander too: bAfterTactics does not count a great general that becomes a right of Commander
 	giveTrait(MANSA, 'TRAIT_TEST_COMMANDER')
-	giveTrait(MANSA, 'TRAIT_TEST_GENERAL_LEVEL')
+	giveTrait(MANSA, 'TRAIT_TEST_COMBAT_LEVEL')
 	yield 1
 	pRome.changeCombatExperience(pRome.greatPeopleThreshold(True) - pRome.getCombatExperience())
 	t.check('two traits, a great general that becomes a right: only the 10 %', (pRome.countCommanderTacticsLeft() > 0,
-		pRome.getGreatGeneralLevel(), pRome.getGreatGeneralLevelCombatPercent()), (True, 1, 10))
+		pRome.getCombatLevel(), pRome.getCombatLevelPercent()), (True, 1, 10))
 
 	yield RELOAD
 	pHuman = gc.getPlayer(HUMAN)
-	t.check('after a load', (pHuman.getGreatGeneralLevel(), pHuman.getGreatGeneralLevelCombatPercent()), (2, 20))
+	t.check('after a load', (pHuman.getCombatLevel(), pHuman.getCombatLevelPercent()), (2, 20))
+
+
+def combatLevelActions(t):
+	"""Do/iCombatLevel: levels without great generals, up to iMaxLevel of the trait and not below 0, for all the traits with CombatLevel"""
+	def levels():
+		pPlayer = gc.getPlayer(HUMAN)
+		return (pPlayer.getCombatLevel(), pPlayer.getCombatLevelPercent())
+	pHuman = gc.getPlayer(HUMAN)
+	pWarrior = addUnit(HUMAN, 'UNIT_WARRIOR', 8, 1)
+	iBefore = pWarrior.getExtraCombatPercent()
+	giveTrait(HUMAN, 'TRAIT_TEST_COMBAT_LEVEL_ACTIONS')
+	yield 0
+	t.check('3 levels when the trait is gained: level, %', levels(), (3, 9))
+	t.check('% of a warrior', pWarrior.getExtraCombatPercent() - iBefore, 9)
+	pHuman.changeCombatExperience(pHuman.greatPeopleThreshold(True) - pHuman.getCombatExperience())
+	t.check('a great general is no level without bGreatGenerals', levels(), (3, 9))
+	yield RELOAD
+	t.check('after a load', levels(), (3, 9))
+	aeTechs = [i for i in range(gc.getNumTechInfos()) if not teamOf(HUMAN).isHasTech(i)][:3]
+	aSeen = []
+	for eTech in aeTechs:
+		teamOf(HUMAN).setHasTech(eTech, True, HUMAN, False, True)
+		yield 0
+		aSeen.append(levels())
+	t.check('2 levels less for each tech, not below 0', aSeen, [(1, 3), (0, 0), (0, 0)])
+	# A trait that counts the great generals has the levels of the Actions too: 1 great general, -1 from the Actions
+	giveTrait(HUMAN, 'TRAIT_TEST_COMBAT_LEVEL')
+	yield 0
+	t.check('the great general and the levels of the Actions together', levels(), (0, 0))
+
+
+def oldNames(t):
+	'The names that the tags of a trait had in 3.0 are still read (CvTraitInfo::readNodes, readRenamedValue)'
+	pTrait = gc.getTraitInfo(findType('TRAIT_TEST_OLD_NAMES'))
+	t.check('iCappedPercent', pTrait.getFoodSharingCappedPercent(), 60)
+	t.check('iSeaZoneLand', pTrait.getSeaZoneLand(), 7)
+	t.check('iGreatPeoplePoolPercent', pTrait.getGreatPeoplePoolPercent(), 25)
+	t.check('iKeepTurns, iUnheldTurns', (pTrait.getOccupationKeepTurns(), pTrait.getOccupationUnheldTurns()), (4, 3))
+	t.check('iMaxGap', pTrait.getSiegeMaxGap(), 2)
+	t.check('bProvokeWar 0 turns ProvokeWar off', bool(pTrait.isProvokeWar()), False)
+	t.check('ProvokeWar without bProvokeWar is on', bool(gc.getTraitInfo(findType('TRAIT_TEST_WAR_DIPLOMACY')).isProvokeWar()), True)
+	yield 0
 
 
 def escort(t):
@@ -2116,7 +2158,7 @@ def escort(t):
 		return [p for p in unitsOfType(eUnit) if len(fighting(p.plot()))]
 
 	noOtherWars((INDIA, MANSA))
-	giveTrait(MANSA, 'TRAIT_TEST_GENERAL_LEVEL')
+	giveTrait(MANSA, 'TRAIT_TEST_COMBAT_LEVEL')
 	giveTrait(MANSA, 'TRAIT_TEST_COMMANDER')
 	yield 1
 	pCapital = pMansa.getCapitalCity()
@@ -2262,7 +2304,8 @@ def outpost(t):
 	t.check('neutral gold 5 and 6 from the capital', (can(5, 12), can(5, 13)), (True, True))
 	t.check('7 from the capital, in the city radius, no resource', (can(5, 0), can(6, 9), can(6, 12)), (False, False, False))
 	szHelp = CyGameTextMgr().getImprovementHelp(eSmall, False)
-	for szKey, aArguments in (('TXT_KEY_IMPROVEMENT_OUTPOST_SITE', (6,)), ('TXT_KEY_IMPROVEMENT_OUTPOST_LOST', (2, 50 * iPercent / 100))):
+	for szKey, aArguments in (('TXT_KEY_IMPROVEMENT_OUTPOST_OUTSIDE_RADIUS', ()), ('TXT_KEY_IMPROVEMENT_OUTPOST_MAX_DISTANCE', (6,)),
+			('TXT_KEY_IMPROVEMENT_OUTPOST_FOREIGN_CITY', (2,)), ('TXT_KEY_IMPROVEMENT_OUTPOST_LOST_CITY', ()), ('TXT_KEY_IMPROVEMENT_OUTPOST_COMPENSATION', (50 * iPercent / 100,))):
 		t.check('the help has ' + szKey, szHelp.find(CyTranslator().getText(szKey, aArguments)) >= 0, True)
 	for iSlices in buildOutpost(t, 5, 12):
 		yield iSlices
@@ -2318,6 +2361,43 @@ def outpost(t):
 	t.check('taken by the culture: improvement, owner, builder', state(4, 12), (-1, INDIA, -1))
 	t.check('gold for the small one', money() - iMoney, 50 * iPercent / 100)
 	yield 0
+
+
+def claimsPlot(t):
+	'bClaimsPlot without Outpost: built in the city radius and far from the cities too, and a foreign city near does not remove it'
+	eClaim = findType('IMPROVEMENT_TEST_CLAIM')
+	eBuild = findType('BUILD_TEST_CLAIM')
+	def can(x, y):
+		return CyMap().plot(x, y).canBuild(eBuild, HUMAN, False)
+	for x in range(0, 13):
+		for y in range(0, 14):
+			CyMap().plot(x, y).setRevealed(teamOf(HUMAN).getID(), True, False, -1)
+	noOtherWars()
+	eTech = gc.getBonusInfo(findType('BONUS_GOLD')).getTechReveal()
+	if eTech >= 0:
+		teamOf(HUMAN).setHasTech(eTech, True, HUMAN, False, False)
+	for x, y in ((5, 12), (5, 0), (6, 9)):
+		outpostPlot(x, y)
+	t.adopt(HUMAN, 'CIVIC_TEST_OUTPOST')
+	t.check('neutral gold, 7 from the capital, in the city radius', (can(5, 12), can(5, 0), can(6, 9)), (True, True, True))
+	szHelp = CyGameTextMgr().getImprovementHelp(eClaim, False)
+	t.check('the help: claims, lost to the borders, nothing about cities or gold', [szHelp.find(CyTranslator().getText('TXT_KEY_IMPROVEMENT_OUTPOST_' + szKey, ())) >= 0
+		for szKey in ('CLAIM', 'LOST', 'OUTSIDE_RADIUS', 'LOST_CITY')], [True, True, False, False])
+	pWorker = addUnit(HUMAN, 'UNIT_WORKER', 5, 12)
+	pWorker.getGroup().pushMission(MissionTypes.MISSION_BUILD, eBuild, -1, 0, False, True, MissionAITypes.NO_MISSIONAI, pWorker.plot(), pWorker)
+	iTurns = 0
+	while iTurns < 12 and CyMap().plot(5, 12).getImprovementType() < 0:
+		yield 1
+		iTurns += 1
+	pPlot = CyMap().plot(5, 12)
+	t.check('built after %d turns: improvement, owner, builder' % iTurns, (pPlot.getImprovementType(), pPlot.getOwner(), pPlot.getOutpostPlayer()), (eClaim, HUMAN, HUMAN))
+	iMoney = gc.getPlayer(HUMAN).getGold()
+	gc.getPlayer(INDIA).found(7, 12)
+	t.check('a foreign city 2 plots away leaves it', (pPlot.getImprovementType(), pPlot.getOutpostPlayer()), (eClaim, HUMAN))
+	# the culture range of a new city does not reach the plot
+	CyMap().plot(7, 12).getPlotCity().setCulture(INDIA, 5000, True)
+	pPlot.setCulture(INDIA, 100000, True)
+	t.check('foreign culture takes it, without gold', (pPlot.getImprovementType(), pPlot.getOwner(), gc.getPlayer(HUMAN).getGold() - iMoney), (-1, INDIA, 0))
 
 
 def outpostAI(t):
@@ -2389,8 +2469,8 @@ def buildAtOnce(x, y):
 	yield 0
 
 
-def goldRush(t):
-	'Actions OnImprovementChanged and goldRush of CvHookUtils.py: a new kind of resource under an outpost draws people from the civilizations met, more from their unhappy cities'
+def attractImmigrants(t):
+	'Actions OnImprovementChanged and attractImmigrants of CvHookUtils.py: a new kind of resource under an outpost draws people from the civilizations met, more from their unhappy cities'
 	import CvHookUtils
 	(eGold, eSilver) = (findType('BONUS_GOLD'), findType('BONUS_SILVER'))
 	pPlayer = gc.getPlayer(HUMAN)
@@ -2431,7 +2511,7 @@ def goldRush(t):
 				[aiBefore[iPlayer][iI] - aiTakes[iPlayer][iI] for iI in range(len(aiTakes[iPlayer]))])
 		t.check('%s: the newcomers of the human' % szWhat, sum(cityPopulations(HUMAN)) - sum(aiBefore[HUMAN]), iTotal)
 	def rushed():
-		return CvHookUtils.playerData(gc.getPlayer(HUMAN)).get('goldRush', [])
+		return CvHookUtils.playerData(gc.getPlayer(HUMAN)).get('attractImmigrants', [])
 	t.check('an unhappy city of India', pSecond.angryPopulation(0) > 0, True)
 	for iSlices in rush(5, 12, 'gold', True):
 		yield iSlices
@@ -2446,12 +2526,12 @@ def goldRush(t):
 	# The parameters, on the gold under the first outpost
 	pPlot = CyMap().plot(5, 12)
 	gc.getPlayer(INDIA).getCapitalCity().setPopulation(9)
-	t.check('once per kind of bonus', CvHookUtils.goldRush(pPlayer, pPlot, 1, 1), 0)
-	t.check('a list of bonuses without gold', CvHookUtils.goldRush(pPlayer, pPlot, 1, 1, ['BONUS_SILVER'], 1, False), 0)
-	t.check('the cities keep iMinPopulation', CvHookUtils.goldRush(pPlayer, pPlot, 1, 1, [], 100, False), 0)
+	t.check('once per kind of bonus', CvHookUtils.attractImmigrants(pPlayer, pPlot, 1, 1), 0)
+	t.check('a list of bonuses without gold', CvHookUtils.attractImmigrants(pPlayer, pPlot, 1, 1, ['BONUS_SILVER'], 1, False), 0)
+	t.check('the cities keep iMinPopulation', CvHookUtils.attractImmigrants(pPlayer, pPlot, 1, 1, [], 100, False), 0)
 	iExpected = sum(rushTakes(INDIA)) + sum(rushTakes(MANSA))
 	t.check('somebody is left to come', iExpected > 0, True)
-	t.check('not once: it rushes again', CvHookUtils.goldRush(pPlayer, pPlot, 1, 1, ['BONUS_GOLD'], 1, False), iExpected)
+	t.check('not once: it rushes again', CvHookUtils.attractImmigrants(pPlayer, pPlot, 1, 1, ['BONUS_GOLD'], 1, False), iExpected)
 	szHelp = CyGameTextMgr().parseTraits(findType('TRAIT_TEST_GOLD_RUSH'), CivilizationTypes.NO_CIVILIZATION, False)
 	t.check('the help of the trait', szHelp.find(CyTranslator().getText('TXT_KEY_TEST_GOLD_RUSH_PYTHON_TEXT', ())) >= 0, True)
 
@@ -2588,7 +2668,7 @@ def liberateAI(t):
 
 
 def agenda(t):
-	'LiberationAgenda: of the leader of India (Liberator +2, up to +3; Occupier -3, up to -4), and of a test leader with the other signs and texts of its own'
+	'Agendas: of the leader of India (AGENDA_LIBERATED_CITIES +2, up to +3; AGENDA_OCCUPIED_CITIES -3, up to -4), and of a test leader with the other signs and texts of its own'
 	def text(szKey, aArgs = ()):
 		return CyTranslator().getText(szKey, aArgs)
 	def names(aszNames):
@@ -2660,4 +2740,4 @@ CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProdu
 	provokeWar, nonAggression, submission, buyCity, submissionDemand, learnUniques, stackUniques, stackBuildings, vassalState,
 	pythonApi, coastalCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
 	settlerShip, followBorders, commander,
-	generalLevel, escort, startBiasSouth, outpost, outpostAI, goldRush, warEffort, liberateAI, agenda]
+	combatLevel, combatLevelActions, oldNames, escort, startBiasSouth, outpost, claimsPlot, outpostAI, attractImmigrants, warEffort, liberateAI, agenda]

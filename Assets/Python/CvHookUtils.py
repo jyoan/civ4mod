@@ -234,13 +234,13 @@ def playerCities(pPlayer):
 		(pCity, iter) = pPlayer.nextCity(iter, False)
 	return lCities
 
-def goldRush(pPlayer, pPlot, iPopulation, iUnhappyPopulation, lszBonuses = [], iMinPopulation = 1, bOncePerBonus = True,
-		szTextKey = 'TXT_KEY_MISC_GOLD_RUSH', szLeftTextKey = 'TXT_KEY_MISC_GOLD_RUSH_LEFT'):
+def attractImmigrants(pPlayer, pPlot, iPopulation, iUnhappyPopulation, lszBonuses = [], iMinPopulation = 1, bOncePerBonus = True,
+		szTextKey = 'TXT_KEY_MISC_IMMIGRANTS', szLeftTextKey = 'TXT_KEY_MISC_IMMIGRANTS_LEFT'):
 	"""For OnImprovementChanged: people come for the bonus on pPlot from the civilizations the player has met. iPopulation: from
 	the largest city of each of them. iUnhappyPopulation: from each of their cities with unhappy citizens (the largest one
 	too). A city keeps iMinPopulation. The newcomers go one each to the cities of the player, nearest to the plot first.
 	Nothing without a bonus on the plot, or with a bonus not in lszBonuses (['BONUS_GOLD']; an empty list: any).
-	bOncePerBonus: a kind of bonus rushes once a game, counted when somebody came. szTextKey (%s1: the bonus, %d2: the
+	bOncePerBonus: a kind of bonus attracts people once a game, counted when somebody came. szTextKey (%s1: the bonus, %d2: the
 	people) is shown to the player, szLeftTextKey (%s1: the civilization, %s2: the bonus, %d3: the people) to each
 	civilization that lost people. Returns the number of people who came"""
 	eBonus = pPlot.getBonusType(pPlayer.getTeam())
@@ -250,7 +250,7 @@ def goldRush(pPlayer, pPlot, iPopulation, iUnhappyPopulation, lszBonuses = [], i
 	if lszBonuses and pBonus.getType() not in lszBonuses:
 		return 0
 	dData = playerData(pPlayer)
-	lRushed = dData.get('goldRush', [])
+	lRushed = dData.get('attractImmigrants', [])
 	if bOncePerBonus and pBonus.getType() in lRushed:
 		return 0
 	lCities = []
@@ -288,11 +288,11 @@ def goldRush(pPlayer, pPlot, iPopulation, iUnhappyPopulation, lszBonuses = [], i
 			szText = CyTranslator().getText(szLeftTextKey, (pPlayer.getCivilizationShortDescriptionKey(), pBonus.getTextKey(), iFromPlayer))
 			CyInterface().addMessage(ePlayer, False, gc.getEVENT_MESSAGE_TIME(), szText, "AS2D_REVOLTSTART", InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT, pBonus.getButton(), gc.getInfoTypeForString("COLOR_WARNING_TEXT"), pPlot.getX(), pPlot.getY(), bRevealed, bRevealed)
 
-	# Nobody to come: the next improvement on this kind of bonus rushes again
+	# Nobody to come: the next improvement on this kind of bonus tries again
 	if iTotal == 0:
 		return 0
 	if pBonus.getType() not in lRushed:
-		dData['goldRush'] = lRushed + [pBonus.getType()]
+		dData['attractImmigrants'] = lRushed + [pBonus.getType()]
 		savePlayerData(pPlayer, dData)
 
 	for i in range(iTotal):

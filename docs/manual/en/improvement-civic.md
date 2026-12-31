@@ -90,24 +90,34 @@ The mod uses `PrereqOrTraits` in several infos. It is a list of `<TraitType>`: t
 <iCultureRange>2</iCultureRange>
 ```
 
-### ImprovementInfo/Outpost, bUpgradeUnworked
+### ImprovementInfo/bClaimsPlot, Outpost, bUpgradeUnworked (v4)
 
-- `Outpost` is a node for an improvement that is built away from the cities and makes its tile, and only that tile, your territory. Its children are `iCityDistance`, `iForeignCityDistance` and `iLostGold` (ints). `bUpgradeUnworked` is a boolean.
-- `iCityDistance`: it can only be built outside the city radius of your cities, at most this many tiles from one of them. As it is built on neutral land, set `bOutsideBorders` to 1 as well.
+- `bClaimsPlot` (boolean): if 1, the tile of the improvement becomes your territory, without a city near. To build it on neutral land, set `bOutsideBorders` to 1 as well.
+- `Outpost`: a node that limits where the improvement can be built by the distance to cities, and sets the gold for one that is lost. Every child can be left out; only those you write apply. An improvement without `bClaimsPlot` can have it too.
+- `bUpgradeUnworked` (boolean): if 1, the improvement grows into its `ImprovementUpgrade` without citizens working it.
+
+| Element of `Outpost` | Type | Default | Meaning |
+|---|---|---|---|
+| `bOutsideCityRadius` | boolean | 0 | If 1, only outside the city radius of your cities. |
+| `iMaxCityDistance` | int | 0 | At most this many tiles from one of your cities. 0 is no limit. |
+| `iForeignCityExclusionRange` | int | 0 | Not within this many tiles of a city of another civilization (not of the barbarians). When such a city appears later, an improvement with `bClaimsPlot` is lost. 0 is no limit. |
+| `iCompensationGold` | int | 0 | The gold you get when an improvement with `bClaimsPlot` is lost to a city or to the culture of another civilization. Scaled by the game speed. |
+
+- An improvement with `bClaimsPlot` is lost when the culture of another civilization takes the tile. A pillaged one gives no gold.
 - To allow it on resources only, write no `TerrainMakesValids` (or similar) and list the resources in `BonusTypeStructs` (with `bBonusMakesValid` and `bBonusTrade` set to 1). As any resource, the one of the tile can be used once a road or the like connects it to the capital.
-- The improvement is lost when a city of another civilization (not of the barbarians) appears within `iForeignCityDistance` tiles, or when the culture of another civilization takes the tile; the owner then gets `iLostGold` (scaled by the game speed). A pillaged one gives nothing. It cannot be built where a foreign city already is that close.
-- `bUpgradeUnworked`: the improvement grows into its `ImprovementUpgrade` without citizens working it.
-- Give the upgraded improvement an `Outpost` node too, or the tile stops being your territory when it grows. How far the borders reach is set by the `iCulture` and `iCultureRange` of each improvement.
+- Give the upgraded improvement `bClaimsPlot` too, or the tile stops being your territory when it grows. How far the borders reach is set by the `iCulture` and `iCultureRange` of each improvement.
 - When it is finished and the tile becomes territory, `OnImprovementChanged` (`PyOnImprovementChanged`) of the traits of the builder runs.
-- The workers of the AI build it too.
+- The workers of the AI build an improvement with `bClaimsPlot` on resources outside the city radius.
 
 ```xml
 <iCulture>20</iCulture>
 <iCultureRange>0</iCultureRange>
+<bClaimsPlot>1</bClaimsPlot>
 <Outpost>
-	<iCityDistance>6</iCityDistance>
-	<iForeignCityDistance>2</iForeignCityDistance>
-	<iLostGold>50</iLostGold>
+	<bOutsideCityRadius>1</bOutsideCityRadius>
+	<iMaxCityDistance>6</iMaxCityDistance>
+	<iForeignCityExclusionRange>2</iForeignCityExclusionRange>
+	<iCompensationGold>50</iCompensationGold>
 </Outpost>
 <bUpgradeUnworked>1</bUpgradeUnworked>
 ```

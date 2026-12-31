@@ -425,11 +425,10 @@ AI の降伏の条件を変えるノードです。元のゲームでは、AI �
 
 ### TraitInfo/ProvokeWar（v3）
 
-AI の文明を挑発して、こちらに宣戦布告させる能力です。3 つのタグを持つノードです。
+AI の文明を挑発して、こちらに宣戦布告させる能力です。ノードを書くと有効になり、中の 2 つのタグは省略できます（どちらも省くときは `<ProvokeWar/>`）。
 
 | タグ | 意味 |
 |---|---|
-| `bProvokeWar` | 1 で有効。 |
 | `OptionText` | 会話の選択肢のテキストキー。省略すると「挑発して、宣戦布告させる。（相手から開戦）」。 |
 | `MessageText` | 宣戦布告のときに出すメッセージのテキストキー。`%s1` がこのプレイヤー、`%s2` が相手の名前。省略すると「〜が〜を挑発し、宣戦布告させました！」。 |
 
@@ -442,7 +441,6 @@ AI の文明を挑発して、こちらに宣戦布告させる能力です。3 
 
 ```xml
 <ProvokeWar>
-	<bProvokeWar>1</bProvokeWar>
 	<OptionText>TXT_KEY_TRAIT_EXAMPLE_INSULT</OptionText>
 	<MessageText>TXT_KEY_TRAIT_EXAMPLE_INSULT_MESSAGE</MessageText>
 </ProvokeWar>

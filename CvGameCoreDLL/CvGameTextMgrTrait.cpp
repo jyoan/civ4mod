@@ -2501,32 +2501,32 @@ void CvGameTextMgr::parseTraitRevealAndStartEffects(CvWStringBuffer& szHelpStrin
 		}
 
 		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_COMMANDER", szUnit, szTactics.GetCString()));
-		if (kTrait.getCommanderExperiencePerCombat() < 0)
+		if (kTrait.getCommanderMaxExperiencePerCombat() < 0)
 		{
 			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_COMMANDER_EXPERIENCE", szUnit));
 		}
-		else if (kTrait.getCommanderExperiencePerCombat() > 0)
+		else if (kTrait.getCommanderMaxExperiencePerCombat() > 0)
 		{
-			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_COMMANDER_EXPERIENCE_CAP", szUnit, kTrait.getCommanderExperiencePerCombat()));
+			appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_COMMANDER_EXPERIENCE_CAP", szUnit, kTrait.getCommanderMaxExperiencePerCombat()));
 		}
 	}
 
-	// GreatGeneralLevel: "+5 % combat strength of all units for each great general", with its conditions
-	if (kTrait.getGeneralLevelCombatPercent() != 0)
+	// CombatLevel: "+5 % combat strength of all units for each great general" (or combat level), with its conditions
+	if (kTrait.getCombatLevelPercent() != 0)
 	{
-		CvWString szLine = gDLL->getText("TXT_KEY_TRAIT_GENERAL_LEVEL", kTrait.getGeneralLevelCombatPercent());
+		CvWString szLine = gDLL->getText(kTrait.isCombatLevelGreatGenerals() ? "TXT_KEY_TRAIT_COMBAT_LEVEL_GENERALS" : "TXT_KEY_TRAIT_COMBAT_LEVEL", kTrait.getCombatLevelPercent());
 
-		if (kTrait.isGeneralLevelAfterTactics())
+		if (kTrait.isCombatLevelGreatGenerals() && kTrait.isCombatLevelAfterTactics())
 		{
-			szLine += gDLL->getText("TXT_KEY_TRAIT_GENERAL_LEVEL_AFTER_TACTICS");
+			szLine += gDLL->getText("TXT_KEY_TRAIT_COMBAT_LEVEL_AFTER_TACTICS");
 		}
-		if (kTrait.isNoGeneralUnit())
+		if (kTrait.isCombatLevelGreatGenerals() && kTrait.isCombatLevelNoGreatGeneralUnit())
 		{
-			szLine += gDLL->getText("TXT_KEY_TRAIT_GENERAL_LEVEL_NO_UNIT");
+			szLine += gDLL->getText("TXT_KEY_TRAIT_COMBAT_LEVEL_NO_UNIT");
 		}
-		if (kTrait.getMaxGeneralLevel() >= 0)
+		if (kTrait.getMaxCombatLevel() >= 0)
 		{
-			szLine += gDLL->getText("TXT_KEY_TRAIT_GENERAL_LEVEL_MAX", kTrait.getMaxGeneralLevel());
+			szLine += gDLL->getText("TXT_KEY_TRAIT_COMBAT_LEVEL_MAX", kTrait.getMaxCombatLevel());
 		}
 		appendTraitLine(szHelpString, szLine);
 	}
@@ -3989,7 +3989,7 @@ static void appendPreferenceLine(CvWStringBuffer& szHelpString, const CvWString&
 	appendTraitLine(szHelpString, szLine);
 }
 
-// DislikedCivics, DislikedReligions, BonusPreferences and LiberationAgenda of the leader (added by Trait Workshop): under the traits
+// DislikedCivics, DislikedReligions, BonusPreferences and Agendas of the leader (added by Trait Workshop): under the traits
 // on the page of the leader in the Civilopedia. Only the AI has them, so the other places that list the traits leave them out
 void CvGameTextMgr::parseLeaderPreferences(CvWStringBuffer& szHelpString, LeaderHeadTypes eLeader)
 {
@@ -4034,9 +4034,9 @@ void CvGameTextMgr::parseLeaderPreferences(CvWStringBuffer& szHelpString, Leader
 		}
 	}
 
-	for (iI = 0; iI < NUM_LIBERATION_AGENDA_TYPES; iI++)
+	for (iI = 0; iI < NUM_AGENDA_TYPES; iI++)
 	{
-		static const char* const aszKeys[NUM_LIBERATION_AGENDA_TYPES][2] =
+		static const char* const aszKeys[NUM_AGENDA_TYPES][2] =
 		{
 			{ "TXT_KEY_LEADER_LIKED_LIBERATOR", "TXT_KEY_LEADER_DISLIKED_LIBERATOR" },
 			{ "TXT_KEY_LEADER_LIKED_OCCUPIER", "TXT_KEY_LEADER_DISLIKED_OCCUPIER" },
@@ -4064,11 +4064,11 @@ void CvGameTextMgr::parseLeaderPreferences(CvWStringBuffer& szHelpString, Leader
 			// an occupation counts only until peace
 			if (iMax != 0)
 			{
-				szLine += gDLL->getText((iI == LIBERATION_AGENDA_OCCUPIER) ? "TXT_KEY_LEADER_AGENDA_PER_CITY_MAX_PEACE" : "TXT_KEY_LEADER_AGENDA_PER_CITY_MAX", iAttitude, iMax);
+				szLine += gDLL->getText((iI == AGENDA_OCCUPIED_CITIES) ? "TXT_KEY_LEADER_AGENDA_PER_CITY_MAX_PEACE" : "TXT_KEY_LEADER_AGENDA_PER_CITY_MAX", iAttitude, iMax);
 			}
 			else
 			{
-				szLine += gDLL->getText((iI == LIBERATION_AGENDA_OCCUPIER) ? "TXT_KEY_LEADER_AGENDA_PER_CITY_PEACE" : "TXT_KEY_LEADER_AGENDA_PER_CITY", iAttitude);
+				szLine += gDLL->getText((iI == AGENDA_OCCUPIED_CITIES) ? "TXT_KEY_LEADER_AGENDA_PER_CITY_PEACE" : "TXT_KEY_LEADER_AGENDA_PER_CITY", iAttitude);
 			}
 		}
 		appendPreferenceLine(szHelpString, szLine, bFirst);

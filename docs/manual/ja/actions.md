@@ -246,6 +246,7 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 | `iResearch` | 今研究している技術のビーカー。 |
 | `iGoldenAgePercent` | 通常の長さのこの % の黄金時代（100 = 通常）。黄金時代のあいだなら、その分だけ延びます。 |
 | `iGreatGeneralPoints` | 大将軍の経験ポイント。 |
+| `iCombatLevel`（v4） | 文明の戦闘レベル。志向の [CombatLevel](trait-military.md) があるときに、全ユニットの戦闘力が変わります。負なら下がり、合計が 0 より下にはなりません。 |
 | `FreeTraits` | この志向を得ます（`TraitType` の一覧）。永続です。`iTraitTurns` を付けると期間つきになります。 |
 | `iTraitTurns` | `FreeTraits` の志向を持つターン数。すでに期間つきで持っている志向は、長い方になります。 |
 | `LeaderType`（v3） | 指導者がこの指導者（`LEADER_...`）に替わります。下を参照してください。 |

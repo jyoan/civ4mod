@@ -5685,8 +5685,8 @@
 		</CivicInfo>
 		<CivicInfo>
 			<CivicOptionType>CIVICOPTION_LABOR</CivicOptionType>
-			<Type>CIVIC_TEST_GENERAL_LEVEL</Type>
-			<Description>TXT_KEY_CIVIC_TEST_GENERAL_LEVEL</Description>
+			<Type>CIVIC_TEST_COMBAT_LEVEL</Type>
+			<Description>TXT_KEY_CIVIC_TEST_COMBAT_LEVEL</Description>
 			<Civilopedia>TXT_KEY_CLAUDE_TEST_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_CLAUDE_TEST_PEDIA</Strategy>
 			<Button>,Art/Interface/Buttons/Civics/Free_Speech.dds,Art/Interface/Buttons/Civics_Civilizations_Religions_Atlas.dds,2,3</Button>
@@ -5696,7 +5696,7 @@
 				<TraitType>TRAIT_TEST_AI</TraitType>
 			</PrereqOrTraits>
 			<FreeTraits>
-				<TraitType>TRAIT_TEST_GENERAL_LEVEL</TraitType>
+				<TraitType>TRAIT_TEST_COMBAT_LEVEL</TraitType>
 			</FreeTraits>
 			<iAnarchyLength>0</iAnarchyLength>
 			<Upkeep>UPKEEP_LOW</Upkeep>

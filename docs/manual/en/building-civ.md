@@ -413,35 +413,43 @@ Python: `CvLeaderHeadInfo.getNumPreferences(iList)`, `getPreferenceType(iList, i
 </BonusPreferences>
 ```
 
-### LeaderHeadInfo/LiberationAgenda (v4)
+### LeaderHeadInfo/Agendas, LiberateAttitudeThreshold (v4)
 
-How a leader the AI plays feels about giving cities back and about holding them. Written after `BonusPreferences`, before `Traits`.
+What a leader the AI plays likes or dislikes in what the others do. Written after `BonusPreferences`, before `Traits`, in this order. `Agendas` is a list of `Agenda`, with at most one of each type.
 
-| Element | Type | Default | Meaning |
+| Element of `Agenda` | Type | Default | Meaning |
 |---|---|---|---|
-| `Liberator/iAttitudeChange` | int | 0 | Added toward a civilization for each conquered city it has given back. |
-| `Occupier/iAttitudeChange` | int | 0 | Added toward a civilization for each city it holds that it took by conquest from an enemy it is at war with. Negative to dislike it. Gone with peace. |
-| `iMaxAttitudeChange` of `Liberator` and `Occupier` | int | 0 | The most in all (with `-4` it goes no lower than -4). 0 is no limit. |
-| `AttitudeText` of `Liberator` and `Occupier` | text key | none | A line of the attitude of its own for this leader. `%D1` is the value, `%s2` the names of the cities. |
-| `PediaText` of `Liberator` and `Occupier` | text key | none | A line of its own in the Civilopedia. `%D1` is the value for each city, `%D2` the limit (0 without one). |
-| `LiberateAttitudeThreshold` | attitude | none | The AI gives back a city it conquers to a player it likes this much or more. |
+| `AgendaType` | name | needed | What is counted: see the table below. |
+| `iAttitudeChange` | int | needed | Added to the attitude toward a civilization for each one. Negative to dislike it. |
+| `iMaxAttitudeChange` | int | 0 | The most in all (with `-4` it goes no lower than -4). 0 is no limit. |
+| `AttitudeText` | text key | none | A line of the attitude of its own for this leader. `%D1` is the value, `%s2` the names of the cities. |
+| `PediaText` | text key | none | A line of its own in the Civilopedia. `%D1` is the value for each one, `%D2` the limit (0 without one). |
+
+| `AgendaType` | What is counted |
+|---|---|
+| `AGENDA_LIBERATED_CITIES` | The cities the other civilization conquered and gave back. |
+| `AGENDA_OCCUPIED_CITIES` | The cities it holds that it took by conquest from an enemy it is at war with. Not any more once there is peace. |
+
+With `LiberateAttitudeThreshold` (the name of an attitude), the AI gives back a city it conquers to a player it likes this much or more.
 
 - The attitude shows the cities behind it, such as "+3: You gave cities back to their people (Delhi, Timbuktu)" and "-3: You are occupying the cities of others (Gao) until peace".
 - The page of the leader in the Civilopedia says it among the likes and dislikes, such as "Likes the liberation of cities (+2 for each city, up to +3)".
 - The AI gives a city back only to whom a human could give it (the same team, a vassal, or a player with open borders). With open borders it needs `LiberateAttitudeThreshold`. An AI with a trait that reacts to a liberation (`OnCityLiberated` and the like) does it from cautious on, even without `LiberateAttitudeThreshold`.
 
 ```xml
-<LiberationAgenda>
-	<Liberator>
+<Agendas>
+	<Agenda>
+		<AgendaType>AGENDA_LIBERATED_CITIES</AgendaType>
 		<iAttitudeChange>1</iAttitudeChange>
 		<iMaxAttitudeChange>3</iMaxAttitudeChange>
-	</Liberator>
-	<Occupier>
+	</Agenda>
+	<Agenda>
+		<AgendaType>AGENDA_OCCUPIED_CITIES</AgendaType>
 		<iAttitudeChange>-1</iAttitudeChange>
 		<iMaxAttitudeChange>-4</iMaxAttitudeChange>
-	</Occupier>
-	<LiberateAttitudeThreshold>ATTITUDE_CAUTIOUS</LiberateAttitudeThreshold>
-</LiberationAgenda>
+	</Agenda>
+</Agendas>
+<LiberateAttitudeThreshold>ATTITUDE_CAUTIOUS</LiberateAttitudeThreshold>
 ```
 
 ### LeaderHeadInfo/StartLeader (v3)

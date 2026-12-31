@@ -1,20 +1,21 @@
 // CvCommander.cpp (added by Trait Workshop)
 //
-// Commander of the traits: the player has a commander (a unit of CommanderUnitClass) instead of great generals.
+// Commander of the traits: the player has a commander (a unit of UnitClassType) instead of great generals.
 // - The commander has tactics: promotions it takes like any unit, on its level-ups. The units on its plot have them
 //   meanwhile (StackPromotions of the same trait with bStackHeldOnly).
-// - Each tactic is also a trait (CommanderTactics), whose FreePromotionSets give these promotions. It is learned when the
+// - Each tactic is also a trait (TacticTraits), whose FreePromotionSets give these promotions. It is learned when the
 //   commander has all of them.
 // - A great general who would be born gives a right to spread instead (CvPlayer::createGreatPeople), as long as there is a
 //   tactic left without one. With a right and a learned tactic the player gets the trait of the tactic: a human player
 //   chooses it in a popup (also from the military advisor), the AI takes the first of the list at once.
-// - The commander gets the experience that a unit on its plot gains in a battle, at most iCommanderExperiencePerCombat
+// - The commander gets the experience that a unit on its plot gains in a battle, at most iMaxExperiencePerCombat
 //   of each battle (-1 or left out: all of it).
 //
-// GreatGeneralLevel of the traits, with or without a commander: each great general that counts is a level, and all the
-// units of the player have iGeneralLevelCombatPercent % combat strength for each level, up to iMaxGeneralLevel.
-// bNoGeneralUnit: the great general does not appear then. bAfterTactics: only a great general that does not become a
-// right to spread (all the tactics are spread, or have their right).
+// CombatLevel of the traits, with or without a commander: all the units of the player have iCombatPercent % combat strength
+// for each level, up to iMaxLevel. The levels come from the Actions (Do/iCombatLevel, for all the traits with CombatLevel)
+// and, with bGreatGenerals, from the great generals: each one that counts is a level. bNoGreatGeneralUnit: the great general
+// does not appear then. bAfterTactics: only a great general that does not become a right to spread (all the tactics are
+// spread, or have their right).
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -141,7 +142,7 @@ int CvPlayer::countCommanderTacticsReady() const
 
 
 // A great general is born (createGreatPeople). Commander: a right to spread a tactic, while there is a tactic left without
-// one. GreatGeneralLevel: a level for the combat % of all the units. Returns true when the great general does not appear
+// one. CombatLevel: a level for the combat % of all the units. Returns true when the great general does not appear
 // then; the threshold goes up as for a great general
 bool CvPlayer::takeGreatGeneral(UnitTypes eGreatPerson, bool bIncrementExperience)
 {
@@ -156,7 +157,7 @@ bool CvPlayer::takeGreatGeneral(UnitTypes eGreatPerson, bool bIncrementExperienc
 	}
 
 	bRight = (countCommanderTacticsLeft() > m_iCommanderRights);
-	bNoUnit = countGreatGeneralLevel(bRight);
+	bNoUnit = countGreatGeneralCombatLevel(bRight);
 
 	if (!bRight && !bNoUnit)
 	{
@@ -192,9 +193,9 @@ bool CvPlayer::takeGreatGeneral(UnitTypes eGreatPerson, bool bIncrementExperienc
 }
 
 
-// GreatGeneralLevel: a level for this great general when a held trait counts it (bRight: it becomes a right of Commander,
+// CombatLevel: a level for this great general when a held trait counts it (bRight: it becomes a right of Commander,
 // which a trait with bAfterTactics does not count). Returns true when one of those traits keeps the great general from appearing
-bool CvPlayer::countGreatGeneralLevel(bool bRight)
+bool CvPlayer::countGreatGeneralCombatLevel(bool bRight)
 {
 	CvWString szBuffer;
 	bool bCounts = false;
@@ -211,14 +212,14 @@ bool CvPlayer::countGreatGeneralLevel(bool bRight)
 	{
 		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
 
-		if (kTrait.getGeneralLevelCombatPercent() == 0 || (bRight && kTrait.isGeneralLevelAfterTactics())
-			|| (kTrait.getMaxGeneralLevel() >= 0 && getTraitGeneralLevel(aeTraits[iI]) >= kTrait.getMaxGeneralLevel()))
+		if (kTrait.getCombatLevelPercent() == 0 || !kTrait.isCombatLevelGreatGenerals() || (bRight && kTrait.isCombatLevelAfterTactics())
+			|| (kTrait.getMaxCombatLevel() >= 0 && getTraitCombatLevel(aeTraits[iI]) >= kTrait.getMaxCombatLevel()))
 		{
 			continue;
 		}
 
 		bCounts = true;
-		bNoUnit = (bNoUnit || kTrait.isNoGeneralUnit());
+		bNoUnit = (bNoUnit || kTrait.isCombatLevelNoGreatGeneralUnit());
 	}
 
 	if (!bCounts)
@@ -226,41 +227,53 @@ bool CvPlayer::countGreatGeneralLevel(bool bRight)
 		return false;
 	}
 
-	m_iGreatGeneralLevel++;
+	m_iCombatLevelGenerals++;
 	if (!bRight)
 	{
-		m_iGreatGeneralLevelNoRight++;
+		m_iCombatLevelGeneralsNoRight++;
 	}
 
-	szBuffer = gDLL->getText("TXT_KEY_MISC_GENERAL_LEVEL", getGreatGeneralLevel(), getGreatGeneralLevelCombatPercent());
+	szBuffer = gDLL->getText("TXT_KEY_MISC_COMBAT_LEVEL", getCombatLevel(), getCombatLevelPercent());
 	gDLL->getInterfaceIFace()->addMessage(getID(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_UNIT_GREATPEOPLE", MESSAGE_TYPE_MAJOR_EVENT, NULL, (ColorTypes)GC.getInfoTypeForString("COLOR_UNIT_TEXT"));
 
 	return bNoUnit;
 }
 
 
-// The level that a trait has: the great generals that count for it, up to its cap
-int CvPlayer::getTraitGeneralLevel(TraitTypes eTrait) const
+// Do/iCombatLevel of the Actions: levels for all the traits with CombatLevel. Not below no level at all
+void CvPlayer::changeActionCombatLevel(int iChange)
+{
+	m_iActionCombatLevel = std::max(-m_iCombatLevelGenerals, m_iActionCombatLevel + iChange);
+}
+
+
+// The level that a trait has: those of the Actions and the great generals that count for it, up to its cap
+int CvPlayer::getTraitCombatLevel(TraitTypes eTrait) const
 {
 	const CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
-	int iLevel = (kTrait.isGeneralLevelAfterTactics() ? m_iGreatGeneralLevelNoRight : m_iGreatGeneralLevel);
+	int iLevel = m_iActionCombatLevel;
 
-	if (kTrait.getMaxGeneralLevel() >= 0)
+	if (kTrait.isCombatLevelGreatGenerals())
 	{
-		iLevel = std::min(iLevel, kTrait.getMaxGeneralLevel());
+		iLevel += (kTrait.isCombatLevelAfterTactics() ? m_iCombatLevelGeneralsNoRight : m_iCombatLevelGenerals);
 	}
 
-	return iLevel;
+	if (kTrait.getMaxCombatLevel() >= 0)
+	{
+		iLevel = std::min(iLevel, kTrait.getMaxCombatLevel());
+	}
+
+	return std::max(0, iLevel);
 }
 
 
 // The highest level of the held traits with the combat %
-int CvPlayer::getGreatGeneralLevel() const
+int CvPlayer::getCombatLevel() const
 {
 	int iLevel = 0;
 	int iI;
 
-	if (m_iGreatGeneralLevel == 0 || getLeaderType() == NO_LEADER)
+	if ((m_iCombatLevelGenerals == 0 && m_iActionCombatLevel == 0) || getLeaderType() == NO_LEADER)
 	{
 		return 0;
 	}
@@ -268,9 +281,9 @@ int CvPlayer::getGreatGeneralLevel() const
 	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
 	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		if (GC.getTraitInfo(aeTraits[iI]).getGeneralLevelCombatPercent() != 0)
+		if (GC.getTraitInfo(aeTraits[iI]).getCombatLevelPercent() != 0)
 		{
-			iLevel = std::max(iLevel, getTraitGeneralLevel(aeTraits[iI]));
+			iLevel = std::max(iLevel, getTraitCombatLevel(aeTraits[iI]));
 		}
 	}
 
@@ -279,12 +292,12 @@ int CvPlayer::getGreatGeneralLevel() const
 
 
 // The combat % of all the units from the levels
-int CvPlayer::getGreatGeneralLevelCombatPercent() const
+int CvPlayer::getCombatLevelPercent() const
 {
 	int iPercent = 0;
 	int iI;
 
-	if (m_iGreatGeneralLevel == 0 || getLeaderType() == NO_LEADER)
+	if ((m_iCombatLevelGenerals == 0 && m_iActionCombatLevel == 0) || getLeaderType() == NO_LEADER)
 	{
 		return 0;
 	}
@@ -292,7 +305,7 @@ int CvPlayer::getGreatGeneralLevelCombatPercent() const
 	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
 	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		iPercent += getTraitGeneralLevel(aeTraits[iI]) * GC.getTraitInfo(aeTraits[iI]).getGeneralLevelCombatPercent();
+		iPercent += getTraitCombatLevel(aeTraits[iI]) * GC.getTraitInfo(aeTraits[iI]).getCombatLevelPercent();
 	}
 
 	return iPercent;
@@ -552,7 +565,7 @@ void CvUnit::doStackSourcePromotion(bool bNewValue)
 }
 
 
-// An AI commander on its level-up: the first tactic that it can learn, in the order of CommanderTactics
+// An AI commander on its level-up: the first tactic that it can learn, in the order of TacticTraits
 void CvUnit::takeTactic()
 {
 	const CvTraitInfo* pTrait = GET_PLAYER(getOwnerINLINE()).getCommanderTrait();
@@ -598,9 +611,9 @@ void CvUnit::shareCommanderExperience(int iGain)
 	}
 
 	int iShare = iGain;
-	if (pTrait->getCommanderExperiencePerCombat() >= 0)
+	if (pTrait->getCommanderMaxExperiencePerCombat() >= 0)
 	{
-		iShare = std::min(iShare, pTrait->getCommanderExperiencePerCombat());
+		iShare = std::min(iShare, pTrait->getCommanderMaxExperiencePerCombat());
 	}
 
 	pUnitNode = pPlot->headUnitNode();

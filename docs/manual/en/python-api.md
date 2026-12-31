@@ -34,7 +34,7 @@ A wall stands on an edge of a tile. It stops the units of the teams at war with 
 | `CyPlayer.makeLabyrinth(iOpenPercent, iGateEdges)` | Builds a labyrinth on the land of the player now (what `raiseLabyrinth` does when war is declared). Returns `False` and does nothing if the land has walls already. |
 | `CyPlayer.hasLabyrinth()` | True if a tile of the player has a wall. |
 | `CyPlayer.clearLabyrinth()` | Removes the labyrinth walls of all the tiles of the player. The walls of `Borders/Wall` (a tag of the traits) stay. |
-| `CyPlot.getOutpostPlayer()` | The civilization that claims the tile with an `Outpost` improvement, -1 for none. |
+| `CyPlot.getOutpostPlayer()` | The civilization that claims the tile with an improvement with `bClaimsPlot`, -1 for none. |
 | `CyPlot.getLabyrinthWalls()` | The walls of the tile as bits: north 1, east 2, south 4, west 8 (`1 << CardinalDirectionTypes`). |
 | `CyPlot.isLabyrinthWall(eEdge)` | True if the tile has a wall on that edge. |
 | `CyPlot.setLabyrinthWall(eEdge, bValue)` | Puts (`True`) or removes (`False`) the wall on that edge of the tile. |

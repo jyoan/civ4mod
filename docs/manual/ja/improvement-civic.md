@@ -90,24 +90,34 @@
 <iCultureRange>2</iCultureRange>
 ```
 
-### ImprovementInfo/Outpost, bUpgradeUnworked
+### ImprovementInfo/bClaimsPlot, Outpost, bUpgradeUnworked（v4）
 
-- `Outpost` は、都市から離れた場所に建てて、そのタイルだけを自国の領土にする施設のノードです。子は `iCityDistance`・`iForeignCityDistance`・`iLostGold`（int）。`bUpgradeUnworked` は boolean です。
-- `iCityDistance`: 自国の都市圏の外で、どれかの自国の都市からこのマス数以内にだけ作れます。中立地に作るので、`bOutsideBorders` も 1 にします。
+- `bClaimsPlot`（boolean）: 1 なら、施設を建てたタイルが、都市が近くになくても自国の領土になります。中立地に建てるなら `bOutsideBorders` も 1 にします。
+- `Outpost`: 建てられる場所を都市との距離で絞り、失ったときの補償金を決めるノードです。子はどれも省略でき、書いたものだけが効きます。`bClaimsPlot` のない施設にも書けます。
+- `bUpgradeUnworked`（boolean）: 1 なら、市民が働かなくても `ImprovementUpgrade` の施設に育ちます。
+
+| `Outpost` の要素 | 型 | 初期値 | 内容 |
+|---|---|---|---|
+| `bOutsideCityRadius` | boolean | 0 | 1 なら、自国の都市圏の外にだけ作れます。 |
+| `iMaxCityDistance` | int | 0 | どれかの自国の都市から、このタイル数以内にだけ作れます。0 なら制限なし。 |
+| `iForeignCityExclusionRange` | int | 0 | 他の文明（蛮族を除く）の都市から、このタイル数以内には作れません。あとから都市ができると、`bClaimsPlot` の施設は失われます。0 なら制限なし。 |
+| `iCompensationGold` | int | 0 | `bClaimsPlot` の施設を、他の文明の都市か文化に奪われたときに得る金銭。ゲーム速度で増減します。 |
+
+- 他の文明の文化がタイルを取ると、`bClaimsPlot` の施設は失われます。略奪された場合は金銭がありません。
 - 資源の上だけにするには、`TerrainMakesValids` などを書かず、`BonusTypeStructs` に資源を並べます（`bBonusMakesValid` と `bBonusTrade` を 1）。資源は、ふつうの資源と同じく道路などで首都につながると使えます。
-- 他の文明（蛮族を除く）の都市が `iForeignCityDistance` 以内にできるか、他の文明の文化がタイルを取ると、施設は失われ、持ち主は `iLostGold`（ゲーム速度で増減）を得ます。略奪された場合は金銭がありません。他の文明の都市がこの距離以内にある場所には作れません。
-- `bUpgradeUnworked`: 市民が働かなくても `ImprovementUpgrade` の施設に育ちます。
-- 育ったあとの施設にも `Outpost` を書いてください。書かないと、育ったときに領土ではなくなります。国境の広がりは施設ごとの `iCulture`・`iCultureRange` です。
+- 育ったあとの施設にも `bClaimsPlot` を書いてください。書かないと、育ったときに領土ではなくなります。国境の広がりは施設ごとの `iCulture`・`iCultureRange` です。
 - 完成して領土になると、建てた文明の志向の `OnImprovementChanged`（`PyOnImprovementChanged`）が起きます。
-- AI の労働者も作ります。
+- AI の労働者は、都市圏の外の資源の上に `bClaimsPlot` の施設を作ります。
 
 ```xml
 <iCulture>20</iCulture>
 <iCultureRange>0</iCultureRange>
+<bClaimsPlot>1</bClaimsPlot>
 <Outpost>
-	<iCityDistance>6</iCityDistance>
-	<iForeignCityDistance>2</iForeignCityDistance>
-	<iLostGold>50</iLostGold>
+	<bOutsideCityRadius>1</bOutsideCityRadius>
+	<iMaxCityDistance>6</iMaxCityDistance>
+	<iForeignCityExclusionRange>2</iForeignCityExclusionRange>
+	<iCompensationGold>50</iCompensationGold>
 </Outpost>
 <bUpgradeUnworked>1</bUpgradeUnworked>
 ```

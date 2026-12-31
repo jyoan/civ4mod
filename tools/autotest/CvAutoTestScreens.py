@@ -189,7 +189,7 @@ def screenCommander(t):
 				pUnit.setHasPromotion(findType(szPromotion), True)
 		(pUnit, iIter) = pPlayer.nextUnit(iIter, False)
 	# the label of the combat level stands after the button
-	pPlayer.changeFreeTraitCount(findType('TRAIT_TEST_GENERAL_LEVEL'), 1)
+	pPlayer.changeFreeTraitCount(findType('TRAIT_TEST_COMBAT_LEVEL'), 1)
 	pPlayer.changeCombatExperience(pPlayer.greatPeopleThreshold(True) - pPlayer.getCombatExperience())
 	t.note('rights %d, ready %d' % (pPlayer.getCommanderRights(), pPlayer.countCommanderTacticsReady()))
 	CvScreensInterface.showMilitaryAdvisor()

@@ -45,6 +45,7 @@ Steam 版（英語）に Civ4 Multi Wiki の日本語化パッチ（for Steam 1.
 |---|---|
 | `check_refs.ps1` | 名前の参照の検査（build.bat が実行。下の節） |
 | `check_hooks.py` | XML の Python の式と `Actions` の検査（check_refs が実行） |
+| `check_names.py` | 最後のリリースより新しいタグの名前の検査と、旧名の使用の警告（check_refs が実行。規則は `docs/xml-rules.md`）。`--docs` を付けると、`docs/tags` とマニュアルにないタグも出す |
 | `check_xml.ps1` | XML の形式の検査（ゲームと同じ MSXML） |
 | `make_actions_schema.py` | `tools\actions_schema.xml` の `Actions` の要素を、各スキーマに書き込む。`--check` で確認 |
 | `launch.ps1` | Mod を指定して Civ4 を起動。起動中なら終了コード 2 で何もしない |

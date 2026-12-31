@@ -212,7 +212,7 @@ public:
 	bool isExtraWrapY() const;	// Exposed to Python (added by Trait Workshop)
 	bool isExtraMeltIce() const;	// Exposed to Python (added by Trait Workshop)
 
-	// MapWrap/bUnitsWrapX, bUnitsWrapY of the traits (added by Trait Workshop, CvMapWrap.cpp): the units of a player cross an edge of the
+	// MapWrap/bOwnerWrapX, bOwnerWrapY of the traits (added by Trait Workshop, CvMapWrap.cpp): the units of a player cross an edge of the
 	// map that is not connected. isWrapX, isWrapY, isWrap, plot and pointToPlot are for the exe: they follow the active
 	// player, whose screen shows the edges its units cross connected. The code of the DLL uses the INLINE functions
 	bool isUnitsWrapX(PlayerTypes ePlayer) const;
@@ -227,7 +227,7 @@ public:
 	void adjustEdgeStep(int& iDX, int& iDY) const;
 	int getUnitsStepDistance(int iFromX, int iFromY, int iToX, int iToY) const;
 	CvPlot* plotAcrossEdge(PlayerTypes ePlayer, int iX, int iY) const;
-	// The city plots and the culture of a player with bUnitsWrapX, bUnitsWrapY cross the edges too (added by Trait Workshop). From a city
+	// The city plots and the culture of a player with bOwnerWrapX, bOwnerWrapY cross the edges too (added by Trait Workshop). From a city
 	// to its plots: plotCityForUnits and plotXYForUnits with the player. From a plot to the cities around it: plotCityForAnyUnits (across
 	// the edges of any player), then CvCity::getCityPlotIndex of the city says whether the plot is one of its city plots
 	bool isUnitsWrap(PlayerTypes ePlayer) const;
@@ -315,7 +315,7 @@ public:
 	void setPeakRangesDirty();
 
 	void doOccupation();	// added by Trait Workshop: Borders/Occupation of the traits, once a turn (CvOccupation.cpp)
-	void updateFollowedBorders();	// added by Trait Workshop: Borders/Follow of the traits (CvBorderFollow.cpp)
+	void updateFollowedBorders();	// added by Trait Workshop: Borders/ExtendAlong of the traits (CvBorderFollow.cpp)
 
 	void resetPathDistance();																		// Exposed to Python
 	int calculatePathDistance(CvPlot *pSource, CvPlot *pDest);	// Exposed to Python
@@ -384,7 +384,7 @@ protected:
 	std::vector<int> m_aiMeltedIceFeatures;
 	std::vector<int> m_aiMeltedIceVarieties;
 
-	// MapWrap/bUnitsWrapX, bUnitsWrapY of the traits (added by Trait Workshop): the players whose units cross the edges. Saved, not asked
+	// MapWrap/bOwnerWrapX, bOwnerWrapY of the traits (added by Trait Workshop): the players whose units cross the edges. Saved, not asked
 	// from the traits, because the sight of the units on the map was counted with them. m_bAny...: whether there is any
 	bool m_abUnitsWrapX[MAX_PLAYERS];
 	bool m_abUnitsWrapY[MAX_PLAYERS];

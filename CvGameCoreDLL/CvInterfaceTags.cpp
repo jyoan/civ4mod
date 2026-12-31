@@ -138,9 +138,22 @@ void CvDLLWidgetData::parseImprovementLimit(ImprovementTypes eImprovement, const
 		}
 
 		// Outpost of the improvements: where it may stand
-		if (szLimit.empty() && !pMissionPlot->isOutpostSite(eImprovement, ePlayer))
+		if (szLimit.empty())
 		{
-			szLimit = gDLL->getText("TXT_KEY_IMPROVEMENT_OUTPOST_SITE", GC.getImprovementInfo(eImprovement).getOutpostCityDistance());
+			switch (pMissionPlot->getOutpostSiteLimit(eImprovement, ePlayer))
+			{
+			case OUTPOST_SITE_CITY_RADIUS:
+				szLimit = gDLL->getText("TXT_KEY_IMPROVEMENT_OUTPOST_OUTSIDE_RADIUS");
+				break;
+			case OUTPOST_SITE_TOO_FAR:
+				szLimit = gDLL->getText("TXT_KEY_IMPROVEMENT_OUTPOST_MAX_DISTANCE", GC.getImprovementInfo(eImprovement).getOutpostMaxCityDistance());
+				break;
+			case OUTPOST_SITE_FOREIGN_CITY:
+				szLimit = gDLL->getText("TXT_KEY_IMPROVEMENT_OUTPOST_FOREIGN_CITY", GC.getImprovementInfo(eImprovement).getOutpostForeignCityExclusionRange());
+				break;
+			default:
+				break;
+			}
 		}
 
 		if (!szLimit.empty())

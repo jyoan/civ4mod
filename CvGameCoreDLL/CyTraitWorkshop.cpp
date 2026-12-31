@@ -1567,7 +1567,7 @@ int CyCity::getGreatPeopleHurryPoints()
 	return m_pCity ? m_pCity->getGreatPeopleHurryPoints() : 0;
 }
 
-// iGreatPeoplePoolPercent of the traits (added by Trait Workshop)
+// iGreatPeopleToCapitalPercent of the traits (added by Trait Workshop)
 int CyCity::getGreatPeoplePoolProgress()
 {
 	return m_pCity ? m_pCity->getGreatPeoplePoolProgress() : 0;
@@ -2328,15 +2328,15 @@ void CyPlayer::showCommanderPopup()
 	}
 }
 
-// GreatGeneralLevel of the traits (added by Trait Workshop)
-int CyPlayer::getGreatGeneralLevel()
+// CombatLevel of the traits (added by Trait Workshop)
+int CyPlayer::getCombatLevel()
 {
-	return m_pPlayer ? m_pPlayer->getGreatGeneralLevel() : 0;
+	return m_pPlayer ? m_pPlayer->getCombatLevel() : 0;
 }
 
-int CyPlayer::getGreatGeneralLevelCombatPercent()
+int CyPlayer::getCombatLevelPercent()
 {
-	return m_pPlayer ? m_pPlayer->getGreatGeneralLevelCombatPercent() : 0;
+	return m_pPlayer ? m_pPlayer->getCombatLevelPercent() : 0;
 }
 
 // Liberation and occupation

@@ -176,11 +176,11 @@
 - Python: `CvTraitInfo.isConquestKnowledge()`・`isConquestTech()`・`isConquestTechFromBarbarians()`・`getConquestResearchPerPopulation()`・`getConquestResearchBuildingCostPercent()`・`getConquestResearchCulturePercent()`
 - 検証: `TRAIT_TEST_KNOWLEDGE`
 
-## `TraitInfo/Siege`（`iMaxGap`・`iFoodPercent`・`iSurrenderTurns`・`iGarrisonDamage`・`iGarrisonDamageLimit`）
+## `TraitInfo/Siege`（`iMaxOpenPlots`・`iFoodPercent`・`iSurrenderTurns`・`iGarrisonDamage`・`iGarrisonDamageLimit`）
 
 - ファイル: `CIV4TraitInfos.xml`（`Borders` の後）
 - 2026-12-25。コードは `CvSiege.cpp`。使う指導者: アッシュールバニパル（`civ-design`）。
-- 包囲の条件: 敵の都市の周囲 8 タイルで、ふさがれていないタイルが続けて `iMaxGap` 以下で、志向を持つプレイヤーの陸の戦闘ユニット（`CvUnit::canOccupyLand`）が 1 体以上そこにいる。平地の内陸の都市なら、省略時の 1 で最少 4 タイル。
+- 包囲の条件: 敵の都市の周囲 8 タイルで、ふさがれていないタイルが続けて `iMaxOpenPlots` 以下で、志向を持つプレイヤーの陸の戦闘ユニット（`CvUnit::canOccupyLand`）が 1 体以上そこにいる。平地の内陸の都市なら、省略時の 1 で最少 4 タイル。
 - ふさがれたタイル（`CvCity::getSiegeClosedPlots`）:
   - 都市の持ち主と交戦中のユニットがいる（どの文明でもよい。海のタイルは船）。守れないユニット・姿の見えないユニットは数えない（`CvUnit::canSiege`）。
   - 船が海上封鎖している水のタイル。
@@ -198,7 +198,7 @@
 - 複数の志向: 一番早く開城する志向の値を、まとめて使う（`CvPlayer::getSiegeTrait`）。
 - データ: `CvCity::m_eBesieger`・`m_iSiegeTurns`（`CvCity` のブロックの `uiFlag` 7）。
 - 表示: 包囲の始まりと終わり、食料が尽きてからの残りターン数、開城のメッセージ（`TXT_KEY_MISC_SIEGE_〜`）。都市の説明に、包囲している文明と開城までのターン数。志向を持つプレイヤーには、戦争中の敵の都市に「周囲で続けて空いているタイル」（`CvGameTextMgr::setCityHelpSiege`）。
-- 説明文: `TXT_KEY_TRAIT_SIEGE`（`iMaxGap` 0 は `_FULL`）、`_NO_FOOD`（`iFoodPercent` があれば `_FOOD`）、`_GARRISON_DAMAGE`、`_SURRENDER`（`CvGameTextMgr::parseTraitSiege`）
+- 説明文: `TXT_KEY_TRAIT_SIEGE`（`iMaxOpenPlots` 0 は `_FULL`）、`_NO_FOOD`（`iFoodPercent` があれば `_FOOD`）、`_GARRISON_DAMAGE`、`_SURRENDER`（`CvGameTextMgr::parseTraitSiege`）
 - AI（`CvUnitAI::AI_siegeMove`。`AI_update` から、ユニットの役割ごとの行動の前に呼ぶ）:
   - 囲む側: 敵の都市の隣に着いた軍が、強攻できるほど強くなく（戦力の比が 250 未満）、守備隊の 1.5 倍以上の数がいるとき、足りないタイルへ兵を分ける。タイルの数が一番少なく、防御の高い組み合わせを選ぶ。囲んだ軍は、開城するか囲みが崩れるまで動かない。
   - 囲まれた側: 都市の守備隊が隣の敵を攻撃する。勝率の基準は 55%、食料が尽きると 40%、最後のターンは問わない。最後のターンの前は、1 部隊は残る。
@@ -421,29 +421,30 @@
 
 - ファイル: `CIV4TraitInfos.xml`
 - 2026-12-30。指揮官（徴姉妹の徴弐のための試作。実在の文明はまだ使わない）。
-- 大将軍の代わりに、指揮官が習得した戦術を全軍に普及する。指揮官は `CommanderUnitClass` のユニットで、戦術はレベルアップで取る昇進。
-  - `<CommanderUnitClass>`（省略不可）
-  - `<iCommanderExperiencePerCombat>`: 指揮官と同じタイルの自分の陸上ユニットが戦闘で経験値を得たとき、指揮官もその分を得る。ここは 1 回の戦闘で得る上限。**省略か `-1` で上限なし**、`0` で得ない。
-  - `<CommanderTactics>`（省略不可）: `TraitType` を何個でも。1 つの戦術 = 1 つの「普及の志向」で、その志向の `FreePromotionSets` の昇進が戦術の昇進。
+- 大将軍の代わりに、指揮官が習得した戦術を全軍に普及する。指揮官は `UnitClassType` のユニットで、戦術はレベルアップで取る昇進。
+  - `<UnitClassType>`（省略不可）: 指揮官のユニットクラス
+  - `<iMaxExperiencePerCombat>`: 指揮官と同じタイルの自分の陸上ユニットが戦闘で経験値を得たとき、指揮官もその分を得る。ここは 1 回の戦闘で得る上限。**省略か `-1` で上限なし**、`0` で得ない。
+  - `<TacticTraits>`（省略不可）: `TraitType` を何個でも。1 つの戦術 = 1 つの「普及の志向」で、その志向の `FreePromotionSets` の昇進が戦術の昇進。
 - **指揮下（近くにいる間だけ）**: 同じ志向の `StackPromotions` に、組のユニットクラス = 指揮官、昇進 = 戦術の昇進、`bStackHeldOnly` を書く。指揮官が取った昇進が、同じタイルにいる間だけ付く。
 - **普及（永続）**: 普及の志向の `FreePromotionSets` で同じ昇進を配り、`bFreePromotionExistingUnits` を付ける。指揮下と普及は同じ昇進なので、重ならない。
 - **習得**: 指揮官のユニットが、普及の志向の `FreePromotionSets` の昇進をすべて持っていること。指揮官しか取れないようにするには、指揮官だけの兵科（`UnitCombatType`）を作り、昇進の `UnitCombats` をその兵科にする。
-- **大将軍**: 大将軍が生まれる場面（`CvPlayer::createGreatPeople` の、指揮ユニット = `iLeaderExperience` か `LeaderPromotion` のあるユニット）で、まだ普及していない戦術の数が持っている「普及の権利」より多いあいだは、大将軍の代わりに権利が 1 つ増える（必要な戦闘経験値は大将軍と同じように上がる）。普及できる戦術がなくなったら、大将軍は通常どおり生まれる。そのあとの大将軍を戦闘力に変えるには `GreatGeneralLevel` の `bAfterTactics`。
-- **普及**: 権利があり、習得した未普及の戦術があるとき、人間は選択画面（「あとで決める」もできる。軍事アドバイザー（F5）の戦闘経験のバーの隣のボタンから、いつでも開き直せる）、AI は `CommanderTactics` の先頭からすぐに普及する。普及は志向の付与（`changeFreeTraitCount`）で、セーブに増えるのは権利の数だけ（`CvPlayer` のブロックの `uiFlag` 17）。
-- **AI の指揮官**: 戦闘経験を受けてレベルアップできるようになったら、`CommanderTactics` の先頭から取れる戦術を取る（`CvUnit::takeTactic`）。指揮官は主力の攻撃部隊に同行する（`StackPromotions` の「AI の同行」）。
+- **大将軍**: 大将軍が生まれる場面（`CvPlayer::createGreatPeople` の、指揮ユニット = `iLeaderExperience` か `LeaderPromotion` のあるユニット）で、まだ普及していない戦術の数が持っている「普及の権利」より多いあいだは、大将軍の代わりに権利が 1 つ増える（必要な戦闘経験値は大将軍と同じように上がる）。普及できる戦術がなくなったら、大将軍は通常どおり生まれる。そのあとの大将軍を戦闘力に変えるには `CombatLevel` の `bGreatGenerals` と `bAfterTactics`。
+- **普及**: 権利があり、習得した未普及の戦術があるとき、人間は選択画面（「あとで決める」もできる。軍事アドバイザー（F5）の戦闘経験のバーの隣のボタンから、いつでも開き直せる）、AI は `TacticTraits` の先頭からすぐに普及する。普及は志向の付与（`changeFreeTraitCount`）で、セーブに増えるのは権利の数だけ（`CvPlayer` のブロックの `uiFlag` 17）。
+- **AI の指揮官**: 戦闘経験を受けてレベルアップできるようになったら、`TacticTraits` の先頭から取れる戦術を取る（`CvUnit::takeTactic`）。指揮官は主力の攻撃部隊に同行する（`StackPromotions` の「AI の同行」）。
 - 指揮官のユニットは自分で作る（`iCombat` 0、`iCost -1`、指揮ユニットにしない）。与え方は志向の `Actions`（`OnGained` の `Units`）など。死亡すると戻らない（復活はまだない）。
 - 撤退率は、昇進を自分で選ばずに得た場合も上限（`MAX_WITHDRAWAL_PROBABILITY`）を超えないようにした（全ユニット共通。`CvUnit::withdrawalProbability`）。
 - 実装: `CvCommander.cpp`。選択の送信は ModNetMessage `-20261230`。説明文 `TXT_KEY_TRAIT_COMMANDER`・`_COMMANDER_EXPERIENCE`・`_COMMANDER_EXPERIENCE_CAP`。Python は `CyPlayer.isCommanderPlayer()`・`getCommanderRights()`・`countCommanderTacticsLeft()`・`countCommanderTacticsReady()`・`showCommanderPopup()`
 
-## `TraitInfo/GreatGeneralLevel`
+## `TraitInfo/CombatLevel`
 
 - ファイル: `CIV4TraitInfos.xml`
-- 2026-12-30。大将軍が生まれるたびに、全ユニットの戦闘力が上がる（FFH2 の「文明の戦闘レベル」が元）。指揮官（`Commander`）がなくても使える。実在の文明はまだ使わない。
-  - `<iGeneralLevelCombatPercent>`（省略不可）: レベル 1 につき全ユニットの戦闘力 +X%。
-  - `<iMaxGeneralLevel>`: レベルの上限。省略か `-1` で上限なし。上限に達したあとの大将軍は、このタグがないのと同じように生まれる。
-  - `<bNoGeneralUnit>`: `1` なら、レベルが上がるときは大将軍が現れない（必要な戦闘経験値は大将軍と同じように上がる）。
+- 2026-12-30。文明の戦闘レベルにつき、全ユニットの戦闘力が上がる（FFH2 の「文明の戦闘レベル」が元）。レベルを上げるのは、大将軍（`bGreatGenerals`）と `Actions` の `iCombatLevel`（2026-12-31 のレビューで、大将軍だけの仕組みから分けた）。指揮官（`Commander`）がなくても使える。実在の文明はまだ使わない。
+  - `<iCombatPercent>`（省略不可）: レベル 1 につき全ユニットの戦闘力 +X%。
+  - `<iMaxLevel>`: レベルの上限。省略か `-1` で上限なし。上限に達したあとの大将軍は、このタグがないのと同じように生まれる。
+  - `<bGreatGenerals>`: `1` なら、大将軍が生まれるたびにレベルが 1 上がる。次の 2 つは、これと一緒に使う。
+  - `<bNoGreatGeneralUnit>`: `1` なら、レベルが上がるときは大将軍が現れない（必要な戦闘経験値は大将軍と同じように上がる）。
   - `<bAfterTactics>`: `1` なら、指揮官の「普及の権利」にならなかった大将軍だけを数える（戦術を配り終えたあと）。指揮官がなければすべて数える。
-- レベルは `CvPlayer` に 2 つ持つ（数えた大将軍の数と、そのうち権利にならなかった数。ブロックの `uiFlag` 18）。複数の志向が持っていれば、それぞれの条件と上限で計算して % を合計する。
+- レベルは `CvPlayer` に 2 つ持つ（数えた大将軍の数と、そのうち権利にならなかった数。ブロックの `uiFlag` 18）。`iCombatLevel` の分は別に 1 つ持つ（`m_iActionCombatLevel`。`uiFlag` 20。すべての志向に共通で、大将軍の数を足しても 0 を下回らない値で止める）。複数の志向が持っていれば、それぞれの条件と上限で計算して % を合計する。
 - 戦闘力は `CvUnit::getExtraCombatPercent` に足す（陸・海・空のすべてのユニット。防御も含む）。閾値は BtS のまま（30、60、90…）。
-- 表示: ユニットのマウスオーバー、戦闘の予測、軍事アドバイザー（F5）の戦闘経験のバーの隣。説明文 `TXT_KEY_TRAIT_GENERAL_LEVEL`・`_AFTER_TACTICS`・`_NO_UNIT`・`_MAX`。
-- Python: `CyPlayer.getGreatGeneralLevel()`・`getGreatGeneralLevelCombatPercent()`、`CvTraitInfo.getGeneralLevelCombatPercent()`・`getMaxGeneralLevel()`・`isNoGeneralUnit()`・`isGeneralLevelAfterTactics()`
+- 表示: ユニットのマウスオーバー、戦闘の予測、軍事アドバイザー（F5）の戦闘経験のバーの隣。説明文 `TXT_KEY_TRAIT_COMBAT_LEVEL`（`bGreatGenerals` があれば `_GENERALS`）・`_AFTER_TACTICS`・`_NO_UNIT`・`_MAX`。
+- Python: `CyPlayer.getCombatLevel()`・`getCombatLevelPercent()`、`CvTraitInfo.getCombatLevelPercent()`・`getMaxCombatLevel()`・`isCombatLevelGreatGenerals()`・`isCombatLevelNoGreatGeneralUnit()`・`isCombatLevelAfterTactics()`

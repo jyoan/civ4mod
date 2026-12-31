@@ -48,6 +48,7 @@
 | `StackUnitClasses` | 必須。`<UnitClassType>` のリスト。どれか 1 つの自分のユニットがタイルにいれば、その組が有効になる。 |
 | `StackPromotionTypes` | 必須。`<PromotionType>` のリスト。昇進をすべて与える。 |
 | `StackUnitCombats` | `<UnitCombatType>` のリスト。昇進を得るユニットの兵科。省略すると、兵科のあるユニットすべて。 |
+| `bStackHeldOnly`（v4） | 1 なら、`StackUnitClasses` のユニットが自分で持っている昇進だけを、同じタイルのユニットに付ける。そのユニット自身の昇進は変えない。 |
 | `bStackUnitsToo` | 1 なら、`StackUnitClasses` のユニット自身も、組の対象になる自分の別のユニットが同じタイルにいる間、昇進を得る（兵科のない大将軍にも付き、軍と足並みを揃える）。 |
 
 - 対象のユニットは、同じタイルに組のユニットクラスの自分のユニット（自分自身を除く）がいる間その昇進を持ち、いなくなると失う。
@@ -74,25 +75,57 @@
 - Python: `CvTraitInfo.getNumStackPromotionSets()`、`getStackPromotionSetNumUnitClasses(i)`、`getStackPromotionSetUnitClass(i, j)`、`getStackPromotionSetNumPromotions(i)`、`getStackPromotionSetPromotion(i, j)`、`getStackPromotionSetNumUnitCombats(i)`、`getStackPromotionSetUnitCombat(i, j)`、`isStackPromotionSetStackUnitsToo(i)`。
 - AI は、組のユニットクラスのうち大将軍・指揮官（戦わないユニット）を、クラスごとに 1 体だけ主力の攻撃部隊に同行させる（使い切らない）。
 
-### TraitInfo/GreatGeneralLevel
+### TraitInfo/CombatLevel（v4）
 
-- 値: ノード。省略できる。大将軍が生まれるたびにレベルが上がり、全ユニットの戦闘力が上がる。
+- 値: ノード。省略できる。文明の戦闘レベル 1 につき、全ユニットの戦闘力が上がる。
 
 | タグ | 意味 |
 |---|---|
-| `iGeneralLevelCombatPercent` | 必須。レベル 1 につき全ユニットの戦闘力 +X%。 |
-| `iMaxGeneralLevel` | レベルの上限。省略か -1 で上限なし。 |
-| `bNoGeneralUnit` | 1 なら、レベルが上がるときは大将軍が現れない。 |
-| `bAfterTactics` | 1 なら、`Commander` の普及の権利にならなかった大将軍だけを数える。 |
+| `iCombatPercent` | 必須。レベル 1 につき全ユニットの戦闘力 +X%。 |
+| `iMaxLevel` | レベルの上限。省略か -1 で上限なし。 |
+| `bGreatGenerals` | 1 なら、大将軍が生まれるたびにレベルが 1 上がる。 |
+| `bNoGreatGeneralUnit` | `bGreatGenerals` と使う。1 なら、レベルが上がるときは大将軍が現れない。 |
+| `bAfterTactics` | `bGreatGenerals` と使う。1 なら、`Commander` の普及の権利にならなかった大将軍だけを数える。 |
+
+- レベルは、`Actions` の `iCombatLevel`（[actions.md](actions.md)）でも上げ下げできる。技術・勝利・建物の完成など、どの出来事でもよい。`CombatLevel` のある志向を複数持つときは、`iCombatLevel` はそのすべてに効く。
 
 ```xml
-<GreatGeneralLevel>
-	<iGeneralLevelCombatPercent>5</iGeneralLevelCombatPercent>
-	<bNoGeneralUnit>1</bNoGeneralUnit>
-</GreatGeneralLevel>
+<CombatLevel>
+	<iCombatPercent>5</iCombatPercent>
+	<bGreatGenerals>1</bGreatGenerals>
+	<bNoGreatGeneralUnit>1</bNoGreatGeneralUnit>
+</CombatLevel>
 ```
 
-- Python: `CyPlayer.getGreatGeneralLevel()`、`getGreatGeneralLevelCombatPercent()`、`CvTraitInfo.getGeneralLevelCombatPercent()`、`getMaxGeneralLevel()`、`isNoGeneralUnit()`、`isGeneralLevelAfterTactics()`。
+- Python: `CyPlayer.getCombatLevel()`、`getCombatLevelPercent()`、`CvTraitInfo.getCombatLevelPercent()`、`getMaxCombatLevel()`、`isCombatLevelGreatGenerals()`、`isCombatLevelNoGreatGeneralUnit()`、`isCombatLevelAfterTactics()`。
+
+### TraitInfo/Commander（v4）
+
+- 値: ノード。省略できる。大将軍の代わりに、指揮官のユニットが習得した戦術を、全軍に普及する。
+
+| タグ | 意味 |
+|---|---|
+| `UnitClassType` | 必須。指揮官のユニットクラス。 |
+| `iMaxExperiencePerCombat` | 指揮官と同じタイルの自分の陸上ユニットが戦闘で得た経験値を、指揮官も得る。その 1 回の戦闘の上限。省略か -1 で上限なし、0 で得ない。 |
+| `TacticTraits` | 必須。`<TraitType>` のリスト。1 つの戦術が 1 つの志向で、その志向の `FreePromotionSets` の昇進が戦術の昇進になる。 |
+
+- 指揮官が、ある戦術の昇進をすべて持つと、その戦術を習得したことになる。大将軍が生まれる場面で、大将軍の代わりに「普及の権利」を 1 つ得る。権利を使うと、習得した戦術の志向を文明が得る。人間は選択画面で選び、AI はリストの順に普及する。まだ普及していない戦術がなくなれば、大将軍はふつうに生まれる。
+- 戦術の志向の `FreePromotionSet` に `bFreePromotionExistingUnits` 1 を書くと、普及したときに、今いるユニットにも昇進が付く。
+- 指揮官と同じタイルのユニットにだけ先に効かせるには、`StackPromotions` に指揮官のユニットクラスと戦術の昇進を書き、`bStackHeldOnly` を 1 にする。
+- 指揮官は、`Actions` の `UnitClasses` などで自分で与える。指揮官だけの兵科（`UnitCombatType`）を作り、戦術の昇進の `UnitCombats` に書けば、ほかのユニットはその昇進を選べない。
+
+```xml
+<Commander>
+	<UnitClassType>UNITCLASS_EXAMPLE_COMMANDER</UnitClassType>
+	<iMaxExperiencePerCombat>1</iMaxExperiencePerCombat>
+	<TacticTraits>
+		<TraitType>TRAIT_EXAMPLE_SIEGE_TACTIC</TraitType>
+		<TraitType>TRAIT_EXAMPLE_HOME_TACTIC</TraitType>
+	</TacticTraits>
+</Commander>
+```
+
+- Python: `CyPlayer.isCommanderPlayer()`、`getCommanderRights()`、`countCommanderTacticsLeft()`、`countCommanderTacticsReady()`、`showCommanderPopup()`。
 
 ## ユニットの種類ごとの経験値・生産・アップグレード
 
@@ -282,7 +315,7 @@
 
 | タグ | 省略時 | 意味 |
 |---|---|---|
-| `iMaxGap` | 1 | 続けて空いていてよいタイルの数。1 なら、平地の都市は 1 つおきに 4 タイルをふさげば足りる。0 なら、8 タイルすべて。 |
+| `iMaxOpenPlots` | 1 | 続けて空いていてよいタイルの数。1 なら、平地の都市は 1 つおきに 4 タイルをふさげば足りる。0 なら、8 タイルすべて。 |
 | `iFoodPercent` | 0 | 包囲された都市に入る食料（%）。0 なら、まったく入らない。 |
 | `iSurrenderTurns` | 5 | 食料が尽きてから開城するまでのターン数。ゲーム速度で伸び縮みする。0 なら、開城しない。 |
 | `iGarrisonDamage` | 10 | 食料が尽きたあと、守備隊が毎ターン失う HP（最大 HP の %）。 |
@@ -292,7 +325,7 @@
 - 囲む側の陸の戦闘ユニットが、少なくとも 1 体は要る。
 - 包囲された都市は、都市のタイルでしか働けず、中のユニットは回復しない。食料が尽きると、人口が毎ターン 1 減る。
 - 開城すると、守備隊は解散する。都市は征服したことになるが、残った人口と建造物は減らない。周囲で一番強いユニットが入城する。
-- 囲みに `iMaxGap` を超える穴が開くと包囲が解け、ターン数は 0 に戻る。都市の持ち主は、自分のターンのうちに破ればよい。
+- 囲みに `iMaxOpenPlots` を超える穴が開くと包囲が解け、ターン数は 0 に戻る。都市の持ち主は、自分のターンのうちに破ればよい。
 - 都市にマウスを重ねると、包囲している文明と、開城までのターン数が出る。志向を持つプレイヤーには、戦争中の敵の都市に、あといくつ空いているかも出る。
 - 複数の志向が持つときは、一番早く開城する志向の値をまとめて使う。
 - **AI:** 志向を持つ AI は、強攻できない都市の周囲に軍を分けて待つ。包囲された AI は、守備隊が打って出る。
@@ -300,7 +333,7 @@
 
 ```xml
 <Siege>
-	<iMaxGap>1</iMaxGap>
+	<iMaxOpenPlots>1</iMaxOpenPlots>
 	<iSurrenderTurns>5</iSurrenderTurns>
 	<iGarrisonDamage>10</iGarrisonDamage>
 </Siege>

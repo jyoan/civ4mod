@@ -2,7 +2,7 @@
 //
 // The great people of a city: bUnsettleGreatPeople of the traits (a settled great person becomes a unit again,
 // CvCity::unsettleGreatPerson), GreatPeopleHurry (gold for the missing great people points, CvCity::hurryGreatPeople),
-// iGreatPeoplePoolPercent (the points of the cities go to the bar of the capital, CvCity::doGreatPeoplePool and
+// iGreatPeopleToCapitalPercent (the points of the cities go to the bar of the capital, CvCity::doGreatPeoplePool and
 // CvPlayer::doGreatPeoplePoolBirth) and the great person chosen from the stored points (CvCity::doGreatPeopleBirth,
 // CvCity::chooseGreatPeopleUnit, CvCityAI::AI_chooseTraitGreatPerson).
 
@@ -273,7 +273,7 @@ void CvCity::doGreatPeopleBirth()
 	}
 }
 
-// iGreatPeoplePoolPercent of the traits (added by Trait Workshop): the share of the points that reaches the capital
+// iGreatPeopleToCapitalPercent of the traits (added by Trait Workshop): the share of the points that reaches the capital
 int CvPlayer::getGreatPeoplePoolPercent() const
 {
 	return std::max(0, sumTraitValues(&CvTraitInfo::getGreatPeoplePoolPercent));
@@ -333,7 +333,7 @@ int CvCity::getGreatPeopleBarRate() const
 }
 
 // Each turn, instead of the bar of the city: its points and those stored in it before go to the capital, each kind to its own. What
-// iGreatPeoplePoolPercent leaves out is lost. false when the city keeps its points (added by Trait Workshop)
+// iGreatPeopleToCapitalPercent leaves out is lost. false when the city keeps its points (added by Trait Workshop)
 bool CvCity::doGreatPeoplePool()
 {
 	CvCity* pPoolCity = getGreatPeoplePoolCity();
@@ -376,7 +376,7 @@ void CvPlayer::doGreatPeoplePoolBirth()
 	}
 }
 
-// The help of the great people bar with iGreatPeoplePoolPercent of the traits (added by Trait Workshop)
+// The help of the great people bar with iGreatPeopleToCapitalPercent of the traits (added by Trait Workshop)
 void CvGameTextMgr::setGreatPeoplePoolHelp(CvWStringBuffer& szBuffer, const CvCity& kCity)
 {
 	CvCity* pPoolCity = kCity.getGreatPeoplePoolCity();

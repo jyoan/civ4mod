@@ -909,6 +909,7 @@
 		<element type="iExperience"/>
 		<element type="iHeal"/>
 		<element type="iMoves"/>
+		<element type="iCombatLevel"/>
 		<element type="FreeTraits"/>
 		<element type="LeaderType"/>
 		<element type="GreatPersonClassType"/>
@@ -941,6 +942,7 @@
 		<element type="Action" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="LeaderType" content="textOnly"/>
+	<ElementType name="iCombatLevel" content="textOnly" dt:type="int"/>
 	<!-- Actions: end -->
 	<ElementType name="PyOnCreated" content="textOnly"/>
 	<ElementType name="PyOnDeath" content="textOnly"/>

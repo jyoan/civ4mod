@@ -320,8 +320,8 @@
 - 例（農地を工房に替えると、そのタイルの都市に生産 30 × 速度）:
   - `gainImprovementProduction(pPlot.getWorkingCity(), improvementReplacedValue(eOld, eNew, 'IMPROVEMENT_WORKSHOP', {'IMPROVEMENT_FARM': scaleBySpeed(30, 'Train')}))`
 - `rewardImprovementReplaced(pPlayer, pPlot, eOld, eNew, 'IMPROVEMENT_WORKSHOP', {'IMPROVEMENT_TOWN': 100}, {'IMPROVEMENT_FARM': 30}, szGoldMessage, szProductionMessage)`（2026-12-05。人民公社の式を関数にした）: 古い施設ごとに、金（大商人の交易任務の金の 1/4 の %）と、タイルを使う都市への施設の転換の生産（× ゲーム速度 `Train`）を与える。テキストキーを渡せばメッセージも出す（金は施設名と金、生産は都市名と生産）。(金, 生産) を返す。
-- 拠点（施設の `Outpost`）は無所属のタイルに建てるので、領土になった直後にこの出来事を呼ぶ（2026-12-31。それまでは呼ばれなかった）。
-- `goldRush(pPlayer, pPlot, iPopulation, iUnhappyPopulation, lszBonuses, iMinPopulation, bOncePerBonus, szTextKey, szLeftTextKey)`（2026-12-31。オーストラリアの「ゴールドラッシュ」）: `pPlot` の資源を目当てに、出会った文明から人口が移る。最大の都市から `iPopulation`、不満のある都市から `iUnhappyPopulation`（`iMinPopulation` は残る）。移った人口は `pPlot` に近い都市から 1 ずつ。`lszBonuses`（空ならどの資源でも）、`bOncePerBonus`（資源の種類ごとに 1 回。移住があったときに数える）で絞る。
+- `bClaimsPlot` の施設は無所属のタイルに建てるので、領土になった直後にこの出来事を呼ぶ（2026-12-31。それまでは呼ばれなかった）。
+- `attractImmigrants(pPlayer, pPlot, iPopulation, iUnhappyPopulation, lszBonuses, iMinPopulation, bOncePerBonus, szTextKey, szLeftTextKey)`（2026-12-31。オーストラリアの「ゴールドラッシュ」）: `pPlot` の資源を目当てに、出会った文明から人口が移る。最大の都市から `iPopulation`、不満のある都市から `iUnhappyPopulation`（`iMinPopulation` は残る）。移った人口は `pPlot` に近い都市から 1 ずつ。`lszBonuses`（空ならどの資源でも）、`bOncePerBonus`（資源の種類ごとに 1 回。移住があったときに数える）で絞る。メッセージは `szTextKey`・`szLeftTextKey`（省略時は `TXT_KEY_MISC_IMMIGRANTS`・`_LEFT`）。
 - `playerData(pPlayer)`・`savePlayerData(pPlayer, dData)`: フックがプレイヤーごとに覚えておく辞書（`ScriptData` に pickle。セーブされる）。`playerCities(pPlayer)`: 都市の一覧。
 
 ## `gainExperience(pUnit, iExperience)`、`keepExperienceOnUpgrade(pUnit)`（共通関数）

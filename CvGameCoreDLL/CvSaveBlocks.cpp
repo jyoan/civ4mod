@@ -75,8 +75,9 @@ void CvPlayer::destructTraitWorkshop()
 void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 {
 	m_iCommanderRights = 0;
-	m_iGreatGeneralLevel = 0;
-	m_iGreatGeneralLevelNoRight = 0;
+	m_iCombatLevelGenerals = 0;
+	m_iActionCombatLevel = 0;
+	m_iCombatLevelGeneralsNoRight = 0;
 	int iI;
 
 	m_iPeaceAngerTimes100 = 0;
@@ -300,7 +301,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 19;
+	uint uiFlag = 20;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -459,9 +460,9 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 	// The rights of Commander of the traits (uiFlag 17)
 	pStream->Write(m_iCommanderRights);
 
-	// The level of GreatGeneralLevel (uiFlag 18)
-	pStream->Write(m_iGreatGeneralLevel);
-	pStream->Write(m_iGreatGeneralLevelNoRight);
+	// The level of CombatLevel (uiFlag 18)
+	pStream->Write(m_iCombatLevelGenerals);
+	pStream->Write(m_iCombatLevelGeneralsNoRight);
 
 	// The cities given back (uiFlag 19)
 	pStream->Write((int)m_aszLiberatedCities.size());
@@ -469,6 +470,9 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 	{
 		pStream->WriteString(m_aszLiberatedCities[iI]);
 	}
+
+	// The levels of CombatLevel from the Actions (uiFlag 20)
+	pStream->Write(m_iActionCombatLevel);
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -710,11 +714,11 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 		pStream->Read(&m_iCommanderRights);
 	}
 
-	// The level of GreatGeneralLevel
+	// The level of CombatLevel
 	if (uiFlag > 17)
 	{
-		pStream->Read(&m_iGreatGeneralLevel);
-		pStream->Read(&m_iGreatGeneralLevelNoRight);
+		pStream->Read(&m_iCombatLevelGenerals);
+		pStream->Read(&m_iCombatLevelGeneralsNoRight);
 	}
 
 	// The cities given back
@@ -729,6 +733,12 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 			pStream->ReadString(szName);
 			m_aszLiberatedCities.push_back(szName);
 		}
+	}
+
+	// The levels of CombatLevel from the Actions
+	if (uiFlag > 19)
+	{
+		pStream->Read(&m_iActionCombatLevel);
 	}
 
 	// Not saved: the traits held and the time zones with a city are counted again
@@ -1238,7 +1248,7 @@ void CvMap::resetTraitWorkshop()
 	m_aiMeltedIceFeatures.clear();
 	m_aiMeltedIceVarieties.clear();
 
-	// MapWrap/bUnitsWrapX, bUnitsWrapY of the traits (added by Trait Workshop)
+	// MapWrap/bOwnerWrapX, bOwnerWrapY of the traits (added by Trait Workshop)
 	int iI;
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
@@ -1291,7 +1301,7 @@ void CvMap::writeTraitWorkshop(FDataStreamBase* pStream)
 	pStream->Write(m_bExtraWrapY);
 	pStream->Write(m_bExtraMeltIce);
 
-	// MapWrap/bUnitsWrapX, bUnitsWrapY of the traits (uiFlag 3)
+	// MapWrap/bOwnerWrapX, bOwnerWrapY of the traits (uiFlag 3)
 	pStream->Write(MAX_PLAYERS, m_abUnitsWrapX);
 	pStream->Write(MAX_PLAYERS, m_abUnitsWrapY);
 }
@@ -1353,7 +1363,7 @@ void CvMap::readTraitWorkshop(FDataStreamBase* pStream)
 		pStream->Read(&m_bExtraMeltIce);
 	}
 
-	// MapWrap/bUnitsWrapX, bUnitsWrapY of the traits
+	// MapWrap/bOwnerWrapX, bOwnerWrapY of the traits
 	if (uiFlag > 2)
 	{
 		pStream->Read(MAX_PLAYERS, m_abUnitsWrapX);

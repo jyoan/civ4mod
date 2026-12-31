@@ -1327,6 +1327,15 @@
 		<Japanese>&#12371;&#12398;&#12479;&#12540;&#12531;&#12398;&#31227;&#21205;&#21147;%D1_Num</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_ACTION_DO_COMBAT_LEVEL</Tag>
+		<English>combat level of all units %D1_Num</English>
+		<French>combat level of all units %D1_Num</French>
+		<German>combat level of all units %D1_Num</German>
+		<Italian>combat level of all units %D1_Num</Italian>
+		<Spanish>combat level of all units %D1_Num</Spanish>
+		<Japanese>&#20840;&#12518;&#12491;&#12483;&#12488;&#12398;&#25126;&#38360;&#12524;&#12505;&#12523;%D1_Num</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_ACTION_DO_FINISH_MOVES</Tag>
 		<English>no more movement this turn</English>
 		<French>no more movement this turn</French>

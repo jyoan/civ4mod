@@ -488,7 +488,7 @@ int CvCityAI::AI_specialistValue(SpecialistTypes eSpecialist, bool bAvoidGrowth,
 
 		if (!isHuman() || AI_isEmphasizeGreatPeople())
 		{
-			int iProgress = getGreatPeoplePoolProgress();	// changed by Trait Workshop: iGreatPeoplePoolPercent of the traits
+			int iProgress = getGreatPeoplePoolProgress();	// changed by Trait Workshop: iGreatPeopleToCapitalPercent of the traits
 			if (iProgress > 0)
 			{
 				int iThreshold = GET_PLAYER(getOwnerINLINE()).greatPeopleThreshold();
@@ -4896,7 +4896,7 @@ int CvCityAI::AI_totalBestBuildValue(CvArea* pArea)
 	{
 		if (iI != CITY_HOME_PLOT)
 		{
-			pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 			if (pLoopPlot != NULL)
 			{
@@ -4916,7 +4916,7 @@ int CvCityAI::AI_totalBestBuildValue(CvArea* pArea)
 
 int CvCityAI::AI_clearFeatureValue(int iIndex)
 {
-	CvPlot* pPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iIndex);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+	CvPlot* pPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iIndex);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 	FAssert(pPlot != NULL);
 	
 	FeatureTypes eFeature = pPlot->getFeatureType();
@@ -5003,7 +5003,7 @@ int CvCityAI::AI_countBestBuilds(CvArea* pArea)
 	{
 		if (iI != CITY_HOME_PLOT)
 		{
-			pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 			if (pLoopPlot != NULL)
 			{
@@ -5387,7 +5387,7 @@ void CvCityAI::AI_updateBestBuild()
 
 		if (iI != CITY_HOME_PLOT)
 		{
-			pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 			if (NULL != pLoopPlot && pLoopPlot->getWorkingCity() == this)
 			{
@@ -5423,7 +5423,7 @@ void CvCityAI::AI_updateBestBuild()
 		{
 			if (iI != CITY_HOME_PLOT)
 			{
-				pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+				pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 				if (NULL != pLoopPlot && pLoopPlot->getWorkingCity() == this)
 				{
@@ -5479,7 +5479,7 @@ void CvCityAI::AI_updateBestBuild()
 			{
 				if (iI != CITY_HOME_PLOT)
 				{
-					pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+					pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 
 					if (NULL != pLoopPlot && pLoopPlot->getWorkingCity() == this)
 					{
@@ -6151,7 +6151,7 @@ void CvCityAI::AI_doEmphasize()
 				int iFoodPerPop = getRuleValue(TRAIT_RULE_FOOD_CONSUMPTION_PER_POPULATION);	// RuleChanges of the traits (changed by Trait Workshop)
 				for (int iPlot = 0; iPlot < getNumCityPlots(); iPlot++)
 				{
-					CvPlot* pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iPlot);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+					CvPlot* pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iPlot);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 					if (pLoopPlot != NULL && pLoopPlot->getWorkingCity() == this)
 					{
 						int iFood = pLoopPlot->getYield(YIELD_FOOD);
@@ -8462,7 +8462,7 @@ int CvCityAI::AI_calculateCulturePressure(bool bGreatWork)
     iValue = 0;
     for (iI = 0; iI < getNumCityPlots(); iI++)
     {
-        pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+        pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 		if (pLoopPlot != NULL)
 		{
 		    if (pLoopPlot->getOwnerINLINE() == NO_PLAYER)
@@ -8833,7 +8833,7 @@ int CvCityAI::AI_countGoodTiles(bool bHealthy, bool bUnworkedOnly, int iThreshol
     iCount = 0;
     for (iI = 0; iI < getNumCityPlots(); iI++)
     {
-        pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+        pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
         if ((iI != CITY_HOME_PLOT) && (pLoopPlot != NULL))
         {
             if (pLoopPlot->getWorkingCity() == this)
@@ -8861,7 +8861,7 @@ int CvCityAI::AI_calculateTargetCulturePerTurn()
 	
 	for (int iI = 0; iI < getNumCityPlots(); iI++)
 	{
-		CvPlot* pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+		CvPlot* pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
         
         if (pLoopPlot != NULL)
         {
@@ -8961,7 +8961,7 @@ void CvCityAI::AI_stealPlots()
 
     for (iI = 0; iI < getNumCityPlots(); iI++)
     {
-        pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+        pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
         
         if (pLoopPlot != NULL)
         {
@@ -9017,7 +9017,7 @@ int CvCityAI::AI_buildingSpecialYieldChangeValue(BuildingTypes eBuilding, YieldT
         {
             if (iI != CITY_HOME_PLOT)
             {
-                pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+                pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
                 if ((pLoopPlot != NULL) && (pLoopPlot->getWorkingCity() == this))
                 {
                     if (pLoopPlot->isWater())
@@ -9187,7 +9187,7 @@ int CvCityAI::AI_countNumBonuses(BonusTypes eBonus, bool bIncludeOurs, bool bInc
     int iCount = 0;
     for (iI = 0; iI < getNumCityPlots(); iI++)
     {
-        pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+        pLoopPlot = GC.getMapINLINE().plotCityForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
         
         if (pLoopPlot != NULL)
         {

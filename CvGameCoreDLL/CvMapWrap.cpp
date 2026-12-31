@@ -3,7 +3,7 @@
 // MapWrap of the traits: an edge of the map is connected while a living player has a trait with it
 // (CvMap::updateTraitWrap, CvMap::setWrap), with what changes at that edge (the cities and their culture), and the ice
 // that melts with bMeltIce and comes back (CvMap::setIceMelted, rescueIceTrappedUnits). Python can connect the edges and
-// melt the ice too (CvMap::setExtraWrap). With bUnitsWrapX and bUnitsWrapY only the units, the city plots, the culture and the trade
+// melt the ice too (CvMap::setExtraWrap). With bOwnerWrapX and bOwnerWrapY only the units, the city plots, the culture and the trade
 // network of the player cross the edges, and the map stays as it is (CvMap::updateUnitsWrap).
 
 #include "CvGameCoreDLL.h"
@@ -379,7 +379,7 @@ static void rebuildLandscape()
 }
 
 
-// Units across the edges (MapWrap/bUnitsWrapX, bUnitsWrapY of the traits). The map stays disconnected (m_bWrapX, m_bWrapY), so the
+// Units across the edges (MapWrap/bOwnerWrapX, bOwnerWrapY of the traits). The map stays disconnected (m_bWrapX, m_bWrapY), so the
 // areas and the distances end at the edge for everyone, the player with the trait too. These cross it for that player: the
 // paths of the units (the path finders of the units are given connected edges in CvMap::setup, and pathValid stops the units
 // of the other players there), the attacks (CvSelectionGroup::groupAttack, groupAmphibMove), the sight of the units

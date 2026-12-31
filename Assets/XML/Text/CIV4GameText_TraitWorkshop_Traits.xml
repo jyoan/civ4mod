@@ -4077,7 +4077,7 @@
 		<German>at most %d1 plots</German>
 		<Italian>at most %d1 plots</Italian>
 		<Spanish>at most %d1 plots</Spanish>
-		<Japanese>%d1&#12510;&#12473;&#20197;&#20869;</Japanese>
+		<Japanese>%d1&#12479;&#12452;&#12523;&#20197;&#20869;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAIT_AIRLIFT_NO_OCEAN</Tag>
@@ -4692,7 +4692,16 @@
 		<Japanese>[ICON_BULLET]%s1&#12399;&#12289;&#21516;&#12376;&#12479;&#12452;&#12523;&#12398;&#12518;&#12491;&#12483;&#12488;&#12364;&#25126;&#38360;&#12391;&#24471;&#12383;&#32076;&#39443;&#20516;&#12434;&#24471;&#12427;&#65288;&#25126;&#38360; 1 &#22238;&#12395;&#12388;&#12365; %d2 &#12414;&#12391;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_GENERAL_LEVEL</Tag>
+		<Tag>TXT_KEY_TRAIT_COMBAT_LEVEL</Tag>
+		<English>[ICON_BULLET]%D1%% strength of all units for each combat level</English>
+		<French>[ICON_BULLET]%D1%% strength of all units for each combat level</French>
+		<German>[ICON_BULLET]%D1%% strength of all units for each combat level</German>
+		<Italian>[ICON_BULLET]%D1%% strength of all units for each combat level</Italian>
+		<Spanish>[ICON_BULLET]%D1%% strength of all units for each combat level</Spanish>
+		<Japanese>[ICON_BULLET]&#25126;&#38360;&#12524;&#12505;&#12523;1&#12395;&#12388;&#12365;&#12289;&#20840;&#12518;&#12491;&#12483;&#12488;&#12398;&#25126;&#38360;&#21147; %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_COMBAT_LEVEL_GENERALS</Tag>
 		<English>[ICON_BULLET]%D1%% strength of all units for each great general</English>
 		<French>[ICON_BULLET]%D1%% strength of all units for each great general</French>
 		<German>[ICON_BULLET]%D1%% strength of all units for each great general</German>
@@ -4701,7 +4710,7 @@
 		<Japanese>[ICON_BULLET]&#22823;&#23558;&#36557;&#12364;&#29983;&#12414;&#12428;&#12427;&#12383;&#12403;&#12395;&#12289;&#20840;&#12518;&#12491;&#12483;&#12488;&#12398;&#25126;&#38360;&#21147; %D1%%</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_GENERAL_LEVEL_AFTER_TACTICS</Tag>
+		<Tag>TXT_KEY_TRAIT_COMBAT_LEVEL_AFTER_TACTICS</Tag>
 		<English> (once all the tactics are spread)</English>
 		<French> (once all the tactics are spread)</French>
 		<German> (once all the tactics are spread)</German>
@@ -4710,7 +4719,7 @@
 		<Japanese>&#65288;&#25126;&#34899;&#12434;&#37197;&#12426;&#32066;&#12360;&#12383;&#12354;&#12392;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_GENERAL_LEVEL_NO_UNIT</Tag>
+		<Tag>TXT_KEY_TRAIT_COMBAT_LEVEL_NO_UNIT</Tag>
 		<English> (no great general appears)</English>
 		<French> (no great general appears)</French>
 		<German> (no great general appears)</German>
@@ -4719,12 +4728,12 @@
 		<Japanese>&#65288;&#22823;&#23558;&#36557;&#12399;&#29694;&#12428;&#12394;&#12356;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRAIT_GENERAL_LEVEL_MAX</Tag>
-		<English> (up to %d1 times)</English>
-		<French> (up to %d1 times)</French>
-		<German> (up to %d1 times)</German>
-		<Italian> (up to %d1 times)</Italian>
-		<Spanish> (up to %d1 times)</Spanish>
-		<Japanese>&#65288;%d1 &#22238;&#12414;&#12391;&#65289;</Japanese>
+		<Tag>TXT_KEY_TRAIT_COMBAT_LEVEL_MAX</Tag>
+		<English> (up to level %d1)</English>
+		<French> (up to level %d1)</French>
+		<German> (up to level %d1)</German>
+		<Italian> (up to level %d1)</Italian>
+		<Spanish> (up to level %d1)</Spanish>
+		<Japanese>&#65288;&#12524;&#12505;&#12523;%d1&#12414;&#12391;&#65289;</Japanese>
 	</TEXT>
 </Civ4GameText>

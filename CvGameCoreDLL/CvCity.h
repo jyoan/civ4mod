@@ -977,7 +977,7 @@ public:
 	bool isCompetingCorporation(CorporationTypes eCorporation1, CorporationTypes eCorporation2) const;	// added by Trait Workshop: bNoCorporationCompetition of the traits of the owner
 	int getRuleValue(TraitRuleTypes eRule) const;	// added by Trait Workshop: RuleChanges of the traits of the owner (CvRuleChanges.cpp)
 	int getMaxDefenseDamage() const;	// added by Trait Workshop
-	CvCity* getGreatPeoplePoolCity() const;	// added by Trait Workshop: iGreatPeoplePoolPercent of the traits (CvGreatPeople.cpp)
+	CvCity* getGreatPeoplePoolCity() const;	// added by Trait Workshop: iGreatPeopleToCapitalPercent of the traits (CvGreatPeople.cpp)
 	int getGreatPeoplePoolProgress() const;	// Exposed to Python, added by Trait Workshop
 	int getGreatPeopleBarRate() const;	// Exposed to Python, added by Trait Workshop
 	bool doGreatPeoplePool();	// added by Trait Workshop

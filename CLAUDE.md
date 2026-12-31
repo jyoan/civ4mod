@@ -90,6 +90,7 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 **タグを足す前に `docs/xml-rules.md` の「タグを追加する手順」を読む**（ソース・Schema・キャッシュ・検証用データ・docs のすべてを更新する）。
 
 - XML や Schema を変えたら、起動の前に `powershell -ExecutionPolicy Bypass -File tools\check_xml.ps1` を実行する（ゲームと同じ MSXML で形式を検証する。名前の参照は build.bat の check_refs が調べる）
+- 新しいタグの名前は `docs/xml-rules.md` の「タグの名前」に従う（`tools\check_names.py` が警告する）。公開したタグの名前を変えるときは、旧名も読み続ける
 - XML 内のタグの順序は Schema の順序に合わせる。新しいタグは Schema で `minOccurs="0"` にする
 - 「なし」を表す値は型名ではなく **`NONE`** と書く（`UPKEEP_NONE` は存在しない）。既存の値を書き換えるときは、元の XML でその要素がどう書かれているかを先に確かめる
 - **後に読み込まれる Info を参照するタグは `readPass3()`（`ProcessInfo` などは `readPass4()`）で番号に変える**。`FindInInfoClass` で引けるのは先に読み込まれた Info だけ
@@ -164,6 +165,7 @@ Civ4 本体が MSVC 7.1 ランタイムなので、**新しい MSVC や Windows 
 | `docs/code-layout.md` | コードの置き場所、セーブするメンバの足し方、志向の値を調べる関数、説明文、`Actions` / フックの使い分け |
 | `docs/xml-rules.md` | タグを追加する手順、XML の読み込み順、XML キャッシュと `uiFlag` の現在の値、テキストの書き方 |
 | `docs/xml-tags.md` | 追加した XML タグの索引。仕様は `docs/tags/` の分野ごとのファイル（タグ名で Grep する） |
+| `docs/source-review.md` | リリースの前のソースレビューの手順（タグの名前と汎用性、C++、セーブ、文書） |
 | `docs/build-env.md` | ビルド・`tools/` の一覧・check_refs・配置・自動テスト・ツールチェーンの詳細 |
 | `docs/git-workflow.md` | ブランチ運用とマージの目印 |
 | `docs/test-data.md`・`test-data-other.md` | 検証用データの中身（文明・指導者・志向／それ以外） |

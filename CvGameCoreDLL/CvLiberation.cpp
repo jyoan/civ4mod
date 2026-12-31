@@ -2,8 +2,9 @@
 //
 // The cities given back and held. A trait reacts to a liberation by OnCityLiberated of its Actions, PyOnCityLiberated or
 // Liberation (CvPlayer::doLiberationTraits). The names of the cities given back that had been taken by conquest are kept.
-// LiberationAgenda of the leaders: the attitude toward a player for each city it has given back (Liberator) and for each city
-// it holds that it took by conquest from an enemy it is at war with (Occupier), no further from 0 than iMaxAttitudeChange.
+// Agendas of the leaders: the attitude toward a player for each city it has given back (AGENDA_LIBERATED_CITIES) and for each
+// city it holds that it took by conquest from an enemy it is at war with (AGENDA_OCCUPIED_CITIES), no further from 0 than
+// iMaxAttitudeChange.
 // The AI gives back a city it conquers when its leader has LiberateAttitudeThreshold, or a trait of it reacts to a liberation
 // (AI_liberateCity).
 
@@ -35,12 +36,6 @@ int CvPlayer::getNumLiberations() const
 	return (int)m_aszLiberatedCities.size();
 }
 
-// The name keys of the cities taken by conquest that this player gave back, in that order
-const std::vector<CvWString>& CvPlayer::getLiberatedCityNames() const
-{
-	return m_aszLiberatedCities;
-}
-
 // The name keys of the cities this player holds that it took by conquest from an enemy it is at war with
 void CvPlayer::getOccupiedCityNames(std::vector<CvWString>& aszNames) const
 {
@@ -57,6 +52,24 @@ void CvPlayer::getOccupiedCityNames(std::vector<CvWString>& aszNames) const
 		{
 			aszNames.push_back(pLoopCity->getNameKey());
 		}
+	}
+}
+
+// The name keys of the cities that an agenda counts for this player
+void CvPlayer::getAgendaCityNames(AgendaTypes eAgenda, std::vector<CvWString>& aszNames) const
+{
+	aszNames.clear();
+
+	switch (eAgenda)
+	{
+	case AGENDA_LIBERATED_CITIES:
+		aszNames = m_aszLiberatedCities;
+		break;
+	case AGENDA_OCCUPIED_CITIES:
+		getOccupiedCityNames(aszNames);
+		break;
+	default:
+		break;
 	}
 }
 
@@ -108,31 +121,37 @@ bool CvPlayerAI::AI_liberateCity(CvCity* pCity)
 	return true;
 }
 
-// The attitude of a part of LiberationAgenda for iCities cities
-static int getAgendaValue(const CvLeaderHeadInfo& kLeader, int iAgenda, int iCities)
-{
-	int iValue = kLeader.getAgendaAttitudeChange(iAgenda) * iCities;
-	int iMax = abs(kLeader.getAgendaMaxAttitudeChange(iAgenda));
-
-	return ((iMax > 0) ? range(iValue, -iMax, iMax) : iValue);
-}
-
-// AI_getAttitudeVal: LiberationAgenda/Liberator of the leader of this player toward ePlayer
-int CvPlayerAI::AI_getLiberatorAttitude(PlayerTypes ePlayer) const
-{
-	return getAgendaValue(GC.getLeaderHeadInfo(getPersonalityType()), LIBERATION_AGENDA_LIBERATOR, GET_PLAYER(ePlayer).getNumLiberations());
-}
-
-// AI_getAttitudeVal: LiberationAgenda/Occupier
-int CvPlayerAI::AI_getOccupierAttitude(PlayerTypes ePlayer) const
+// AI_getAttitudeVal: one of the Agendas of the leader of this player toward ePlayer
+int CvPlayerAI::AI_getAgendaAttitude(PlayerTypes ePlayer, AgendaTypes eAgenda) const
 {
 	const CvLeaderHeadInfo& kLeader = GC.getLeaderHeadInfo(getPersonalityType());
+	std::vector<CvWString> aszNames;
+	int iValue;
+	int iMax;
 
 	// The cities are counted only for a leader that cares
-	if (kLeader.getAgendaAttitudeChange(LIBERATION_AGENDA_OCCUPIER) == 0)
+	if (kLeader.getAgendaAttitudeChange(eAgenda) == 0)
 	{
 		return 0;
 	}
 
-	return getAgendaValue(kLeader, LIBERATION_AGENDA_OCCUPIER, GET_PLAYER(ePlayer).getNumOccupiedCities());
+	GET_PLAYER(ePlayer).getAgendaCityNames(eAgenda, aszNames);
+	iValue = kLeader.getAgendaAttitudeChange(eAgenda) * (int)aszNames.size();
+	iMax = abs(kLeader.getAgendaMaxAttitudeChange(eAgenda));
+
+	return ((iMax > 0) ? range(iValue, -iMax, iMax) : iValue);
+}
+
+// All of them
+int CvPlayerAI::AI_getAgendaAttitude(PlayerTypes ePlayer) const
+{
+	int iAttitude = 0;
+	int iI;
+
+	for (iI = 0; iI < NUM_AGENDA_TYPES; iI++)
+	{
+		iAttitude += AI_getAgendaAttitude(ePlayer, (AgendaTypes)iI);
+	}
+
+	return iAttitude;
 }

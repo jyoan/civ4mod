@@ -3388,26 +3388,24 @@ void CvGameTextMgr::getAttitudeStringModParts(CvWStringBuffer& szBuffer, PlayerT
 		szBuffer.append(szTempBuffer);
 	}
 
-	// LiberationAgenda of the leader of this player (added by Trait Workshop): the value and the cities it comes from
-	for (int iAgenda = 0; iAgenda < NUM_LIBERATION_AGENDA_TYPES; iAgenda++)
+	// Agendas of the leader of this player (added by Trait Workshop): the value and the cities it comes from
+	for (int iAgenda = 0; iAgenda < NUM_AGENDA_TYPES; iAgenda++)
 	{
-		bool bLiberator = (iAgenda == LIBERATION_AGENDA_LIBERATOR);
+		// the text for a value above 0 and the one below
+		static const char* const aszAgendaTexts[NUM_AGENDA_TYPES][2] =
+		{
+			{ "TXT_KEY_MISC_ATTITUDE_AGENDA_LIBERATOR", "TXT_KEY_MISC_ATTITUDE_AGENDA_LIBERATOR_BAD" },
+			{ "TXT_KEY_MISC_ATTITUDE_AGENDA_OCCUPIER_GOOD", "TXT_KEY_MISC_ATTITUDE_AGENDA_OCCUPIER" },
+		};
 
-		iAttitudeChange = (bLiberator ? kPlayer.AI_getLiberatorAttitude(eTargetPlayer) : kPlayer.AI_getOccupierAttitude(eTargetPlayer));
+		iAttitudeChange = kPlayer.AI_getAgendaAttitude(eTargetPlayer, (AgendaTypes)iAgenda);
 		if ((iPass == 0) ? (iAttitudeChange > 0) : (iAttitudeChange < 0))
 		{
 			std::vector<CvWString> aszNames;
 			CvWString szNames;
 			CvString szKey = GC.getLeaderHeadInfo(kPlayer.getPersonalityType()).getAgendaAttitudeText(iAgenda);
 
-			if (bLiberator)
-			{
-				aszNames = GET_PLAYER(eTargetPlayer).getLiberatedCityNames();
-			}
-			else
-			{
-				GET_PLAYER(eTargetPlayer).getOccupiedCityNames(aszNames);
-			}
+			GET_PLAYER(eTargetPlayer).getAgendaCityNames((AgendaTypes)iAgenda, aszNames);
 			for (int iName = 0; iName < (int)aszNames.size(); iName++)
 			{
 				CvWString szName = gDLL->getText(aszNames[iName]);
@@ -3415,14 +3413,7 @@ void CvGameTextMgr::getAttitudeStringModParts(CvWStringBuffer& szBuffer, PlayerT
 			}
 			if (szKey.empty())
 			{
-				if (bLiberator)
-				{
-					szKey = ((iAttitudeChange > 0) ? "TXT_KEY_MISC_ATTITUDE_AGENDA_LIBERATOR" : "TXT_KEY_MISC_ATTITUDE_AGENDA_LIBERATOR_BAD");
-				}
-				else
-				{
-					szKey = ((iAttitudeChange > 0) ? "TXT_KEY_MISC_ATTITUDE_AGENDA_OCCUPIER_GOOD" : "TXT_KEY_MISC_ATTITUDE_AGENDA_OCCUPIER");
-				}
+				szKey = aszAgendaTexts[iAgenda][(iAttitudeChange > 0) ? 0 : 1];
 			}
 
 			szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR((iAttitudeChange > 0) ? "COLOR_POSITIVE_TEXT" : "COLOR_NEGATIVE_TEXT"), gDLL->getText(szKey.GetCString(), iAttitudeChange, szNames.GetCString()).GetCString());
@@ -3699,7 +3690,7 @@ bool isTraitOfLeaderCivilizations(LeaderHeadTypes eLeader, int iTrait)
 	return bFound;
 }
 
-// AttitudeCombatPercents, iAnarchy and iGoldenAge of the promotions, and GreatGeneralLevel of the traits (added by Trait
+// AttitudeCombatPercents, iAnarchy and iGoldenAge of the promotions, and CombatLevel of the traits (added by Trait
 // Workshop), for the combat odds
 void appendPromotionCombatLines(CvWStringBuffer& szString, const CvUnit* pUnit)
 {
@@ -3721,11 +3712,11 @@ void appendPromotionCombatLines(CvWStringBuffer& szString, const CvUnit* pUnit)
 		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_GOLDEN_AGE_MOD", iModifier));
 	}
 
-	iModifier = GET_PLAYER(pUnit->getOwnerINLINE()).getGreatGeneralLevelCombatPercent();
+	iModifier = GET_PLAYER(pUnit->getOwnerINLINE()).getCombatLevelPercent();
 	if (iModifier != 0)
 	{
 		szString.append(NEWLINE);
-		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_GENERAL_LEVEL_MOD", iModifier));
+		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_COMBAT_LEVEL_MOD", iModifier));
 	}
 }
 

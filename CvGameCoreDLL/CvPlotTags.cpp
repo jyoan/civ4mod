@@ -373,7 +373,7 @@ bool CvPlot::isImprovementCultureRange(PlayerTypes ePlayer) const
 	{
 		for (iDY = -iMaxRange; iDY <= iMaxRange; iDY++)
 		{
-			pLoopPlot = GC.getMapINLINE().plotXYForUnits(ePlayer, getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			pLoopPlot = GC.getMapINLINE().plotXYForUnits(ePlayer, getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 			if (pLoopPlot == NULL || pLoopPlot->getOwnerINLINE() != ePlayer)
 			{
 				continue;
@@ -382,7 +382,7 @@ bool CvPlot::isImprovementCultureRange(PlayerTypes ePlayer) const
 			eImprovement = pLoopPlot->getImprovementType();
 			if (eImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eImprovement).getCulture() > 0)
 			{
-				if (plotDistance(0, 0, iDX, iDY) <= std::max(0, GC.getImprovementInfo(eImprovement).getCultureRange()))	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+				if (plotDistance(0, 0, iDX, iDY) <= std::max(0, GC.getImprovementInfo(eImprovement).getCultureRange()))	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 				{
 					return true;
 				}
@@ -423,8 +423,8 @@ void CvPlot::doImprovementCulture()
 	{
 		for (iDY = -iRange; iDY <= iRange; iDY++)
 		{
-			pLoopPlot = GC.getMapINLINE().plotXYForUnits(eOwner, getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
-			if (pLoopPlot != NULL && plotDistance(0, 0, iDX, iDY) <= iRange)	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			pLoopPlot = GC.getMapINLINE().plotXYForUnits(eOwner, getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
+			if (pLoopPlot != NULL && plotDistance(0, 0, iDX, iDY) <= iRange)	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 			{
 				pLoopPlot->changeCulture(eOwner, iCulture, true);
 			}
@@ -839,7 +839,7 @@ ImprovementLimitTypes CvPlot::getImprovementLimit(ImprovementTypes eImprovement,
 	{
 		for (iI = 0; iI < NUM_MAX_CITY_PLOTS; iI++)
 		{
-			pLoopPlot = GC.getMapINLINE().plotCityForAnyUnits(getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+			pLoopPlot = GC.getMapINLINE().plotCityForAnyUnits(getX_INLINE(), getY_INLINE(), iI);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 			if (pLoopPlot == NULL)
 			{
 				continue;
@@ -1101,7 +1101,7 @@ void CvPlot::doImprovementChanged(ImprovementTypes eOldImprovement)
 		{
 			for (iDY = -iCultureRange; iDY <= iCultureRange; iDY++)
 			{
-				CvPlot* pCulturePlot = GC.getMapINLINE().plotXYForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bUnitsWrapX
+				CvPlot* pCulturePlot = GC.getMapINLINE().plotXYForUnits(getOwnerINLINE(), getX_INLINE(), getY_INLINE(), iDX, iDY);	// changed by Trait Workshop: MapWrap/bOwnerWrapX
 				if (pCulturePlot != NULL && plotDistance(0, 0, iDX, iDY) <= iCultureRange)
 				{
 					pCulturePlot->updateCulture(true, true);

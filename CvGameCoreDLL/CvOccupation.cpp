@@ -11,8 +11,8 @@
 // - An enemy of the occupier that stands there alone ends the occupation, with or without the trait. An enemy with the trait that
 //   is also at war with the owner by culture takes the plot for itself. With bRetakeOnEnter it is enough that the enemy
 //   enters the plot (doOccupationEntered, from CvUnit::setXY).
-// - With iUnheldTurns it goes back when the turn ends so many times in a row without a unit of the occupier on it.
-// - At war with the owner by culture, the plot stays. In peace it goes back after iKeepTurns turns (-1: never, 0: at once).
+// - With iTurnsWithoutUnit it goes back when the turn ends so many times in a row without a unit of the occupier on it.
+// - At war with the owner by culture, the plot stays. In peace it goes back after iTurnsAfterPeace turns (-1: never, 0: at once).
 // - It ends without a word when the occupier is the owner by culture, or of its team, or when a city stands on the plot.
 
 #include "CvGameCoreDLL.h"
@@ -65,7 +65,7 @@ bool CvPlayer::isOccupation() const
 // The turns the occupied land stays after the peace: the longest of the traits, -1 for ever. 0 without the trait
 int CvPlayer::getOccupationKeepTurns() const
 {
-	int iKeepTurns = 0;
+	int iTurnsAfterPeace = 0;
 	int iI;
 
 	if (getLeaderType() == NO_LEADER)
@@ -85,11 +85,11 @@ int CvPlayer::getOccupationKeepTurns() const
 				return -1;
 			}
 
-			iKeepTurns = std::max(iKeepTurns, kTrait.getOccupationKeepTurns());
+			iTurnsAfterPeace = std::max(iTurnsAfterPeace, kTrait.getOccupationKeepTurns());
 		}
 	}
 
-	return iKeepTurns;
+	return iTurnsAfterPeace;
 }
 
 
@@ -610,9 +610,9 @@ void CvGameTextMgr::setPlotHelpOccupation(CvWStringBuffer& szString, CvPlot* pPl
 		szString.append(gDLL->getText("TXT_KEY_PLOT_OCCUPIED_TURNS", pPlot->getOccupationTurns() + 1));
 	}
 
-	int iUnheldTurns = GET_PLAYER(eOccupier).getOccupationUnheldTurns();
-	if (iUnheldTurns > 0 && pPlot->getOccupationUnheldTurns() > 0)
+	int iTurnsWithoutUnit = GET_PLAYER(eOccupier).getOccupationUnheldTurns();
+	if (iTurnsWithoutUnit > 0 && pPlot->getOccupationUnheldTurns() > 0)
 	{
-		szString.append(gDLL->getText("TXT_KEY_PLOT_OCCUPIED_UNHELD", std::max(1, iUnheldTurns - pPlot->getOccupationUnheldTurns())));
+		szString.append(gDLL->getText("TXT_KEY_PLOT_OCCUPIED_UNHELD", std::max(1, iTurnsWithoutUnit - pPlot->getOccupationUnheldTurns())));
 	}
 }
