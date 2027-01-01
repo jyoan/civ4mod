@@ -214,6 +214,7 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("getNumExtraCultureLevels", &CvTraitInfo::getNumExtraCultureLevels, "int () (added by Trait Workshop)")
 		.def("getExtraCultureLevelPercent", &CvTraitInfo::getExtraCultureLevelPercent, "int (int i) - in % of the culture of the last culture level (added by Trait Workshop)")
 		.def("isKeepTradeRoutesDuringWar", &CvTraitInfo::isKeepTradeRoutesDuringWar, "bool () (added by Trait Workshop)")
+		.def("isActionProgressScreen", &CvTraitInfo::isActionProgressScreen, "bool () (added by Trait Workshop)")
 		.def("getAllCityDefense", &CvTraitInfo::getAllCityDefense, "int ()")
 		.def("getBombardDefense", &CvTraitInfo::getBombardDefense, "int ()")
 		.def("getEspionageDefense", &CvTraitInfo::getEspionageDefense, "int ()")

@@ -6284,6 +6284,7 @@ public:
 	const ConditionalFreeTrait& getConditionalFreeTrait(int i) const;
 	const TCHAR* getConditionalFreeTraitPyCondition(int i) const;	// Exposed to Python
 	const CvActionList& getActions() const;		// added by Trait Workshop: Actions (CvActions.h)
+	bool isActionProgressScreen() const;		// Exposed to Python: a screen shows how far the named Actions are (added by Trait Workshop)
 	int getNumActions() const;					// Exposed to Python
 	const char* getActionWhen(int i) const;			// Exposed to Python: "OnCityFounded"
 	const char* getActionPython(int i) const;		// Exposed to Python: Do/Python
@@ -6929,6 +6930,7 @@ protected:
 	int m_iLaunchDelayPercent;	// added by Trait Workshop: Spaceship/iLaunchDelayPercent
 	int m_iLaunchSuccessChange;	// added by Trait Workshop: Spaceship/iLaunchSuccessChange
 	CvActionList m_kActions;		// added by Trait Workshop
+	bool m_bActionProgressScreen;	// added by Trait Workshop
 	std::vector<ConditionalFreeTrait> m_aConditionalFreeTraits;
 	std::vector<CvString> m_aszConditionalFreeTraitTypes;	// read() keeps the types as strings until readPass3() (traits
 														// after this one, civics): 5 per item (trait, state religion, eras, civic)

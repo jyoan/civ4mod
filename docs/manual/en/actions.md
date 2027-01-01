@@ -348,6 +348,7 @@ Only for the events with a tile (the same as for `PlotCondition`). First things 
 - Every number can be negative (the units and `iGoldenAgePercent` only positive). A loss takes at most what is there.
 - `<Description>` (a text key, v4) as the first element of `<Action>`, before `When`: the name of the Action. It is at the start of its line in the help, and in the message in place of the name of the trait.
 - The help of a trait shows a player who has it how far the Actions with `iEveryTimes`, `iMinPlots` or `PrereqAndTraits` are ("now 1 of 3"), and "done" for an Action that has reached its `iMaxTimes` (v4).
+- `bActionProgressScreen` 1 in the `TraitInfo` (before `Actions`, v4): the holder has a button "short name of the trait 4/12" at the top right of the main screen, which opens a screen with the goals. The goals are the Actions with a name (`Description`); Actions with the same name are one goal, done by any of them. A goal with `PrereqAndTraits` is the final one and is not counted. An Action without `iMaxTimes` is never done.
 - `<bHidden>1</bHidden>` in `<Action>` (next to `Do`): no line in the help.
 - The `Actions` of a unit and of the promotions it has are also in the text that appears when you point at the unit in the game. `OnCreated` and the `OnPromoted` of a promotion are left out there, because they are already over (the Civilopedia shows them).
 

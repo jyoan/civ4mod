@@ -2247,6 +2247,7 @@
 	<ElementType name="Actions" content="eltOnly">
 		<element type="Action" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<ElementType name="bActionProgressScreen" content="textOnly" dt:type="boolean"/>
 	<!-- Trait tags: Python hooks -->
 	<ElementType name="PyOnGameStart" content="textOnly"/>
 	<ElementType name="PyOnBeginTurn" content="textOnly"/>
@@ -2576,6 +2577,7 @@
 		<element type="TraitGain" minOccurs="0"/>
 		<element type="ConditionalFreeTraits" minOccurs="0"/>
 		<!-- Actions and Python hooks -->
+		<element type="bActionProgressScreen" minOccurs="0"/>
 		<element type="Actions" minOccurs="0"/>
 		<element type="PyOnGameStart" minOccurs="0"/>
 		<element type="PyOnBeginTurn" minOccurs="0"/>

@@ -8,3 +8,4 @@
 - 2027-01-01: 文化勝利の条件（`CultureVictory`・`iVictoryLandPercentChange`・`ExtraCultureLevels`）、首都に入る交易路の文化（`iTradeRouteCultureToCapitalPercent`）、功業のための条件（`Description`・`Bonuses`・`iMinPlots`・`iMinReligions`・`PrereqAndTraits`）、農耕志向・騎馬志向を自動テストで確認（全 78 項目を乱数の種 2 で流して 77 項目が合格。AI 30 ターンも）。勝利画面と都市画面は画像で確認。`escort` は種 2 でだけ失敗し、変更前の版でも同じ（戦争の 4 ターン目に護衛が 1 ターン離れる）。実際に文化勝利でゲームが終わるところは未確認
 - 2027-01-01: `Actions` の説明文で、済んだ航海・時間帯の条件に「達成済み」が 2 回出る不具合を修正（途中経過は済む前だけ書く）。`labors`・`timeZones`・`textsCultureVictory` が合格
 - 2027-01-01: 相手の情報が見えるパッシブの諜報任務（`bSeeWonderProduction`・`bSeeWarPlans`・`bSeeHiddenAttitude`）を自動テストで確認（`textsPassiveEspionage` 43 件。指導者の顔と右下の名前のツールチップも。関係する `attitude`・`buyCity`・`textsBuyCity` も合格）。諜報顧問と、遺産・戦争計画のお知らせは画像で確認（`screenPassiveEspionage`）
+- 2027-01-01: 志向の目標の一覧の画面（`bActionProgressScreen`、`CyPlayer.getTraitActionGoals`）を自動テストで確認（`labors` 17 件、画面は `screenActionProgress`: 右上のボタン、一覧と指導者の絵、行を選ぶと説明が替わる）。ヘラクレスの画面はユーザーが確認。

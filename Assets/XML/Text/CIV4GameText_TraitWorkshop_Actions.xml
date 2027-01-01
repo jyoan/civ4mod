@@ -1677,4 +1677,49 @@
 		<Spanish>now %d1_Num of %d2_Num</Spanish>
 		<Japanese>&#29694;&#22312;%d1_Num/%d2_Num</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_SCREEN_BUTTON</Tag>
+		<English>%s1 %d2_Num/%d3_Num</English>
+		<French>%s1 %d2_Num/%d3_Num</French>
+		<German>%s1 %d2_Num/%d3_Num</German>
+		<Italian>%s1 %d2_Num/%d3_Num</Italian>
+		<Spanish>%s1 %d2_Num/%d3_Num</Spanish>
+		<Japanese>%s1 %d2_Num/%d3_Num</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_SCREEN_TOTAL</Tag>
+		<English>Done: %d1_Num of %d2_Num</English>
+		<French>Done: %d1_Num of %d2_Num</French>
+		<German>Done: %d1_Num of %d2_Num</German>
+		<Italian>Done: %d1_Num of %d2_Num</Italian>
+		<Spanish>Done: %d1_Num of %d2_Num</Spanish>
+		<Japanese>&#36948;&#25104; %d1_Num/%d2_Num</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_SCREEN_GOAL</Tag>
+		<English>Goal</English>
+		<French>Goal</French>
+		<German>Goal</German>
+		<Italian>Goal</Italian>
+		<Spanish>Goal</Spanish>
+		<Japanese>&#30446;&#27161;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_SCREEN_PROGRESS</Tag>
+		<English>Progress</English>
+		<French>Progress</French>
+		<German>Progress</German>
+		<Italian>Progress</Italian>
+		<Spanish>Progress</Spanish>
+		<Japanese>&#36914;&#12415;&#20855;&#21512;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ACTION_SCREEN_REWARD</Tag>
+		<English>Reward</English>
+		<French>Reward</French>
+		<German>Reward</German>
+		<Italian>Reward</Italian>
+		<Spanish>Reward</Spanish>
+		<Japanese>&#22577;&#37228;</Japanese>
+	</TEXT>
 </Civ4GameText>

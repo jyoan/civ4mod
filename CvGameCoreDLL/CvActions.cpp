@@ -1801,11 +1801,10 @@ static int countActionPlots(const CvPlayer& kPlayer, const ActionPlotCondition& 
 	return iCount;
 }
 
-// What the active player has done for an Action of a trait, in the help of the trait: true when it has happened as often as it can.
-// iCount and iNeeded: the times or the tiles on the way to the next one, iNeeded 0 when it does not count
-static bool isActionDone(const CvAction& kAction, int iAction, int& iCount, int& iNeeded)
+// What kPlayer has done for an Action of a trait, in the help of the trait and on the screen of the goals: true when it has happened
+// as often as it can. iCount and iNeeded: the times or the tiles on the way to the next one, iNeeded 0 when it does not count
+static bool isActionDone(const CvPlayer& kPlayer, const CvAction& kAction, int iAction, int& iCount, int& iNeeded)
 {
-	const CvPlayer& kPlayer = GET_PLAYER(GC.getGameINLINE().getActivePlayer());
 	const CvActionRecord* pRecord;
 
 	iCount = 0;
@@ -1840,7 +1839,7 @@ static CvWString getActionConditionText(const CvAction& kAction, int iAction, bo
 {
 	int iCount = 0;
 	int iNeeded = 0;
-	bool bDone = (bShowRecord && isActionDone(kAction, iAction, iCount, iNeeded));
+	bool bDone = (bShowRecord && isActionDone(GET_PLAYER(GC.getGameINLINE().getActivePlayer()), kAction, iAction, iCount, iNeeded));
 	const ActionEventInfo& kEvent = kAction.getEvent();
 	CvWString szList;
 	CvWString szText;
@@ -2266,6 +2265,155 @@ static bool isActionConditionMet(CvPlayer& kPlayer, const CvAction& kAction, int
 
 	// Last, as it is the slowest
 	return (kAction.szPyCondition.empty() || kPlayer.evalHookPython(kAction.eOwner, iInfo, kAction.getEvent().szWhen, kAction.szPyCondition.GetCString(), kArgs, true) != 0);
+}
+
+// --- The goals (added by Trait Workshop), for the screen of bActionProgressScreen
+
+// isActionDone, and what has no count of its own there: the record of a voyage or of time zones, the level of the best unit, the
+// religions of the best city and the traits of PrereqAndTraits
+static bool getActionGoalProgress(const CvPlayer& kPlayer, const CvAction& kAction, int iAction, int& iCount, int& iNeeded, bool& bPercent)
+{
+	const CvUnit* pLoopUnit;
+	const CvCity* pLoopCity;
+	int iLoop;
+	int iI;
+
+	bPercent = false;
+	if (isActionDone(kPlayer, kAction, iAction, iCount, iNeeded))
+	{
+		return true;
+	}
+	if (iNeeded > 0)
+	{
+		return false;
+	}
+
+	if (kAction.iVoyagePercent > 0)
+	{
+		iCount = std::min(kPlayer.getFarthestVoyage(), kAction.iVoyagePercent);
+		iNeeded = kAction.iVoyagePercent;
+		bPercent = true;
+	}
+	else if (kAction.iTimeZones > 0)
+	{
+		iCount = std::min(kPlayer.getTimeZoneRecord(), kAction.iTimeZones);
+		iNeeded = kAction.iTimeZones;
+	}
+	else if (kAction.kUnitCondition.iMinLevel > 0)
+	{
+		ActionUnitCondition kOthers = kAction.kUnitCondition;
+		kOthers.iMinLevel = 0;
+		iNeeded = kAction.kUnitCondition.iMinLevel;
+		for (pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
+		{
+			if (isActionUnitConditionMet(pLoopUnit, kOthers))
+			{
+				iCount = std::max(iCount, std::min(pLoopUnit->getLevel(), iNeeded));
+			}
+		}
+	}
+	else if (kAction.kCityCondition.iMinReligions > 0)
+	{
+		CityCondition kOthers = kAction.kCityCondition;
+		kOthers.iMinReligions = 0;
+		iNeeded = kAction.kCityCondition.iMinReligions;
+		for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			if (pLoopCity->isCityConditionMet(kOthers))
+			{
+				iCount = std::max(iCount, std::min(pLoopCity->getReligionCount(), iNeeded));
+			}
+		}
+	}
+	else if (!kAction.kPlayerCondition.aiPrereqAndTraits.empty())
+	{
+		iNeeded = (int)kAction.kPlayerCondition.aiPrereqAndTraits.size();
+		for (iI = 0; iI < iNeeded; iI++)
+		{
+			if (kPlayer.hasTrait((TraitTypes)kAction.kPlayerCondition.aiPrereqAndTraits[iI]))
+			{
+				iCount++;
+			}
+		}
+	}
+
+	return false;
+}
+
+void CvActionList::getGoals(const CvPlayer& kPlayer, std::vector<CvActionGoal>& aGoals, bool bDetails) const
+{
+	bool bShowRecord = (kPlayer.getID() == GC.getGameINLINE().getActivePlayer());
+	int iI, iJ, iK;
+
+	aGoals.clear();
+	for (iI = 0; iI < getNumActions(); iI++)
+	{
+		const CvAction& kAction = *m_apActions[iI];
+		int iCount = 0;
+		int iNeeded = 0;
+		bool bPercent = false;
+
+		if (kAction.bHidden || kAction.pEvent == NULL || kAction.szDescription.empty())
+		{
+			continue;
+		}
+
+		for (iJ = 0; iJ < (int)aGoals.size(); iJ++)
+		{
+			if (aGoals[iJ].szName == kAction.szDescription)
+			{
+				break;
+			}
+		}
+		if (iJ == (int)aGoals.size())
+		{
+			aGoals.push_back(CvActionGoal());
+			aGoals[iJ].szName = kAction.szDescription;
+		}
+		CvActionGoal& kGoal = aGoals[iJ];
+
+		if (!kAction.kPlayerCondition.aiPrereqAndTraits.empty())
+		{
+			kGoal.bFinal = true;
+		}
+		for (iK = 0; iK < (int)kAction.kTraits.aiTypes.size(); iK++)
+		{
+			if (std::find(kGoal.aiTraits.begin(), kGoal.aiTraits.end(), kAction.kTraits.aiTypes[iK]) == kGoal.aiTraits.end())
+			{
+				kGoal.aiTraits.push_back(kAction.kTraits.aiTypes[iK]);
+			}
+		}
+
+		if (!bDetails)
+		{
+			// done or not is in the records
+			if (isActionDone(kPlayer, kAction, iI, iCount, iNeeded))
+			{
+				kGoal.bDone = true;
+			}
+			continue;
+		}
+
+		if (getActionGoalProgress(kPlayer, kAction, iI, iCount, iNeeded, bPercent))
+		{
+			kGoal.bDone = true;
+		}
+		else if (iNeeded > 0 && kGoal.iNeeded == 0)
+		{
+			kGoal.iCount = iCount;
+			kGoal.iNeeded = iNeeded;
+			kGoal.bPercent = bPercent;
+		}
+		if (kGoal.szReward.empty())
+		{
+			kGoal.szReward = getActionEffectText(kAction, false);
+		}
+		if (!kGoal.szHelp.empty())
+		{
+			kGoal.szHelp += NEWLINE;
+		}
+		kGoal.szHelp += getHelpText(iI, bShowRecord);
+	}
 }
 
 // --- The records
