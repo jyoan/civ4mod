@@ -77,11 +77,12 @@ int CvPlayerAI::AI_nearbyCityFoundValue(int iX, int iY) const
 	int iLoop;
 	int iI, iJ, iK;
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
 
-		if (!kTrait.isAnyNearbyCityCommerce() || !hasTrait((TraitTypes)iI))
+		if (!kTrait.isAnyNearbyCityCommerce())
 		{
 			continue;
 		}

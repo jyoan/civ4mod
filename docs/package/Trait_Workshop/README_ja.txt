@@ -137,3 +137,5 @@ Trait Workshop のクレジットを書いてください。
 - Kael 氏と Fall from Heaven 2 のチーム: 呪文の仕組みと、いくつかのタグの
   名前（資源・施設・昇進の効果）。
 - Caveman2Cosmos のチーム: いくつかのタグの名前。
+- FastBtS(Mikado_ex): AI のターンを短くする改善。許可をくださった Mikado_ex 氏に
+  感謝します。その一部は、Sloptimized SDK の説明をもとに書かれたものです。

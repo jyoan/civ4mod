@@ -2068,7 +2068,8 @@ int CvGame::getTeamClosenessScore(int** aaiDistances, int* aiStartingLocs)
 }
 
 
-void CvGame::update()
+// CvGame::update of BtS. update calls it again and again while the computer players move (CvSpeed.cpp; changed by Trait Workshop)
+void CvGame::updateOnce()
 {
 	PROFILE("CvGame::update");
 

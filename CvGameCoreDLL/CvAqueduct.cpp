@@ -54,11 +54,12 @@ int CvPlayer::getLongAqueductRange() const
 	int iRange = 0;
 	int iI;
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		if (GC.getTraitInfo((TraitTypes)iI).getLongAqueductRange() > iRange && hasTrait((TraitTypes)iI))
+		if (GC.getTraitInfo(aeTraits[iI]).getLongAqueductRange() > iRange)
 		{
-			iRange = GC.getTraitInfo((TraitTypes)iI).getLongAqueductRange();
+			iRange = GC.getTraitInfo(aeTraits[iI]).getLongAqueductRange();
 		}
 	}
 

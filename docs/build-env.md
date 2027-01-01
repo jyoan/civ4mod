@@ -53,6 +53,8 @@ Steam 版（英語）に Civ4 Multi Wiki の日本語化パッチ（for Steam 1.
 | `picture_sheet.py` | 自動テストの写真を並べる |
 | `ai_report.py` | AI だけのゲームで、どの指導者が何をしたか |
 | `crashdump.py` | 強制終了のダンプを読む（「クラッシュの分析」の節） |
+| `compare_dll.py` | 2 つの DLL で同じセーブから AI だけを進め、毎ターンの全状態（乱数・プレイヤー・ユニット・都市・タイル）が同じかと、1 ターンの秒数を調べる。速さだけの変更の確認に使う |
+| `profile_game.py` | 動いているゲームの、DLL のどの関数に時間がかかっているか（`python -I tools\profile_game.py 20 [--callers CvPlayer::関数]`）。DLL をビルドしたフォルダで実行する（`symbols\` を読む） |
 | `make_plot_lsystem.ps1` | ユニークの施設の地面の飾りと、`plot_lsystem*.xml` の断片（build.bat が実行。下の節） |
 | `make_edge_wall_nif.py` | 辺の長城のモデル |
 | `make_wall_test_map.py`・`make_wrap_test_map.py` | 長城・地図の端のつながりの検証用シナリオ |
@@ -181,6 +183,7 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 AI だけのゲームを地球の地図で流す（`-World`）:
 
 - `-World "MAUI HAWAII 53 57, DIDO CARTHAGE" -AiTurns 160 -Seconds 600`。指導者と文明の名前から `LEADER_`・`CIVILIZATION_` を省いて並べ、好きな開始位置を付けられる（17 人まで。同じ指導者を何人入れてもよい）。地図は BtS の `Earth1000AD`（都市・ユニット・道を除き、資源は毎回変わる。`tools\make_world_scenario.py`）。そのたびにゲームを起動し直す。160 ターンに 2〜5 分かかる
+- 50 ターンごとに、最後のオートセーブを `Logs\AutoTest_turn50.CivBeyondSwordSave`・`AutoTest_turn100...` として残す。同じ `Assets\` で作った DLL の比較（`tools\compare_dll.py`）や、続きからのテストに使う。1 ターンが 120 秒で終わらないと、そのとき動いていたユニットをログに書き、セーブを `AutoTest_stalled` に残して終わる
 - `-Package <zip>` を足すと、`Assets\` の代わりに、配布用の zip（`tools\package.py` で作った日本語版）の中身で動かす。検証用データを外した Mod が起動し、AI だけで進むかを、公開の前に確かめる。指導者の名前は今のブランチから引くので、文明 Mod の zip は `civ-design` のフォルダの、枠組みの zip は `master` のフォルダの道具で動かす。英語版の zip は、この道具では動かせない
 - AI だけのゲームのあと、`python -I tools\ai_report.py` で、指導者ごとに何を何回したかを表示する（都市の建設・占領、作った施設・建造物・ユニット、宣戦、取引、呪文など。`CvAutoTestWatch.py` が `Logs\AutoTest_aiuse.tsv` と `AutoTest_history.tsv` に書く）。ユニットや施設のように多いものは、名前の一部を付けたときだけ出る（`python -I tools\ai_report.py CHINAMPA`）
 

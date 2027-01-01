@@ -118,11 +118,15 @@ const std::vector<TraitTypes>& CvPlayer::getHeldTraits() const
 	if (m_bHeldTraitsDirty || eLeader != m_eHeldTraitsLeader || eCivilization != m_eHeldTraitsCivilization || bNoCivTraits != m_bHeldTraitsNoCivTraits || bNoLeaderTraits != m_bHeldTraitsNoLeaderTraits)
 	{
 		m_aeHeldTraits.clear();
+		m_iHeldTraitsLandMoves = 0;		// getTraitMovesChange
+		m_iHeldTraitsSeaMoves = 0;
 		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
 		{
 			if (hasTrait((TraitTypes)iI))
 			{
 				m_aeHeldTraits.push_back((TraitTypes)iI);
+				m_iHeldTraitsLandMoves += GC.getTraitInfo((TraitTypes)iI).getLandMovesChange();
+				m_iHeldTraitsSeaMoves += GC.getTraitInfo((TraitTypes)iI).getSeaMovesChange();
 			}
 		}
 
@@ -1007,6 +1011,12 @@ void CvPlayer::doTraitPythonHook(TraitPythonHookTypes eHook)
 void CvPlayer::doTraitPythonHook(TraitPythonHookTypes eHook, const CvTraitHookArgs& kArgs)
 {
 	int iI;
+
+	// Mostly nobody waits for the event. Otherwise all the traits, and not the list: a hook can give or take away traits
+	if (!hasTraitEvent(eHook))
+	{
+		return;
+	}
 
 	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
 	{
@@ -2117,47 +2127,16 @@ bool CvPlayer::isFoundInForeignTerritory() const
 }
 
 // iLandMovesChange / iSeaMovesChange of the traits (added by Trait Workshop): the moves the units of the domain get. CvUnit::baseMoves
-// asks all the time (paths), so only the traits with the tags are looked at. The infos do not change: the list is made once
+// asks all the time (paths), so the sums are kept with the list of the traits (getHeldTraits)
 int CvPlayer::getTraitMovesChange(DomainTypes eDomain) const
 {
-	static std::vector<int> aiTraits;
-	static bool bInit = false;
-	int iMoves = 0;
-	int iI;
-
-	if (!bInit && GC.getNumTraitInfos() > 0)
-	{
-		bInit = true;
-		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
-		{
-			if (GC.getTraitInfo((TraitTypes)iI).getLandMovesChange() != 0 || GC.getTraitInfo((TraitTypes)iI).getSeaMovesChange() != 0)
-			{
-				aiTraits.push_back(iI);
-			}
-		}
-	}
-
-	if (aiTraits.empty() || getLeaderType() == NO_LEADER)
+	if (getLeaderType() == NO_LEADER || (eDomain != DOMAIN_LAND && eDomain != DOMAIN_SEA))
 	{
 		return 0;
 	}
 
-	for (iI = 0; iI < (int)aiTraits.size(); iI++)
-	{
-		if (hasTrait((TraitTypes)aiTraits[iI]))
-		{
-			if (eDomain == DOMAIN_LAND)
-			{
-				iMoves += GC.getTraitInfo((TraitTypes)aiTraits[iI]).getLandMovesChange();
-			}
-			else if (eDomain == DOMAIN_SEA)
-			{
-				iMoves += GC.getTraitInfo((TraitTypes)aiTraits[iI]).getSeaMovesChange();
-			}
-		}
-	}
-
-	return iMoves;
+	getHeldTraits();	// makes the sums again when the traits are not the same
+	return ((eDomain == DOMAIN_LAND) ? m_iHeldTraitsLandMoves : m_iHeldTraitsSeaMoves);
 }
 
 // iGoldenAgeLandMovesChange / iGoldenAgeSeaMovesChange of the traits (added by Trait Workshop): the moves the units of the domain get
@@ -2211,14 +2190,15 @@ int CvPlayer::getGoldInterest() const
 		return 0;
 	}
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		if (hasTrait((TraitTypes)iI) && GC.getTraitInfo((TraitTypes)iI).getGoldInterestPercent() > 0)
+		if (GC.getTraitInfo(aeTraits[iI]).getGoldInterestPercent() > 0)
 		{
-			iTraitInterest = (getGold() * GC.getTraitInfo((TraitTypes)iI).getGoldInterestPercent()) / 100;
-			if (GC.getTraitInfo((TraitTypes)iI).getGoldInterestMax() > 0)
+			iTraitInterest = (getGold() * GC.getTraitInfo(aeTraits[iI]).getGoldInterestPercent()) / 100;
+			if (GC.getTraitInfo(aeTraits[iI]).getGoldInterestMax() > 0)
 			{
-				iTraitInterest = std::min(iTraitInterest, GC.getTraitInfo((TraitTypes)iI).getGoldInterestMax());
+				iTraitInterest = std::min(iTraitInterest, GC.getTraitInfo(aeTraits[iI]).getGoldInterestMax());
 			}
 			iInterest += iTraitInterest;
 		}
@@ -2501,11 +2481,12 @@ int CvPlayer::getNativeCivilizationUnit(int iUnitClass) const
 
 	if (getLeaderType() != NO_LEADER)
 	{
-		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+		for (iI = 0; iI < (int)aeTraits.size(); iI++)
 		{
-			if (GC.getTraitInfo((TraitTypes)iI).getNumUniqueUnits() > 0 && hasTrait((TraitTypes)iI))
+			if (GC.getTraitInfo(aeTraits[iI]).getNumUniqueUnits() > 0)
 			{
-				iUnit = GC.getTraitInfo((TraitTypes)iI).getUniqueUnitForClass(iUnitClass);
+				iUnit = GC.getTraitInfo(aeTraits[iI]).getUniqueUnitForClass(iUnitClass);
 				if (iUnit != NO_UNIT)
 				{
 					return iUnit;
@@ -2525,11 +2506,12 @@ int CvPlayer::getNativeCivilizationBuilding(int iBuildingClass) const
 
 	if (getLeaderType() != NO_LEADER)
 	{
-		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+		for (iI = 0; iI < (int)aeTraits.size(); iI++)
 		{
-			if (GC.getTraitInfo((TraitTypes)iI).getNumUniqueBuildings() > 0 && hasTrait((TraitTypes)iI))
+			if (GC.getTraitInfo(aeTraits[iI]).getNumUniqueBuildings() > 0)
 			{
-				iBuilding = GC.getTraitInfo((TraitTypes)iI).getUniqueBuildingForClass(iBuildingClass);
+				iBuilding = GC.getTraitInfo(aeTraits[iI]).getUniqueBuildingForClass(iBuildingClass);
 				if (iBuilding != NO_BUILDING)
 				{
 					return iBuilding;
@@ -3058,15 +3040,16 @@ int CvPlayer::getKnownTechCostLimit() const
 	bool bNoLimit = false;
 	int iI;
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		if (GC.getTraitInfo((TraitTypes)iI).getKnownTechCostModifier() != 0 && hasTrait((TraitTypes)iI))
+		if (GC.getTraitInfo(aeTraits[iI]).getKnownTechCostModifier() != 0)
 		{
-			if (GC.getTraitInfo((TraitTypes)iI).getKnownTechCostLimit() == 0)
+			if (GC.getTraitInfo(aeTraits[iI]).getKnownTechCostLimit() == 0)
 			{
 				bNoLimit = true;
 			}
-			iLimit = std::min(iLimit, GC.getTraitInfo((TraitTypes)iI).getKnownTechCostLimit());
+			iLimit = std::min(iLimit, GC.getTraitInfo(aeTraits[iI]).getKnownTechCostLimit());
 		}
 	}
 
@@ -3242,10 +3225,11 @@ UnitTypes CvPlayer::getGreatPeopleHurryUnit() const
 		return NO_UNIT;
 	}
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
-		if (kTrait.getGreatPeopleHurryGold() > 0 && kTrait.getGreatPeopleHurryUnitClass() != NO_UNITCLASS && hasTrait((TraitTypes)iI))
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+		if (kTrait.getGreatPeopleHurryGold() > 0 && kTrait.getGreatPeopleHurryUnitClass() != NO_UNITCLASS)
 		{
 			return (UnitTypes)GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(kTrait.getGreatPeopleHurryUnitClass());
 		}
@@ -3259,9 +3243,10 @@ bool CvPlayer::isAnyStackPromotions() const
 {
 	int iI;
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		if (GC.getTraitInfo((TraitTypes)iI).getNumStackPromotionSets() > 0 && hasTrait((TraitTypes)iI))
+		if (GC.getTraitInfo(aeTraits[iI]).getNumStackPromotionSets() > 0)
 		{
 			return true;
 		}
@@ -3756,16 +3741,14 @@ int CvPlayer::getMaxCities() const
 	int iLimit;
 	int iI;
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		if (hasTrait((TraitTypes)iI))
-		{
-			iLimit = GC.getTraitInfo((TraitTypes)iI).getMaxCitiesLimit(GC.getMapINLINE().getWorldSize());
+		iLimit = GC.getTraitInfo(aeTraits[iI]).getMaxCitiesLimit(GC.getMapINLINE().getWorldSize());
 
-			if (iLimit >= 0 && (iMaxCities < 0 || iLimit < iMaxCities))
-			{
-				iMaxCities = iLimit;
-			}
+		if (iLimit >= 0 && (iMaxCities < 0 || iLimit < iMaxCities))
+		{
+			iMaxCities = iLimit;
 		}
 	}
 
@@ -3811,16 +3794,12 @@ RouteTypes CvPlayer::getTerritoryRouteType(const CvPlot* pPlot) const
 		}
 	}
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		if (!hasTrait((TraitTypes)iI))
-		{
-			continue;
-		}
-
 		for (iJ = 0; iJ < iNumTerrains; iJ++)
 		{
-			eRoute = (RouteTypes)GC.getTraitInfo((TraitTypes)iI).getTerritoryRouteType(aeTerrains[iJ]);
+			eRoute = (RouteTypes)GC.getTraitInfo(aeTraits[iI]).getTerritoryRouteType(aeTerrains[iJ]);
 			if (eRoute != NO_ROUTE && (eBestRoute == NO_ROUTE || GC.getRouteInfo(eRoute).getValue() > GC.getRouteInfo(eBestRoute).getValue()))
 			{
 				eBestRoute = eRoute;
@@ -3837,16 +3816,14 @@ RouteTypes CvPlayer::getFeatureRouteType(FeatureTypes eFeature) const
 	RouteTypes eRoute;
 	int iI;
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		if (hasTrait((TraitTypes)iI))
-		{
-			eRoute = (RouteTypes)GC.getTraitInfo((TraitTypes)iI).getFeatureRouteType(eFeature);
+		eRoute = (RouteTypes)GC.getTraitInfo(aeTraits[iI]).getFeatureRouteType(eFeature);
 
-			if (eRoute != NO_ROUTE && (eBestRoute == NO_ROUTE || GC.getRouteInfo(eRoute).getValue() > GC.getRouteInfo(eBestRoute).getValue()))
-			{
-				eBestRoute = eRoute;
-			}
+		if (eRoute != NO_ROUTE && (eBestRoute == NO_ROUTE || GC.getRouteInfo(eRoute).getValue() > GC.getRouteInfo(eBestRoute).getValue()))
+		{
+			eBestRoute = eRoute;
 		}
 	}
 
@@ -3876,18 +3853,14 @@ int CvPlayer::getRelocateWaterPlots() const
 		return 0;
 	}
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		if (!hasTrait((TraitTypes)iI))
-		{
-			continue;
-		}
-
 		for (iJ = 0; iJ < GC.getNumTechInfos(); iJ++)
 		{
 			if (GET_TEAM(getTeam()).isHasTech((TechTypes)iJ))
 			{
-				iMax = std::max(iMax, GC.getTraitInfo((TraitTypes)iI).getRelocateWaterPlots(iJ));
+				iMax = std::max(iMax, GC.getTraitInfo(aeTraits[iI]).getRelocateWaterPlots(iJ));
 			}
 		}
 	}
@@ -3954,12 +3927,10 @@ CultureLevelTypes CvPlayer::getNewCityCultureLevel() const
 	int iLevel = NO_CULTURELEVEL;
 	int iI;
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		if (hasTrait((TraitTypes)iI))
-		{
-			iLevel = std::max(iLevel, GC.getTraitInfo((TraitTypes)iI).getNewCityCultureLevel());
-		}
+		iLevel = std::max(iLevel, GC.getTraitInfo(aeTraits[iI]).getNewCityCultureLevel());
 	}
 
 	for (iI = 0; iI < GC.getNumBuildingInfos(); iI++)
@@ -4388,10 +4359,11 @@ int CvPlayer::getFeatureConversionChance(FeatureTypes eFrom, FeatureTypes eTo) c
 	int iChance = 0;
 	int iI, iJ;
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
-		if (kTrait.getNumFeatureConversions() == 0 || !hasTrait((TraitTypes)iI))
+		CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+		if (kTrait.getNumFeatureConversions() == 0)
 		{
 			continue;
 		}
@@ -4433,11 +4405,12 @@ int CvPlayer::getNearbyCityCommerce(const CvCity* pCity, CommerceTypes eCommerce
 		return 0;
 	}
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
 
-		if (!kTrait.isAnyNearbyCityCommerce() || !hasTrait((TraitTypes)iI))
+		if (!kTrait.isAnyNearbyCityCommerce())
 		{
 			continue;
 		}
@@ -4566,10 +4539,11 @@ int CvPlayer::getBonusStackLimit() const
 		return 0;
 	}
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		iValue = GC.getTraitInfo((TraitTypes)iI).getBonusStackLimit();
-		if (iValue != 0 && hasTrait((TraitTypes)iI))
+		iValue = GC.getTraitInfo(aeTraits[iI]).getBonusStackLimit();
+		if (iValue != 0)
 		{
 			if (iValue == -1)
 			{
@@ -4596,20 +4570,18 @@ int CvPlayer::getMaxNationalWondersPerCity() const
 
 	if (getLeaderType() != NO_LEADER)
 	{
-		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+		for (iI = 0; iI < (int)aeTraits.size(); iI++)
 		{
-			if (hasTrait((TraitTypes)iI))
+			CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+			iValue = (bOCC ? kTrait.getMaxNationalWondersPerCityForOCC() : kTrait.getMaxNationalWondersPerCity());
+
+			if (iValue == -1)
 			{
-				CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
-				iValue = (bOCC ? kTrait.getMaxNationalWondersPerCityForOCC() : kTrait.getMaxNationalWondersPerCity());
-
-				if (iValue == -1)
-				{
-					return -1;
-				}
-
-				iMax = std::max(iMax, iValue);
+				return -1;
 			}
+
+			iMax = std::max(iMax, iValue);
 		}
 	}
 
@@ -4649,19 +4621,17 @@ int CvPlayer::getMaxExperienceAfterUpgrade() const
 
 	if (getLeaderType() != NO_LEADER)
 	{
-		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+		for (iI = 0; iI < (int)aeTraits.size(); iI++)
 		{
-			if (hasTrait((TraitTypes)iI))
+			iValue = GC.getTraitInfo(aeTraits[iI]).getMaxExperienceAfterUpgrade();
+
+			if (iValue < 0)
 			{
-				iValue = GC.getTraitInfo((TraitTypes)iI).getMaxExperienceAfterUpgrade();
-
-				if (iValue < 0)
-				{
-					return -1;
-				}
-
-				iMax = std::max(iMax, iValue);
+				return -1;
 			}
+
+			iMax = std::max(iMax, iValue);
 		}
 	}
 
@@ -4695,19 +4665,17 @@ int CvPlayer::getTraitSpecialistSlotChange(SpecialistTypes eSpecialist) const
 
 	if (getLeaderType() != NO_LEADER)
 	{
-		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+		for (iI = 0; iI < (int)aeTraits.size(); iI++)
 		{
-			if (hasTrait((TraitTypes)iI))
+			iValue = GC.getTraitInfo(aeTraits[iI]).getSpecialistSlotChange(eSpecialist);
+
+			if (iValue < 0)
 			{
-				iValue = GC.getTraitInfo((TraitTypes)iI).getSpecialistSlotChange(eSpecialist);
-
-				if (iValue < 0)
-				{
-					return -1;
-				}
-
-				iSlots += iValue;
+				return -1;
 			}
+
+			iSlots += iValue;
 		}
 	}
 
@@ -4865,10 +4833,11 @@ bool CvPlayer::isTraitHurry(HurryTypes eHurry, UnitTypes eUnit, BuildingTypes eB
 		return false;
 	}
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
-		if (kTrait.getNumHurrys() > 0 && hasTrait((TraitTypes)iI))
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+		if (kTrait.getNumHurrys() > 0)
 		{
 			for (iJ = 0; iJ < kTrait.getNumHurrys(); iJ++)
 			{
@@ -4895,10 +4864,11 @@ int CvPlayer::getTraitHurryCostModifier(HurryTypes eHurry, UnitTypes eUnit, Buil
 		return 0;
 	}
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
-		if (kTrait.getNumHurrys() > 0 && hasTrait((TraitTypes)iI))
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+		if (kTrait.getNumHurrys() > 0)
 		{
 			for (iJ = 0; iJ < kTrait.getNumHurrys(); iJ++)
 			{
@@ -4922,10 +4892,11 @@ bool CvPlayer::isTraitHurryIgnoreCostModifier(HurryTypes eHurry, UnitTypes eUnit
 		return false;
 	}
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
-		if (kTrait.getNumHurrys() > 0 && hasTrait((TraitTypes)iI))
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+		if (kTrait.getNumHurrys() > 0)
 		{
 			for (iJ = 0; iJ < kTrait.getNumHurrys(); iJ++)
 			{
@@ -4950,10 +4921,11 @@ int CvPlayer::getTraitHurryExperience(HurryTypes eHurry, UnitTypes eUnit) const
 		return 0;
 	}
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
-		if (kTrait.getNumHurrys() > 0 && hasTrait((TraitTypes)iI))
+		const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+		if (kTrait.getNumHurrys() > 0)
 		{
 			for (iJ = 0; iJ < kTrait.getNumHurrys(); iJ++)
 			{
@@ -5075,11 +5047,12 @@ int CvPlayer::getEnemyAttritionLimit() const
 	int iLimit = 0;
 	int iI;
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		if (GC.getTraitInfo((TraitTypes)iI).getEnemyAttritionInBorders() != 0 && hasTrait((TraitTypes)iI))
+		if (GC.getTraitInfo(aeTraits[iI]).getEnemyAttritionInBorders() != 0)
 		{
-			iLimit = std::max(iLimit, GC.getTraitInfo((TraitTypes)iI).getEnemyAttritionLimit());
+			iLimit = std::max(iLimit, GC.getTraitInfo(aeTraits[iI]).getEnemyAttritionLimit());
 		}
 	}
 
@@ -5175,15 +5148,13 @@ bool CvPlayer::isUpgradeAnywhere(UnitCombatTypes eUnitCombat, bool bEnemyTerrito
 	FAssertMsg(eUnitCombat >= 0, "eUnitCombat is expected to be non-negative");
 	FAssertMsg(eUnitCombat < GC.getNumUnitCombatInfos(), "eUnitCombat is expected to be within maximum bounds");
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		if (hasTrait((TraitTypes)iI))
+		CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+		if (kTrait.isUpgradeAnywhereUnitCombat(eUnitCombat) && !(bEnemyTerritory && kTrait.isUpgradeAnywhereExcludeEnemy(eUnitCombat)))
 		{
-			CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
-			if (kTrait.isUpgradeAnywhereUnitCombat(eUnitCombat) && !(bEnemyTerritory && kTrait.isUpgradeAnywhereExcludeEnemy(eUnitCombat)))
-			{
-				return true;
-			}
+			return true;
 		}
 	}
 

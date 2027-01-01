@@ -2068,6 +2068,8 @@ protected:
 	mutable CivilizationTypes m_eHeldTraitsCivilization;
 	mutable bool m_bHeldTraitsNoCivTraits;
 	mutable bool m_bHeldTraitsNoLeaderTraits;
+	mutable int m_iHeldTraitsLandMoves;	// getTraitMovesChange
+	mutable int m_iHeldTraitsSeaMoves;
 	mutable int m_aiRuleChanges[NUM_TRAIT_RULE_TYPES];	// RuleChanges of the held traits (added by Trait Workshop, made with the list)
 	int* m_paiBuildingClassExtraCommerce;	// GlobalBuildingExtraCommerces of the buildings the player has, per building class and commerce (added by Trait Workshop)
 	int* m_paiSpecialistTypeExtraCommerce;	// SpecialistCommerceChanges of the traits, per specialist type and commerce (added by Trait Workshop)

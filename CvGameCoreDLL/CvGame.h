@@ -748,6 +748,8 @@ protected:
 
 	void updateWar();
 	void updateMoves();
+	void updateOnce();	// the update of BtS (added by Trait Workshop, CvSpeed.cpp)
+	bool isNextUpdateReady() const;	// added by Trait Workshop (CvSpeed.cpp)
 	void updateTimers();
 	void updateTurnTimer();
 

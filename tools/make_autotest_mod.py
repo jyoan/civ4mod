@@ -11,6 +11,7 @@
 #                                                                          AI plays (tools\make_world_scenario.py)
 #                                              [--package FILE.zip]        with --world: the mod of a release zip (tools\package.py, the
 #                                                                          Japanese edition) instead of Assets\
+#                                              [--dll FILE]                another DLL than that of Assets\ (tools\compare_dll.py)
 #   python -I tools\make_autotest_mod.py --check                            only check the Python of tools\autotest\ (nothing is installed)
 #   python -I tools\make_autotest_mod.py --remove                           delete the mod again
 #   powershell -ExecutionPolicy Bypass -File tools\launch.ps1 -Mod Trait_Workshop_AutoTest
@@ -165,6 +166,7 @@ def main(argv):
 	start = ''
 	world = ''
 	package = ''
+	dll = ''
 	flags = []
 	arguments = argv[1:]
 	while arguments:
@@ -179,6 +181,8 @@ def main(argv):
 			world = arguments.pop(0)
 		elif option == '--package' and arguments:
 			package = arguments.pop(0)
+		elif option == '--dll' and arguments:
+			dll = arguments.pop(0)
 		elif option in ('--check', '--remove', '--no-saves', '--no-cases'):
 			flags.append(option)
 		else:
@@ -265,6 +269,8 @@ def main(argv):
 		write(os.path.join(assets, TRAITS), traits)
 		write(os.path.join(assets, PROJECTS), projects)
 		write(os.path.join(assets, TECHS), techs)
+	if dll:
+		shutil.copyfile(dll, os.path.join(assets, 'CvGameCoreDLL.dll'))
 	for name, place in PYTHON.items():
 		write(os.path.join(assets, 'Python', place), read(os.path.join(SOURCE, name)))
 	write(os.path.join(assets, 'Python', 'CvAutoTestConfig.py'), config)

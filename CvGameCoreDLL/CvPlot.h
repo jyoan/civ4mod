@@ -125,6 +125,9 @@ public:
 
 	// Parts of the functions of BtS moved to the files of the mod (added by Trait Workshop)
 	static int getMaxImprovementPlotVisibilityChange();
+	bool isEnemyUnitNear(int iRange, TeamTypes eTeam) const;	// added by Trait Workshop (CvSpeed.cpp), as the next two
+	void changeUnitIndex(const CvUnit* pUnit, int iChange) const;
+	static void resetUnitIndex();
 	int getExtraMoveCost(const CvUnit* pUnit, const CvPlot* pFromPlot, int iRegularCost) const;
 	void doImprovementChanged(ImprovementTypes eOldImprovement);
 	void doExplored(TeamTypes eTeam);

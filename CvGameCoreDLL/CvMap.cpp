@@ -120,6 +120,8 @@ void CvMap::reset(CvMapInitData* pInitInfo)
 {
 	int iI;
 
+	CvPlot::resetUnitIndex();	// added by Trait Workshop (CvSpeed.cpp)
+
 	//--------------------------------
 	// Uninit class
 	uninit();
@@ -591,7 +593,10 @@ CvPlot* CvMap::syncRandPlot(int iFlags, int iArea, int iMinUnitDistance, int iTi
 
 	while (iCount < iTimeout)
 	{
-		pTestPlot = plotSorenINLINE(GC.getGameINLINE().getSorenRandNum(getGridWidthINLINE(), "Rand Plot Width"), GC.getGameINLINE().getSorenRandNum(getGridHeightINLINE(), "Rand Plot Height"));
+		// One random number per statement, in the order the compiler had for the expression of BtS (changed by Trait Workshop)
+		int iRandY = GC.getGameINLINE().getSorenRandNum(getGridHeightINLINE(), "Rand Plot Height");
+		int iRandX = GC.getGameINLINE().getSorenRandNum(getGridWidthINLINE(), "Rand Plot Width");
+		pTestPlot = plotSorenINLINE(iRandX, iRandY);
 
 		FAssertMsg(pTestPlot != NULL, "TestPlot is not assigned a valid value");
 

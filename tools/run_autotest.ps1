@@ -14,6 +14,7 @@
 # -AiTurns (tools\make_world_scenario.py). What every player did is in AutoTest_aiuse.tsv then: python -I tools\ai_report.py prints it.
 # -Package FILE.zip with -World takes the mod of a release zip (tools\package.py, the Japanese edition) instead of Assets\: does the
 # release start and play without the test data?
+# -Dll FILE takes another DLL than that of Assets\ (tools\compare_dll.py: does a faster DLL play the same game?)
 # The script watches the game (Wait-Run): the results come as they are there, once a minute a line says what is running, and a run that
 # hangs ends after one to three minutes, with a picture of the window (AutoTest_pictures\stalled.png).
 # With -Keep the game stays open and takes requests, so a case can be corrected and tried again without a new start. The last request goes
@@ -37,7 +38,7 @@
 # ended before its END: the game hangs, or -Seconds are over
 
 param([int]$AiTurns = 30, [int]$Seconds = 1800, [switch]$NoStart, [switch]$Close, [switch]$Keep, [string]$Cases = '', [string]$CodeFile = '', [int]$Seed = 1,
-	[string]$Scenario = '', [string]$World = '', [string]$Package = '')
+	[string]$Scenario = '', [string]$World = '', [string]$Package = '', [string]$Dll = '')
 
 $ErrorActionPreference = 'Stop'
 
@@ -481,6 +482,9 @@ if (-not $NoStart -and -not $running) {
 	}
 	if ($Package -ne '') {
 		$options += @('--package', (Resolve-Path -LiteralPath $Package).Path)
+	}
+	if ($Dll -ne '') {
+		$options += @('--dll', (Resolve-Path -LiteralPath $Dll).Path)
 	}
 	& python -I (Join-Path $PSScriptRoot 'make_autotest_mod.py') $options
 	if ($LASTEXITCODE -ne 0) {

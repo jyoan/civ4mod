@@ -336,6 +336,11 @@ int pathDestValid(int iToX, int iToY, const void* pointer, FAStar* finder);
 int pathHeuristic(int iFromX, int iFromY, int iToX, int iToY);
 int pathCost(FAStarNode* parent, FAStarNode* node, int data, const void* pointer, FAStar* finder);
 int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointer, FAStar* finder);
+int pathValidFrom(FAStarNode* parent, CvPlot* pFromPlot, CvSelectionGroup* pSelectionGroup, FAStar* finder);	// added by Trait Workshop
+int getPathValidFrom(FAStarNode* parent, CvPlot* pFromPlot, CvSelectionGroup* pSelectionGroup, FAStar* finder);	// added by Trait Workshop (CvSpeed.cpp)
+void resetPathValid();	// added by Trait Workshop (CvSpeed.cpp)
+bool isValidListIndex(int iIndex, int iLength, const TCHAR* szType);	// added by Trait Workshop (CvSpeed.cpp)
+const BuildTypes* getRouteBuilds(int& iNumBuilds);	// added by Trait Workshop (CvSpeed.cpp)
 int pathAdd(FAStarNode* parent, FAStarNode* node, int data, const void* pointer, FAStar* finder);
 int stepDestValid(int iToX, int iToY, const void* pointer, FAStar* finder);
 int stepHeuristic(int iFromX, int iFromY, int iToX, int iToY);

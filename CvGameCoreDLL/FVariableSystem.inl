@@ -521,6 +521,13 @@ inline const FVariable * FVariableSystem::GetVariable( const char * szVariable )
 	return iIterator->second;
 }
 
+// Added by Trait Workshop (from FastBtS(Mikado_ex), CvSpeed.cpp): the entry of the variable, NULL if there is none
+inline const FVariableHash::value_type * FVariableSystem::GetEntry( const char * szVariable ) const
+{
+	FVariableHash::const_iterator iIterator = m_mapVariableMap.find( szVariable );
+	return ((iIterator == m_mapVariableMap.end()) ? NULL : &(*iIterator));
+}
+
 //---------------------------------------------------------------------------------------
 // inline const FVariable * FVariableSystem::GetVariable( const char * szVariable ) const
 //---------------------------------------------------------------------------------------

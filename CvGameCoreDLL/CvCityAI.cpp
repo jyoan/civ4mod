@@ -2516,8 +2516,10 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
                                 }
 
                                 //traits
-                                for (iJ = 0; iJ < GC.getNumTraitInfos(); iJ++)
+                                const std::vector<TraitTypes>& aeHeldTraits = GET_PLAYER(getOwnerINLINE()).getHeldTraits();	// changed by Trait Workshop: not all the traits
+                                for (int iHeld = 0; iHeld < (int)aeHeldTraits.size(); iHeld++)
                                 {
+                                    iJ = aeHeldTraits[iHeld];
                                     if (hasTrait((TraitTypes)iJ))
                                     {
                                         for (iK = 0; iK < GC.getNumPromotionInfos(); iK++)

@@ -134,6 +134,7 @@ OBJS = \
 	$(INTDIR)\CvPersonalUnion.obj \
 	$(INTDIR)\CvPresences.obj \
 	$(INTDIR)\CvSeaCities.obj \
+	$(INTDIR)\CvSpeed.obj \
 	$(INTDIR)\CvSplitEmpire.obj \
 	$(INTDIR)\CvAIControl.obj \
 	$(INTDIR)\CvCultureVictory.obj \

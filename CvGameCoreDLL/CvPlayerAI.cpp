@@ -2841,13 +2841,25 @@ int CvPlayerAI::AI_getPlotDanger(CvPlot* pPlot, int iRange, bool bTestMoves) con
 		iRange = DANGER_RANGE;
 	}
 
+	// Without an enemy unit near, only the borders within two plots count, and only for the AI outside of cities (added by Trait Workshop,
+	// from FastBtS(Mikado_ex), CvSpeed.cpp). Beyond two plots only the units count, so the empty plots there are left out too
+	bool bEnemyUnits = pPlot->isEnemyUnitNear(iRange, getTeam());
+	if (!bEnemyUnits)
+	{
+		if (isHuman() || pPlot->isCity())
+		{
+			return 0;
+		}
+		iRange = std::min(iRange, 2);
+	}
+
 	for (iDX = -(iRange); iDX <= iRange; iDX++)
 	{
 		for (iDY = -(iRange); iDY <= iRange; iDY++)
 		{
 			pLoopPlot	= plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iDX, iDY);
 
-			if (pLoopPlot != NULL)
+			if (pLoopPlot != NULL && (pLoopPlot->headUnitNode() != NULL || (abs(iDX) <= 2 && abs(iDY) <= 2)))	// changed by Trait Workshop
 			{
 				if (pLoopPlot->area() == pPlotArea)
 				{
@@ -2865,7 +2877,7 @@ int CvPlayerAI::AI_getPlotDanger(CvPlot* pPlot, int iRange, bool bTestMoves) con
 				    }
 
 
-					pUnitNode = pLoopPlot->headUnitNode();
+					pUnitNode = (bEnemyUnits ? pLoopPlot->headUnitNode() : NULL);	// changed by Trait Workshop
 
 					while (pUnitNode != NULL)
 					{
@@ -14191,8 +14203,10 @@ int CvPlayerAI::AI_getCultureVictoryStage() const
     	iValue += 4;
     }
 
-    for (int iI = 0; iI < GC.getNumTraitInfos(); iI++)
+    const std::vector<TraitTypes>& aeHeldTraits = getHeldTraits();	// changed by Trait Workshop: not all the traits
+    for (int iHeld = 0; iHeld < (int)aeHeldTraits.size(); iHeld++)
     {
+        int iI = aeHeldTraits[iHeld];
         if (hasTrait((TraitTypes)iI))
         {
             // spiritual +4
@@ -14307,6 +14321,12 @@ void CvPlayerAI::AI_forceUpdateStrategies()
 {
 	//this forces a recache.
 	m_iStrategyHashCacheTurn = -1;
+}
+
+// The strategy of this turn is already worked out (added by Trait Workshop, from FastBtS(Mikado_ex))
+bool CvPlayerAI::AI_isStrategyHashCached() const
+{
+	return (m_iStrategyHash != 0 && m_iStrategyHashCacheTurn == GC.getGameINLINE().getGameTurn());
 }
 
 int CvPlayerAI::AI_getStrategyHash() const
