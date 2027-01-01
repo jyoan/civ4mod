@@ -130,4 +130,6 @@ Trait Workshop: Civilizations のクレジットを書いてください。
   3D モデル（Air Elemental から腕を消したもの）。
 - ex 氏の CivGoldEmpires: 双胴カヌーの 3D モデル（引用）。
 - Caveman2Cosmos のチーム: いくつかのタグの名前。
+- FastBtS(Mikado_ex): AI のターンを短くする改善。許可をくださった Mikado_ex 氏に
+  感謝します。その一部は、Sloptimized SDK の説明をもとに書かれたものです。
 - 新しいボタンなどの画像の多くは、OpenAI Codex で作成しました。

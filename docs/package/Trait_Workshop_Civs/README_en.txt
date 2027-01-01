@@ -124,4 +124,7 @@ This does not apply to the parts made by others:
 - ex, the author of CivGoldEmpires: the 3D model of the double canoe (taken
   from that mod).
 - The team of Caveman2Cosmos: the names of several tags.
+- FastBtS(Mikado_ex): the improvements that make the turns of the AI shorter.
+  Many thanks to Mikado_ex for the permission. Some of them were written after
+  the description of the Sloptimized SDK.
 - Most of the new buttons and other images were made with OpenAI Codex.
