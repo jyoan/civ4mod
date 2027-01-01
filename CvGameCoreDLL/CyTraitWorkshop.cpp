@@ -1123,6 +1123,21 @@ bool CyPlayer::isRevealHiddenAttitude()
 	return m_pPlayer ? m_pPlayer->isRevealHiddenAttitude() : false;
 }
 
+bool CyPlayer::canSeeWonderProduction(int /*PlayerTypes*/ eTarget)
+{
+	return m_pPlayer ? m_pPlayer->canSeeWonderProduction((PlayerTypes)eTarget) : false;
+}
+
+bool CyPlayer::canSeeWarPlans(int /*PlayerTypes*/ eTarget)
+{
+	return m_pPlayer ? m_pPlayer->canSeeWarPlans((PlayerTypes)eTarget) : false;
+}
+
+bool CyPlayer::canSeeHiddenAttitude(int /*PlayerTypes*/ eTarget)
+{
+	return m_pPlayer ? m_pPlayer->canSeeHiddenAttitude((PlayerTypes)eTarget) : false;
+}
+
 bool CyPlayer::isLongCountCalendar()
 {
 	return m_pPlayer ? m_pPlayer->isLongCountCalendar() : false;

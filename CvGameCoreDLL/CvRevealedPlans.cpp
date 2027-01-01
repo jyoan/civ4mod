@@ -3,6 +3,8 @@
 // Reveal/bWonderProduction and Reveal/bWarPlans of the traits: the world wonders the other civilizations build and their
 // war plans, in the help of their leaders (CvGameTextMgr::getRevealedPlansString), and the messages when a city starts a
 // world wonder (CvCity::doRevealedWonderAnnouncement) and when an AI team plans a war (CvTeamAI::AI_announceWarPlan).
+// The passive espionage missions with bSeeWonderProduction, bSeeWarPlans and bSeeHiddenAttitude show the same as Reveal of the
+// traits, but only for the civilizations the player has enough espionage points against.
 
 #include "CvGameCoreDLL.h"
 #include "CvGameTextMgr.h"
@@ -35,8 +37,42 @@
 #include "CvDLLEntityIFaceBase.h"
 #include "CvEventReporter.h"
 
+// added by Trait Workshop: kViewer has a passive espionage mission with this flag and the points for it against eTarget.
+// canDoEspionageMission checks the contact, TechPrereq, PrereqOrTraits and DisableTraits too
+static bool hasPassiveMission(const CvPlayer& kViewer, PlayerTypes eTarget, bool (CvEspionageMissionInfo::*pfFlag)() const)
+{
+	int iI;
+
+	for (iI = 0; iI < GC.getNumEspionageMissionInfos(); iI++)
+	{
+		const CvEspionageMissionInfo& kMission = GC.getEspionageMissionInfo((EspionageMissionTypes)iI);
+		if (kMission.isPassive() && (kMission.*pfFlag)() && kViewer.canDoEspionageMission((EspionageMissionTypes)iI, eTarget, NULL, -1, NULL))
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+bool CvPlayer::canSeeWonderProduction(PlayerTypes eTarget) const
+{
+	return isRevealWonderProduction() || hasPassiveMission(*this, eTarget, &CvEspionageMissionInfo::isSeeWonderProduction);
+}
+
+bool CvPlayer::canSeeWarPlans(PlayerTypes eTarget) const
+{
+	return isRevealWarPlans() || hasPassiveMission(*this, eTarget, &CvEspionageMissionInfo::isSeeWarPlans);
+}
+
+// The hidden parts of the attitude of eTarget toward any player
+bool CvPlayer::canSeeHiddenAttitude(PlayerTypes eTarget) const
+{
+	return isRevealHiddenAttitude() || hasPassiveMission(*this, eTarget, &CvEspionageMissionInfo::isSeeHiddenAttitude);
+}
+
 // added by Trait Workshop: the world wonders ePlayer is building (bRevealWonderProduction) and the war plan of ePlayer
-// (bRevealWarPlans), when the traits of eViewer reveal them. Each line starts with a newline.
+// (bRevealWarPlans), when the traits or the espionage of eViewer reveal them. Each line starts with a newline.
 // Display only: AI_startWarVal skips the closeness (it refreshes caches) and AI_targetCityValue is not randomized
 void CvGameTextMgr::getRevealedPlansString(CvWStringBuffer& szBuffer, PlayerTypes ePlayer, PlayerTypes eViewer)
 {
@@ -70,7 +106,7 @@ void CvGameTextMgr::getRevealedPlansString(CvWStringBuffer& szBuffer, PlayerType
 	}
 
 	// "Building Pyramids: Kyoto" for each city whose current production is a world wonder
-	if (GET_PLAYER(eViewer).isRevealWonderProduction())
+	if (GET_PLAYER(eViewer).canSeeWonderProduction(ePlayer))
 	{
 		for (pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
 		{
@@ -84,7 +120,7 @@ void CvGameTextMgr::getRevealedPlansString(CvWStringBuffer& szBuffer, PlayerType
 	}
 
 	// "War plan Aztec: Tenochtitlan". Humans have no AI war plans
-	if (GET_PLAYER(eViewer).isRevealWarPlans() && !kPlayer.isHuman())
+	if (GET_PLAYER(eViewer).canSeeWarPlans(ePlayer) && !kPlayer.isHuman())
 	{
 		eTargetTeam = getRevealedWarPlanTeam(ePlayer);
 		if (eTargetTeam != NO_TEAM)
@@ -189,7 +225,7 @@ CvWString CvGameTextMgr::getRevealedWarPlanText(TeamTypes eTargetTeam, CvCity* p
 }
 
 // bRevealWonderProduction of the traits (added by Trait Workshop): when the world wonder at the head of the production has
-// changed since the last turn, tells the human players whose traits reveal it: "Mongolia: Building Pyramids: Kyoto".
+// changed since the last turn, tells the human players whose traits or espionage reveal it: "Mongolia: Building Pyramids: Kyoto".
 // Checked at the end of the turn of the city, not when the order queue changes: the AI clears its queue and pushes
 // the orders again, and every order becomes the head for a moment
 void CvCity::doRevealedWonderAnnouncement()
@@ -220,7 +256,7 @@ void CvCity::doRevealedWonderAnnouncement()
 	{
 		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
 		eLoopTeam = kLoopPlayer.getTeam();
-		if (kLoopPlayer.isAlive() && kLoopPlayer.isHuman() && eLoopTeam != getTeam() && GET_TEAM(eLoopTeam).isHasMet(getTeam()) && kLoopPlayer.isRevealWonderProduction())
+		if (kLoopPlayer.isAlive() && kLoopPlayer.isHuman() && eLoopTeam != getTeam() && GET_TEAM(eLoopTeam).isHasMet(getTeam()) && kLoopPlayer.canSeeWonderProduction(getOwnerINLINE()))
 		{
 			szBuffer = gDLL->getText("TXT_KEY_REVEALED_ANNOUNCE", GET_PLAYER(getOwnerINLINE()).getCivilizationShortDescription(), GAMETEXT.getRevealedWonderText(this, eBuilding, eLoopTeam).GetCString());
 			if (isRevealed(eLoopTeam, false))
@@ -235,7 +271,7 @@ void CvCity::doRevealedWonderAnnouncement()
 	}
 }
 
-// bRevealWarPlans of the traits (added by Trait Workshop): tells the human players whose traits reveal it that this AI team
+// bRevealWarPlans of the traits (added by Trait Workshop): tells the human players whose traits or espionage reveal it that this AI team
 // has a new war plan against eTarget: "Mongolia: War plan Aztec: Tenochtitlan" (same text as the tooltip,
 // CvGameTextMgr::getRevealedWarPlanText). The city is chosen for the team leader
 void CvTeamAI::AI_announceWarPlan(TeamTypes eTarget)
@@ -262,7 +298,7 @@ void CvTeamAI::AI_announceWarPlan(TeamTypes eTarget)
 	{
 		CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iI);
 		eLoopTeam = kLoopPlayer.getTeam();
-		if (kLoopPlayer.isAlive() && kLoopPlayer.isHuman() && eLoopTeam != getID() && GET_TEAM(eLoopTeam).isHasMet(getID()) && kLoopPlayer.isRevealWarPlans())
+		if (kLoopPlayer.isAlive() && kLoopPlayer.isHuman() && eLoopTeam != getID() && GET_TEAM(eLoopTeam).isHasMet(getID()) && kLoopPlayer.canSeeWarPlans(eLeader))
 		{
 			if (pCity == NULL)
 			{

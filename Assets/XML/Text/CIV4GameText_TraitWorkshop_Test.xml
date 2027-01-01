@@ -4791,4 +4791,58 @@
 		<Spanish>Test: Culture Victory, Labors</Spanish>
 		<Japanese>&#26908;&#35388;&#29992;&#65306;&#25991;&#21270;&#21213;&#21033;&#12539;&#21151;&#26989;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_PASSIVE_ESPIONAGE</Tag>
+		<English>Test: Passive Espionage</English>
+		<French>Test: Passive Espionage</French>
+		<German>Test: Passive Espionage</German>
+		<Italian>Test: Passive Espionage</Italian>
+		<Spanish>Test: Passive Espionage</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#24120;&#26178;&#12398;&#35548;&#22577;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_PASSIVE_ESPIONAGE_SHORT</Tag>
+		<English>TPE</English>
+		<French>TPE</French>
+		<German>TPE</German>
+		<Italian>TPE</Italian>
+		<Spanish>TPE</Spanish>
+		<Japanese>&#26908;&#35548;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_PASSIVE_ESPIONAGE</Tag>
+		<English>Test: Passive Espionage</English>
+		<French>Test: Passive Espionage</French>
+		<German>Test: Passive Espionage</German>
+		<Italian>Test: Passive Espionage</Italian>
+		<Spanish>Test: Passive Espionage</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#65306;&#24120;&#26178;&#12398;&#35548;&#22577;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_TEST_SEE_HIDDEN_ATTITUDE</Tag>
+		<English>Can See Hidden Attitude (Test)</English>
+		<French>Can See Hidden Attitude (Test)</French>
+		<German>Can See Hidden Attitude (Test)</German>
+		<Italian>Can See Hidden Attitude (Test)</Italian>
+		<Spanish>Can See Hidden Attitude (Test)</Spanish>
+		<Japanese>&#38560;&#12428;&#12383;&#24907;&#24230;&#35036;&#27491;&#12434;&#35211;&#12427;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_TEST_SEE_WONDER_PRODUCTION</Tag>
+		<English>Can See Wonders under Construction (Test)</English>
+		<French>Can See Wonders under Construction (Test)</French>
+		<German>Can See Wonders under Construction (Test)</German>
+		<Italian>Can See Wonders under Construction (Test)</Italian>
+		<Spanish>Can See Wonders under Construction (Test)</Spanish>
+		<Japanese>&#24314;&#36896;&#20013;&#12398;&#19990;&#30028;&#36986;&#29987;&#12434;&#35211;&#12427;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_ESPIONAGE_TEST_SEE_WAR_PLANS</Tag>
+		<English>Can See War Plans (Test)</English>
+		<French>Can See War Plans (Test)</French>
+		<German>Can See War Plans (Test)</German>
+		<Italian>Can See War Plans (Test)</Italian>
+		<Spanish>Can See War Plans (Test)</Spanish>
+		<Japanese>&#25126;&#20105;&#35336;&#30011;&#12434;&#35211;&#12427;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

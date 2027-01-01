@@ -3327,6 +3327,9 @@ void CvEspionageMissionInfo::initTraitWorkshop()
 	m_bSwitchAnyCivic = false;
 	m_bSwitchAnyReligion = false;
 	m_bSwitchNoReligion = false;
+	m_bSeeWonderProduction = false;
+	m_bSeeWarPlans = false;
+	m_bSeeHiddenAttitude = false;
 	m_bBuyCityNoCapital = false;
 	m_bBuyCityArmy = false;
 	m_iBuyCityCostPerPopulation = 0;
@@ -3343,6 +3346,9 @@ void CvEspionageMissionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bSwitchAnyCivic, "bSwitchAnyCivic");
 	pXML->GetChildXmlValByName(&m_bSwitchAnyReligion, "bSwitchAnyReligion");
 	pXML->GetChildXmlValByName(&m_bSwitchNoReligion, "bSwitchNoReligion");
+	pXML->GetChildXmlValByName(&m_bSeeWonderProduction, "bSeeWonderProduction");
+	pXML->GetChildXmlValByName(&m_bSeeWarPlans, "bSeeWarPlans");
+	pXML->GetChildXmlValByName(&m_bSeeHiddenAttitude, "bSeeHiddenAttitude");
 	readTypeList(pXML, "SmuggleBonuses", m_aiSmuggleBonuses);
 
 	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "BuyCity"))

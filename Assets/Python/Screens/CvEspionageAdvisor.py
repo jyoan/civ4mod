@@ -468,7 +468,8 @@ class CvEspionageAdvisor:
 					
 					pMission = gc.getEspionageMissionInfo(iMissionLoop)
 					
-					if (pMission.getCost() != -1):
+					# without the missions that PrereqOrTraits and DisableTraits refuse to this player (added by Trait Workshop)
+					if (pMission.getCost() != -1 and pActivePlayer.isEspionageMissionAllowed(iMissionLoop)):
 						
 						# Only passive effects
 						if (pMission.isPassive()):

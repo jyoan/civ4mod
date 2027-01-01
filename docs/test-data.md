@@ -1437,3 +1437,11 @@
 - `TRAIT_TEST_LABORS`: `Actions` が 4 つ（3 つ目の技術で資金 10、鹿のキャンプ 2 つで農耕志向、宗教が 2 つある都市で騎馬志向、両方の志向で資金 1000）と、両方の志向で海洋志向を得る `ConditionalFreeTraits`。自動テスト `labors`。
 - 説明文は `textsCultureVictory`、画面は `screenCultureVictory`（`-Cases SCREENS`）。
 - 基本志向の `TRAIT_AGRICULTURAL`・`TRAIT_EQUESTRIAN` は自動テスト `newBasicTraits`。
+
+## `TRAIT_TEST_PASSIVE_ESPIONAGE`（検証用：常時の諜報）・`CIVIC_TEST_PASSIVE_ESPIONAGE`
+
+- 2027-01-01。`CIVIC_TEST_PASSIVE_ESPIONAGE`（労働の区分）が志向を与える。
+- 値: 毎ターン、出会っている文明それぞれへの諜報ポイント +50（`PyOnBeginTurn`）。
+- この志向だけが使えるパッシブの任務が 3 つ: `ESPIONAGEMISSION_TEST_SEE_HIDDEN_ATTITUDE`（50）・`_WONDER_PRODUCTION`（75）・`_WAR_PLANS`（150）。
+- `TRAIT_TEST` は `Reveal` を持つので、この確認には使わない（ポイントがなくても見える）。
+- 自動テスト `textsPassiveEspionage`、画面は `screenPassiveEspionage`（`-Cases SCREENS`）。

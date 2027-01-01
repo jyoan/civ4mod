@@ -9,7 +9,7 @@
 - `PrereqOrTraits` の志向のどれかを持つプレイヤーだけがその任務を使える。
 - `DisableTraits` の志向のどれかを持つプレイヤーはその任務を使えない（2026-11-22 に志向 1 つの `PrereqTrait`・`DisableTrait` から変えた）。
 - 判定は `CvPlayer::isEspionageMissionAllowed`。
-- `CvPlayer::getEspionageMissionBaseCost` が -1（無効）を返すので、スパイの任務の一覧・諜報顧問の費用・AI のどれにも効く（諜報顧問の一覧には費用なしの行として残る。BtS で `iCost` が -1 でない任務は一覧に出るため）。
+- `CvPlayer::getEspionageMissionBaseCost` が -1（無効）を返すので、スパイの任務の一覧・諜報顧問の費用・AI のどれにも効く（諜報顧問の一覧には行ごと出ない。2027-01-01 から）。
 - 志向は諜報任務より先に読み込まれるので `read` で番号に変える。
 - 志向の説明文に、その志向が `PrereqOrTraits` にある任務を `TXT_KEY_TRAIT_ENABLED_ESPIONAGE_MISSIONS`（「使える諜報任務: 水源への毒混入（検証用）, …」）、`DisableTraits` にある任務を `TXT_KEY_TRAIT_DISABLED_ESPIONAGE_MISSIONS`（「使えない諜報任務: 水源への毒混入, …」）で出す。
 - 諜報任務は `LoadPreMenuGlobals` で読み込むので、メインメニューのシヴィロペディアや文明選択の画面の説明文にも出る（2026-12-10。BtS ではゲームを始めるときに読み込まれ、それまでは出なかった）。
@@ -104,3 +104,18 @@
   - スパイを、自分の軍隊が 3 タイル以内にいる敵の都市に送り、買えるようになりしだい買う（`CvUnitAI::AI_buyCitySpy`）。
 - Python の関数はない（`CyInfoInterface3.cpp` がコンパイラの上限のため）。
 - 検証: `ESPIONAGEMISSION_TEST_BUY_CITY`（`TRAIT_TEST_BUY_CITY`）
+
+## `EspionageMissionInfo/bSeeWonderProduction`・`bSeeWarPlans`・`bSeeHiddenAttitude`
+
+- ファイル: `CIV4EspionageMissionInfo.xml`
+- 2027-01-01。志向の `Reveal`（`trait-diplomacy.md`）と同じ情報を、パッシブの任務（`bIsPassive` 1）で見せる。
+- 相手への諜報ポイントが費用以上ある間だけ見える（ポイントは減らない）。BtS の `bSeeDemographics`・`bSeeResearch` と同じ。
+- 判定は `CvPlayer::canSeeWonderProduction`・`canSeeWarPlans`・`canSeeHiddenAttitude`（`CvRevealedPlans.cpp`）。志向の `Reveal` か、`canDoEspionageMission` を満たす任務があれば真。
+- `bSeeHiddenAttitude` は態度を示す側の文明へのポイントで決まるので、外交顧問での AI 同士の態度にも出る。
+- アナウンス（遺産の着工・戦争計画）は、そのときポイントが足りている相手の分だけ出る。あとからポイントが足りたときは、ツールチップにだけ出る。
+- 費用はパッシブの任務の式（`iCost` × (100 + 相手がこちらに持つポイント) / 100 に、ポイントの総量などの補正）。
+- 諜報顧問（`Screens\CvEspionageAdvisor.py`）は、`PrereqOrTraits`・`DisableTraits` で使えない任務の行を出さない（パッシブもスパイの任務も）。
+- 表示だけなので AI には得がない。
+- `PrereqOrTraits` を省くと全文明が使える。実在の文明に付ける任務は、検証用とは別に作る（検証用は配布物から外れる）。
+- Python は `CyPlayer.canSeeWonderProduction(ePlayer)`・`canSeeWarPlans(ePlayer)`・`canSeeHiddenAttitude(ePlayer)`。
+- 検証: `ESPIONAGEMISSION_TEST_SEE_HIDDEN_ATTITUDE`・`_WONDER_PRODUCTION`・`_WAR_PLANS`（`TRAIT_TEST_PASSIVE_ESPIONAGE`）

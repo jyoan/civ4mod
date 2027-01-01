@@ -102,5 +102,8 @@ void CyPlayerPythonInterface3(python::class_<CyPlayer>& x)
 		.def("getCultureVictoryThreshold", &CyPlayer::getCultureVictoryThreshold, "int (int /*VictoryTypes*/ eVictory) - the culture that each of them needs (added by Trait Workshop)")
 		.def("hasCultureVictoryCities", &CyPlayer::hasCultureVictoryCities, "bool (int /*VictoryTypes*/ eVictory) - the team of the player has the cities that this culture victory needs (added by Trait Workshop)")
 		.def("getVictoryLandPercent", &CyPlayer::getVictoryLandPercent, "int (int /*VictoryTypes*/ eVictory) - the land % that the team of the player needs for this victory, with iVictoryLandPercentChange of the traits (added by Trait Workshop)")
+		.def("canSeeWonderProduction", &CyPlayer::canSeeWonderProduction, "bool (int /*PlayerTypes*/ eTarget) - sees the world wonders this player is building, by Reveal of the traits or a passive espionage mission (added by Trait Workshop)")
+		.def("canSeeWarPlans", &CyPlayer::canSeeWarPlans, "bool (int /*PlayerTypes*/ eTarget) - sees the war plans of this player, by Reveal of the traits or a passive espionage mission (added by Trait Workshop)")
+		.def("canSeeHiddenAttitude", &CyPlayer::canSeeHiddenAttitude, "bool (int /*PlayerTypes*/ eTarget) - sees the hidden parts of the attitude of this player, by Reveal of the traits or a passive espionage mission (added by Trait Workshop)")
 		;
 }

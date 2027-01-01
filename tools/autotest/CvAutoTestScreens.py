@@ -225,4 +225,32 @@ def screenCultureVictory(t):
 	yield closeCity(t)
 
 
-SCREENS = [screenFoodProduction, screenRuleChanges, screenCongress, screenMessages, screenCommander, screenCultureVictory]
+def screenPassiveEspionage(t):
+	"""Passive missions with bSeeWonderProduction and bSeeWarPlans: 1. the espionage advisor without the trait has no row for them, 2. with it three more
+	rows, 3. the message of a new wonder, 4. that of a new war plan"""
+	(eIndia, eMansa) = (gc.getPlayer(INDIA).getTeam(), gc.getPlayer(MANSA).getTeam())
+	noOtherWars()
+	teamOf(HUMAN).meet(eMansa, False)
+	yield endTalks(t)
+	for szName in ('passive_espionage_1_without', 'passive_espionage_2_with'):
+		CvScreensInterface.showEspionageAdvisor()
+		yield t.wait(1.0)
+		yield t.picture(szName)
+		CyGInterfaceScreen('EspionageAdvisor', CvScreenEnums.ESPIONAGE_ADVISOR).hideScreen()
+		if szName.endswith('without'):
+			giveTrait(HUMAN, 'TRAIT_TEST_PASSIVE_ESPIONAGE')
+	teamOf(HUMAN).setEspionagePointsAgainstTeam(eIndia, 100000)
+	pDelhi = gc.getPlayer(INDIA).getCapitalCity()
+	giveTech(INDIA, gc.getTechInfo(gc.getBuildingInfo(findType('BUILDING_PYRAMID')).getPrereqAndTech()).getType())		# without it the order is taken out
+	produceNow(pDelhi, 'BUILDING_PYRAMID')
+	pDelhi.setBuildingProduction(findType('BUILDING_PYRAMID'), 10)		# the AI keeps a wonder that it has begun
+	yield 1
+	t.note('India sees to %s, seen: %s' % (pDelhi.getProductionNameKey(), gc.getPlayer(HUMAN).canSeeWonderProduction(INDIA)))
+	yield t.picture('passive_espionage_3_wonder', 0.3)
+	teamOf(INDIA).AI_setWarPlan(eMansa, WarPlanTypes.NO_WARPLAN)
+	teamOf(INDIA).AI_setWarPlan(eMansa, WarPlanTypes.WARPLAN_PREPARING_LIMITED)
+	yield endTalks(t)
+	yield t.picture('passive_espionage_4_war_plan', 0.3)
+
+
+SCREENS = [screenFoodProduction, screenRuleChanges, screenCongress, screenMessages, screenCommander, screenCultureVictory, screenPassiveEspionage]

@@ -824,6 +824,10 @@ public:
 	bool isRevealWonderProduction() const;			// Exposed to Python
 	bool isRevealWarPlans() const;					// Exposed to Python
 	bool isRevealHiddenAttitude() const;			// Exposed to Python
+	// Reveal of the traits or a passive espionage mission against eTarget (added by Trait Workshop; CvRevealedPlans.cpp)
+	bool canSeeWonderProduction(PlayerTypes eTarget) const;	// Exposed to Python
+	bool canSeeWarPlans(PlayerTypes eTarget) const;			// Exposed to Python
+	bool canSeeHiddenAttitude(PlayerTypes eTarget) const;	// Exposed to Python
 	bool isLongCountCalendar() const;				// Exposed to Python
 	bool isImprovementUpgradeUnworked() const;		// Exposed to Python
 	bool isUnsettleGreatPeople() const;				// Exposed to Python

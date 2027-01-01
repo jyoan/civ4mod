@@ -117,6 +117,47 @@
 
 `ESPIONAGEMISSION_SUBVERT_RELIGION`: 係数 90000（本体の任務は 60000）、`iDifficultyMod` 50。
 
+## EspionageMissionInfo/bSeeWonderProduction、bSeeWarPlans、bSeeHiddenAttitude
+
+- 値: 真偽。既定は偽。
+- パッシブの任務（`bIsPassive` 1）に書く。相手への諜報ポイントが費用以上ある間、その相手の情報が見える。スパイは要らず、ポイントは減らない。元のゲームの `bSeeDemographics`・`bSeeResearch` と同じ働き方。
+
+| タグ | 見えるもの |
+|---|---|
+| `bSeeWonderProduction` | 相手の都市が建造中の世界遺産 |
+| `bSeeWarPlans` | 相手の戦争計画（AI のみ） |
+| `bSeeHiddenAttitude` | 元のゲームが隠している、その相手の態度の内訳（ほかの AI への態度も） |
+
+- 表示の中身と出る場所は、志向の `Reveal`（`trait-diplomacy.md`）と同じ。`Reveal` はすべての文明について常に見え、任務はポイントが足りる相手だけが見える。どちらかを満たせば見える。
+- 新しい世界遺産と戦争計画を知らせるメッセージも、そのときポイントが足りている相手の分だけ出る。
+- 費用は `iCost`。ほかのパッシブの任務と同じく、相手がこちらに持つ諜報ポイントが多いほど高くなる。
+- 1 つの任務に複数のタグを書ける。
+- `PrereqOrTraits` を省くと、すべての文明が使える。
+- 表示だけの効果なので、AI には得がない。
+- この Mod の任務には、このタグを使ったものはない。
+
+```xml
+<EspionageMissionInfo>
+	<Type>ESPIONAGEMISSION_SEE_WAR_PLANS</Type>
+	...
+	<iCost>150</iCost>
+	<bIsPassive>1</bIsPassive>
+	<bIsTwoPhases>0</bIsTwoPhases>
+	<bTargetsCity>0</bTargetsCity>
+	<bSelectPlot>0</bSelectPlot>
+	<TechPrereq>NONE</TechPrereq>
+	...
+	<PrereqOrTraits>
+		<TraitType>TRAIT_SPY_NETWORK</TraitType>
+	</PrereqOrTraits>
+	<bSeeWarPlans>1</bSeeWarPlans>
+</EspionageMissionInfo>
+```
+
+### Python
+
+- `CyPlayer.canSeeWonderProduction(ePlayer)`・`canSeeWarPlans(ePlayer)`・`canSeeHiddenAttitude(ePlayer)`: 志向の `Reveal` か任務で、そのプレイヤーの情報が見えれば真。
+
 ## EspionageMissionInfo/SmuggleBonuses
 
 - 値: `<BonusType>` のリスト（v3）。省略できる（既定は空のリスト = 密輸しない任務）。

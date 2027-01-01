@@ -35,6 +35,7 @@
 - 項目: 指導者の性格（`iBaseAttitude`）、難易度（相手の難易度の `iAttitudeChange`）、和平への姿勢の近さ（AI 同士だけ）、好戦性への敬意（AI 同士だけ）、チームの人数の差、順位の差（`iWorseRankDifferenceAttitudeChange`・`iBetterRankDifferenceAttitudeChange`）、ともに下位（+1）、戦争での劣勢（`iLostWarAttitudeChange`）。
 - 表示される行の合計が態度の値になります（-100〜100 に収める前）。
 
+- 同じ情報を、諜報ポイントが足りる相手の分だけ見せるには、パッシブの諜報任務を使います（`espionage.md` の `bSeeWonderProduction` など）。
 - 説明文には、タグごとに 1 行出ます。
 - Python: `CyPlayer.isRevealWonderProduction()`・`isRevealWarPlans()`・`isRevealHiddenAttitude()`、`CvTraitInfo` にも同名。
 
