@@ -180,6 +180,11 @@ class Case:
 		one), and no wheel. A long text goes on with a click on its scroll bar, below the thumb"""
 		return self.ask('CLICK %d %d' % (x, y), fSeconds)
 
+	def key(self, iKey, iRepeats = 0, fSeconds = 0.4):
+		"""A key, by its virtual key code of Windows (ord('W')), pressed and let go; with so many repeats in between, as a held key sends
+		them"""
+		return self.ask('KEY %d %d' % (iKey, iRepeats), fSeconds)
+
 	def wait(self, fSeconds):
 		fEnd = time.clock() + fSeconds
 		while time.clock() < fEnd:
