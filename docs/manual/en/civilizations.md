@@ -313,7 +313,7 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 | The Apples of the Hesperides | Be the first in the world to get 3 technologies | Philosophical |
 | Cerberus | Have 3 religions in one city | Spiritual |
 
-- All twelve labors start a golden age. The text of the trait shows how far each one is.
+- All twelve labors start a golden age. The text of the trait shows how far each one is, and so does the screen that the button at the top right of the main screen opens.
 - In short: a hero who starts with nothing and can end with everything. Look at the resources and the neighbors on the map, and choose which labor comes first.
 
 ## Holy Rome

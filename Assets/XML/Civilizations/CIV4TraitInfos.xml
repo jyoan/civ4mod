@@ -7714,6 +7714,7 @@
 			<Type>TRAIT_TWELVE_LABORS</Type>
 			<Description>TXT_KEY_TRAIT_TWELVE_LABORS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_TWELVE_LABORS_SHORT</ShortDescription>
+			<bActionProgressScreen>1</bActionProgressScreen>
 			<Actions>
 				<Action>
 					<Description>TXT_KEY_LABOR_LION</Description>

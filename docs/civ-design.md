@@ -1727,7 +1727,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_GOLDEN_DONKEY`（黄金のロバ、短縮名「ロバ」） | フィリッポス2世の志向。`FreePromotionSets` で槍兵・長槍兵・斧兵（ファランクス）に `PROMOTION_SARISSA`。諜報任務のほうは、任務の `PrereqOrTraits` がこの志向を指す（説明文は自動） |
 | `PROMOTION_SARISSA`（サリッサ） | `ConditionalCombat/Facing`: `iFrontPercent` 50、`iRearPercent` -50（真横は 0） |
 | `LEADER_HERACLES`（ヘラクレス） | ギリシャの 4 人目の指導者（2027-01-01）。絵・外交の音楽・AI の性格はアレクサンドロスの複製で、`iBasePeaceWeight` 5、戦争の `Rand` 3 つを 100 にして穏やかにした。好きな社会制度は奴隷制（オンパレに売られた話から）、フレーバーは軍事 5・成長 2。基本志向はなく、`TRAIT_TWELVE_LABORS` だけ |
-| `TRAIT_TWELVE_LABORS`（十二の功業、短縮名「功業」） | ヘラクレスの志向。`Actions` 15 個（牡牛は 3 個）。どれも `iMaxTimes` 1。功業の名前は `TXT_KEY_LABOR_*`。説明文は自動 |
+| `TRAIT_TWELVE_LABORS`（十二の功業、短縮名「功業」） | ヘラクレスの志向。`Actions` 15 個（牡牛は 3 個）。どれも `iMaxTimes` 1。功業の名前は `TXT_KEY_LABOR_*`。説明文は自動。`bActionProgressScreen` 1（進み具合の画面） |
 | `CIVILIZATION_FLORENCE`（フィレンツェ共和国） | 新しい文明（2027-01-01）。旗・ボタン・声はローマ、見た目はヨーロッパ。指導者は `LEADER_COSIMO` だけ |
 | `LEADER_COSIMO`（コジモ・デ・メディチ） | AI の性格・絵・外交の音楽はオラニエ公ヴィレム1世の複製（戦争の `Rand` は 200・160・100、`iBasePeaceWeight` 8、`iWonderConstructRand` 40）。拡張志向・創造志向・`TRAIT_MEDICI_BANK` |
 | `TRAIT_CITY_OF_FLOWERS`（花の都、短縮名「花都」） | フィレンツェの文明の志向。`CultureVictory`（1 都市、200%）、`ExtraCultureLevels`（140・170） |
