@@ -123,6 +123,12 @@ bool CvUnitAI::AI_update()
 		return false;
 	}
 
+	// Presences of the promotions (added by Trait Workshop)
+	if (AI_presenceMove())
+	{
+		return false;
+	}
+
 	// Siege of the traits (added by Trait Workshop)
 	if (AI_siegeMove())
 	{
@@ -6743,6 +6749,7 @@ int CvUnitAI::AI_promotionValue(PromotionTypes ePromotion)
 	}
 
 	iValue += GC.getPromotionInfo(ePromotion).getAIWeight();	// iAIWeight (added by Trait Workshop)
+	iValue += AI_presencePromotionValue(ePromotion);	// Presences (added by Trait Workshop)
 	iValue += GC.getPromotionInfo(ePromotion).getEvents().getActions().AI_getValue(GET_PLAYER(getOwnerINLINE()), ePromotion, NULL, this);	// iAIValue of the Actions (added by Trait Workshop)
 
 	if (iValue > 0)

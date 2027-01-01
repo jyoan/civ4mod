@@ -57,6 +57,150 @@
 		<Japanese>[ICON_BULLET]&#27598;&#12479;&#12540;&#12531;&#32076;&#39443;&#20516;+%d1_XP&#65288;%d2_Cap&#12414;&#12391;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_FREE_XP_TURNS</Tag>
+		<English>[ICON_BULLET]+%d1_XP experience every %d3_Turns turns (up to %d2_Cap)</English>
+		<French>[ICON_BULLET]+%d1_XP experience every %d3_Turns turns (up to %d2_Cap)</French>
+		<German>[ICON_BULLET]+%d1_XP experience every %d3_Turns turns (up to %d2_Cap)</German>
+		<Italian>[ICON_BULLET]+%d1_XP experience every %d3_Turns turns (up to %d2_Cap)</Italian>
+		<Spanish>[ICON_BULLET]+%d1_XP experience every %d3_Turns turns (up to %d2_Cap)</Spanish>
+		<Japanese>[ICON_BULLET]%d3_Turns&#12479;&#12540;&#12531;&#12372;&#12392;&#12395;&#32076;&#39443;&#20516;+%d1_XP&#65288;%d2_Cap&#12414;&#12391;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PRESENCE_OWN</Tag>
+		<English>[ICON_BULLET]While in a city of your own</English>
+		<French>[ICON_BULLET]While in a city of your own</French>
+		<German>[ICON_BULLET]While in a city of your own</German>
+		<Italian>[ICON_BULLET]While in a city of your own</Italian>
+		<Spanish>[ICON_BULLET]While in a city of your own</Spanish>
+		<Japanese>[ICON_BULLET]&#33258;&#22269;&#12398;&#37117;&#24066;&#12395;&#39376;&#22312;&#20013;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PRESENCE_FOREIGN</Tag>
+		<English>[ICON_BULLET]While in a city of another civilization at peace</English>
+		<French>[ICON_BULLET]While in a city of another civilization at peace</French>
+		<German>[ICON_BULLET]While in a city of another civilization at peace</German>
+		<Italian>[ICON_BULLET]While in a city of another civilization at peace</Italian>
+		<Spanish>[ICON_BULLET]While in a city of another civilization at peace</Spanish>
+		<Japanese>[ICON_BULLET]&#24179;&#21644;&#12394;&#20182;&#22269;&#12398;&#37117;&#24066;&#12395;&#39376;&#22312;&#20013;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PRESENCE_ENEMY</Tag>
+		<English>[ICON_BULLET]While in a city of an enemy at war</English>
+		<French>[ICON_BULLET]While in a city of an enemy at war</French>
+		<German>[ICON_BULLET]While in a city of an enemy at war</German>
+		<Italian>[ICON_BULLET]While in a city of an enemy at war</Italian>
+		<Spanish>[ICON_BULLET]While in a city of an enemy at war</Spanish>
+		<Japanese>[ICON_BULLET]&#25126;&#20105;&#20013;&#12398;&#25973;&#12398;&#37117;&#24066;&#12395;&#39376;&#22312;&#20013;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PRESENCE_CONDITION</Tag>
+		<English> (%s1)</English>
+		<French> (%s1)</French>
+		<German> (%s1)</German>
+		<Italian> (%s1)</Italian>
+		<Spanish> (%s1)</Spanish>
+		<Japanese>&#65288;%s1&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PRESENCE_MILITARY_PRODUCTION</Tag>
+		<English>[ICON_BULLET]%D1%% [ICON_PRODUCTION] for the military units of the city</English>
+		<French>[ICON_BULLET]%D1%% [ICON_PRODUCTION] for the military units of the city</French>
+		<German>[ICON_BULLET]%D1%% [ICON_PRODUCTION] for the military units of the city</German>
+		<Italian>[ICON_BULLET]%D1%% [ICON_PRODUCTION] for the military units of the city</Italian>
+		<Spanish>[ICON_BULLET]%D1%% [ICON_PRODUCTION] for the military units of the city</Spanish>
+		<Japanese>[ICON_BULLET]&#12381;&#12398;&#37117;&#24066;&#12398;&#36557;&#20107;&#12518;&#12491;&#12483;&#12488;&#12398;[ICON_PRODUCTION] %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PRESENCE_COMBAT</Tag>
+		<English>[ICON_BULLET]%D1%% strength for your units up to %d2 tiles from the city</English>
+		<French>[ICON_BULLET]%D1%% strength for your units up to %d2 tiles from the city</French>
+		<German>[ICON_BULLET]%D1%% strength for your units up to %d2 tiles from the city</German>
+		<Italian>[ICON_BULLET]%D1%% strength for your units up to %d2 tiles from the city</Italian>
+		<Spanish>[ICON_BULLET]%D1%% strength for your units up to %d2 tiles from the city</Spanish>
+		<Japanese>[ICON_BULLET]&#12381;&#12398;&#37117;&#24066;&#12363;&#12425;%d2&#12479;&#12452;&#12523;&#20197;&#20869;&#12398;&#33258;&#36557;&#12398;&#25126;&#38360;&#21147; %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PRESENCE_CITY_ATTACK</Tag>
+		<English>[ICON_BULLET]%D1%% strength for your units that attack the city</English>
+		<French>[ICON_BULLET]%D1%% strength for your units that attack the city</French>
+		<German>[ICON_BULLET]%D1%% strength for your units that attack the city</German>
+		<Italian>[ICON_BULLET]%D1%% strength for your units that attack the city</Italian>
+		<Spanish>[ICON_BULLET]%D1%% strength for your units that attack the city</Spanish>
+		<Japanese>[ICON_BULLET]&#12381;&#12398;&#37117;&#24066;&#12434;&#25915;&#25731;&#12377;&#12427;&#33258;&#36557;&#12398;&#25126;&#38360;&#21147; %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PRESENCE_ATTITUDE</Tag>
+		<English>[ICON_BULLET]The attitude of that civilization rises by 1 every %d1 turns</English>
+		<French>[ICON_BULLET]The attitude of that civilization rises by 1 every %d1 turns</French>
+		<German>[ICON_BULLET]The attitude of that civilization rises by 1 every %d1 turns</German>
+		<Italian>[ICON_BULLET]The attitude of that civilization rises by 1 every %d1 turns</Italian>
+		<Spanish>[ICON_BULLET]The attitude of that civilization rises by 1 every %d1 turns</Spanish>
+		<Japanese>[ICON_BULLET]&#12381;&#12398;&#25991;&#26126;&#12398;&#24907;&#24230;&#12364;%d1&#12479;&#12540;&#12531;&#12372;&#12392;&#12395;+1</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PRESENCE_ATTITUDE_MAX</Tag>
+		<English> (up to +%d1)</English>
+		<French> (up to +%d1)</French>
+		<German> (up to +%d1)</German>
+		<Italian> (up to +%d1)</Italian>
+		<Spanish> (up to +%d1)</Spanish>
+		<Japanese>&#65288;+%d1&#12414;&#12391;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PRESENCE_ATTITUDE_DECAY</Tag>
+		<English>[ICON_BULLET]After the unit has left, it falls by 1 every %d1 turns</English>
+		<French>[ICON_BULLET]After the unit has left, it falls by 1 every %d1 turns</French>
+		<German>[ICON_BULLET]After the unit has left, it falls by 1 every %d1 turns</German>
+		<Italian>[ICON_BULLET]After the unit has left, it falls by 1 every %d1 turns</Italian>
+		<Spanish>[ICON_BULLET]After the unit has left, it falls by 1 every %d1 turns</Spanish>
+		<Japanese>[ICON_BULLET]&#21435;&#12387;&#12383;&#12354;&#12392;&#12399;%d1&#12479;&#12540;&#12531;&#12372;&#12392;&#12395;1&#12378;&#12388;&#25147;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PRESENCE_WAR_PLANS</Tag>
+		<English>[ICON_BULLET]Shows the war plans of that civilization</English>
+		<French>[ICON_BULLET]Shows the war plans of that civilization</French>
+		<German>[ICON_BULLET]Shows the war plans of that civilization</German>
+		<Italian>[ICON_BULLET]Shows the war plans of that civilization</Italian>
+		<Spanish>[ICON_BULLET]Shows the war plans of that civilization</Spanish>
+		<Japanese>[ICON_BULLET]&#12381;&#12398;&#25991;&#26126;&#12398;&#25126;&#20105;&#35336;&#30011;&#12364;&#35211;&#12360;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PRESENCE_HIDDEN_ATTITUDE</Tag>
+		<English>[ICON_BULLET]Shows the hidden parts of the attitude of that civilization</English>
+		<French>[ICON_BULLET]Shows the hidden parts of the attitude of that civilization</French>
+		<German>[ICON_BULLET]Shows the hidden parts of the attitude of that civilization</German>
+		<Italian>[ICON_BULLET]Shows the hidden parts of the attitude of that civilization</Italian>
+		<Spanish>[ICON_BULLET]Shows the hidden parts of the attitude of that civilization</Spanish>
+		<Japanese>[ICON_BULLET]&#12381;&#12398;&#25991;&#26126;&#12398;&#24907;&#24230;&#12398;&#38560;&#12428;&#12383;&#37096;&#20998;&#12364;&#35211;&#12360;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_PRESENCE_ALWAYS_TALKS</Tag>
+		<English>[ICON_BULLET]That civilization never refuses to talk with you</English>
+		<French>[ICON_BULLET]That civilization never refuses to talk with you</French>
+		<German>[ICON_BULLET]That civilization never refuses to talk with you</German>
+		<Italian>[ICON_BULLET]That civilization never refuses to talk with you</Italian>
+		<Spanish>[ICON_BULLET]That civilization never refuses to talk with you</Spanish>
+		<Japanese>[ICON_BULLET]&#12381;&#12398;&#25991;&#26126;&#12399;&#24517;&#12378;&#20132;&#28169;&#12395;&#24540;&#12376;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_PRESENCE_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% Unit Stationed Nearby</English>
+		<French>[ICON_BULLET]%D1%% Unit Stationed Nearby</French>
+		<German>[ICON_BULLET]%D1%% Unit Stationed Nearby</German>
+		<Italian>[ICON_BULLET]%D1%% Unit Stationed Nearby</Italian>
+		<Spanish>[ICON_BULLET]%D1%% Unit Stationed Nearby</Spanish>
+		<Japanese>[ICON_BULLET]&#36817;&#12367;&#12395;&#39376;&#22312;&#12377;&#12427;&#12518;&#12491;&#12483;&#12488;: %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_PRESENCE_CITY_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% Unit Stationed in the City</English>
+		<French>[ICON_BULLET]%D1%% Unit Stationed in the City</French>
+		<German>[ICON_BULLET]%D1%% Unit Stationed in the City</German>
+		<Italian>[ICON_BULLET]%D1%% Unit Stationed in the City</Italian>
+		<Spanish>[ICON_BULLET]%D1%% Unit Stationed in the City</Spanish>
+		<Japanese>[ICON_BULLET]&#12381;&#12398;&#37117;&#24066;&#12395;&#39376;&#22312;&#12377;&#12427;&#12518;&#12491;&#12483;&#12488;: %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_COMBAT_APPLY</Tag>
 		<English>[ICON_BULLET]Gives [LINK=literal]%s1_Promotion[\LINK] to a combat opponent that survives</English>
 		<French>[ICON_BULLET]Gives [LINK=literal]%s1_Promotion[\LINK] to a combat opponent that survives</French>

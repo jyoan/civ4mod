@@ -52,7 +52,7 @@
 
 ### ConditionalCombat/iWarWeariness、iWarWearinessMax
 
-- 値: 整数。`iWarWeariness` は % にかける係数、`iWarWearinessMax` は結果の上限（%。0 なら上限なし）。
+- 値: 整数。`iWarWeariness` は % にかける係数、`iWarWearinessMax` は結果の上限（%。省略・-1・0 なら上限なし）。
 - 相手のチームとの厭戦感情を、それが生むはずの不満の割合（%）にする。厭戦感情による不満と同じ計算だが、相手のチームの分だけ。相手の `iEnemyWarWearinessModifier` は入れない。自分の志向・社会制度・建物の `iWarWearinessModifier` はかけない（-100% でも数える）。厭戦感情は不満が 0 でも数え続け、戦争中は少しずつ減り、和平で 99% 減る。
 - 戦闘力の補正は、その割合 × `iWarWeariness` / 100。`iWarWearinessMax` で頭打ちにする。
 - 昇進が複数あれば、どちらの値も足す。
@@ -68,7 +68,7 @@
 - 相手のチームが持つ技術が持ち主のチームより多いとき、その差が開くほど戦闘力が増える。持ち主のほうが進んでいるときは 0。相手が蛮族のチームでも数える（動物も蛮族のチーム）。
 - `iPerTech`: 持っている技術の個数の差 1 個につきの戦闘力 %。
 - `iPerTechCost`: 持っている技術の費用（XML の基本値 `iCost`）の合計の差が、平均的な技術 1 個分につきの戦闘力 %。平均的な技術 1 個の費用は、全技術の費用の合計 ÷ 技術の数。ゲーム速度・難易度・都市の数では変わらず、後ろの時代の技術の差ほど大きく効く。
-- `iMax`: 結果の上限（%。0 なら上限なし）。
+- `iMax`: 結果の上限（%。省略・-1・0 なら上限なし）。
 - 昇進が複数あれば、3 つとも足す。`iPerTech` と `iPerTechCost` の両方を書いたときは、足した結果に上限をかける。
 
 ```xml
@@ -155,7 +155,7 @@
 
 ### ConditionalCombat/BonusCombatPercents、iBonusCombatMaxPercent
 
-- 値: `<BonusCombatPercent>`（`<BonusType>` と `<iCombatPercent>`）のリストと、整数の `iBonusCombatMaxPercent`（昇進ごとの上限。0 なら上限なし）。
+- 値: `<BonusCombatPercent>`（`<BonusType>` と `<iCombatPercent>`）のリストと、整数の `iBonusCombatMaxPercent`（昇進ごとの上限。省略・-1・0 なら上限なし）。
 - 持ち主がその資源を持つ数 1 つにつき、戦闘力が `iCombatPercent`% 変わる。数は `BonusAffinities` と同じく、首都の交易網の中の数（輸入も含む）。
 - 昇進が複数あれば、昇進ごとに上限をかけてから足す。
 - ユニットのマウスオーバーに「（うち資源から +N%）」と出る。

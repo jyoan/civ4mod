@@ -78,7 +78,7 @@ A trait that wins with 100,000 culture in one city, whose borders grow twice on 
 
 ### TraitInfo/iMaxCities, iMaxCitiesPercent
 
-- Value: ints. Default 0 (no limit when both are 0).
+- Value: ints. No limit when both are left out, -1 or 0.
 - The most cities that the player can found. The limit is `iMaxCities` plus `iMaxCitiesPercent`% of `iTargetNumCities` of the map size (`CIV4WorldInfo.xml`: Duel and Tiny 4, Small and Standard 5, Large and Huge 6), rounded down, at least 1.
 - With several traits the smallest limit is used.
 - When the number of cities (conquered cities too) reaches the limit, the same things stop as in the One-City Challenge of the base game: founding a city (also not a candidate for the AI), training a settler (a unit with `bFound`; it disappears from the production list), a settler from a tribal village, and the settlers at the start of the game (the cities and settlers together are up to the limit).

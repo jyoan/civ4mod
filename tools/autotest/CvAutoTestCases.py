@@ -2789,6 +2789,224 @@ def tradeCulture(t):
 	t.check('nothing the other way', capital(HUMAN).getCultureTimes100(INDIA), 0)
 
 
+def tradeItem(eItem, iData):
+	pItem = TradeData()
+	pItem.ItemType = eItem
+	pItem.iData = iData
+	return pItem
+
+
+def killDeals(iPlayer, iOther):
+	for iDeal in range(gc.getGame().getIndexAfterLastDeal()):
+		pDeal = gc.getGame().getDeal(iDeal)
+		if pDeal and not pDeal.isNone() and (pDeal.getFirstPlayer(), pDeal.getSecondPlayer()) in ((iPlayer, iOther), (iOther, iPlayer)):
+			pDeal.kill()
+
+
+def transitTrade(t):
+	'TransitTrade: gold of the trade routes between two others and the resources of their deals, while the human can trade with both'
+	pHuman = gc.getPlayer(HUMAN)
+	eSilk = findType('BONUS_SILK')
+	noOtherWars()
+	for x in range(5, 22):
+		CyMap().plot(x, 7).setRouteType(findType('ROUTE_ROAD'))
+	teamOf(INDIA).meet(gc.getPlayer(MANSA).getTeam(), False)
+	for iPlayer in (HUMAN, INDIA, MANSA):
+		for szTech in ('TECH_WRITING', 'TECH_CURRENCY', 'TECH_CALENDAR'):
+			giveTech(iPlayer, szTech)
+	# 2 of the silk for a deal; the human has none
+	gc.getPlayer(INDIA).getCapitalCity().changeFreeBonus(eSilk, 3)
+	for (iPlayer, iOther) in ((HUMAN, INDIA), (HUMAN, MANSA), (INDIA, MANSA)):
+		teamOf(iPlayer).signOpenBorders(gc.getPlayer(iOther).getTeam())
+	yield 1
+	def commerce():
+		'What the trade routes between India and Mansa make, both ways'
+		iCommerce = 0
+		for (iPlayer, iOther) in ((INDIA, MANSA), (MANSA, INDIA)):
+			if iOther in tradePartners(iPlayer):
+				pCity = gc.getPlayer(iPlayer).getCapitalCity()
+				iCommerce += pCity.calculateTradeYield(YieldTypes.YIELD_COMMERCE, pCity.calculateTradeProfit(gc.getPlayer(iOther).getCapitalCity()))
+		return iCommerce
+	def values():
+		'Gold, silk from the deals of others, silk in the capital, silk that can be traded away'
+		return (pHuman.getTransitTradeGold(), pHuman.getTransitBonus(eSilk), pHuman.getCapitalCity().getNumBonuses(eSilk), pHuman.getNumTradeableBonuses(eSilk))
+	t.check('India and Mansa trade with both others', (sorted(tradePartners(INDIA)), sorted(tradePartners(MANSA))), ([HUMAN, MANSA], [HUMAN, INDIA]))
+	t.check('their routes make commerce (%d)' % commerce(), commerce() >= 2, True)
+	t.check('without the trait', values(), (0, 0, 0, 0))
+	iRate = pHuman.calculateGoldRate()
+	giveTrait(HUMAN, 'TRAIT_TEST_TRANSIT_TRADE')
+	iGold = commerce() * 50 / 100
+	t.check('with it: half of the commerce', values(), (iGold, 0, 0, 0))
+	t.check('a part of the gold of a turn', pHuman.calculateGoldRate() - iRate, iGold)
+	gc.getGame().implementDeal(INDIA, MANSA, [tradeItem(TradeableItems.TRADE_RESOURCES, eSilk), tradeItem(TradeableItems.TRADE_RESOURCES, eSilk)], [])
+	t.check('two silks for Mansa', gc.getPlayer(MANSA).getBonusImport(eSilk), 2)
+	t.check('one of them here, not for sale', values(), (iGold, 1, 1, 0))
+	t.check('nothing is taken from Mansa', gc.getPlayer(MANSA).getCapitalCity().getNumBonuses(eSilk), 2)
+	(iBefore, iPerTurn) = (pHuman.getGold(), pHuman.calculateGoldRate())
+	yield 1
+	t.check('the treasury after a turn', pHuman.getGold() - iBefore, iPerTurn)
+	yield RELOAD
+	pHuman = gc.getPlayer(HUMAN)
+	t.check('after a load', values(), (commerce() * 50 / 100, 1, 1, 0))
+	killDeals(HUMAN, MANSA)
+	t.check('no open borders with Mansa', values(), (0, 0, 0, 0))
+	teamOf(HUMAN).signOpenBorders(gc.getPlayer(MANSA).getTeam())
+	t.check('open borders again', values()[1:], (1, 1, 0))
+	yield 1
+	iGold = commerce() * 50 / 100
+	t.check('and the gold of the routes', (values()[0], iGold > 0), (iGold, True))
+	t.check('iMaxCities without a trait', pHuman.getMaxCities(), -1)
+	giveTrait(HUMAN, 'TRAIT_TEST_TRANSIT_TRADE_LIMITS')
+	t.check('a second trait, with iMaxGold 1', values(), (iGold + 1, 1, 1, 0))
+	t.check('iMaxCities -1 is no limit', pHuman.getMaxCities(), -1)
+	pHuman.changeFreeTraitCount(findType('TRAIT_TEST_TRANSIT_TRADE'), -1)
+	t.check('the second one alone gives no resources', values(), (1, 0, 0, 0))
+	pHuman.changeFreeTraitCount(findType('TRAIT_TEST_TRANSIT_TRADE'), 1)
+	t.check('the first one again', values(), (iGold + 1, 1, 1, 0))
+	killDeals(INDIA, MANSA)
+	t.check('the deal of the two is over', values()[1:], (0, 0, 0))
+	teamOf(INDIA).signOpenBorders(gc.getPlayer(MANSA).getTeam())
+	declareWar(HUMAN, INDIA)
+	t.check('at war with India', values(), (0, 0, 0, 0))
+
+
+def envoy(iPlayer, x, y, szPresence):
+	'A great spy (invisible, cannot fight) with the test promotion for a stay in a city'
+	pUnit = addUnit(iPlayer, 'UNIT_GREAT_SPY', x, y)
+	if szPresence:
+		pUnit.setHasPromotion(findType('PROMOTION_TEST_PRESENCE_' + szPresence), True)
+	return pUnit
+
+
+def presence(t):
+	'Presences of the promotions: what a unit does in an own city, in the capital of another civilization and in a city of an enemy'
+	noOtherWars()
+	pCapital = gc.getPlayer(HUMAN).getCapitalCity()
+	(eWarrior, eWorker) = (findType('UNIT_WARRIOR'), findType('UNIT_WORKER'))
+	aWarriors = [addUnit(HUMAN, 'UNIT_WARRIOR', x, 7) for x in (5, 7, 8)]
+	pForeign = addUnit(MANSA, 'UNIT_WARRIOR', 21, 7)
+	def own():
+		'% for military units and for a worker, strength on the city, 2 and 3 plots away'
+		return (pCapital.getUnitProductionModifier(eWarrior), pCapital.getUnitProductionModifier(eWorker), [p.getPresenceCombatPercent() for p in aWarriors])
+	(iMilitary, iWorker, aiNone) = own()
+	t.check('nobody in the city', aiNone, [0, 0, 0])
+	pPlain = envoy(HUMAN, 5, 7, None)
+	t.check('a unit without the promotion', own(), (iMilitary, iWorker, [0, 0, 0]))
+	pHome = envoy(HUMAN, 5, 7, 'OWN')
+	iHome = pHome.getID()
+	t.check('with it: +20% for military units only, +10% strength up to 2 plots away', own(), (iMilitary + 20, iWorker, [10, 10, 0]))
+	iBase = gc.getUnitInfo(eWarrior).getCombat() * 100
+	t.check('the strength of the two warriors differs by 10%', aWarriors[1].maxCombatStr(aWarriors[1].plot(), pForeign) - aWarriors[2].maxCombatStr(aWarriors[2].plot(), pForeign), iBase / 10)
+	pHome.setXY(4, 8, False, False, False)
+	t.check('outside of the city', own(), (iMilitary, iWorker, [0, 0, 0]))
+	pHome.setXY(5, 7, False, False, False)
+	pMansaCity = gc.getPlayer(MANSA).getCapitalCity()
+	iMansa = pMansaCity.getUnitProductionModifier(eWarrior)
+	pAbroad = envoy(HUMAN, 21, 7, 'OWN')
+	t.check('OWN does nothing in the city of another', (pMansaCity.getUnitProductionModifier(eWarrior) - iMansa, pForeign.getPresenceCombatPercent()), (0, 0))
+	pAbroad.kill(False, -1)
+	# In the capital of India
+	(x, y) = (14, 7)
+	pIndia = gc.getPlayer(INDIA)
+	def hidden():
+		return [gc.getPlayer(HUMAN).canSeeHiddenAttitude(i) for i in (INDIA, MANSA)]
+	t.check('the hidden attitude before', hidden(), [False, False])
+	pEnvoy = envoy(HUMAN, x, y, 'FOREIGN')
+	iEnvoy = pEnvoy.getID()
+	t.check('with an envoy in the capital of India', (hidden(), pIndia.getPresenceAttitude(HUMAN)), ([True, False], 0))
+	aiSeen = []
+	for iI in range(4):
+		yield 2
+		aiSeen.append(pIndia.getPresenceAttitude(HUMAN))
+	t.check('+1 every 2 turns, up to +3', aiSeen, [1, 2, 3, 3])
+	t.check('not for Mansa', (pIndia.getPresenceAttitude(MANSA), gc.getPlayer(MANSA).getPresenceAttitude(HUMAN)), (0, 0))
+	szLine = CyTranslator().getText('TXT_KEY_MISC_ATTITUDE_PRESENCE', (3,))
+	t.check('the line in the attitude', CyGameTextMgr().getAttitudeString(INDIA, HUMAN).find(szLine) >= 0, True)
+	t.check('the one at home has 1 experience every 3 turns', gc.getPlayer(HUMAN).getUnit(iHome).getExperience(), 2)
+	yield RELOAD
+	pIndia = gc.getPlayer(INDIA)
+	t.check('after a load', (pIndia.getPresenceAttitude(HUMAN), [gc.getPlayer(HUMAN).canSeeHiddenAttitude(i) for i in (INDIA, MANSA)]), (3, [True, False]))
+	gc.getPlayer(HUMAN).getUnit(iEnvoy).setXY(5, 7, False, False, False)
+	aiSeen = []
+	for iI in range(4):
+		yield 1
+		aiSeen.append(pIndia.getPresenceAttitude(HUMAN))
+	t.check('the envoy has left: 1 less every turn', aiSeen, [2, 1, 0, 0])
+	# A city of India that is not its capital: CityCondition
+	pSmall = pIndia.initCity(14, 2)
+	gc.getPlayer(HUMAN).getUnit(iEnvoy).setXY(14, 2, False, False, False)
+	t.check('bCapital: another city does not count', gc.getPlayer(HUMAN).canSeeHiddenAttitude(INDIA), False)
+	yield 4
+	t.check('and gives no attitude', pIndia.getPresenceAttitude(HUMAN), 0)
+	# War with India
+	pAgent = envoy(HUMAN, 14, 2, 'ENEMY')
+	iAgent = pAgent.getID()
+	pSmall = CyMap().plot(14, 2).getPlotCity()
+	pArcher = addUnit(INDIA, 'UNIT_ARCHER', 14, 2)
+	pAttacker = addUnit(HUMAN, 'UNIT_WARRIOR', 13, 2)
+	pMansaUnit = addUnit(MANSA, 'UNIT_WARRIOR', 15, 2)
+	def enemy():
+		'% of our attack on the city and on the capital, the one of Mansa, the war plans, if India talks with us and with Mansa'
+		return ([pAttacker.getPresenceCityAttackPercent(c) for c in (pSmall, pIndia.getCapitalCity())], pMansaUnit.getPresenceCityAttackPercent(pSmall),
+			gc.getPlayer(HUMAN).canSeeWarPlans(INDIA), pIndia.AI_isWillingToTalk(HUMAN))
+	t.check('at peace ENEMY does nothing', enemy(), ([0, 0], 0, False, True))
+	pAgent.setHasPromotion(findType('PROMOTION_TEST_PRESENCE_ENEMY'), False)
+	declareWar(HUMAN, INDIA)
+	t.check('war without it: India does not talk', enemy(), ([0, 0], 0, False, False))
+	iWithout = pArcher.maxCombatStr(pArcher.plot(), pAttacker)
+	gc.getPlayer(HUMAN).getUnit(iAgent).setHasPromotion(findType('PROMOTION_TEST_PRESENCE_ENEMY'), True)
+	t.check('with it', enemy(), ([10, 0], 0, True, True))
+	t.check('the archer in the city is weaker against our attack (%d, %d before)' % (pArcher.maxCombatStr(pArcher.plot(), pAttacker), iWithout), pArcher.maxCombatStr(pArcher.plot(), pAttacker) < iWithout, True)
+	yield 2
+	pUnit = gc.getPlayer(HUMAN).getUnit(iAgent)
+	t.check('it stays in the city of the enemy, and India still talks', (pUnit.getX(), pUnit.getY(), pIndia.AI_isWillingToTalk(HUMAN)), (14, 2, True))
+	pUnit.kill(False, -1)
+	t.check('without the agent India does not talk any more', pIndia.AI_isWillingToTalk(HUMAN), False)
+	szHelp = CyGameTextMgr().getPromotionHelp(findType('PROMOTION_TEST_PRESENCE_FOREIGN'), False)
+	t.note(szHelp.replace(u'\n', u' / '))
+	t.check('the help of the promotion', szHelp.find(CyTranslator().getText('TXT_KEY_PROMOTION_PRESENCE_FOREIGN', ())) >= 0, True)
+
+
+def noGrantedExperience(t):
+	'bNoGrantedExperience: a great general gives nothing to such a unit, and does not count it'
+	pGeneral = addUnit(HUMAN, 'UNIT_GREAT_GENERAL', 9, 3)
+	pCommander = addUnit(HUMAN, 'UNIT_TEST_COMMANDER', 9, 3)
+	t.check('the commander can take promotions', pCommander.canAcquirePromotionAny(), True)
+	t.check('alone with the general: nobody to teach', pGeneral.canGiveExperience(pGeneral.plot()), 0)
+	aWarriors = [addUnit(HUMAN, 'UNIT_WARRIOR', 9, 3) for i in range(2)]
+	t.check('two warriors more: both, without the commander', pGeneral.canGiveExperience(pGeneral.plot()), 2)
+	t.check('the general gives its experience', pGeneral.giveExperience(), True)
+	aiExperience = [p.getExperience() for p in aWarriors]
+	t.check('to the warriors only: %s' % aiExperience, (min(aiExperience) > 0, pCommander.getExperience()), (True, 0))
+	says = CyGameTextMgr().getUnitHelp(findType('UNIT_TEST_COMMANDER'), True, False, False, None)
+	t.check('the help of the unit', says.find(CyTranslator().getText('TXT_KEY_UNIT_NO_GRANTED_EXPERIENCE', ())) >= 0, True)
+	yield 0
+
+
+def presenceAI(t):
+	'The AI sends its envoy to the capital of an AI that is not its friend, and it stays there'
+	noOtherWars()
+	pMansa = gc.getPlayer(MANSA)
+	teamOf(INDIA).meet(pMansa.getTeam(), False)
+	for iPlot in range(CyMap().numPlots()):
+		CyMap().plotByIndex(iPlot).setRevealed(pMansa.getTeam(), True, False, -1)
+	gc.getPlayer(INDIA).AI_setAttitudeExtra(MANSA, -5)
+	pUnit = envoy(MANSA, 21, 7, 'OWN')
+	iUnit = pUnit.getID()
+	yield 2
+	pUnit = pMansa.getUnit(iUnit)
+	t.check('with OWN it stays at home', (pUnit.getX(), pUnit.getY()), (21, 7))
+	pUnit.setHasPromotion(findType('PROMOTION_TEST_PRESENCE_FOREIGN'), True)
+	aSeen = []
+	for iI in range(10):
+		yield 1
+		pUnit = pMansa.getUnit(iUnit)
+		aSeen.append((pUnit.getX(), pUnit.getY()))
+	t.note('its way: %s' % aSeen)
+	t.check('with FOREIGN it goes to the capital of India and stays', aSeen[-3:], [(14, 7)] * 3)
+	t.check('India likes Mansa more', gc.getPlayer(INDIA).getPresenceAttitude(MANSA) > 0, True)
+
+
 def keepTradeRoutes(t):
 	'bKeepTradeRoutesDuringWar: the routes with foreign cities outlast a war, for the side with the trait. Without the trait as the control'
 	eTrait = findType('TRAIT_TEST_TRADE_CULTURE')
@@ -3118,4 +3336,4 @@ CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProdu
 	pythonApi, coastalCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
 	settlerShip, followBorders, commander,
 	combatLevel, combatLevelActions, oldNames, escort, startBiasLatitude, outpost, claimsPlot, outpostAI, attractImmigrants, warEffort, liberateAI, agenda,
-	tradeCulture, keepTradeRoutes, naturalSpread, cultureVictory, cultureBank, labors, newBasicTraits, wasdCamera]
+	tradeCulture, keepTradeRoutes, transitTrade, presence, presenceAI, noGrantedExperience, naturalSpread, cultureVictory, cultureBank, labors, newBasicTraits, wasdCamera]

@@ -110,6 +110,12 @@ A wall stands on an edge of a tile. It stops the units of the teams at war with 
 
 These two only return a text and change nothing in the game, so a screen may call them as well. They help to check from Python whether a help text is right. Give `iData1` and `iData2` only numbers that fit the widget: the functions of the game are called as they are, and a number out of range can crash it.
 
+## Deals (v4)
+
+| Function | What it does |
+|---|---|
+| `CyGame.implementDeal(eWho, eOtherWho, aTrades, aOtherTrades)` (v4) | Makes a deal now, without asking anyone: `eWho` gives `aTrades` and `eOtherWho` gives `aOtherTrades`. Both are lists of `TradeData`, and may be empty. Do not put in what a player cannot give (`CyPlayer.canTradeItem`). |
+
 ## Other functions
 
 These are described with their tags:

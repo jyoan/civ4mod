@@ -96,7 +96,7 @@ bool CvPlayer::hasOwnBonus(BonusTypes eBonus) const
 {
 	int iI;
 
-	if (getSmuggledBonus(eBonus) > 0 || getNumAvailableBonuses(eBonus) - getBonusImport(eBonus) + getBonusExport(eBonus) > 0)
+	if (getSmuggledBonus(eBonus) > 0 || getNumAvailableBonuses(eBonus) - getBonusImport(eBonus) - getTransitBonus(eBonus) + getBonusExport(eBonus) > 0)
 	{
 		return true;
 	}

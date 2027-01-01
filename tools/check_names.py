@@ -9,6 +9,7 @@
 #     of a list (Agendas/Agenda) and its Type (Agenda/AgendaType) are right
 #   - a number that is a limit without iMax or iMin (Cap, Limit, Threshold, Distance)
 #   - a word that turns the meaning around (iLostGold for the gold that the player gets)
+#   - an upper limit (iMax) that the DLL does not read with -1 as the value when it is left out: -1 is "no limit" everywhere
 #   - an old name (OLD_NAMES) in the XML of the mod: the DLL still reads it, but the mod uses the new one
 # With --docs also the new tags that docs\tags or one of the manuals does not have: for the review before a release
 # (docs\source-review.md).
@@ -101,6 +102,14 @@ def checkPair(szParent, szChild):
 		yield 'repeats the name of its node'
 
 
+def checkLimits(aNames):
+	'A new upper limit: GetChildXmlValByName(&m_iFoo, "iMaxFoo", -1)'
+	szSource = '\n'.join([readFile(szPath) for szPath in glob.glob(os.path.join(REPO, 'CvGameCoreDLL', 'Cv*.cpp'))])
+	for szName in sorted(aNames):
+		if szName.startswith('iMax') and szName not in ALLOWED and re.search(r'GetChildXmlValByName\([^;]*"%s"\s*\)' % szName, szSource):
+			yield '<%s> is an upper limit: read it with -1 as the value when it is left out (no limit)' % szName
+
+
 def readFile(szPath):
 	with open(szPath, encoding='latin-1', newline='') as file:
 		return file.read()
@@ -150,6 +159,8 @@ def main():
 			match = re.search(r'<(\w+)>', szLine)
 			if match and match.group(1) in OLD_NAMES and szItem != OLD_NAMES_ITEM:
 				aWarnings.append('%s:%d: <%s> of %s is the name of 3.0, now %s' % (os.path.relpath(szPath, REPO), iLine + 1, match.group(1), szItem, OLD_NAMES[match.group(1)]))
+
+	aWarnings += list(checkLimits(aNew))
 
 	if bDocs:
 		for szFolder in (r'docs\tags', r'docs\manual\ja', r'docs\manual\en'):

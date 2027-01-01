@@ -23,6 +23,7 @@
 |---|---|---|
 | `iPerTurn` | 整数 | 毎ターンの開始時（回復の後）に得る経験値。 |
 | `iCap` | 整数 | `iPerTurn` で、経験値がこの値より増えない。既定 100。 |
+| `iTurns`（v4） | 整数 | `iPerTurn` を、毎ターンではなくこのターン数ごとに得る。ユニットが作られたターンから数える。標準の速度のターン数で、ほかの速度では伸び縮みする。既定 1。 |
 
 戦闘の経験値ではないので、補正を受けず、大将軍のポイントにもならない。
 
@@ -92,7 +93,7 @@
 | `iGold` | 整数 | 勝利したときに得る資金。合計が正のとき。 |
 | `iGoldPerStrength` | 整数（%） | 勝利したときの資金。倒したユニットの基本の戦闘力（`iCombat`）のこの % の金。ゲーム速度の `iTrainPercent` をかける（標準 100、マラソン 300）。蛮族・動物に勝っても得る。`iGold` と合わせて 1 つのメッセージで出る。 |
 | `iGoldStealPercent` | 整数（%） | 倒したユニットの持ち主の国庫から、この % を奪う。 |
-| `iGoldStealMax` | 整数 | `iGoldStealPercent` で奪う最大額。0 なら上限なし。 |
+| `iGoldStealMax` | 整数 | `iGoldStealPercent` で奪う最大額。省略・-1・0 なら上限なし。 |
 | `iHealPercent` | 整数（%） | 勝利したときに回復するダメージ。 |
 | `iCapturePercent` | 整数（%） | 倒したユニットと同じ種類のユニットを、勝者のタイルに新しく作る確率。 |
 | `iBarbarianCapturePercent`（v3） | 整数（%） | 倒したのが蛮族のユニットのとき、`iCapturePercent` に足す確率。動物は捕獲しない。 |
@@ -407,6 +408,55 @@
 	</BuildTypes>
 	<iWorkRate>100</iWorkRate>
 </Construction>
+```
+
+## 都市での駐在（v4）
+
+### PromotionInfo/Presences
+
+この昇進を持つユニットが都市のタイルにいる間だけ働く効果。`<Presence>` のリストで、都市の種類ごとに効果を変えられる。総督、使節、潜入した工作員などに使う。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `CityOwner` | 下の 3 つ | どの都市で働くか。`OWN`（自分とチームの都市）、`FOREIGN`（戦争していない他の文明の都市）、`ENEMY`（戦争中の相手の都市）。必ず書く。 |
+| `CityCondition` | 都市の条件 | 都市を絞る（`bCapital` で首都だけなど。[actions.md](actions.md) と同じ条件）。省略できる。 |
+| `iMilitaryProductionModifier` | 整数（%） | その都市の軍事ユニットの生産。 |
+| `iCombatPercent` | 整数（%） | その都市から `iRange` タイル以内の、自分のユニットの戦闘力。 |
+| `iRange` | 整数 | `iCombatPercent` の範囲。省略すると都市のタイルだけ。 |
+| `iCityAttackPercent` | 整数（%） | その都市を攻撃する、自分のユニットの戦闘力。 |
+| `iAttitudeTurns` | 整数（ターン数） | このターン数ごとに、都市の持ち主の自分への態度が +1。 |
+| `iMaxAttitude` | 整数 | その態度の上限。省略か -1 なら上限なし。 |
+| `iAttitudeDecayTurns` | 整数（ターン数） | ユニットが去ったあと、このターン数ごとに 1 ずつ戻る。省略すると戻らない。 |
+| `bRevealWarPlans` | 真偽 | 都市の持ち主の戦争計画が見える。 |
+| `bRevealHiddenAttitude` | 真偽 | 都市の持ち主の態度の、隠れた部分が見える。 |
+| `bAlwaysTalks` | 真偽 | 都市の持ち主の AI が、戦争中でも交渉を拒まない。条件を受けるかどうかは、AI がいつもどおり決める。 |
+
+- ターン数は標準の速度のもので、ほかの速度では伸び縮みする。
+- 複数のユニットや昇進の値は足す。態度の上限は、最も大きいものを使う。
+- ほかの文明の都市に入れるのは、そこに入れるユニットだけ（国境開放、`bRivalTerritory` など）。敵の都市には、大スパイのような見えないユニット（`Invisible`）なら入って残れる。
+- AI: 戦えないユニットがこの昇進を持つと、効果の大きい都市へ移ってとどまる。
+- Python: `CyUnit.getPresenceCombatPercent()`・`getPresenceCityAttackPercent(pCity)`、`CyCity.getPresenceMilitaryProductionModifier()`、`CyPlayer.getPresenceAttitude(ePlayer)`（このプレイヤーの、`ePlayer` への態度）・`AI_isWillingToTalk(ePlayer)`、`CvPromotionInfo.getNumPresences()`・`getFreeXPTurns()`。
+
+```xml
+<FreeXP>
+	<iPerTurn>1</iPerTurn>
+	<iTurns>3</iTurns>
+</FreeXP>
+<Presences>
+	<Presence>
+		<CityOwner>OWN</CityOwner>
+		<iMilitaryProductionModifier>20</iMilitaryProductionModifier>
+	</Presence>
+	<Presence>
+		<CityOwner>FOREIGN</CityOwner>
+		<CityCondition>
+			<bCapital>1</bCapital>
+		</CityCondition>
+		<iAttitudeTurns>10</iAttitudeTurns>
+		<iMaxAttitude>3</iMaxAttitude>
+		<iAttitudeDecayTurns>10</iAttitudeDecayTurns>
+	</Presence>
+</Presences>
 ```
 
 ## Actions と Python のフック（v3）

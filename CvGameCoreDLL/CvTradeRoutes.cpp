@@ -12,6 +12,14 @@
 // them although there is neither free trade nor a network with them. No other city of the enemy can be added. A peace leaves the
 // notes, as the open borders are gone then: they end when there is free trade again. A blockade, bNoForeignTrade of either side
 // and a better route still replace such a route, and only the side with the trait keeps its own.
+//
+// TransitTrade of the traits: the player gets something from the trade between two other teams when it can trade with both
+// (canHaveTradeRoutesWith: open borders and no bNoForeignTrade). iTradeRoutePercent: this % of the commerce that the trade routes
+// between them make, in both directions, as gold, at most iMaxGold. The two lose nothing. bSupplyBonuses: the resources that one of
+// them gives to the other in a deal also come to the capital, at most iMaxBonuses of each kind. They cannot be traded away
+// (getNumTradeableBonuses), so two players with the trait do not add to each other. Both are counted at the start of the turn of
+// the player and when a deal begins or ends (open borders, a vassal and peace are deals, a war ends the deals), and kept
+// (m_iTransitTradeGold, m_paiTransitBonus, saved), as the game asks for the gold of a turn very often.
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -259,4 +267,197 @@ bool CvCity::isTradeRoutePossible(const CvCity* pCity) const
 	}
 
 	return GET_PLAYER(getOwnerINLINE()).isWarTradeCity(pCity);
+}
+
+
+// --- TransitTrade
+
+// Another team that the player can trade with. Not the barbarians of Barbarian/bTrade
+bool CvPlayer::isTransitTradePartner(PlayerTypes ePlayer) const
+{
+	return (GET_PLAYER(ePlayer).isAlive() && !GET_PLAYER(ePlayer).isBarbarian() && GET_PLAYER(ePlayer).getTeam() != getTeam() && canHaveTradeRoutesWith(ePlayer));
+}
+
+// The commerce of a turn that the trade routes between the partners make, in both directions
+int CvPlayer::countTransitCommerce() const
+{
+	CvCity* pLoopCity;
+	CvCity* pTradeCity;
+	bool abPartner[MAX_PLAYERS];
+	int iCommerce = 0;
+	int iProfit;
+	int iLoop;
+	int iI, iJ;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		abPartner[iI] = isTransitTradePartner((PlayerTypes)iI);
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		if (!abPartner[iI])
+		{
+			continue;
+		}
+
+		for (pLoopCity = GET_PLAYER((PlayerTypes)iI).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iI).nextCity(&iLoop))
+		{
+			iProfit = 0;
+			for (iJ = 0; iJ < GC.getDefineINT("MAX_TRADE_ROUTES"); iJ++)
+			{
+				pTradeCity = pLoopCity->getTradeCity(iJ);
+				if (pTradeCity != NULL && abPartner[pTradeCity->getOwnerINLINE()] && pTradeCity->getTeam() != pLoopCity->getTeam())
+				{
+					iProfit += pLoopCity->calculateTradeProfit(pTradeCity);
+				}
+			}
+			iCommerce += pLoopCity->calculateTradeYield(YIELD_COMMERCE, iProfit);
+		}
+	}
+
+	return iCommerce;
+}
+
+// The resources in aiBonuses for each deal where one partner gives them to another one
+static void countTransitBonuses(const CvPlayer& kPlayer, std::vector<int>& aiBonuses)
+{
+	CLLNode<TradeData>* pNode;
+	CvDeal* pDeal;
+	int iLoop;
+
+	for (pDeal = GC.getGameINLINE().firstDeal(&iLoop); pDeal != NULL; pDeal = GC.getGameINLINE().nextDeal(&iLoop))
+	{
+		if (pDeal->getFirstPlayer() == NO_PLAYER || pDeal->getSecondPlayer() == NO_PLAYER
+			|| GET_PLAYER(pDeal->getFirstPlayer()).getTeam() == GET_PLAYER(pDeal->getSecondPlayer()).getTeam()
+			|| !kPlayer.isTransitTradePartner(pDeal->getFirstPlayer()) || !kPlayer.isTransitTradePartner(pDeal->getSecondPlayer()))
+		{
+			continue;
+		}
+
+		for (pNode = pDeal->headFirstTradesNode(); pNode != NULL; pNode = pDeal->nextFirstTradesNode(pNode))
+		{
+			if (pNode->m_data.m_eItemType == TRADE_RESOURCES)
+			{
+				aiBonuses[pNode->m_data.m_iData]++;
+			}
+		}
+		for (pNode = pDeal->headSecondTradesNode(); pNode != NULL; pNode = pDeal->nextSecondTradesNode(pNode))
+		{
+			if (pNode->m_data.m_eItemType == TRADE_RESOURCES)
+			{
+				aiBonuses[pNode->m_data.m_iData]++;
+			}
+		}
+	}
+}
+
+// Each trait gives its % of the commerce, at most its iMaxGold. For the resources the largest iMaxBonuses counts
+void CvPlayer::updateTransitTrade()
+{
+	std::vector<int> aiBonuses(GC.getNumBonusInfos(), 0);
+	int iCommerce = 0;
+	int iGold = 0;
+	int iTraitGold;
+	int iMaxBonuses = 0;
+	int iI;
+
+	if (isAlive() && hasTraitFlag(&CvTraitInfo::isTransitTrade))
+	{
+		const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+
+		if (sumTraitValues(&CvTraitInfo::getTransitTradeRoutePercent) > 0)
+		{
+			iCommerce = countTransitCommerce();
+		}
+
+		for (iI = 0; iI < (int)aeTraits.size(); iI++)
+		{
+			CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+
+			if (!kTrait.isTransitTrade())
+			{
+				continue;
+			}
+
+			iTraitGold = iCommerce * std::max(0, kTrait.getTransitTradeRoutePercent()) / 100;
+			if (kTrait.getTransitTradeMaxGold() >= 0)
+			{
+				iTraitGold = std::min(iTraitGold, kTrait.getTransitTradeMaxGold());
+			}
+			iGold += iTraitGold;
+
+			if (kTrait.isTransitTradeSupplyBonuses())
+			{
+				iMaxBonuses = std::max(iMaxBonuses, (kTrait.getTransitTradeMaxBonuses() < 0) ? MAX_INT : kTrait.getTransitTradeMaxBonuses());
+			}
+		}
+
+		if (iMaxBonuses > 0)
+		{
+			countTransitBonuses(*this, aiBonuses);
+			for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+			{
+				aiBonuses[iI] = std::min(aiBonuses[iI], iMaxBonuses);
+			}
+		}
+	}
+
+	m_iTransitTradeGold = iGold;
+	setCapitalBonuses(m_paiTransitBonus, aiBonuses);
+}
+
+int CvPlayer::getTransitTradeGold() const
+{
+	return m_iTransitTradeGold;
+}
+
+int CvPlayer::getTransitBonus(BonusTypes eBonus) const
+{
+	FAssertMsg(eBonus >= 0, "eBonus is expected to be non-negative (invalid Index)");
+	FAssertMsg(eBonus < GC.getNumBonusInfos(), "eBonus is expected to be within maximum bounds (invalid Index)");
+	return m_paiTransitBonus[eBonus];
+}
+
+// New numbers of resources that the capital counts without a deal of the player (paiBonuses: m_paiUnionBonus or m_paiTransitBonus,
+// counted in CvPlot::updatePlotGroupBonus), as changeBonusImport
+void CvPlayer::setCapitalBonuses(int* paiBonuses, const std::vector<int>& aiNewBonuses)
+{
+	CvCity* pCapital;
+	bool bChange = false;
+	int iI;
+
+	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+	{
+		bChange = bChange || (paiBonuses[iI] != aiNewBonuses[iI]);
+	}
+	if (!bChange)
+	{
+		return;
+	}
+
+	pCapital = getCapitalCity();
+	if (pCapital != NULL)
+	{
+		pCapital->plot()->updatePlotGroupBonus(false);
+	}
+	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+	{
+		paiBonuses[iI] = aiNewBonuses[iI];
+	}
+	if (pCapital != NULL)
+	{
+		pCapital->plot()->updatePlotGroupBonus(true);
+	}
+}
+
+// When a deal begins or ends (CvDeal)
+void CvGame::updateTransitTrade()
+{
+	int iI;
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		GET_PLAYER((PlayerTypes)iI).updateTransitTrade();
+	}
 }

@@ -3248,6 +3248,7 @@ int CvCity::getProductionModifier(UnitTypes eUnit) const
 	if (GC.getUnitInfo(eUnit).isMilitaryProduction())
 	{
 		iMultiplier += getMilitaryProductionModifier();
+		iMultiplier += getPresenceMilitaryProductionModifier();	// Presences of the promotions (added by Trait Workshop)
 	}
 
 	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)

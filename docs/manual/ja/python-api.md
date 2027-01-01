@@ -110,6 +110,12 @@
 
 この 2 つは文を返すだけでゲームを変えないので、画面からも呼べます。説明文が正しく出るかを Python で調べるときに使えます。`iData1`・`iData2` には、その部品に合う番号だけを渡してください（本体の関数をそのまま呼ぶので、範囲外の番号では強制終了することがあります）。
 
+## 取引（v4）
+
+| 関数 | 働き |
+|---|---|
+| `CyGame.implementDeal(eWho, eOtherWho, aTrades, aOtherTrades)`（v4） | `eWho` が `aTrades` を、`eOtherWho` が `aOtherTrades` を渡す取引を、相手に聞かずに今すぐ結ぶ。どちらも `TradeData` のリスト（空でもよい）。渡せないもの（`CyPlayer.canTradeItem`）は入れない。 |
+
 ## そのほかの関数
 
 次の関数は、タグと一緒に説明してあります。

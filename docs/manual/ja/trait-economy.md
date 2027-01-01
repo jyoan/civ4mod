@@ -416,7 +416,7 @@
 ### TraitInfo/GoldInterest
 
 - 値: `iPercent`（必須）と `iMax`（省略できる）を持つノード。
-- 国庫の利子。毎ターン、国庫の `iPercent`%（切り捨て）の金を得る。1 ターンの上限は `iMax`（0 で上限なし）。
+- 国庫の利子。毎ターン、国庫の `iPercent`%（切り捨て）の金を得る。1 ターンの上限は `iMax`（省略・-1・0 で上限なし）。
 - 複数の志向があれば、志向ごとに計算して足す。国庫が 0 以下なら 0。
 - ターンの収入に含まれるので、画面上部の 1 ターンの資金と AI の見積もりに入る。財務担当相の収入に「利子」の行が出る。
 - 説明文は、たとえば「毎ターン国庫の 3% の金を得る（最大 25）」。
@@ -454,6 +454,31 @@
 <iTradeRouteCulturePercent>20</iTradeRouteCulturePercent>
 <iTradeRouteCultureToCapitalPercent>20</iTradeRouteCultureToCapitalPercent>
 <bKeepTradeRoutesDuringWar>1</bKeepTradeRoutesDuringWar>
+```
+
+### TraitInfo/TransitTrade（v4）
+
+中継交易。自分が両方と交易できる（国境開放があり、どちらも重商主義でない）2 つの文明の、互いの交易から利益を得る。2 つの文明は何も失わない。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `iTradeRoutePercent` | 整数（%） | 2 つの文明の間の交易路が毎ターン生む商業（両方向の合計）のこの % を、金銭で得る。 |
+| `iMaxGold` | 整数 | その金銭の 1 ターンの上限。省略か -1 なら上限なし。 |
+| `bSupplyBonuses` | 真偽 | 2 つの文明が取引で渡し合っている資源が、自分の首都にも届く。 |
+| `iMaxBonuses` | 整数 | 届く資源の、1 種類ごとの上限（個数）。省略か -1 なら上限なし。 |
+
+- 届いた資源は、ほかの文明に売れない。
+- 取引が始まったり終わったりすると、すぐに変わる。金銭は自分のターンの始めにも計算し直す。
+- 複数の志向が持つときは、金銭を足し、資源は最も大きい上限を使う。
+- 財務担当相の収入に「中継交易」と出る。
+- Python: `CyPlayer.getTransitTradeGold()`・`getTransitBonus(eBonus)`、`CvTraitInfo` の `isTransitTrade()`・`getTransitTradeRoutePercent()`・`getTransitTradeMaxGold()`・`isTransitTradeSupplyBonuses()`・`getTransitTradeMaxBonuses()`。
+
+```xml
+<TransitTrade>
+	<iTradeRoutePercent>10</iTradeRoutePercent>
+	<bSupplyBonuses>1</bSupplyBonuses>
+	<iMaxBonuses>1</iMaxBonuses>
+</TransitTrade>
 ```
 
 ### TraitInfo/iDebtTurns

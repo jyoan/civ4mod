@@ -201,7 +201,11 @@ def textsTradeAndReligion(t):
 			('TRAIT_TEST_NATURAL_SPREAD', 'TXT_KEY_TRAIT_NATURAL_SPREAD_OWN_CITIES', ()),
 			('TRAIT_TEST_NATURAL_SPREAD', 'TXT_KEY_TRAIT_NATURAL_SPREAD_MAX', (2, )),
 			('TRAIT_TEST_NATURAL_SPREAD', 'TXT_KEY_TRAIT_NATURAL_SPREAD_CHANCE', (99900, )),
-			('TRAIT_TEST_STATE_RELIGION_SPREAD', 'TXT_KEY_TRAIT_NATURAL_SPREAD_STATE_RELIGION', ())):
+			('TRAIT_TEST_STATE_RELIGION_SPREAD', 'TXT_KEY_TRAIT_NATURAL_SPREAD_STATE_RELIGION', ()),
+			('TRAIT_TEST_TRANSIT_TRADE', 'TXT_KEY_TRAIT_TRANSIT_TRADE_GOLD', (50, )),
+			('TRAIT_TEST_TRANSIT_TRADE', 'TXT_KEY_TRAIT_TRANSIT_TRADE_BONUSES', ()),
+			('TRAIT_TEST_TRANSIT_TRADE', 'TXT_KEY_TRAIT_TRANSIT_TRADE_MAX_BONUSES', (1, )),
+			('TRAIT_TEST_TRANSIT_TRADE_LIMITS', 'TXT_KEY_TRAIT_TRANSIT_TRADE_MAX_GOLD', (1, ))):
 		szHelp = re.sub(u'<[^>]*>', u'', texts.parseTraits(findType(szTrait), -1, False))
 		says(t, 'the help of ' + szTrait, szHelp, szKey, tArgs)
 	roadToIndia()
@@ -217,6 +221,40 @@ def textsTradeAndReligion(t):
 	giveTrait(HUMAN, 'TRAIT_TEST_TRADE_CULTURE')
 	says(t, 'the trade route', overWidget(WidgetTypes.WIDGET_HELP_TRADE_ROUTE_CITY, 0), 'TXT_KEY_TRADE_ROUTE_CULTURE', tCulture)
 	yield closeCity(t)
+
+
+def textsPresence(t):
+	'The help of the promotions with Presences, and the lines in the odds of a fight for a unit in the city nearby and in the city attacked'
+	def helpOf(szName):
+		return re.sub(u'<[^>]*>', u'', texts.getPromotionHelp(findType('PROMOTION_TEST_PRESENCE_' + szName), False))
+	for szName, aLines in (
+			('OWN', (('TXT_KEY_PROMOTION_PRESENCE_OWN', ()), ('TXT_KEY_PROMOTION_PRESENCE_MILITARY_PRODUCTION', (20, )), ('TXT_KEY_PROMOTION_PRESENCE_COMBAT', (10, 2)),
+				('TXT_KEY_PROMOTION_FREE_XP_TURNS', (1, 100, 3)))),
+			('FOREIGN', (('TXT_KEY_PROMOTION_PRESENCE_FOREIGN', ()), ('TXT_KEY_PROMOTION_PRESENCE_ATTITUDE', (2, )), ('TXT_KEY_PROMOTION_PRESENCE_ATTITUDE_MAX', (3, )),
+				('TXT_KEY_PROMOTION_PRESENCE_ATTITUDE_DECAY', (1, )), ('TXT_KEY_PROMOTION_PRESENCE_HIDDEN_ATTITUDE', ()))),
+			('ENEMY', (('TXT_KEY_PROMOTION_PRESENCE_ENEMY', ()), ('TXT_KEY_PROMOTION_PRESENCE_CITY_ATTACK', (10, )), ('TXT_KEY_PROMOTION_PRESENCE_WAR_PLANS', ()),
+				('TXT_KEY_PROMOTION_PRESENCE_ALWAYS_TALKS', ())))):
+		szHelp = helpOf(szName)
+		for szKey, tArgs in aLines:
+			says(t, 'the help of ' + szName, szHelp, szKey, tArgs)
+		t.note(szHelp.encode('unicode_escape'))
+
+	declareWar(HUMAN, INDIA)
+	pWarrior = addUnit(HUMAN, 'UNIT_WARRIOR', 13, 7)
+	addUnit(INDIA, 'UNIT_WARRIOR', 14, 7)
+	yield selectUnit(t, pWarrior)
+	says(t, 'over the capital of India', overPlot(14, 7, True), 'TXT_KEY_COMBAT_PLOT_PRESENCE_CITY_MOD', (10, ), False)
+	pSpy = addUnit(HUMAN, 'UNIT_GREAT_SPY', 14, 7)
+	pSpy.setHasPromotion(findType('PROMOTION_TEST_PRESENCE_ENEMY'), True)
+	says(t, 'with an agent in it', overPlot(14, 7, True), 'TXT_KEY_COMBAT_PLOT_PRESENCE_CITY_MOD', (10, ))
+	# Near the capital of the player
+	addUnit(INDIA, 'UNIT_WARRIOR', 8, 7)
+	pHome = addUnit(HUMAN, 'UNIT_WARRIOR', 7, 7)
+	yield selectUnit(t, pHome)
+	says(t, 'near the capital', overPlot(8, 7, True), 'TXT_KEY_COMBAT_PLOT_PRESENCE_MOD', (10, ), False)
+	pSpy = addUnit(HUMAN, 'UNIT_GREAT_SPY', 5, 7)
+	pSpy.setHasPromotion(findType('PROMOTION_TEST_PRESENCE_OWN'), True)
+	says(t, 'with a governor in it', overPlot(8, 7, True), 'TXT_KEY_COMBAT_PLOT_PRESENCE_MOD', (10, ))
 
 
 def textsCultureVictory(t):
@@ -335,5 +373,5 @@ def textsPassiveEspionage(t):
 	yield 0
 
 
-TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsBuyCity, textsTechs, textsFollowBorders, textsCommander, textsTradeAndReligion, textsCultureVictory, textsPassiveEspionage]
+TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsBuyCity, textsTechs, textsFollowBorders, textsCommander, textsTradeAndReligion, textsPresence, textsCultureVictory, textsPassiveEspionage]
 CASES = CASES + TEXTS

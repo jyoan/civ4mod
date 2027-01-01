@@ -132,6 +132,7 @@ OBJS = \
 	$(INTDIR)\CvOutposts.obj \
 	$(INTDIR)\CvLiberation.obj \
 	$(INTDIR)\CvPersonalUnion.obj \
+	$(INTDIR)\CvPresences.obj \
 	$(INTDIR)\CvSeaCities.obj \
 	$(INTDIR)\CvSplitEmpire.obj \
 	$(INTDIR)\CvAIControl.obj \

@@ -366,33 +366,7 @@ int CvPlayer::getUnionBonus(BonusTypes eBonus) const
 
 void CvPlayer::setUnionBonuses(const std::vector<int>& aiBonuses)
 {
-	CvCity* pCapital;
-	bool bChange = false;
-	int iI;
-
-	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
-	{
-		bChange = bChange || (m_paiUnionBonus[iI] != aiBonuses[iI]);
-	}
-	if (!bChange)
-	{
-		return;
-	}
-
-	// As changeBonusImport
-	pCapital = getCapitalCity();
-	if (pCapital != NULL)
-	{
-		pCapital->plot()->updatePlotGroupBonus(false);
-	}
-	for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
-	{
-		m_paiUnionBonus[iI] = aiBonuses[iI];
-	}
-	if (pCapital != NULL)
-	{
-		pCapital->plot()->updatePlotGroupBonus(true);
-	}
+	setCapitalBonuses(m_paiUnionBonus, aiBonuses);
 }
 
 // Each capital gets what the network of the other one has without the union, so both count the same sum

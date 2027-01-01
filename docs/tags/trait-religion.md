@@ -45,7 +45,7 @@
 - 2026-12-31。BtS の自然な伝播（`CvCity::doReligion`）は宗教が 1 つもない都市にしか起きない。この志向があると、すでに宗教がある都市にも起きる（`CvCity::doNaturalSpread`）。
   - `bIntoOwnCities`: 自分の都市に、どの宗教でも
   - `bStateReligion`: 自分の国教が、どの文明の都市にも（自分の都市も含む）
-  - `iMaxReligions`: 宗教がこの数以上ある都市には広まらない。省略は上限なし
+  - `iMaxReligions`: 宗教がこの数以上ある都市には広まらない。省略か -1 は上限なし
   - `iChancePercent`: BtS の確率（100%）に足す %。-50 で半分、100 で 2 倍。省略は BtS のまま（`Events/iChancePercent` と同じ書き方）
 - ほかの条件は BtS のまま: 宗教の影響力を持つ都市（聖都など）と交易網でつながっていること、距離、`bNoNonStateReligionSpread` の社会制度、1 つの都市に 1 ターン 1 宗教まで。戦争で交易網が切れると止まる。
 - 確率の元の値（交易網の都市を回るループ）は `doReligion` から `CvCity::calculateReligionSpread` に移した。2 つの志向が当てはまるときは、高いほうの確率を使う（`CvPlayer::getNaturalSpreadPercent`）。

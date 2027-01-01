@@ -27,6 +27,25 @@
 - ターンの開始時（`doTurnPromotions`、回復の後）に、`FreeXP/iPerTurn` の経験値を足し（戦闘の経験値ではないので補正・大将軍ポイントなし。**ユニットの経験値が `FreeXP/iCap`（省略時 100）に達したらそれ以上増えない**）、`Expire/bWhenHealed` はダメージ 0 なら消える。
 - `CombatPromotions/Apply`: 戦闘の後、生き残った相手に `CombatPromotions/iApplyChance`%（省略時 100）でその昇進を与える（与える側が倒れていても与える。戦闘で消える昇進を外した後、勝利の効果の前）。
 - `CombatPromotions/Apply` も `readPass2` で読む
+- `FreeXP/iTurns`（2027-01-01）: `iPerTurn` を、毎ターンではなくこのターン数ごとに足す（省略すると 1）。ユニットが作られたターンから数える。標準の速度のターン数で、ほかの速度では `iGrowthPercent` で伸び縮みする。
+
+### `PromotionInfo/Presences`（`Presence`）
+
+- ファイル: `CIV4PromotionInfos.xml`。コードは `CvPresences.cpp`
+- 2027-01-01（スレイマンの宰相イブラヒムのため）。昇進を持つユニットが都市のタイルにいる間だけ働く効果。`Presence` を何個でも書ける。
+- どの都市で働くか: `CityOwner` が `OWN`（自分のチームの都市）・`FOREIGN`（戦争していない他チームの都市）・`ENEMY`（戦争中のチームの都市）。`CityCondition` で都市を絞れる（`bCapital` など。都市の持ち主から見た条件）。蛮族の都市は `ENEMY`。
+- 効果（複数のユニット・昇進の値は足す）:
+  - `iMilitaryProductionModifier`: 都市の軍事ユニットの生産 %（`CvCity::getProductionModifier`）
+  - `iCombatPercent`・`iRange`: 都市から `iRange` マス以内の、自分のチームのユニットの戦闘力 %（`getConditionalCombatPercent`。戦闘の内訳は `TXT_KEY_COMBAT_PLOT_PRESENCE_MOD`）。0 なら都市のタイルだけ
+  - `iCityAttackPercent`: その都市を攻撃する自分のチームのユニットの戦闘力 %（都市攻撃と同じ場所。内訳は `TXT_KEY_COMBAT_PLOT_PRESENCE_CITY_MOD`）
+  - `iAttitudeTurns`: このターン数ごとに、都市の持ち主の自分への態度が +1。`iMaxAttitude`: その上限（省略か -1 で上限なし）。`iAttitudeDecayTurns`: 去ったあと、このターン数ごとに 1 ずつ戻る（省略か 0 なら戻らない）。標準の速度のターン数
+  - `bRevealWarPlans`・`bRevealHiddenAttitude`: 都市の持ち主の戦争計画・態度の隠れた部分が見える（志向の `Reveal`・パッシブの諜報任務と同じ場所。`canSeeWarPlans`・`canSeeHiddenAttitude`）
+  - `bAlwaysTalks`: 都市の持ち主の AI が交渉を拒まない（`AI_isWillingToTalk`。宣戦の直後と、取引をやめさせられた直後）。条件を受けるかどうかは AI の判断のまま
+- 態度は 1/10000 点単位で `CvPlayer` のブロックに貯める（`m_aiPresenceAttitude`・`m_aiPresenceAttitudeDecay`。`uiFlag` 22）。数えるのは都市の持ち主のターンの始め（`updatePresenceAttitudes`）。態度の内訳は `TXT_KEY_MISC_ATTITUDE_PRESENCE`。
+- 戦争になっても、都市にいるユニットが追い出されるかどうかは BtS のまま（見えないユニット・敵の領土に入れるユニットは残る）。
+- AI: 戦えないユニットがこの昇進を持つと、効果の価値が最も高い都市へ移動してとどまる（`AI_presenceMove`。`AI_update` の先頭で、ユニット AI の種類に関係なく働く）。昇進の価値は `AI_presencePromotionValue`（戦争の計画がない間は、`ENEMY` の駐在を 1/4 に見る）。戦えるユニットの動きは変わらない。
+- 説明文: `TXT_KEY_PROMOTION_PRESENCE_*`。見出しの行（自国の都市に駐在中など）の下に効果を並べる。
+- Python: `CvPromotionInfo.getNumPresences()`・`getFreeXPTurns()`、`CyUnit.getPresenceCombatPercent()`・`getPresenceCityAttackPercent(pCity)`、`CyCity.getPresenceMilitaryProductionModifier()`、`CyPlayer.getPresenceAttitude(ePlayer)`・`AI_isWillingToTalk(ePlayer)`
 
 ### `PromotionInfo/BarbarianExperience/bNoCap`、`BarbarianExperience/bGreatGeneral`
 
@@ -73,7 +92,7 @@
 - 捕獲（`CombatSpoils/iCapturePercent`）が起きたときは奴隷化しない。
 - 捕獲と同じく、動物・勝者が蛮族・倒した相手が消える召喚ユニットのときは不可。
 - 作るユニットがいられないタイル（陸のユニットを海上に、など。勝者の都市・砦は可）と、ユニットクラスの数の上限も不可（`canInitUnitOnPlot`。召喚と共通）。
-- `CombatSpoils/iGoldStealPercent` / `CombatSpoils/iGoldStealMax`（CGE の収奪）: 勝利すると、相手の持ち主の国庫の ○% を奪う（最大 ○。0 なら上限なし。どちらも合計）。
+- `CombatSpoils/iGoldStealPercent` / `CombatSpoils/iGoldStealMax`（CGE の収奪）: 勝利すると、相手の持ち主の国庫の ○% を奪う（最大 ○。省略・-1・0 なら上限なし。どちらも合計で、-1 は 0 として読む）。
 - `CombatPromotions/iStealChance`（CGE の武勇）: 勝利すると ○%（合計）で、相手が戦闘中に持っていて自分が持っていない昇進を 1 つ（ランダム）得る。
 - 大将軍の昇進（`isLeader`）と状態の昇進（`UnitCombats` が空）は対象外。
 - 奴隷化・国庫・昇進は両者にメッセージ。

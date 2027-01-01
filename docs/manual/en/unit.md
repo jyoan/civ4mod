@@ -133,6 +133,17 @@ Inside the node, a list means "any one of them", and separate tags must **all** 
 <bAttackOnlyInOwnBorders>1</bAttackOnlyInOwnBorders>
 ```
 
+## UnitInfo/bNoGrantedExperience (v4)
+
+- Value: 0 or 1. Default 0.
+- The unit takes no experience that others give: its share when a great general joins the units on a tile, and the experience of a goody hut. The great general does not count the unit, and the others share everything.
+- The experience from combat, from `FreeXP` of the promotions, from `Actions` and from Python is not changed.
+- Use it for a unit that cannot fight but takes promotions, such as a governor who grows with time. Without it, a great general alone with the unit on a tile gives it all of its experience.
+
+```xml
+<bNoGrantedExperience>1</bNoGrantedExperience>
+```
+
 ## UnitInfo/RefugeImprovements (v3)
 
 - Value: a list of `<RefugeImprovement>` (names of improvements).

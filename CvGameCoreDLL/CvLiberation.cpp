@@ -137,9 +137,9 @@ int CvPlayerAI::AI_getAgendaAttitude(PlayerTypes ePlayer, AgendaTypes eAgenda) c
 
 	GET_PLAYER(ePlayer).getAgendaCityNames(eAgenda, aszNames);
 	iValue = kLeader.getAgendaAttitudeChange(eAgenda) * (int)aszNames.size();
-	iMax = abs(kLeader.getAgendaMaxAttitudeChange(eAgenda));
+	iMax = kLeader.getAgendaMaxAttitudeChange(eAgenda);
 
-	return ((iMax > 0) ? range(iValue, -iMax, iMax) : iValue);
+	return ((iMax >= 0) ? range(iValue, -iMax, iMax) : iValue);	// -1: no limit
 }
 
 // All of them

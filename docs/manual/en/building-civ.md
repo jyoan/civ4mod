@@ -431,7 +431,7 @@ What a leader the AI plays likes or dislikes in what the others do. Written afte
 |---|---|---|---|
 | `AgendaType` | name | needed | What is counted: see the table below. |
 | `iAttitudeChange` | int | needed | Added to the attitude toward a civilization for each one. Negative to dislike it. |
-| `iMaxAttitudeChange` | int | 0 | The most in all (with `-4` it goes no lower than -4). 0 is no limit. |
+| `iMaxAttitudeChange` | int | -1 | The most in all, a positive number (with `4` it goes no higher than +4 and no lower than -4). No limit when left out or -1. |
 | `AttitudeText` | text key | none | A line of the attitude of its own for this leader. `%D1` is the value, `%s2` the names of the cities. |
 | `PediaText` | text key | none | A line of its own in the Civilopedia. `%D1` is the value for each one, `%D2` the limit (0 without one). |
 
@@ -456,7 +456,7 @@ With `LiberateAttitudeThreshold` (the name of an attitude), the AI gives back a 
 	<Agenda>
 		<AgendaType>AGENDA_OCCUPIED_CITIES</AgendaType>
 		<iAttitudeChange>-1</iAttitudeChange>
-		<iMaxAttitudeChange>-4</iMaxAttitudeChange>
+		<iMaxAttitudeChange>4</iMaxAttitudeChange>
 	</Agenda>
 </Agendas>
 <LiberateAttitudeThreshold>ATTITUDE_CAUTIOUS</LiberateAttitudeThreshold>

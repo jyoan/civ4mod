@@ -36,7 +36,7 @@ int CvPlayer::getNaturalSpreadPercent(const CvCity* pCity, ReligionTypes eReligi
 		if ((kTrait.isNaturalSpreadIntoOwnCities() && pCity->getOwnerINLINE() == getID())
 			|| (kTrait.isNaturalSpreadStateReligion() && getStateReligion() == eReligion))
 		{
-			if (kTrait.getNaturalSpreadMaxReligions() <= 0 || pCity->getReligionCount() < kTrait.getNaturalSpreadMaxReligions())
+			if (kTrait.getNaturalSpreadMaxReligions() < 0 || pCity->getReligionCount() < kTrait.getNaturalSpreadMaxReligions())
 			{
 				iBestPercent = std::max(iBestPercent, 100 + kTrait.getNaturalSpreadChancePercent());
 			}

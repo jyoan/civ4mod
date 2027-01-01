@@ -59,7 +59,7 @@
 |---|---|---|
 | `bIntoOwnCities` | 真偽 | 自分の都市に、どの宗教も広まる。 |
 | `bStateReligion` | 真偽 | 自分の国教が、すべての文明の都市に広まる。 |
-| `iMaxReligions` | 整数 | 宗教がこの数以上ある都市には広まらない。省略すると上限なし。 |
+| `iMaxReligions` | 整数 | 宗教がこの数以上ある都市には広まらない。省略か -1 なら上限なし。 |
 | `iChancePercent` | 整数（%） | 本体の確率に足す %。-50 で半分、100 で 2 倍。 |
 
 - `bIntoOwnCities` と `bStateReligion` のどちらかが要る。両方書いてもよい。

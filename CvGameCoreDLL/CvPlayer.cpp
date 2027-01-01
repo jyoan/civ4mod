@@ -4352,10 +4352,11 @@ int CvPlayer::getNumTradeableBonuses(BonusTypes eBonus) const
 	// Deals/bReexport of the traits (added by Trait Workshop): the imports, too
 	if (isReexport())
 	{
-		return getNumAvailableBonuses(eBonus);
+		return (getNumAvailableBonuses(eBonus) - getTransitBonus(eBonus));
 	}
 
-	return (getNumAvailableBonuses(eBonus) - getBonusImport(eBonus));
+	// Not those of TransitTrade of the traits, with bReexport neither (changed by Trait Workshop): they come from the deals of others
+	return (getNumAvailableBonuses(eBonus) - getBonusImport(eBonus) - getTransitBonus(eBonus));
 }
 
 bool CvPlayer::hasBonus(BonusTypes eBonus) const
@@ -4741,7 +4742,7 @@ bool CvPlayer::canReceiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit) 
 
 	if (GC.getGoodyInfo(eGoody).getExperience() > 0)
 	{
-		if ((pUnit == NULL) || !(pUnit->canAcquirePromotionAny()) || (GC.getGameINLINE().getElapsedGameTurns() < 10))
+		if ((pUnit == NULL) || !(pUnit->canBeGivenExperience()) || (GC.getGameINLINE().getElapsedGameTurns() < 10))	// changed by Trait Workshop
 		{
 			return false;
 		}
@@ -6653,6 +6654,7 @@ int CvPlayer::calculateGoldRate() const
 
 	// Interest of the traits (added by Trait Workshop)
 	iRate += getGoldInterest();
+	iRate += getTransitTradeGold();
 
 	return iRate;
 }
@@ -9999,6 +10001,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 			}
 
 			startPersonalUnionTurn(bDoTurn);	// PersonalUnion of the traits (added by Trait Workshop)
+			updateTransitTrade();	// TransitTrade of the traits (added by Trait Workshop)
 
 			GC.getGameINLINE().changeNumGameTurnActive(1);
 

@@ -148,7 +148,7 @@
 - 2026-11-21 に親タグにまとめた。
 - 国庫の利子（ex 氏の CivGoldEmpires の提携志向「国庫の 3%（最大 25）」）。
 - 毎ターン、国庫（その時点の資金）の ○%（切り捨て）を得る。
-- `iMax` は 1 ターンの上限（0 で上限なし）。
+- `iMax` は 1 ターンの上限（省略・-1・0 で上限なし）。
 - 複数の志向があれば志向ごとに計算して足す。
 - 国庫が 0 以下なら 0。
 - `CvPlayer::calculateGoldRate` に足す（`CvPlayer::getGoldInterest()`）ので、ターンの資金の処理（`doGold`）、画面上部の 1 ターンの資金、AI の資金の見積もりに含まれる。
@@ -468,6 +468,19 @@
 - 講和しても国境開放はないので、記録は残る。国境開放（または自由貿易の決議）で普通の交易が戻ると、次のターンに消える（`dropWarTradeCities`）。そのあとに国境開放を破棄すれば、BtS どおり切れる。
 - 交易路の選び方は BtS のまま: 収入の大きい順なので、もっとよい国内の交易路があれば替わる（戦争で平和の補正はなくなる）。港の封鎖・無秩序・どちらかの `bNoForeignTrade`（重商主義）の間は止まる。都市の持ち主が変わると終わる。
 - 説明文 `TXT_KEY_TRAIT_KEEP_TRADE_ROUTES_DURING_WAR`。Python: `CvTraitInfo.isKeepTradeRoutesDuringWar()`
+
+## `TraitInfo/TransitTrade`（`iTradeRoutePercent`・`iMaxGold`・`bSupplyBonuses`・`iMaxBonuses`）
+
+- ファイル: `CIV4TraitInfos.xml`。コードは `CvTradeRoutes.cpp`
+- 2027-01-01（エチオピアの「エリュトゥラー海案内記」のため）。自分が両方と交易できる（`canHaveTradeRoutesWith`: 国境開放があり、どちらも `bNoForeignTrade` でない）2 つの他チームの、互いの交易から利益を得る。2 国は何も失わない。蛮族・自分のチームは数えない。
+  - `iTradeRoutePercent`: 2 国の間の交易路が毎ターン生む商業（両方向の合計）のこの % を、金銭で得る。`iMaxGold`: 1 ターンの上限（省略か -1 で上限なし）
+  - `bSupplyBonuses`: 2 国が取引で渡し合っている資源が、自分の首都にも届く。`iMaxBonuses`: 1 種類につき何個まで（省略か -1 で上限なし）
+- 届いた資源は他国に売れない（`getNumTradeableBonuses` から引く）。この志向を持つ 2 人が互いに増やし合うこともない（数えるのは取引だけ）。
+- 数え直すのは、自分のターンの始め（`setTurnActive`）、取引が始まったとき・終わったとき（`CvDeal`。国境開放・属国・講和も取引で、宣戦は取引を終わらせる）、志向が変わったとき。値は `CvPlayer` のブロックに保存する（`uiFlag` 22）。
+- 複数の志向: 金銭は志向ごとに上限をかけて足す。資源は最も大きい `iMaxBonuses`。
+- 首都に資源を足す処理は、同君連合（`setUnionBonuses`）と共通の `CvPlayer::setCapitalBonuses`。
+- 財務担当相の収入に「中継交易」の行（`TXT_KEY_FINANCIAL_ADVISOR_TRANSIT_TRADE`）。説明文 `TXT_KEY_TRAIT_TRANSIT_TRADE_GOLD`・`_MAX_GOLD`・`_BONUSES`・`_MAX_BONUSES`。
+- Python: `CvTraitInfo.isTransitTrade()`・`getTransitTradeRoutePercent()`・`getTransitTradeMaxGold()`・`isTransitTradeSupplyBonuses()`・`getTransitTradeMaxBonuses()`、`CyPlayer.getTransitTradeGold()`・`getTransitBonus(eBonus)`
 
 ## `TraitInfo/iLargestCityHappiness`、`iHappyPerMilitaryUnit`、`bNoUnhealthyPopulation`、`bBuildingOnlyHealthy`、`iFoodKept`
 

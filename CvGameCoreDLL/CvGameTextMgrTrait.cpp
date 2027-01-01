@@ -154,6 +154,33 @@ static void appendSplitEmpireLines(CvWStringBuffer& szHelpString, const CvTraitI
 	}
 }
 
+// TransitTrade (added by Trait Workshop): the gold of the trade routes and the resources, each with its limit
+static void appendTransitTradeLines(CvWStringBuffer& szHelpString, const CvTraitInfo& kTrait)
+{
+	if (!kTrait.isTransitTrade())
+	{
+		return;
+	}
+
+	if (kTrait.getTransitTradeRoutePercent() > 0)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_TRANSIT_TRADE_GOLD", kTrait.getTransitTradeRoutePercent()));
+		if (kTrait.getTransitTradeMaxGold() >= 0)
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_TRANSIT_TRADE_MAX_GOLD", kTrait.getTransitTradeMaxGold()));
+		}
+	}
+
+	if (kTrait.isTransitTradeSupplyBonuses())
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_TRANSIT_TRADE_BONUSES"));
+		if (kTrait.getTransitTradeMaxBonuses() >= 0)
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_TRANSIT_TRADE_MAX_BONUSES", kTrait.getTransitTradeMaxBonuses()));
+		}
+	}
+}
+
 // TechShare (added by Trait Workshop): the text of the Internet, or the attitude the leaders need, then the limit per turn
 static void appendTechShareLines(CvWStringBuffer& szHelpString, const CvTraitInfo& kTrait)
 {
@@ -1486,7 +1513,7 @@ void CvGameTextMgr::parseTraitEconomyEffects(CvWStringBuffer& szHelpString, Trai
 	// Religion/NaturalSpread (added by Trait Workshop)
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_NATURAL_SPREAD_OWN_CITIES", kTrait.isNaturalSpreadIntoOwnCities());
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_NATURAL_SPREAD_STATE_RELIGION", kTrait.isNaturalSpreadStateReligion());
-	if (kTrait.getNaturalSpreadMaxReligions() > 0)
+	if (kTrait.getNaturalSpreadMaxReligions() >= 0)
 	{
 		appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_NATURAL_SPREAD_MAX", kTrait.getNaturalSpreadMaxReligions()));
 	}
@@ -2330,6 +2357,7 @@ void CvGameTextMgr::parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, 
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_TRADE_ROUTE_CULTURE", kTrait.getTradeRouteCulturePercent());
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_TRADE_ROUTE_CULTURE_TO_CAPITAL", kTrait.getTradeRouteCultureToCapitalPercent());
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_KEEP_TRADE_ROUTES_DURING_WAR", kTrait.isKeepTradeRoutesDuringWar());
+	appendTransitTradeLines(szHelpString, kTrait);	// TransitTrade
 	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_DEFENSE_MOD_ALL_CITIES", kTrait.getAllCityDefense());
 
 	if (kTrait.getBombardDefense() != 0)
@@ -4134,7 +4162,7 @@ void CvGameTextMgr::parseLeaderPreferences(CvWStringBuffer& szHelpString, Leader
 			continue;
 		}
 		// iMaxAttitudeChange with the sign of the change, 0 without a limit
-		iMax = abs(kLeader.getAgendaMaxAttitudeChange(iI)) * ((iAttitude > 0) ? 1 : -1);
+		iMax = std::max(0, kLeader.getAgendaMaxAttitudeChange(iI)) * ((iAttitude > 0) ? 1 : -1);
 
 		// not into a CvWString that is in use: an empty char* leaves its old value (CvString.h)
 		szPediaText = kLeader.getAgendaPediaText(iI);

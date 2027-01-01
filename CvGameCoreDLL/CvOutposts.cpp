@@ -101,7 +101,7 @@ OutpostSiteTypes CvPlot::getOutpostSiteLimit(ImprovementTypes eImprovement, Play
 		return OUTPOST_SITE_CITY_RADIUS;
 	}
 
-	if (kImprovement.getOutpostMaxCityDistance() > 0)
+	if (kImprovement.getOutpostMaxCityDistance() >= 0)
 	{
 		bool bNearOwnCity = false;
 
@@ -398,7 +398,7 @@ void CvGameTextMgr::setOutpostHelp(CvWStringBuffer &szBuffer, ImprovementTypes e
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_OUTPOST_OUTSIDE_RADIUS"));
 	}
-	if (kImprovement.getOutpostMaxCityDistance() > 0)
+	if (kImprovement.getOutpostMaxCityDistance() >= 0)
 	{
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_IMPROVEMENT_OUTPOST_MAX_DISTANCE", kImprovement.getOutpostMaxCityDistance()));

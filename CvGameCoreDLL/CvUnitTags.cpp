@@ -48,7 +48,9 @@ void CvUnit::doTurnPromotions()
 		{
 			CvPromotionInfo& kPromotion = GC.getPromotionInfo((PromotionTypes)iI);
 
-			if (kPromotion.getFreeXPPerTurn() > 0)
+			// iTurns: counted from the turn in which the unit was made
+			if (kPromotion.getFreeXPPerTurn() > 0
+				&& (kPromotion.getFreeXPTurns() <= 1 || (GC.getGameINLINE().getGameTurn() - getGameTurnCreated()) % getPresenceTurns(kPromotion.getFreeXPTurns()) == 0))
 			{
 				// Not from combat: no experience modifiers and no great general points
 				changeExperience(kPromotion.getFreeXPPerTurn(), kPromotion.getFreeXPCap());
@@ -1229,6 +1231,7 @@ void CvUnit::updatePromotionCounts()
 	m_iTechGapPerTechCost = sumPromotionValues(&CvPromotionInfo::getTechGapPerTechCost);
 	m_iTechGapMaxPercent = sumPromotionValues(&CvPromotionInfo::getTechGapMaxPercent);
 	m_iAttitudeCombatCount = countPromotions(&CvPromotionInfo::isAttitudeCombat);
+	m_iPresenceCount = countPromotions(&CvPromotionInfo::isPresence);
 	m_iAnarchyCombatPercent = sumPromotionValues(&CvPromotionInfo::getAnarchyCombatPercent);
 	m_iGoldenAgeCombatPercent = sumPromotionValues(&CvPromotionInfo::getGoldenAgeCombatPercent);
 	m_iNoDamagePenaltyCount = countPromotions(&CvPromotionInfo::isNoDamagePenalty);
@@ -2196,6 +2199,13 @@ bool CvUnit::canBuildFromShore(const CvPlot* pPlot, BuildTypes eBuild) const
 		stepDistance(getX_INLINE(), getY_INLINE(), pPlot->getX_INLINE(), pPlot->getY_INLINE()) <= 1);
 }
 
+// A great general can share its experience with the unit, and a goody hut can give it some. Not with bNoGrantedExperience (added by
+// Trait Workshop): without it, one great general alone with a unit that cannot fight would give it all of its experience
+bool CvUnit::canBeGivenExperience() const
+{
+	return (!m_pUnitInfo->isNoGrantedExperience() && canAcquirePromotionAny());
+}
+
 // EraCombats and bAttackOnlyInOwnBorders (added by Trait Workshop)
 void CvGameTextMgr::setUnitHelpGuard(CvWStringBuffer& szString, UnitTypes eUnit)
 {
@@ -2225,6 +2235,11 @@ void CvGameTextMgr::setUnitHelpGuard(CvWStringBuffer& szString, UnitTypes eUnit)
 	{
 		szString.append(NEWLINE);
 		szString.append(gDLL->getText("TXT_KEY_UNIT_ATTACK_ONLY_IN_BORDERS"));
+	}
+	if (kUnit.isNoGrantedExperience())	// added by Trait Workshop
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_UNIT_NO_GRANTED_EXPERIENCE"));
 	}
 }
 
@@ -2383,6 +2398,9 @@ int CvUnit::getConditionalCombatPercent() const
 	// AttitudeCombatPercents of the promotions (added by Trait Workshop)
 	iPercent += getAttitudeCombatPercent();
 
+	// Presences/iCombatPercent of the promotions of the units in the cities nearby (added by Trait Workshop)
+	iPercent += getPresenceCombatPercent();
+
 	return iPercent;
 }
 
@@ -2427,6 +2445,7 @@ void CvUnit::processPromotionTraitWorkshop(PromotionTypes eIndex, int iChange, b
 	m_iTechGapPerTechCost += GC.getPromotionInfo(eIndex).getTechGapPerTechCost() * iChange;
 	m_iTechGapMaxPercent += GC.getPromotionInfo(eIndex).getTechGapMaxPercent() * iChange;
 	m_iAttitudeCombatCount += (GC.getPromotionInfo(eIndex).isAttitudeCombat() ? iChange : 0);
+	m_iPresenceCount += (GC.getPromotionInfo(eIndex).isPresence() ? iChange : 0);
 	m_iAnarchyCombatPercent += GC.getPromotionInfo(eIndex).getAnarchyCombatPercent() * iChange;
 	m_iGoldenAgeCombatPercent += GC.getPromotionInfo(eIndex).getGoldenAgeCombatPercent() * iChange;
 	m_iNoDamagePenaltyCount += (GC.getPromotionInfo(eIndex).isNoDamagePenalty() ? iChange : 0);

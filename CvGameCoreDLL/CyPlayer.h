@@ -509,6 +509,10 @@ public:
 	bool isUnionHuman();	// added by Trait Workshop
 	bool isUnionLinked();	// added by Trait Workshop
 	int getUnionBonus(int /*BonusTypes*/ eBonus);	// added by Trait Workshop
+	int getTransitTradeGold();	// added by Trait Workshop
+	int getTransitBonus(int /*BonusTypes*/ eBonus);	// added by Trait Workshop
+	int getPresenceAttitude(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
+	bool AI_isWillingToTalk(int /*PlayerTypes*/ ePlayer);	// added by Trait Workshop
 	bool isReexport();	// added by Trait Workshop
 	int getBuildingProductionCost(int /*BuildingTypes*/ eBuilding);	// added by Trait Workshop
 	int getSmuggledBonus(int /*BonusTypes*/ eBonus);	// added by Trait Workshop

@@ -4,7 +4,7 @@
 
 | ファイル | 内容 |
 |---|---|
-| `docs/tags/trait-economy.md` | 志向: 産出・商業・幸福・健康・偉人・黄金時代・交易路（交易路から入る文化 `iTradeRouteCulturePercent`、相手の都市の文化が首都に入る `iTradeRouteCultureToCapitalPercent`、戦争で切れない `bKeepTradeRoutesDuringWar`）、離れた水源まで届く水道橋 `Water/LongAqueduct`、資源の個数による産出 `BonusCountYields`、軍事ユニット以外のユニットの生産 `iNonMilitaryProductionModifier`、施設の数による無償の専門家 `ImprovementSpecialistThresholds`、専門家ごとの偉人ポイント `SpecialistGreatPeoplePoints`、偉人ポイントを首都に集める `iGreatPeopleToCapitalPercent`、建てたあとに時代が進むごとの建物の産出と商業 `BuildingEraChanges`、ほかの都市の建物が首都に与える専門家・幸福・衛生・産出・商業 `CapitalBuildingEffects`、借金 `iDebtTurns` |
+| `docs/tags/trait-economy.md` | 志向: 産出・商業・幸福・健康・偉人・黄金時代・交易路（交易路から入る文化 `iTradeRouteCulturePercent`、相手の都市の文化が首都に入る `iTradeRouteCultureToCapitalPercent`、戦争で切れない `bKeepTradeRoutesDuringWar`、他の 2 国の交易から利益を得る `TransitTrade`）、離れた水源まで届く水道橋 `Water/LongAqueduct`、資源の個数による産出 `BonusCountYields`、軍事ユニット以外のユニットの生産 `iNonMilitaryProductionModifier`、施設の数による無償の専門家 `ImprovementSpecialistThresholds`、専門家ごとの偉人ポイント `SpecialistGreatPeoplePoints`、偉人ポイントを首都に集める `iGreatPeopleToCapitalPercent`、建てたあとに時代が進むごとの建物の産出と商業 `BuildingEraChanges`、ほかの都市の建物が首都に与える専門家・幸福・衛生・産出・商業 `CapitalBuildingEffects`、借金 `iDebtTurns` |
 | `docs/tags/trait-military.md` | 志向: ユニット・戦闘・征服・昇進・経験値・維持費・生産コスト（建物ごとの値段 `BuildingCosts` も）・都市の包囲と開城 `Siege`・征服した都市の技術と研究 `Conquest/Knowledge`・指揮官と戦術の普及 `Commander`・戦闘レベルで全ユニットの戦闘力 `CombatLevel` |
 | `docs/tags/trait-territory.md` | 志向: 地形・地形の特徴・国境・移動・運河・道・蛮族・資源の発見・地図の端のつながり `MapWrap`・国境の壁 `Borders/Wall`・敵の土地の占領 `Borders/Occupation`・国境の伸び `Borders/ExtendAlong` |
 | `docs/tags/trait-religion.md` | 志向: 宗教の数による効果、宣教師、宗教の伝播（`PyOnOtherReligionFounded`、宗教がある都市への自然な伝播 `Religion/NaturalSpread` も）、文化による不満 |
@@ -15,13 +15,13 @@
 | `docs/tags/actions.md` | 志向・ユニット・昇進・建造物・技術・社会制度: 出来事の効果を Python なしで書く `Actions`（`When`・`If`・`Do`）。ユニットと昇進の 11 個の Python フック（`PyOnCreated`・`PyOnMove` など）、建造物・技術・社会制度・宗教・企業・プロジェクト・施設の出来事（`PyOnCityAcquired`・社会制度の `PyOnBeginTurn`・施設の `PyOnPillage` など）、AI がその Info を選ぶときの価値 `iAIValue`、指導者の交代 `LeaderType`、目標の一覧の画面 `bActionProgressScreen` も |
 | `docs/tags/trait-hooks.md` | 志向: Python フック（`Py...`）と `CvHookUtils.py` の共通関数（暦の偉人・優先地域）、`ConditionalFreeTraits`、`bLongCountCalendar`、ユニット・戦闘・都市・外交のフック（`PyOnUnitBuilt`・`PyOnCombatWon`・`PyOnCityGrowth`・`PyOnAnarchyStart` など 22 個）、Python から仕組みを動かす関数（`excommunicate`・`joinPlayer`・`setLabyrinthWall`・`startCrusade`・`setExtraWrap` など 21 個） |
 | `docs/tags/espionage.md` | 諜報任務: 志向による使用の制限（`PrereqOrTraits`・`DisableTraits`）、この Mod で足した任務（要人の殺害・誘拐、任意の社会制度を押し付ける体制転覆 `bSwitchAnyCivic`、任意の宗教か国教なしを押し付ける国教転覆 `bSwitchAnyReligion`・`bSwitchNoReligion`）、資源の密輸 `SmuggleBonuses`、都市の買収 `BuyCity`、相手の情報が見えるパッシブの任務 `bSeeWonderProduction`・`bSeeWarPlans`・`bSeeHiddenAttitude` |
-| `docs/tags/promotion.md` | 昇進（戦闘の結果・移動・そのほか、蛮族の捕獲 `CombatSpoils/iBarbarianCapturePercent`、蛮族・動物からの経験値の上限と大将軍ポイント `BarbarianExperience`、沈んだ船の積み荷の漂着 `Shipwreck`、AI が動かすユニット `bAIControl`）、昇進・施設・プロジェクト・宗教・企業の AI の重み `iAIWeight` |
+| `docs/tags/promotion.md` | 昇進（戦闘の結果・移動・そのほか、蛮族の捕獲 `CombatSpoils/iBarbarianCapturePercent`、蛮族・動物からの経験値の上限と大将軍ポイント `BarbarianExperience`、沈んだ船の積み荷の漂着 `Shipwreck`、AI が動かすユニット `bAIControl`、都市に駐在している間の効果 `Presences`、数ターンごとの経験値 `FreeXP/iTurns`）、昇進・施設・プロジェクト・宗教・企業の AI の重み `iAIWeight` |
 | `docs/tags/promotion-combat.md` | 昇進: 戦闘力（相手・場所・状態による %。かつての宗主国の記録も）、海に面した陸と近海 `iCoastal`、平地での撤退率 `iFlatlandWithdrawal`、正戦 `iJustWar`、正面と背後 `Facing`（向きを変える `COMMAND_TURN`） |
 | `docs/tags/spell.md` | 呪文 |
 | `docs/tags/building-civ.md` | 建物・文明・指導者（AI の好き嫌い `DislikedCivics`・`DislikedReligions`・`BonusPreferences`、途中で就く指導者の最初の指導者 `StartLeader`）、すべての文明との遭遇が条件の建物 `bPrereqMetAllCivs`、相手の行い（都市の解放・占領）への態度 `Agendas` と AI の解放 `LiberateAttitudeThreshold` |
 | `docs/tags/improvement.md` | 施設・作業（川を掘る作業 `RiverEdge`、作業の禁止 `DisableTraits`、施設の変化 `Transform`、建てたタイルを領土にする `bClaimsPlot`・場所を都市との距離で絞る `Outpost`・市民なしで育つ `bUpgradeUnworked` も） |
 | `docs/tags/civic.md` | 専門家・社会制度（社会制度と技術の禁止 `DisableTraits` も）・資源（移動する資源 `Wander` も）・イベント（連続イベントの `bNoIgnore`・`canDoUnchosen` も）・生産の種類・プロジェクト（都市を動かす `RelocateDirection`、ユニットの Python フック `PyOnCreated`・`PyOnDeath` も）。2026-12-07 に `improvement-civic.md` を 2 つに分けた |
-| `docs/tags/unit.md` | ユニット（前提・駐留・アップグレードの割引・傑作の反乱の期間） |
+| `docs/tags/unit.md` | ユニット（前提・駐留・アップグレードの割引・傑作の反乱の期間・大将軍の経験値を受け取らない `bNoGrantedExperience`） |
 | `docs/tags/corporation.md` | 企業（`PrereqOrTraits`）、宗教・企業のフォントの記号（`FontSymbolOf`） |
 | `docs/tags/misc.md` | ゲームオプション、タグのない機能（地域区分など）、志向の付け外しの仕組み、ゲームルール（`GlobalDefinesAlt.xml`）、BtS 本体の修正（Unofficial Patch を含む）、画面の表示の追加、この Mod で追加した志向 |
 

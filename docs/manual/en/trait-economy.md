@@ -416,7 +416,7 @@ A node about golden ages. All its tags are optional.
 ### TraitInfo/GoldInterest
 
 - Value: a node with `iPercent` (needed) and `iMax` (optional).
-- Interest on the treasury. Each turn the player gets `iPercent`% of the gold in the treasury (rounded down), at most `iMax` gold in one turn (0 is no limit).
+- Interest on the treasury. Each turn the player gets `iPercent`% of the gold in the treasury (rounded down), at most `iMax` gold in one turn (no limit when left out, -1 or 0).
 - With several traits, the interest is computed for each trait and added. If the treasury is 0 or less, the interest is 0.
 - It is part of the income of a turn, so it is in the gold per turn at the top of the screen and in the estimate of the AI. The Financial Advisor shows a line "Interest" in the income.
 - The text is, for example, "Each turn you get 3% of the treasury as gold (at most 25)".
@@ -454,6 +454,31 @@ A node about golden ages. All its tags are optional.
 <iTradeRouteCulturePercent>20</iTradeRouteCulturePercent>
 <iTradeRouteCultureToCapitalPercent>20</iTradeRouteCultureToCapitalPercent>
 <bKeepTradeRoutesDuringWar>1</bKeepTradeRoutesDuringWar>
+```
+
+### TraitInfo/TransitTrade (v4)
+
+The player gains from the trade between two other civilizations when it can trade with both of them (open borders, and nobody has Mercantilism). The two lose nothing.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `iTradeRoutePercent` | int (%) | This share of the commerce that the trade routes between the two make each turn, in both directions, comes as gold. |
+| `iMaxGold` | int | The most gold of this kind in one turn. No limit when left out or -1. |
+| `bSupplyBonuses` | boolean | The resources that one of the two gives to the other in a deal also come to your capital. |
+| `iMaxBonuses` | int | The most of each kind of resource. No limit when left out or -1. |
+
+- These resources cannot be traded to other civilizations.
+- The effect changes at once when a deal begins or ends. The gold is also counted again at the start of your turn.
+- With several traits the gold is added, and the largest limit counts for the resources.
+- The Financial Advisor shows the gold as "Transit Trade".
+- Python: `CyPlayer.getTransitTradeGold()`, `getTransitBonus(eBonus)`, and in `CvTraitInfo` `isTransitTrade()`, `getTransitTradeRoutePercent()`, `getTransitTradeMaxGold()`, `isTransitTradeSupplyBonuses()`, `getTransitTradeMaxBonuses()`.
+
+```xml
+<TransitTrade>
+	<iTradeRoutePercent>10</iTradeRoutePercent>
+	<bSupplyBonuses>1</bSupplyBonuses>
+	<iMaxBonuses>1</iMaxBonuses>
+</TransitTrade>
 ```
 
 ### TraitInfo/iDebtTurns

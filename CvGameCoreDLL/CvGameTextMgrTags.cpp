@@ -344,8 +344,17 @@ void CvGameTextMgr::parsePromotionStatusEffects(CvWStringBuffer& szBuffer, Promo
 	if (GC.getPromotionInfo(ePromotion).getFreeXPPerTurn() > 0)
 	{
 		szBuffer.append(pcNewline);
-		szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_FREE_XP_PER_TURN", GC.getPromotionInfo(ePromotion).getFreeXPPerTurn(), GC.getPromotionInfo(ePromotion).getFreeXPCap()));
+		if (GC.getPromotionInfo(ePromotion).getFreeXPTurns() > 1)
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_FREE_XP_TURNS", GC.getPromotionInfo(ePromotion).getFreeXPPerTurn(), GC.getPromotionInfo(ePromotion).getFreeXPCap(), getPresenceTurns(GC.getPromotionInfo(ePromotion).getFreeXPTurns())));
+		}
+		else
+		{
+			szBuffer.append(gDLL->getText("TXT_KEY_PROMOTION_FREE_XP_PER_TURN", GC.getPromotionInfo(ePromotion).getFreeXPPerTurn(), GC.getPromotionInfo(ePromotion).getFreeXPCap()));
+		}
 	}
+
+	parsePresencesHelp(szBuffer, ePromotion, pcNewline);	// Presences (CvPresences.cpp)
 
 	// BarbarianExperience (added by Trait Workshop)
 	if (GC.getPromotionInfo(ePromotion).isBarbarianNoXPCap())
@@ -3388,6 +3397,15 @@ void CvGameTextMgr::getAttitudeStringModParts(CvWStringBuffer& szBuffer, PlayerT
 		szBuffer.append(szTempBuffer);
 	}
 
+	// Presences/iAttitudeTurns of the units of eTargetPlayer in the cities of this player (added by Trait Workshop)
+	iAttitudeChange = kPlayer.getPresenceAttitude(eTargetPlayer);
+	if (iPass == 0 && iAttitudeChange > 0)
+	{
+		szTempBuffer.Format(SETCOLR L"%s" ENDCOLR, TEXT_COLOR("COLOR_POSITIVE_TEXT"), gDLL->getText("TXT_KEY_MISC_ATTITUDE_PRESENCE", iAttitudeChange).GetCString());
+		szBuffer.append(NEWLINE);
+		szBuffer.append(szTempBuffer);
+	}
+
 	// Agendas of the leader of this player (added by Trait Workshop): the value and the cities it comes from
 	for (int iAgenda = 0; iAgenda < NUM_AGENDA_TYPES; iAgenda++)
 	{
@@ -3710,6 +3728,13 @@ void appendPromotionCombatLines(CvWStringBuffer& szString, const CvUnit* pUnit)
 	{
 		szString.append(NEWLINE);
 		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_GOLDEN_AGE_MOD", iModifier));
+	}
+
+	iModifier = pUnit->getPresenceCombatPercent();	// Presences
+	if (iModifier != 0)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_PRESENCE_MOD", iModifier));
 	}
 
 	iModifier = GET_PLAYER(pUnit->getOwnerINLINE()).getCombatLevelPercent();

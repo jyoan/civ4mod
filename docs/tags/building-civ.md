@@ -324,7 +324,7 @@
 |---|---|
 | `AgendaType` | `AGENDA_LIBERATED_CITIES`: 相手が征服して解放した都市。`AGENDA_OCCUPIED_CITIES`: 相手が交戦中の敵から征服した都市（元の持ち主がその敵）で、いま持っているもの。講和すれば消える。自分の味方が共通の敵の都市を持っていても同じく数える。 |
 | `iAttitudeChange` | 1 つごとに、相手への態度に足す（0 以外。負なら嫌う）。 |
-| `iMaxAttitudeChange` | 合計の上限。符号は見ず、0 からこれより離れない。0 か省略なら上限なし。 |
+| `iMaxAttitudeChange` | 合計の上限を正の数で書く（0 からこれより離れない）。省略か -1 なら上限なし（2027-01-01 に 0 から変えた）。 |
 | `AttitudeText` | 態度の内訳の文のテキストキー。引数は `%D1` 態度、`%s2` 都市の名前。省略なら `TXT_KEY_MISC_ATTITUDE_AGENDA_LIBERATOR`（負の値なら `_BAD`）・`_OCCUPIER`（正の値なら `_GOOD`）。 |
 | `PediaText` | ペディアの指導者のページの行。引数は `%D1` 1 都市あたりの値、`%D2` 上限（`%D1` と同じ符号。なければ 0）。省略なら「都市の解放を好む（1都市につき+2、最大+3）」の形。 |
 | `LiberateAttitudeThreshold` | AI がこの態度以上の相手に、征服した都市を解放する（下）。 |

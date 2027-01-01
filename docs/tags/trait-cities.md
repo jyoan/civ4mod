@@ -16,7 +16,7 @@
 - ファイル: `CIV4TraitInfos.xml`
 - 建設できる都市の数の上限（FFH2 の `bSprawling` の都市数の部分）。
 - 上限は「`iMaxCities` + マップサイズの `iTargetNumCities`（`CIV4WorldInfo.xml`。デュエル・小 4、やや小・標準 5、大・特大 6）の `iMaxCitiesPercent`%」（切り捨て、最低 1）。
-- どちらも 0 なら上限なし。
+- どちらも省略・-1・0 なら上限なし。
 - 複数の志向が上限を持つときは最も小さいもの（`CvPlayer::getMaxCities()`、そのつど判定。`CvTraitInfo::getMaxCitiesLimit`）。
 - 都市の数（征服した都市も含む）が上限に達すると、BtS の一都市チャレンジと同じ場所で止める: 都市の建設（`canFound`。AI の候補地にもならない）、開拓者（`bFound` のユニット）の生産（`canTrain`。生産の一覧から消える）、小屋の開拓者（`canReceiveGoody`）、開始時の開拓者（`addFreeUnit`。都市と開拓者の合計が上限まで）。
 - 征服・取引・文化の寝返りでは上限を超えて都市を得てよく、超えている間は建設できない。

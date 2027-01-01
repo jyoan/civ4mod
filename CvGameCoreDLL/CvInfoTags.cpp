@@ -346,6 +346,12 @@ int CvPromotionInfo::getFreeXPCap() const
 	return m_iFreeXPCap;
 }
 
+// FreeXP/iTurns (added by Trait Workshop): iPerTurn comes every so many turns (of the normal speed)
+int CvPromotionInfo::getFreeXPTurns() const
+{
+	return m_iFreeXPTurns;
+}
+
 int CvPromotionInfo::getGoldFromCombat() const
 {
 	return m_iGoldFromCombat;
@@ -1374,6 +1380,12 @@ bool CvUnitInfo::isAnyEraCombat() const
 bool CvUnitInfo::isAttackOnlyInOwnBorders() const
 {
 	return m_bAttackOnlyInOwnBorders;
+}
+
+// bNoGrantedExperience (added by Trait Workshop): see CvUnit::canBeGivenExperience
+bool CvUnitInfo::isNoGrantedExperience() const
+{
+	return m_bNoGrantedExperience;
 }
 
 // RefugeImprovements (added by Trait Workshop): where the AI takes the worker when enemies come (CvUnitAI::AI_workerRefuge)

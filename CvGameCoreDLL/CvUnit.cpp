@@ -7152,7 +7152,7 @@ int CvUnit::canGiveExperience(const CvPlot* pPlot) const
 			CvUnit* pUnit = ::getUnit(pUnitNode->m_data);
 			pUnitNode = pPlot->nextUnitNode(pUnitNode);
 
-			if (pUnit && pUnit != this && pUnit->getOwnerINLINE() == getOwnerINLINE() && pUnit->canAcquirePromotionAny())
+			if (pUnit && pUnit != this && pUnit->getOwnerINLINE() == getOwnerINLINE() && pUnit->canBeGivenExperience())	// changed by Trait Workshop
 			{
 				++iNumUnits;
 			}
@@ -7183,7 +7183,7 @@ bool CvUnit::giveExperience()
 				CvUnit* pUnit = ::getUnit(pUnitNode->m_data);
 				pUnitNode = pPlot->nextUnitNode(pUnitNode);
 
-				if (pUnit && pUnit != this && pUnit->getOwnerINLINE() == getOwnerINLINE() && pUnit->canAcquirePromotionAny())
+				if (pUnit && pUnit != this && pUnit->getOwnerINLINE() == getOwnerINLINE() && pUnit->canBeGivenExperience())	// changed by Trait Workshop
 				{
 					pUnit->changeExperience(i < iRemainder ? iMinExperiencePerUnit+1 : iMinExperiencePerUnit);
 					pUnit->testPromotionReady();
@@ -8319,6 +8319,9 @@ int CvUnit::maxCombatStr(const CvPlot* pPlot, const CvUnit* pAttacker, CombatDet
 
 			// iConqueredCityAttack of the promotions of the attacker (added by Trait Workshop)
 			iTempModifier -= pAttacker->getConqueredCityAttackModifier(pAttackedPlot->getPlotCity());
+
+			// Presences/iCityAttackPercent of the promotions of the units in the city (added by Trait Workshop)
+			iTempModifier -= pAttacker->getPresenceCityAttackPercent(pAttackedPlot->getPlotCity());
 
 			if (pAttacker->isBarbarian())
 			{

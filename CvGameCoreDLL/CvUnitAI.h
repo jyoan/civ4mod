@@ -179,6 +179,10 @@ protected:
 	bool AI_isOceanSettlerReady();	// added by Trait Workshop
 	// bAIControl of the promotions (added by Trait Workshop, CvAIControl.cpp)
 	bool AI_controlledMove();
+	// Presences of the promotions (added by Trait Workshop, CvPresences.cpp)
+	int AI_presencePromotionValue(PromotionTypes ePromotion) const;
+	int AI_presenceCityValue(CvCity* pCity) const;
+	bool AI_presenceMove();
 	int AI_getStormRange() const;
 	int AI_stormPlotValue(const CvPlot* pPlot, int iRange) const;
 	void AI_stormMove(int iRange);

@@ -523,6 +523,8 @@ protected:
 //  DESC:   
 //
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+struct CvPresence;	// below, after CityCondition (added by Trait Workshop)
+
 class CvPromotionInfo :	public CvHotkeyInfo
 {
 //---------------------------------------PUBLIC INTERFACE---------------------------------
@@ -591,6 +593,14 @@ public:
 	int getPromotionCombatApplyChance() const;				// Exposed to Python
 	int getFreeXPPerTurn() const;				// Exposed to Python
 	int getFreeXPCap() const;				// Exposed to Python
+	int getFreeXPTurns() const;				// Exposed to Python: FreeXP/iTurns, every so many turns (added by Trait Workshop)
+	// Presences (added by Trait Workshop, CvPresences.cpp): what the unit does while it is in a city
+	int getNumPresences() const;			// Exposed to Python
+	const CvPresence& getPresence(int iIndex) const;
+	bool isPresence() const;
+	void readPresences(CvXMLLoadUtility* pXML);
+	void readPresences(FDataStreamBase* pStream);
+	void writePresences(FDataStreamBase* pStream);
 	int getGoldFromCombat() const;				// Exposed to Python
 	int getCombatCapturePercent() const;				// Exposed to Python
 	int getBarbarianCapturePercent() const;				// Exposed to Python (added by Trait Workshop)
@@ -821,6 +831,8 @@ protected:
 	int m_iPromotionCombatApplyChance;
 	int m_iFreeXPPerTurn;
 	int m_iFreeXPCap;
+	int m_iFreeXPTurns;		// added by Trait Workshop
+	std::vector<CvPresence> m_aPresences;	// added by Trait Workshop: Presences
 	int m_iGoldFromCombat;
 	int m_iCombatCapturePercent;
 	int m_iBarbarianCapturePercent;	// added by Trait Workshop
@@ -1496,6 +1508,7 @@ public:
 	bool isRefugeImprovement(int iImprovement) const;
 	int getNumRefugeImprovements() const;
 	int getRefugeImprovement(int i) const;
+	bool isNoGrantedExperience() const;	// bNoGrantedExperience (added by Trait Workshop)
 	// The Python hooks and the Actions (added by Trait Workshop, CvUnitEvents.h)
 	const CvUnitEvents& getEvents() const;
 	void resolveActions(int iInfo);			// after all the infos are loaded
@@ -1708,6 +1721,7 @@ protected:
 	std::vector<int> m_aiBonusAffinity;	// [bonus], empty when not set (added by Trait Workshop)
 	std::vector<int> m_aiEraCombats;	// [era], empty when not set (added by Trait Workshop)
 	bool m_bAttackOnlyInOwnBorders;	// added by Trait Workshop
+	bool m_bNoGrantedExperience;	// added by Trait Workshop
 	std::vector<int> m_aiRefugeImprovements;	// added by Trait Workshop
 	CvUnitEvents m_kEvents;	// added by Trait Workshop
 	int* m_piProductionTraits;
@@ -5556,6 +5570,40 @@ struct CityCondition
 	void read(CvXMLLoadUtility* pXML);
 };
 
+// One Presence of the node Presences of a promotion (added by Trait Workshop, CvPresences.cpp): effects while the unit is on the plot
+// of a city of this kind that meets kCityCondition
+enum PresenceOwnerTypes
+{
+	NO_PRESENCE_OWNER = -1,
+
+	PRESENCE_OWN,			// a city of the team of the unit
+	PRESENCE_FOREIGN,		// a city of another team, not at war
+	PRESENCE_ENEMY,			// a city of a team at war
+
+	NUM_PRESENCE_OWNER_TYPES
+};
+
+struct CvPresence
+{
+	int iCityOwner;			// CityOwner: PresenceOwnerTypes
+	CityCondition kCityCondition;
+	int iMilitaryProductionModifier;	// % to the military units the city builds
+	int iCombatPercent;		// strength % of the units of our team up to iRange plots away
+	int iRange;
+	int iCityAttackPercent;	// strength % of the units of our team that attack the city
+	int iAttitudeTurns;		// every so many turns +1 to the attitude of the owner of the city, 0 for none
+	int iMaxAttitude;		// up to this much, -1 for no limit
+	int iAttitudeDecayTurns;	// when the unit is gone, every so many turns -1, 0 for never
+	bool bRevealWarPlans;	// of the owner of the city
+	bool bRevealHiddenAttitude;
+	bool bAlwaysTalks;		// the owner of the city never refuses to talk
+
+	CvPresence();
+	bool read(CvXMLLoadUtility* pXML, const char* szPromotion);
+	void stream(FDataStreamBase* pStream, bool bWrite);
+	bool isActive(TeamTypes eTeam, const CvCity* pCity) const;
+};
+
 // One CityEffect of the node CityEffects of a trait (added by Trait Workshop): effects in each city of the player that meets
 // kCondition. The arrays are empty when not set
 struct CityEffect
@@ -6170,6 +6218,11 @@ public:
 	int getTradeRouteCulturePercent() const;	// Exposed to Python (added by Trait Workshop)
 	int getTradeRouteCultureToCapitalPercent() const;	// Exposed to Python (added by Trait Workshop)
 	bool isKeepTradeRoutesDuringWar() const;	// Exposed to Python (added by Trait Workshop)
+	bool isTransitTrade() const;	// Exposed to Python: TransitTrade (added by Trait Workshop)
+	int getTransitTradeRoutePercent() const;	// Exposed to Python: TransitTrade/iTradeRoutePercent
+	int getTransitTradeMaxGold() const;	// Exposed to Python: TransitTrade/iMaxGold, -1 for no limit
+	bool isTransitTradeSupplyBonuses() const;	// Exposed to Python: TransitTrade/bSupplyBonuses
+	int getTransitTradeMaxBonuses() const;	// Exposed to Python: TransitTrade/iMaxBonuses, -1 for no limit
 	int getAllCityDefense() const;	// Exposed to Python (added by Trait Workshop)
 	int getBombardDefense() const;	// Exposed to Python (added by Trait Workshop)
 	int getEspionageDefense() const;	// Exposed to Python (added by Trait Workshop)
@@ -6808,6 +6861,11 @@ protected:
 	int m_iTradeRouteCulturePercent;	// added by Trait Workshop
 	int m_iTradeRouteCultureToCapitalPercent;	// added by Trait Workshop
 	bool m_bKeepTradeRoutesDuringWar;	// added by Trait Workshop
+	bool m_bTransitTrade;	// TransitTrade (added by Trait Workshop)
+	int m_iTransitTradeRoutePercent;
+	int m_iTransitTradeMaxGold;
+	bool m_bTransitTradeSupplyBonuses;
+	int m_iTransitTradeMaxBonuses;
 	int m_iAllCityDefense;	// added by Trait Workshop
 	int m_iBombardDefense;	// added by Trait Workshop
 	int m_iEspionageDefense;	// added by Trait Workshop

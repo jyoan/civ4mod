@@ -219,6 +219,7 @@ public:
 	bool isCapital() const;																				// Exposed to Python
 	bool isCoastal(int iMinWaterSize) const;																									// Exposed to Python
 	bool isCityConditionMet(const CityCondition& kCondition) const;	// added by Trait Workshop: CityCondition of the CityEffects
+	int getPresenceMilitaryProductionModifier() const;	// Exposed to Python (added by Trait Workshop): Presences of the promotions (CvPresences.cpp)
 	static bool isNewCityConditionMet(const CityCondition& kCondition, const CvPlot* pPlot, PlayerTypes ePlayer);	// added by Trait Workshop
 	void updateCityEffects(bool bTradeRoutes = true);	// added by Trait Workshop: CityEffects of the traits
 	void updateCityEffectValues(bool bTradeRoutes = true);	// added by Trait Workshop: the same without the fresh water
