@@ -143,6 +143,34 @@ def aiHoldsExhibition(t):
 	yield until(t, 'the Great Exhibition', 60, lambda: gc.getGame().getProjectCreatedCount(eProject) > 0)
 
 
+def aiSendsIbrahim(t):
+	'Suleiman: Ibrahim stays where his titles are worth something: at home as a pasha, in the capital of another AI with the title for it'
+	pCity = join('LEADER_SULEIMAN', 'CIVILIZATION_OTTOMAN', 18, 2)
+	pPlayer = gc.getPlayer(NEW)
+	noOtherWars()
+	giveTech(NEW, 'TECH_CIVIL_SERVICE')
+	for iPlayer in (INDIA, MANSA):
+		know(NEW, gc.getPlayer(iPlayer).getCapitalCity().getX(), gc.getPlayer(iPlayer).getCapitalCity().getY())
+		gc.getPlayer(iPlayer).AI_setAttitudeExtra(NEW, -6)
+	eUnit = findType('UNIT_IBRAHIM')
+	def him():
+		(pUnit, iIter) = pPlayer.firstUnit(False)
+		while pUnit:
+			if pUnit.getUnitType() == eUnit:
+				return pUnit
+			(pUnit, iIter) = pPlayer.nextUnit(iIter, False)
+		return None
+	def owner():
+		return cityOwner(him().getX(), him().getY())
+	him().changeExperience(2, -1, False, False, False)
+	yield 2
+	t.check('his first title, and where he is', ([gc.getPromotionInfo(i).getType() for i in range(gc.getNumPromotionInfos()) if him().isHasPromotion(i) and gc.getPromotionInfo(i).getNumPresences() > 0] != [], owner()), (True, NEW))
+	him().setHasPromotion(findType('PROMOTION_IBRAHIM_GATEKEEPER'), True)
+	yield until(t, 'he is in the capital of another civilization', 15, lambda: owner() in (INDIA, MANSA))
+	iOwner = owner()
+	yield until(t, 'and it likes Suleiman more', 15, lambda: gc.getPlayer(INDIA).getPresenceAttitude(NEW) + gc.getPlayer(MANSA).getPresenceAttitude(NEW) > 0)
+
+
 def aiAdoptsHeir(t):
 	'Nerva adopts Trajan'
 	pCity = join('LEADER_NERVA', 'CIVILIZATION_ROME', 18, 2)
@@ -265,5 +293,5 @@ def aiSeeksTimeZones(t):
 	yield 0
 
 
-AIUSE = [aiErasesReligion, aiHiresWar, aiBuysCity, aiBesiegesCity, aiProvokesWar, aiStopsWorld, aiHoldsExhibition, aiAdoptsHeir, aiMakesLaws, aiEnfeoffs,
+AIUSE = [aiErasesReligion, aiHiresWar, aiBuysCity, aiBesiegesCity, aiProvokesWar, aiStopsWorld, aiHoldsExhibition, aiSendsIbrahim, aiAdoptsHeir, aiMakesLaws, aiEnfeoffs,
 	aiBuildsChinampas, aiFarmsRivers, aiSettlesOcean, aiSettlesTundra, aiSeeksTimeZones]

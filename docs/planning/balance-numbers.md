@@ -46,7 +46,8 @@
 | CHURCHILL | →最も輝ける時（戦時） `FINEST_HOUR_WAR` | YieldModifiers [0,15,0] |
 | CHURCHILL | →我らは海岸で戦う（侵攻時） `FINEST_HOUR_INVADED` | YieldModifiers [0,15,0] |
 | WILLIAM_III | イングランド銀行 `BANK_OF_ENGLAND` | iDebtTurns 20 |
-| **ETHIOPIA** | 高地の王国 `HIGHLAND_KINGDOM` | CityPlotBuildingProductionModifiers {TERRAIN_HILL bReligiousBuildings=1 iProductionModifier=10}<br>PyOnCityFounded makeCityPlotHills(pCity, 'TERRAIN_PLAINS') |
+| **ETHIOPIA** | 高地の王国 `HIGHLAND_KINGDOM` | PyOnCityFounded makeCityPlotHills(pCity, 'TERRAIN_PLAINS') |
+| **ETHIOPIA** | エリュトゥラー海案内記 `PERIPLUS` | TransitTrade iTradeRoutePercent=10 bSupplyBonuses=1 iMaxBonuses=1 |
 | ZARA_YAQOB | 信仰の王 `KING_OF_FAITH` | bNewCityStateReligion 1<br>bOtherReligionsToCapital 1 |
 | **FRANCE** | 革命 `REVOLUTION` | GoldenAge iAnarchyPercent=200<br>FreePromotionSets {{{PROMOTION_REVOLUTIONARY_FERVOR bFreePromotion=1}} bFreePromotionAllUnitCombats=1}<br>昇進 REVOLUTIONARY_FERVOR: ConditionalCombat iAnarchy=25 |
 | LOUIS_XIV | 太陽王 `SUN_KING` | iGreatPeopleToCapitalPercent 100<br>iWonderProductionCulturePercent 50<br>WorldWonderCommerceChanges [0,0,3,0] |
@@ -105,7 +106,7 @@
 | GROTIUS | 戦争と平和の法 `LAW_OF_WAR_AND_PEACE` | FreePromotionSets {{{PROMOTION_JUST_WAR bFreePromotion=1}} bFreePromotionAllUnitCombats=1}<br>JustWar bDefense=1 bRecovery=1 bPunishment=1 bNoWarWeariness=1 bNoAttitudePenalty=1<br>昇進 JUST_WAR: ConditionalCombat iJustWar=10 |
 | **OTTOMAN** | デヴシルメ `DEVSHIRME` | PyOnCityAcquired bConquest and createConscripts(pPlayer, pCity, 1 + countCityReligions(pCity, pPlayer.getStateReligion())) |
 | MEHMED | コンスタンティノープル攻城戦 `OVERLAND_FLEET` | bInlandCanals 1<br>FreePromotionSets {{{PROMOTION_CITY_RAIDER1 bFreePromotion=1}} {{UNITCOMBAT_SIEGE bFreePromotionUnitCombat=1}}} |
-| SULEIMAN | 立法者 `SINAN` | GreatPeopleClassRateModifiers {UNITCLASS_ENGINEER iGreatPeopleRateModifier=100}<br>CultureFlip bNoRevoltAndNoFlip=1<br>bNoForeignCultureAnger 1 |
+| SULEIMAN | 立法者 `SINAN` | GreatPeopleClassRateModifiers {UNITCLASS_ENGINEER iGreatPeopleRateModifier=100}<br>CultureFlip bNoRevoltAndNoFlip=1<br>bNoForeignCultureAnger 1<br>OnTechAcquired TECH_CIVIL_SERVICE: UNIT_IBRAHIM 1（称号は civ-design.md の「イブラヒム」） |
 | **PERSIA** | 黄金の帝国 `GOLDEN_EMPIRE` | GoldenAge iLandMovesChange=1 iUnitsChange=-1 {UNITCLASS_GREAT_GENERAL}<br>FreePromotionSets {{{PROMOTION_GOLDEN_EMPIRE bFreePromotion=1}} bFreePromotionAllUnitCombats=1 {DOMAIN_LAND DOMAIN_SEA}}<br>昇進 GOLDEN_EMPIRE: ConditionalCombat iGoldenAgeAdvantage=20 iGoldenAge=10 |
 | CYRUS | 四方世界の王 `FOUR_QUARTERS` | PyOnCityAcquired bConquest and not gc.getPlayer(iOldOwner).isBarbarian() and startGoldenAge(pPlayer, 50)<br>PyOnPlayerEliminated startGoldenAge(pPlayer) |
 | DARIUS | ダレイコス金貨 `DARIC` | iInflationModifier -50<br>Deals bBuyCities=1 iGoldValueModifier=25 |

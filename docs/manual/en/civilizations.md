@@ -24,7 +24,7 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 | [China](#china) | **Hundred Schools**<br>Which thinker goes to which city shapes the state. Planning the combination is a pleasure no other civilization offers. | Qin Shi Huang: Corvee<br>Mao Zedong: Great Leap Forward<br>Duke of Zhou (v3): Enfeoffment |
 | [Egypt](#egypt) | **Gift of the Nile**<br>The only civilization that can make rivers. Dig canals into the desert and spread a new Nile with your own hands. | Hatshepsut: Expedition to Punt<br>Ramesses II: My Name Is Ozymandias |
 | [England](#england) | **The Empire on which the Sun Never Sets**<br>A sea empire at its best beyond the sea. Strong expeditions, carried by a fleet that is fast and cheap. | Elizabeth: Letters of Marque<br>Victoria: Great Exhibition<br>Churchill: Never Surrender<br>William III (v3): Bank of England |
-| [Ethiopia](#ethiopia) | **Highland Kingdom**<br>Every city on a hill. Cities that are easy to defend, and fast religious buildings in hilly land. | Zara Yaqob: King of Faith |
+| [Ethiopia](#ethiopia) | **Highland Kingdom, Periplus of the Erythraean Sea**<br>Every city on a hill, and a share in gold and resources of the trade between the others who have open borders with you. | Zara Yaqob: King of Faith |
 | [France](#france) | **Revolution**<br>Changing civics pays. The price of anarchy becomes a golden age, and the defense holds during it. | Louis XIV: Sun King<br>Napoleon: Grande Armee<br>De Gaulle: Resistance |
 | [Germany](#germany) | **Industrialization, Ruhr Industrial Region**<br>Strategic resources become industry, and railroads bring the production of the whole country together in one city. | Frederick: Miracle of the House of Brandenburg<br>Bismarck: Blood and Iron |
 | [Greece](#greece) | **Agora**<br>Specialist cities are one step stronger. Settling great people pays off better. | Alexander: Cosmopolitanism<br>Pericles: Age of Pericles<br>Philip of Macedon (v3): Golden Donkey<br>Heracles (v4): The Twelve Labors |
@@ -234,8 +234,12 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 ## Ethiopia
 
 **Civilization trait: Highland Kingdom** (`TRAIT_HIGHLAND_KINGDOM`)
-- Effect: a city you found stands on a plains hill. +10% production of religious buildings for each hill in the area of a city. Starts near hills.
-- In short: every city on a hill. Cities that are easy to defend, and fast religious buildings in hilly land.
+- Effect: a city you found stands on a plains hill. Starts near hills.
+- In short: every city on a hill, and easy to defend.
+
+**Civilization trait: Periplus of the Erythraean Sea** (`TRAIT_PERIPLUS`, v4)
+- Effect: each turn you get, as gold, 10% of the commerce of the trade routes between two civilizations that both have open borders with you. The resources those two trade with each other also come to your capital, one of each kind (you cannot sell them on).
+- In short: the kingdom of Aksum, between the Red Sea and the Indian Ocean. The fewer wars you have, and the better the others get along, the richer you are.
 
 **Zara Yaqob** (Creative, Organized): **King of Faith** (`TRAIT_KING_OF_FAITH`)
 - Effect: new cities get the state religion. When another civilization founds a religion, it spreads to your capital.
@@ -483,8 +487,12 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 - In short: a conqueror who carries his fleet over land. Forts become canals and open sea routes no one else has.
 
 **Suleiman** (Imperialistic, Philosophical): **Kanuni** (`TRAIT_SINAN`)
-- Effect: +100% great engineer points. Your cities never revolt or flip. No unhappiness from foreign culture.
-- In short: the lawgiver who keeps a multinational empire stable. No fear of losing conquered cities, and engineers like Sinan appear one after another.
+- Effect: +100% great engineer points. Your cities never revolt or flip. No unhappiness from foreign culture. With Civil Service the vizier Ibrahim appears in your capital (v4; from the start in a game that begins in the Renaissance or later).
+- Ibrahim (v4): a unit that nobody sees and that cannot fight. He can enter the cities of everybody, and his titles work only **while he stays in a city**. He gains experience with time, and each level gives one title.
+	- In your own cities: Pasha (+20% production of military units in the city), Head Falconer (+10% strength for your units within 2 tiles)
+	- In the capital of a civilization at peace with you: Capou Agha (+1 attitude every 10 turns, up to +3; it fades little by little when he has left), Khass-Odabashi (shows its war plans and the hidden parts of its attitude; also in the capital of an enemy)
+	- In the cities of an enemy at war: Serasker (+10% strength when you attack the city), Grand Vizier (in the capital: the enemy never refuses to talk)
+- In short: the lawgiver who keeps a multinational empire stable, and his right hand. Let the vizier work at home or send him to the court of another ruler, as the situation asks.
 
 ## Persia
 

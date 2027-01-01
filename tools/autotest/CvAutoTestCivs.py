@@ -777,6 +777,138 @@ def greatExhibition(t):
 	yield 0
 
 
+def periplus(t):
+	"""Ethiopia: a tenth of the commerce of the trade routes between two others, and one of each resource they trade with each other for the
+	capital. A city stands on a hill, and the hills make no religious buildings faster"""
+	pCity = join('LEADER_ZARA_YAQOB', 'CIVILIZATION_ETHIOPIA', 18, 2)
+	pPlayer = gc.getPlayer(NEW)
+	checkTraits(t, 'CREATIVE ORGANIZED KING_OF_FAITH HIGHLAND_KINGDOM PERIPLUS')
+	for x, y in ((17, 2), (19, 2), (18, 3)):
+		CyMap().plot(x, y).setPlotType(PlotTypes.PLOT_HILLS, True, True)
+	eTemple = findType('BUILDING_JEWISH_TEMPLE')
+	t.check('% for a temple with 3 hills', pCity.getBuildingProductionModifier(eTemple), 0)
+	eTrait = findType('TRAIT_PERIPLUS')
+	pInfo = gc.getTraitInfo(eTrait)
+	t.check('10 %, no limit, one of each resource', (pInfo.getTransitTradeRoutePercent(), pInfo.getTransitTradeMaxGold(), bool(pInfo.isTransitTradeSupplyBonuses()),
+		pInfo.getTransitTradeMaxBonuses()), (10, -1, True, 1))
+	eSilk = findType('BONUS_SILK')
+	noOtherWars()
+	for x in range(5, 22):
+		CyMap().plot(x, 7).setRouteType(findType('ROUTE_ROAD'))
+	teamOf(INDIA).meet(gc.getPlayer(MANSA).getTeam(), False)
+	for iPlayer in (NEW, INDIA, MANSA):
+		for szTech in ('TECH_WRITING', 'TECH_CURRENCY', 'TECH_CALENDAR'):
+			giveTech(iPlayer, szTech)
+	gc.getPlayer(INDIA).getCapitalCity().changeFreeBonus(eSilk, 3)
+	for iPlayer, iOther in ((INDIA, MANSA), (NEW, INDIA)):
+		teamOf(iPlayer).signOpenBorders(gc.getPlayer(iOther).getTeam())
+	pSilk = tradeItem(TradeableItems.TRADE_RESOURCES, eSilk)
+	gc.getGame().implementDeal(INDIA, MANSA, [pSilk], [])
+	def silk():
+		return (pPlayer.getTransitBonus(eSilk), pCity.getNumBonuses(eSilk))
+	t.check('open borders with one of the two only', silk(), (0, 0))
+	teamOf(NEW).signOpenBorders(gc.getPlayer(MANSA).getTeam())
+	gc.getGame().implementDeal(INDIA, MANSA, [pSilk], [])
+	t.check('with both, two silks between them', silk(), (1, 1))
+	yield 0
+
+
+def ibrahim(t):
+	"""Suleiman: Ibrahim appears in the capital with Civil Service, once. Nobody sees him, he cannot fight, and no great general teaches him. He
+	gains experience with the turns, and 37 are enough for his six titles; nobody else can have them"""
+	pCity = join('LEADER_SULEIMAN', 'CIVILIZATION_OTTOMAN', 18, 2)
+	pPlayer = gc.getPlayer(NEW)
+	checkTraits(t, 'IMPERIALIST PHILOSOPHICAL SINAN DEVSHIRME')
+	noOtherWars()
+	eUnit = findType('UNIT_IBRAHIM')
+	def his():
+		aUnits = []
+		(pUnit, iIter) = pPlayer.firstUnit(False)
+		while pUnit:
+			if pUnit.getUnitType() == eUnit:
+				aUnits.append(pUnit)
+			(pUnit, iIter) = pPlayer.nextUnit(iIter, False)
+		return aUnits
+	t.check('before Civil Service', len(his()), 0)
+	giveTech(NEW, 'TECH_CIVIL_SERVICE')
+	t.check('with it', [(pUnit.getX(), pUnit.getY()) for pUnit in his()], [(18, 2)])
+	teamOf(NEW).setHasTech(findType('TECH_CIVIL_SERVICE'), False, NEW, False, False)
+	giveTech(NEW, 'TECH_CIVIL_SERVICE')
+	t.check('a second time', len(his()), 1)
+	giveTech(HUMAN, 'TECH_CIVIL_SERVICE')
+	t.check('another civilization', gc.getPlayer(HUMAN).getUnitClassCount(findType('UNITCLASS_IBRAHIM')), 0)
+	pUnit = his()[0]
+	iUnit = pUnit.getID()
+	t.check('invisible for the others, cannot fight, moves', (bool(pUnit.isInvisible(teamOf(HUMAN).getID(), False)), bool(pUnit.canFight()), pUnit.baseMoves()), (True, False, 2))
+	t.check('he can enter the land of others, and use their roads', [bool(pUnit.isHasPromotion(findType('PROMOTION_' + szName))) for szName in ('COMMANDO', 'IBRAHIM_FAVORITE')] + [bool(pUnit.isRivalTerritory())],
+		[True, True, True])
+	t.check('a city cannot train another one', bool(pCity.canTrain(eUnit, False, False)), False)
+	pGeneral = addUnit(NEW, 'UNIT_GREAT_GENERAL', 18, 2)
+	(iOthers, pArcher) = (pGeneral.canGiveExperience(pGeneral.plot()), addUnit(NEW, 'UNIT_ARCHER', 18, 2))
+	t.check('a great general teaches the archer, not him', (pGeneral.canGiveExperience(pGeneral.plot()) - iOthers, pUnit.canAcquirePromotionAny()), (1, True))
+	pGeneral.giveExperience()
+	t.check('his experience', (pUnit.getExperience(), pArcher.getExperience() > 0), (0, True))
+	pGeneral.kill(False, -1)
+	aTitles = ['PROMOTION_IBRAHIM_' + szName for szName in ('PASHA', 'FALCONER', 'SERASKER', 'GATEKEEPER', 'CHAMBERLAIN', 'GRAND_VIZIER')]
+	def learnable(pWho):
+		return [gc.getPromotionInfo(i).getType() for i in range(gc.getNumPromotionInfos()) if pWho.canAcquirePromotion(i)]
+	t.check('what he can learn', sorted(learnable(pUnit)), sorted(aTitles))
+	t.check('the archer can learn none of it', [szTitle for szTitle in learnable(pArcher) if szTitle in aTitles], [])
+	for szTitle in aTitles:
+		szHelp = CyGameTextMgr().getPromotionHelp(findType(szTitle), False)
+		t.note(szHelp.replace(u'\n', u' / ').encode('unicode_escape'))
+	t.note(CyGameTextMgr().parseTraits(findType('TRAIT_SINAN'), findType('CIVILIZATION_OTTOMAN'), False).encode('unicode_escape'))
+	iBefore = pUnit.getExperience()
+	yield 7		# the turn of an AI comes after that of the human
+	pUnit = pPlayer.getUnit(iUnit)
+	t.check('6 turns later', pUnit.getExperience() - iBefore, 2)
+	pUnit.setExperience(36, -1)
+	yield 9
+	pUnit = pPlayer.getUnit(iUnit)
+	t.check('no more than 37', (pUnit.getExperience(), pUnit.getLevel()), (37, 7))
+	t.check('the AI has taken all the titles', learnable(pUnit), [])
+
+
+def personalUnion(t):
+	'Charles V: Charles I of Spain joins with his first city. While a trade network connects the capitals, each counts the resources of both'
+	addCiv('LEADER_CHARLES_V', 'CIVILIZATION_HOLY_ROMAN')
+	pPlayer = gc.getPlayer(NEW)
+	giveTech(NEW, 'TECH_THE_WHEEL')
+	pPlayer.found(18, 2)
+	pCity = pPlayer.getCapitalCity()
+	iOther = pPlayer.getUnionPlayer()
+	t.check('he is the head of a union', (iOther >= 0, bool(pPlayer.isUnionHead()), bool(pPlayer.isUnionHuman())), (True, True, False))
+	pOther = gc.getPlayer(iOther)
+	t.check('with Spain, in the same team', (gc.getCivilizationInfo(pOther.getCivilizationType()).getType(), pOther.getTeam() == pPlayer.getTeam()), ('CIVILIZATION_SPAIN', True))
+	noOtherWars()
+	if pOther.getNumCities() == 0:
+		pStart = pOther.getStartingPlot()
+		pOther.initCity(pStart.getX(), pStart.getY())
+	pOtherCity = pOther.getCapitalCity()
+	(eSilk, eIron) = (findType('BONUS_SILK'), findType('BONUS_IRON'))
+	for szTech in ('TECH_CALENDAR', 'TECH_IRON_WORKING'):
+		giveTech(NEW, szTech)
+	pCity.changeFreeBonus(eSilk, 2)
+	pOtherCity.changeFreeBonus(eIron, 1)
+	def shared():
+		return ([p.getUnionBonus(eBonus) for p in (pPlayer, pOther) for eBonus in (eSilk, eIron)], [p.getNumBonuses(eBonus) for p in (pCity, pOtherCity) for eBonus in (eSilk, eIron)])
+	yield 1
+	t.check('not connected: silk and iron from the other one, in the capitals', (bool(pPlayer.isUnionLinked()), shared()), (False, ([0, 0, 0, 0], [2, 0, 0, 1])))
+	(x, y) = (pCity.getX(), pCity.getY())
+	while (x, y) != (pOtherCity.getX(), pOtherCity.getY()):
+		pPlot = CyMap().plot(x, y)
+		if pPlot.isWater() or pPlot.isPeak():
+			pPlot.setPlotType(PlotTypes.PLOT_LAND, True, True)
+		pPlot.setRevealed(pPlayer.getTeam(), True, False, -1)		# a trade network needs the plots without an owner revealed
+		pPlot.setRouteType(findType('ROUTE_ROAD'))
+		x = x + cmp(pOtherCity.getX(), x)
+		y = y + cmp(pOtherCity.getY(), y)
+	yield 2
+	t.check('connected', (bool(pPlayer.isUnionLinked()), shared()), (True, ([0, 1, 2, 0], [2, 1, 2, 1])))
+	yield 1
+	t.check('a turn later: nothing is counted twice', shared(), ([0, 1, 2, 0], [2, 1, 2, 1]))
+
+
 def worldNotEnough(t):
 	"""Philip II of Spain: 12 zones of the map from west to east, and the capital gets 5 % production and commerce for each one with a city. A zone
 	with fewer than 10 plots of land counts once a ship has been there. A golden age when all of them count"""
@@ -1721,7 +1853,7 @@ def cityOfFlowers(t):
 
 
 CIVS = [secretOfIron, bushidoAndKokudaka, astronomicalDiaries, hydraulicCity, ranks, themata, fiveEmperors, imperialEstates, countingCoup, treatyOfKadesh, hallOfWorthies,
-	lakeCapital, greenIsland, corvee, sunKing, emancipation, godKingWorks, bloodAndIron, bankOfEngland, greatExhibition, worldNotEnough, shoreOfDilmun, divineWind,
+	lakeCapital, greenIsland, corvee, sunKing, emancipation, godKingWorks, bloodAndIron, bankOfEngland, greatExhibition, periplus, ibrahim, personalUnion, worldNotEnough, shoreOfDilmun, divineWind,
 	lawOfWarAndPeace, goldenDonkey, newPairs, twelveLabors, cityOfFlowers, blackHills, steppeUnity, finestHour, cosmopolitanism, palaceStores, uniqueUnits,
 	tributeShip, uniqueBuildings]
 CASES = CASES + CIVS

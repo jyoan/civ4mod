@@ -86,7 +86,9 @@
 | `iCityRadiusChange` | スーリヤヴァルマン2世（アンコールは 2026-11-28 にロシアへ移した）。ロシア |
 | `FoodProduction/bWorldWonders`（余った食料も世界遺産の生産に入る） | スーリヤヴァルマン2世（2026-12-24） |
 | `CityPlotBuildingProductionModifiers` のジャングル・世界遺産 | 誰も持たない（2026-12-24 まではスーリヤヴァルマン2世） |
-| `CityPlotBuildingProductionModifiers` の丘陵・宗教建築 | エチオピア |
+| `CityPlotBuildingProductionModifiers` の丘陵・宗教建築 | 誰も持たない（2027-01-02 まではエチオピア） |
+| `TransitTrade`（他の 2 国の交易の収入と資源） | エチオピア（2027-01-02） |
+| 昇進の `Presences`（都市での駐在）・`FreeXP/iTurns`、ユニットの `bNoGrantedExperience`、`OnTechAcquired` で現れるユニット | スレイマン（イブラヒム。2027-01-02） |
 | `GoldenAge/iLandMovesChange`、昇進の `ConditionalCombat/iGoldenAge`、`GoldenAge/UnitClasses`（大将軍）、`GoldenAge/iUnitsChange`、昇進の `ConditionalCombat/iGoldenAgeAdvantage` | ペルシャ |
 | `WorldWonderCommerceChanges` の文化、`iWonderProductionCulturePercent`、`iGreatPeopleToCapitalPercent`（2026-12-25） | ルイ14世 |
 | `Water/RiverEdgeYieldPercents` | シュメール |
@@ -301,7 +303,7 @@
 | シュメール（文明） | 両河の間: タイルの川の辺 1 本につき商業 +1、3 本で食料 +1。開始位置のバイアス 川沿い +100%（文明に直接） | `Water/RiverEdgeYieldPercents`（商業 100・食料 34）、文明の `iStartBiasRiver` | 実装済み `TRAIT_MESOPOTAMIA`（バイアスはゲームで確認済み） |
 | アレクサンドロス | コスモポリタニズム（2026-12-24 に「オリエンタリズム」から改名。短縮名「世界市民」）: 都市を征服すると、奪った相手の文明の固有ユニット・固有建造物を学ぶ。既存の建物も建て替え（立地の条件は見ない）、作りかけのハンマーも引き継ぐ。今いるユニットはそのまま。2026-12-25 から、相手が属国になったとき（降伏・自発的・独立させた植民地）も学び、自国の固有や先に学んだ固有と並べて使う（オデオンと球技場を同じ都市に建てられる） | `Conquest/bLearnUniqueUnits`・`bLearnUniqueBuildings`・`bLearnFromVassals`・`bStackUniques` | 実装済み、自動テストで確認（2026-12-29） `TRAIT_ORIENTALISM` |
 | イギリス（文明） | 日の沈まぬ帝国: 海外（首都と別の地域）で戦うユニットの戦闘力 +15%。艦船の移動力 +1。艦船の生産 +25%、艦船に戦闘術Ⅰ（2026-11-28。作業船は兵科がないので対象外） | 昇進の `ConditionalCombat/iOverseas`（全戦闘ユニット）、BtS の昇進の `iMovesChange`（海洋）、`UnitCombatProductionModifiers`（海洋）、`FreePromotionSets`（`PROMOTION_COMBAT1`） | 実装済み、ゲームで確認済み `TRAIT_SUN_NEVER_SETS` |
-| エチオピア（文明） | 高地の王国: 建設した都市のタイルが平原の丘陵になる（2026-11-19 にアドワの戦い（自国の領土の経験値 +50%・戦闘力 +15%）から作り直した。名前は仮）。岩窟教会: 都市圏の丘陵 1 つにつき宗教建築の生産 +10%（都市のタイルは数えない。2026-11-28） | `PyOnCityFounded` の `makeCityPlotHills`、`CityPlotBuildingProductionModifiers`（`TERRAIN_HILL`・`bReligiousBuildings`・10） | 実装済み `TRAIT_HIGHLAND_KINGDOM` |
+| エチオピア（文明） | 高地の王国: 建設した都市のタイルが平原の丘陵になる（2026-11-19 にアドワの戦い（自国の領土の経験値 +50%・戦闘力 +15%）から作り直した。名前は仮）。エリュトゥラー海案内記（2027-01-02。弱かった「丘陵 1 つにつき宗教建築の生産 +10%」と置き換え）: 自分が両方と国境開放している 2 国の間の交易路の商業の 10% を金で得る。2 国が取引している資源が首都にも 1 種類 1 つ届く | `PyOnCityFounded` の `makeCityPlotHills`、`TransitTrade`（10・`bSupplyBonuses`・`iMaxBonuses` 1） | 実装済み `TRAIT_HIGHLAND_KINGDOM`・`TRAIT_PERIPLUS` |
 | ズールー（文明） | アマブト（年齢連隊）: 社会制度なしで毎ターン 2 体まで徴兵できる（マップの大きさで補正。デュエル・タイニーでも 1 体）。失う人口の計算 -50%（歩兵・機械化歩兵も 1 人）、必要な人口 -2（徴兵の分と合わせて 4）、必要な自国の文化 -10%（0%）、不満 -1 人（2 人）、不満の期間 -25%、徴兵したユニットも都市の経験値を全部得る（イカンダの +3 で昇進 1 つ）。2026-11-26 に `iFreeExperience` +2 から作り直した | `Conscription` の一式 | 実装済み、ゲームで確認済み `TRAIT_AMABUTHO` |
 | ヴィクトリア | 万国博覧会: 世界遺産を生産で完成させると、その都市に遺産の偉人ポイント 10 ターン分（ゲームの速度で調整。2026-11-28）。固有プロジェクト「水晶宮の万国博覧会」（2027-01-01。蒸気機関。コスト 1000・数値は仮）: 完成すると、以後、出会った 3 文明が持つ技術を得る。完成させた都市に、世界で生まれた偉人 1 人につき文化 100。2027-01-01 まであった「世界遺産 1 つにつき全都市の研究 +1」は、遺産の数×都市の数で伸びて強すぎたので外した | `iWonderGreatPeopleTurns` 10、`PROJECT_CRYSTAL_PALACE`（`iTechShare` 3、`Actions` の `addCultureForGreatPeople(pCity, 100)`） | 実装済み `TRAIT_GREAT_EXHIBITION` |
 | ペリクレス | ペリクレス時代: 黄金時代の期間 +50%、黄金時代の偉人ポイント +100%。黄金時代中に偉人（大将軍を除く）が生まれると黄金時代が 2 ターン延びる（ゲームの速度で調整。1 回の黄金時代で通常の長さまで）。黄金時代中は文化 +25%（2026-11-28） | `iGoldenAgeModifier`、`GoldenAge/iGreatPeopleRateModifier`、`PyOnGreatPersonBorn`（`extendGoldenAge`）・`PyOnGoldenAgeStart`（カウンターを 0 に）、`bGoldenAge` で `TRAIT_AGE_OF_PERICLES_GOLDEN`（`CommerceModifiers`）、`Help` | 実装済み、ゲームで確認済み `TRAIT_AGE_OF_PERICLES` |
@@ -309,7 +311,7 @@
 | ユスティニアヌス1世 | ハギア・ソフィア: 僧院が陳腐化しない。宗教を創始すると、聖都にその宗教の宣教師 +2 体（BtS の 1 体と合わせて 3 体。2026-11-22 に追加）。僧院を生産（購入を含む）で建てると、その都市にその宗教の宣教師が 1 体（上限を無視）。大聖堂の生産 +100%（2026-11-28） | `NoObsolescence/SpecialBuildings`（`SPECIALBUILDING_MONASTERY`）、`PyOnReligionFounded`（`createMissionaries(pPlayer, eReligion, 2, pCity)`）、`PyOnBuildingBuilt`（`isSpecialBuildingIn`・`createMissionaries`）、`SpecialBuildingProductionModifiers`（大聖堂）、`Help` | 実装済み `TRAIT_HAGIA_SOPHIA`（僧院はゲームで確認済み） |
 | ビザンチン（文明） | 位階（Civ6 の位階から。2026-11-29 に英語名を Court Ranks から Civ6 の Taxis に替えた。昇進も同じ）: 航空以外の全戦闘ユニットが、国教の僧院 1 つにつき戦闘力 +2%、寺院 +3%、大聖堂 +5%、聖地 +10%（合計の上限 +50%）。陳腐化した僧院は数えないが、ユスティニアヌス1世なら僧院が陳腐化しないので残る。固有の諜報任務「絹の密輸」（2026-12-24）: 相手の領土にある暦の資源（バナナ・染料・香・絹・香辛料・砂糖）のうち、自国が持っていないもののタイルの上でスパイが行うと、その資源が 1 つ首都に加わる。前提は暦。取引で受け取っている資源は「持っている」に数えない | `FreePromotionSets`（`PROMOTION_RANKS`。昇進の `ConditionalCombat/BuildingCombatPercents` の `bStateReligion`、聖地は 7 宗教の建物クラスを 1 つずつ、`ConditionalCombat/iBuildingCombatMaxPercent` 50）、`ESPIONAGEMISSION_SILK_SMUGGLERS`（`PrereqOrTraits` `TRAIT_RANKS`・`SmuggleBonuses`） | 実装済み、自動テストで確認（2026-12-29） `TRAIT_RANKS` |
 | アショーカ | ダルマの勅令: 都市の宗教 1 つにつき、その都市で作ったユニットの経験値 +1（2026-11-28 に「国教の都市の幸福 +1・衛生 +1」から替えた。経験値は戦争の準備中に要るので平時も効く）。2026-11-29 に徳川家康と同じ天下泰平（戦争が終わると 20 ターン泰平志向）を足した（カリンガ戦争の悔恨）。徳川はリメイクするので、共有する子の志向の表示名をアショーカ向けに替えた（`TRAIT_PAX_TOKUGAWA_WAR` は「ダルマの勅令（戦時）」、`TRAIT_PAX_TOKUGAWA_PEACE` は「ダルマの治世」。種類名と徳川の本体「天下泰平」はそのまま） | `Religion/iExperience`、`ConditionalFreeTraits`（`TRAIT_PAX_TOKUGAWA_WAR` を共有）、Help は `TXT_KEY_TRAIT_PAX_TOKUGAWA_HELP` を共有 | 実装済み、ゲームで確認済み `TRAIT_DHAMMA` |
-| スレイマン | 立法者（2026-11-28 に「大建築家スィナン」から改名。短縮名「立法」）: 大技術者の偉人ポイント +100%。自国の都市が文化で反乱・寝返りを起こさない。他国の文化による不満がない（2026-11-28） | `GreatPeopleClassRateModifiers`（大技術者）、`CultureFlip/bNoRevoltAndNoFlip`、`bNoForeignCultureAnger` | 実装済み、ゲームで確認済み `TRAIT_SINAN` |
+| スレイマン | 立法者（2026-11-28 に「大建築家スィナン」から改名。短縮名「立法」）: 大技術者の偉人ポイント +100%。自国の都市が文化で反乱・寝返りを起こさない。他国の文化による不満がない（2026-11-28）。イブラヒム（2027-01-02）: 官吏を得ると首都に 1 人だけ現れる。見えないユニットで、都市に駐在している間だけ称号が働く（下の「イブラヒム」） | `GreatPeopleClassRateModifiers`（大技術者）、`CultureFlip/bNoRevoltAndNoFlip`、`bNoForeignCultureAnger`、`Actions`（`UNIT_IBRAHIM`） | 実装済み `TRAIT_SINAN` |
 | オラニエ公ヴィレム1世 | 洪水線: 自国の領土では、交戦中の敵の陸上ユニットの移動コスト +1。自国の領土にいる交戦中の敵が毎ターン最大 HP の 10% を失う（50% まで） | `Borders/iEnemyMoveCost`、`Borders/EnemyAttrition` | 実装済み `TRAIT_RELIEF_OF_LEIDEN`（移動コストはゲームで確認済み。2026-11-22 に「ライデンの解放」から改名し、損耗をスターリンから移した） |
 | ブーディカ | 復讐の女王: 自分の都市を一度でも征服した文明との戦闘力 +25%。厭戦感情による不満がない。その相手との厭戦感情が生むはずの不満の割合 1% につき戦闘力 +1%（上限 +50%）（2026-11-28） | `iWarWearinessModifier` -100、`FreePromotionSets`（`bFreePromotionAllUnitCombats`）で昇進 `PROMOTION_REVENGE_QUEEN`（`ConditionalCombat/iRevenge` 25・`ConditionalCombat/iWarWeariness` 100・`ConditionalCombat/iWarWearinessMax` 50） | 実装済み、ゲームで確認済み `TRAIT_REVENGE_QUEEN` |
 | メイヴ（ケルトの 3 人目。2026-12-25 に追加） | クアルンゲの牛捕り（短縮名「牛捕り」）: 固有プロジェクト「マハの呪い」（多神教、費用 200。最初の時代から 1 回分あり、時代ごとに 1 回分たまる。使わない分は持ち越す。作るたびに費用 +50%）が完成すると、自分のチームと属国を除く全文明が 2 ターン（速度が普通の場合。迅速 1・優雅 3・マラソン 4。メイヴと交戦中の文明は 2 倍）無政府状態になり、その全ユニットと蛮族が動けない（防御と回復はできる）。AI は戦争中だけ作る | `PROJECT_CURSE_OF_MACHA`（`iStockPerEra` 1、`iCostGrowthPercent` 50、`Actions` の `OnBuilt` で `stopTheWorld`、`bAtWar` の `iAIValue`） | 実装済み、ゲームで確認済み `TRAIT_CATTLE_RAID` |
@@ -1792,6 +1794,25 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `TRAIT_CATTLE_RAID`（クアルンゲの牛捕り、短縮名「牛捕り」） | メイヴの志向。効果のタグはなく、`PROJECT_CURSE_OF_MACHA` を作る条件にだけ使う。説明は `Help` に手で書いてある |
 | `PROJECT_CURSE_OF_MACHA`（マハの呪い） | 固有プロジェクト。多神教、費用 200、`iStockPerEra` 1、`iCostGrowthPercent` 50。`Actions` は 2 つ: 効果（`stopTheWorld`、`scaleBySpeed(2, 'Anarchy')` ターン、交戦中の文明は 2 倍）と、AI のための `bAtWar`・`iAIValue` 100（隠し。戦争中のメッセージも出す）。ボタンは多神教の技術 |
 | `PROJECT_CRYSTAL_PALACE`（水晶宮の万国博覧会） | ヴィクトリアの固有プロジェクト（2027-01-01）。蒸気機関、費用 1000、チームに 1 つ、`iTechShare` 3。`Actions` で世界の偉人 1 人につき文化 100（`iAIValue` 30）。数は志向の `Help` にも手で書いてある。ボタンは蒸気機関の技術 |
+
+## イブラヒム（スレイマンの宰相。2027-01-02）
+
+Civ6 の固有総督がもと。諸子百家（定住させて使い捨て、態度も固定）と違い、1 人を育てて、駐在先を選ぶ。
+
+- `UNIT_IBRAHIM`: 官吏（`TECH_CIVIL_SERVICE`）を得ると首都に 1 回だけ現れる。ルネサンス以降に始まるゲームでは開始のとき。大スパイの複製（見えない、敵の領土に入れる、移動 2）で、特別奇襲を持つ。戦えず、諜報任務はできない。
+- 兵科は専用の `UNITCOMBAT_IBRAHIM`（ユーザーの指定。スパイなどの兵科と共用すると、将来スパイに昇進を付けるときに称号まで取れてしまう）。
+- 経験値: 3 ターンごとに 1（標準の速度）、37 まで（`PROMOTION_IBRAHIM_FAVORITE`「スルタンの寵臣」の `FreeXP`）。最初の称号まで 6 ターン、5 つで約 80 ターン、6 つで約 110 ターン。大将軍と部族の村の経験値は受け取らない（`bNoGrantedExperience`。ユーザーの指摘: 大将軍 1 人で一度に 4 つの称号が取れた）。
+
+| 称号 | 駐在先 | 効果 |
+|---|---|---|
+| パシャ | 自国の都市 | 軍事ユニットの生産 +20% |
+| 鷹匠頭 | 自国の都市 | 2 タイル以内の自軍の戦闘力 +10% |
+| 総司令官 | 敵の都市 | その都市を攻撃する自軍の戦闘力 +10% |
+| 門衛長 | 平和な他国の首都 | 態度が 10 ターンごとに +1（+3 まで）。去ると 10 ターンごとに 1 ずつ戻る |
+| 小姓頭 | 他国・敵の首都 | 戦争計画と、態度の隠れた部分が見える |
+| 大宰相 | 敵の首都 | 必ず交渉に応じる（条件を受けるかは AI の判断） |
+
+- 未定: 強すぎるときに「立法者」のどれを外すか。
 
 ## 確認の記録
 

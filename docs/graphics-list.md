@@ -1258,3 +1258,31 @@ v3 で足した文明・指導者の画像をまとめて Codex に依頼する�
 | Type | {subject} | 注意 |
 |---|---|---|
 | PROJECT_CRYSTAL_PALACE | the Crystal Palace of 1851, a long hall of white iron and glass with a high arched transept, small flags of many nations along the roof, a green park in front | 中央のアーチの屋根を大きく描く |
+
+## AY. スレイマンの宰相イブラヒム（2027-01-02）
+
+`civ-design` のスレイマンの固有ユニットの分。仕様と作り方は J・K と同じ。画像は `art-src/ibrahim/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/ibrahim/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| UNIT_IBRAHIM（イブラヒム） | `Buttons/Units/` | 大スパイ | 共通（肖像のボタン）。3D は古代の大スパイのまま。兵科 `UNITCOMBAT_IBRAHIM` のボタンにも使う |
+| PROMOTION_IBRAHIM_FAVORITE（スルタンの寵臣） | `Buttons/Promotions/` | 士気 | 共通（昇進のボタン） |
+| PROMOTION_IBRAHIM_PASHA（パシャ） | `Buttons/Promotions/` | 都市の守備Ⅰ | 共通（昇進のボタン） |
+| PROMOTION_IBRAHIM_FALCONER（鷹匠頭） | `Buttons/Promotions/` | 歩哨 | 共通（昇進のボタン） |
+| PROMOTION_IBRAHIM_SERASKER（総司令官） | `Buttons/Promotions/` | 都市の襲撃Ⅰ | 共通（昇進のボタン） |
+| PROMOTION_IBRAHIM_GATEKEEPER（門衛長） | `Buttons/Promotions/` | 衛生兵Ⅰ | 共通（昇進のボタン） |
+| PROMOTION_IBRAHIM_CHAMBERLAIN（小姓頭） | `Buttons/Promotions/` | 戦術 | 共通（昇進のボタン） |
+| PROMOTION_IBRAHIM_GRAND_VIZIER（大宰相） | `Buttons/Promotions/` | 統率力 | 共通（昇進のボタン） |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| UNIT_IBRAHIM | Ibrahim Pasha, Ottoman grand vizier of the 1520s, a slim man about thirty years old with a short dark beard, a large white turban and a gold embroidered kaftan, calm half smile, background of a palace door | スレイマンと見分けられるように、若く、細い顔にする |
+| PROMOTION_IBRAHIM_FAVORITE | a gold signet ring with a red stone on dark green silk, flat bright shapes | 人は描かない |
+| PROMOTION_IBRAHIM_PASHA | an Ottoman tugh, a pole with a gold crescent ball and two white horse tails, flat bright shapes | 房は 2 本 |
+| PROMOTION_IBRAHIM_FALCONER | a falcon with spread wings on a leather glove, flat bright shapes | 鷹を大きく描く |
+| PROMOTION_IBRAHIM_SERASKER | a curved Ottoman sabre in front of a broken city wall, flat bright shapes | 城壁の割れ目をはっきり描く |
+| PROMOTION_IBRAHIM_GATEKEEPER | a tall palace gate with a pointed arch, half open, warm light behind it, flat bright shapes | 門を中央に描く |
+| PROMOTION_IBRAHIM_CHAMBERLAIN | a gold key on a red cushion, flat bright shapes | 鍵を大きく描く |
+| PROMOTION_IBRAHIM_GRAND_VIZIER | a large white turban with a jeweled plume above a sealed scroll, flat bright shapes | 顔は描かない |

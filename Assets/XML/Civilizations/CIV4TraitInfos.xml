@@ -5302,13 +5302,6 @@
 			<Description>TXT_KEY_TRAIT_HIGHLAND_KINGDOM</Description>
 			<ShortDescription>TXT_KEY_TRAIT_HIGHLAND_KINGDOM_SHORT</ShortDescription>
 			<Help>TXT_KEY_TRAIT_HIGHLAND_KINGDOM_HELP</Help>
-			<CityPlotBuildingProductionModifiers>
-				<CityPlotBuildingProductionModifier>
-					<TerrainType>TERRAIN_HILL</TerrainType>
-					<bReligiousBuildings>1</bReligiousBuildings>
-					<iProductionModifier>10</iProductionModifier>
-				</CityPlotBuildingProductionModifier>
-			</CityPlotBuildingProductionModifiers>
 			<StartBias>
 				<Terrains>
 					<StartBiasTerrain>
@@ -5427,6 +5420,34 @@
 				<bNoRevoltAndNoFlip>1</bNoRevoltAndNoFlip>
 			</CultureFlip>
 			<bNoForeignCultureAnger>1</bNoForeignCultureAnger>
+			<!-- Ibrahim with Civil Service, or at the start of a game that begins with it -->
+			<Actions>
+				<Action>
+					<When>OnTechAcquired</When>
+					<If>
+						<Techs>
+							<TechType>TECH_CIVIL_SERVICE</TechType>
+						</Techs>
+						<iMaxTimes>1</iMaxTimes>
+					</If>
+					<Do>
+						<UnitClasses>
+							<UnitClassType>UNITCLASS_IBRAHIM</UnitClassType>
+						</UnitClasses>
+					</Do>
+				</Action>
+				<Action>
+					<When>OnGameStart</When>
+					<If>
+						<EraMin>ERA_RENAISSANCE</EraMin>
+					</If>
+					<Do>
+						<UnitClasses>
+							<UnitClassType>UNITCLASS_IBRAHIM</UnitClassType>
+						</UnitClasses>
+					</Do>
+				</Action>
+			</Actions>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_RELIEF_OF_LEIDEN</Type>
@@ -8016,6 +8037,17 @@
 			<Description>TXT_KEY_TRAIT_MEDICI_BANK</Description>
 			<ShortDescription>TXT_KEY_TRAIT_MEDICI_BANK_SHORT</ShortDescription>
 			<iTradeRouteCultureToCapitalPercent>20</iTradeRouteCultureToCapitalPercent>
+		</TraitInfo>
+		<!-- (added by Trait Workshop) Ethiopia: a share of the trade between two others -->
+		<TraitInfo>
+			<Type>TRAIT_PERIPLUS</Type>
+			<Description>TXT_KEY_TRAIT_PERIPLUS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_PERIPLUS_SHORT</ShortDescription>
+			<TransitTrade>
+				<iTradeRoutePercent>10</iTradeRoutePercent>
+				<bSupplyBonuses>1</bSupplyBonuses>
+				<iMaxBonuses>1</iMaxBonuses>
+			</TransitTrade>
 		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

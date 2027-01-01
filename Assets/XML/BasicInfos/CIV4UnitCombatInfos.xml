@@ -62,5 +62,11 @@
 			<Button>,Art/Interface/Buttons/Units/Warlord.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,1,1</Button>
 		</UnitCombatInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
+		<!-- (added by Trait Workshop) Only Ibrahim, so that nobody else can take his titles -->
+		<UnitCombatInfo>
+			<Type>UNITCOMBAT_IBRAHIM</Type>
+			<Description>TXT_KEY_UNITCOMBAT_IBRAHIM</Description>
+			<Button>,Art/Interface/Buttons/TechTree/Corporation.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,15</Button>
+		</UnitCombatInfo>
 	</UnitCombatInfos>
 </Civ4UnitCombatInfos>
