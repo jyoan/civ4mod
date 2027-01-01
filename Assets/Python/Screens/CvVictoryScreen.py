@@ -172,8 +172,8 @@ class CvVictoryScreen:
 		aiVoteBuildingClass = []
 		for i in range(gc.getNumBuildingInfos()):
 			for j in range(gc.getNumVoteSourceInfos()):
-				# not a building that nobody can have, for want of a trait (added by Trait Workshop)
-				if (gc.getBuildingInfo(i).getVoteSourceType() == j and gc.getGame().isBuildingInGame(i)):								
+				# not a building that nobody can have, for want of a trait; one line for each class, however many buildings of it (added by Trait Workshop)
+				if (gc.getBuildingInfo(i).getVoteSourceType() == j and gc.getGame().isBuildingInGame(i) and not gc.getBuildingInfo(i).getBuildingClassType() in [x[0] for x in aiVoteBuildingClass]):								
 					iUNTeam = -1
 					bUnknown = true
 					for iLoopTeam in range(gc.getMAX_CIV_TEAMS()):
@@ -472,8 +472,8 @@ class CvVictoryScreen:
 		aiVoteBuildingClass = []
 		for i in range(gc.getNumBuildingInfos()):
 			for j in range(gc.getNumVoteSourceInfos()):
-				# not a building that nobody can have, for want of a trait (added by Trait Workshop)
-				if (gc.getBuildingInfo(i).getVoteSourceType() == j and gc.getGame().isBuildingInGame(i)):
+				# not a building that nobody can have, for want of a trait; one line for each class, however many buildings of it (added by Trait Workshop)
+				if (gc.getBuildingInfo(i).getVoteSourceType() == j and gc.getGame().isBuildingInGame(i) and not gc.getBuildingInfo(i).getBuildingClassType() in [x[0] for x in aiVoteBuildingClass]):
 					iUNTeam = -1
 					bUnknown = true 
 					for iLoopTeam in range(gc.getMAX_CIV_TEAMS()):
