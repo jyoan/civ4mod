@@ -360,6 +360,21 @@ def addCulture(pCity, iCulture):
 	"The city gains culture for its owner (the plots of its culture range too)"
 	pCity.changeCulture(pCity.getOwner(), iCulture, True)
 
+def countGreatPeopleBorn():
+	"""The great people born so far in the cities of all the civilizations of the world, those that are gone too: the same count that makes
+	the next one dearer, so without great generals and without the free ones of a technology"""
+	return sum([gc.getPlayer(i).getGreatPeopleCreated() for i in range(gc.getMAX_CIV_PLAYERS()) if gc.getPlayer(i).isEverAlive()])
+
+def addCultureForGreatPeople(pCity, iCulturePerPerson):
+	"""The city gains culture for each of the great people born so far in the world (countGreatPeopleBorn), scaled by the game speed like the
+	great work of an artist, and its owner gets a message. Returns the culture"""
+	iPeople = countGreatPeopleBorn()
+	iCulture = scaleBySpeed(iPeople * iCulturePerPerson, 'UnitGreatWork')
+	if iCulture > 0:
+		addCulture(pCity, iCulture)
+		showMessage(gc.getPlayer(pCity.getOwner()), 'TXT_KEY_MISC_GREAT_PEOPLE_CULTURE', (iPeople, pCity.getName(), iCulture))
+	return iCulture
+
 def addPromotion(pUnit, szPromotion):
 	"The unit gains the promotion"
 	pUnit.setHasPromotion(gc.getInfoTypeForString(szPromotion), True)

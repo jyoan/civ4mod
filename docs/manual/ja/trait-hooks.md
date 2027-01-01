@@ -163,6 +163,7 @@ XML の Python の式（志向・建物・昇進・技術・社会制度・ユ�
 | `isBuildingClassIn(eBuilding, [...])`, `isSpecialBuildingIn(eBuilding, [...])` | その建物が、建物クラスの一覧（固有建物も）/ 特別建物の一覧（すべての宗教の僧院など）のどれかである。 |
 | `isUnitClassIn(pUnit, [...])`, `isTechIn(eTech, [...])`, `isCivicIn(eCivic, [...])` | ユニットクラス・技術・社会制度について同様。 |
 | `isOnFeature(pUnit, 'FEATURE_FOREST')` | ユニットがその地形の特徴のあるタイルにいる。 |
+| `countGreatPeopleBorn()`（v4） | 世界のすべての文明（滅んだ文明も）の都市で、これまでに生まれた偉人の数。大将軍と、技術などで無償で得た偉人は数えない。 |
 | `countCityReligions(pCity, eExceptReligion)` | 都市にある宗教の数。`eExceptReligion` は数えない（省略か -1 ならすべて数える。`pPlayer.getStateReligion()` を渡すと、国教がないときはすべて数える）。 |
 | `infoDescription('Tech', eTech)`, `cityName(pCity)` | Info の名前（-1 なら `'-'`）、都市の名前（都市がなければ `'-'`）。 |
 | `showMessage(pPlayer, 'TXT_KEY_X', (引数, ...))` | そのプレイヤーのイベントログにテキストを出す。引数はテキストの `%s1`・`%s2`…。 |
@@ -192,6 +193,7 @@ XML の Python の式（志向・建物・昇進・技術・社会制度・ユ�
 | `createPartisans(pPlayer, pCity, iNum, iCultureLevel)` | 首都で今徴兵できるユニットを `iNum` 体、都市の隣のタイルにランダムに置く（陸で、通行不能でも都市でもなく、そのプレイヤーと交戦中のユニットがいないタイル。隣に 1 つもなければ 2 タイル先）。文化レベルの段階まで戦闘術を与える（貧弱で戦闘術Ⅰ … 伝説でⅠ～Ⅵ）。本人にメッセージ。首都・徴兵できるユニット・置けるタイルのどれかがなければ何もしない。 |
 | `addBuilding(pCity, 'BUILDINGCLASS_X')` | 持ち主の文明のその建物を与える。 |
 | `addCulture(pCity, iCulture)` | 持ち主の文化（文化範囲のタイルにも）。 |
+| `addCultureForGreatPeople(pCity, iCulturePerPerson)`（v4） | `countGreatPeopleBorn()` の 1 人につき、都市に文化を足す。偉大な芸術家の傑作と同じくゲーム速度で変わる。持ち主にメッセージを出す。 |
 | `addPromotion(pUnit, 'PROMOTION_X')` | 昇進を与える。 |
 | `addRandomPromotion(pUnit, ['PROMOTION_X', 'PROMOTION_Y'])`（v3） | 一覧のうち、まだ持っていない昇進を 1 つランダムに与え、持ち主にメッセージを出す。 |
 | `stopTheWorld(pPlayer, iTurns)`（v3） | ほかの全文明と蛮族を `iTurns` ターン（省略すると 1）止める（下の節）。 |

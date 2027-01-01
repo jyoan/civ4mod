@@ -163,6 +163,7 @@ All are in `CvHookUtils.py` (and the files it imports at its end). You can call 
 | `isBuildingClassIn(eBuilding, [...])`, `isSpecialBuildingIn(eBuilding, [...])` | The building is in the list of building classes (a unique building too) or of special buildings (for example all the monasteries). |
 | `isUnitClassIn(pUnit, [...])`, `isTechIn(eTech, [...])`, `isCivicIn(eCivic, [...])` | The same for a unit class, a technology and a civic. |
 | `isOnFeature(pUnit, 'FEATURE_FOREST')` | The unit is on a tile with the feature. |
+| `countGreatPeopleBorn()` (v4) | The great people born so far in the cities of all civilizations of the world, those that are gone too; without great generals and the free ones of technologies. |
 | `countCityReligions(pCity, eExceptReligion)` | The number of religions in the city, not counting `eExceptReligion` (omitted or -1 counts all; `pPlayer.getStateReligion()` counts all if there is no state religion). |
 | `infoDescription('Tech', eTech)`, `cityName(pCity)` | The name of an info (`'-'` for -1) and of a city (`'-'` for none). |
 | `showMessage(pPlayer, 'TXT_KEY_X', (arg, ...))` | Shows the text in the player's event log. The arguments are `%s1`, `%s2` and so on. |
@@ -192,6 +193,7 @@ All are in `CvHookUtils.py` (and the files it imports at its end). You can call 
 | `createPartisans(pPlayer, pCity, iNum, iCultureLevel)` | Places `iNum` of the unit that the capital can draft now on plots next to the city (land, passable, not a city, with no unit of a civilization at war with the player; if there is none next to it, 2 tiles away). The units get combat promotions up to the culture level (poor: Combat I ... legendary: I to VI). Shows a message. Nothing if there is no capital, no unit or no plot. |
 | `addBuilding(pCity, 'BUILDINGCLASS_X')` | Gives the building of the owner's civilization. |
 | `addCulture(pCity, iCulture)` | Culture of the owner (and of the tiles in the culture range). |
+| `addCultureForGreatPeople(pCity, iCulturePerPerson)` (v4) | Culture in the city for each of `countGreatPeopleBorn()`, scaled by the game speed like the great work of an artist, with a message for the owner. |
 | `addPromotion(pUnit, 'PROMOTION_X')` | Gives a promotion. |
 | `addRandomPromotion(pUnit, ['PROMOTION_X', 'PROMOTION_Y'])` (v3) | Gives one random promotion of the list that the unit does not have yet, and tells the owner. |
 | `stopTheWorld(pPlayer, iTurns)` (v3) | Stops all the other civilizations and the barbarians for `iTurns` turns, 1 by default (see below). |
