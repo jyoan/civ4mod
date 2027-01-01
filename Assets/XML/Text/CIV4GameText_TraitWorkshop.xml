@@ -2854,6 +2854,15 @@
 		<Japanese>%s1_Wonder&#12395;&#12424;&#12426;%s3&#12395;[ICON_CULTURE]%d2</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MISC_GREAT_PEOPLE_CULTURE</Tag>
+		<English>%d1 great people have been born in the world so far: %s2 gains %d3[ICON_CULTURE]!</English>
+		<French>%d1 great people have been born in the world so far: %s2 gains %d3[ICON_CULTURE]!</French>
+		<German>%d1 great people have been born in the world so far: %s2 gains %d3[ICON_CULTURE]!</German>
+		<Italian>%d1 great people have been born in the world so far: %s2 gains %d3[ICON_CULTURE]!</Italian>
+		<Spanish>%d1 great people have been born in the world so far: %s2 gains %d3[ICON_CULTURE]!</Spanish>
+		<Japanese>&#19990;&#30028;&#12391;&#12371;&#12428;&#12414;&#12391;&#12395;&#29983;&#12414;&#12428;&#12383;&#20553;&#20154;&#12399;%d1&#20154;&#12290;%s2&#12364;[ICON_CULTURE]%d3&#12434;&#29554;&#24471;&#12375;&#12414;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_COMBAT_PLOT_CONQUERED_CITY_MOD</Tag>
 		<English>[ICON_BULLET]%D1%% City Attack (taken from its founder)</English>
 		<French>[ICON_BULLET]%D1%% City Attack (taken from its founder)</French>
