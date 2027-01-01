@@ -15,6 +15,7 @@ import CvWBPopups
 import PyHelpers
 import Popup as PyPopup
 import CvCameraControls
+import CvWasdCamera	# added by Trait Workshop
 import CvTopCivs
 import sys
 import CvWorldBuilderScreen
@@ -255,6 +256,10 @@ class CvEventManager:
 		eventType,key,mx,my,px,py = argsList
 		game = gc.getGame()
 		
+		# W, A, S and D move the camera while the option is on (added by Trait Workshop)
+		if CvWasdCamera.onKbdEvent(eventType, int(key), self.bCtrl, self.bShift, self.bAlt):
+			return 1
+		
 		if (self.bAllowCheats):
 			# notify debug tools of input to allow it to override the control
 			argsList = (eventType,key,self.bCtrl,self.bShift,self.bAlt,mx,my,px,py,gc.getGame().isNetworkMultiPlayer())
@@ -348,10 +353,13 @@ class CvEventManager:
 		
 		# allow camera to be updated
 		CvCameraControls.g_CameraControls.onUpdate( fDeltaTime )
+		CvWasdCamera.onUpdate(fDeltaTime)	# added by Trait Workshop
 		
 	def onWindowActivation(self, argsList):
 		'Called when the game window activates or deactivates'
 		bActive = argsList[0]
+		if not bActive:
+			CvWasdCamera.release()	# the game does not see a held key being let go then (added by Trait Workshop)
 		
 	def onUnInit(self, argsList):
 		'Called when Civ shuts down'

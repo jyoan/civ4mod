@@ -3036,6 +3036,81 @@ def newBasicTraits(t):
 	yield 0
 
 
+def wasdCamera(t):
+	"""CvWasdCamera.py: while the option is on, a held W, A, S or D moves the camera, also one that has been turned, and does nothing
+	else; the other commands have their second key (X, V). Off, the keys do what they did before"""
+	pPlayer = gc.getPlayer(HUMAN)
+	pCapital = pPlayer.getCapitalCity()
+	eOption = PlayerOptionTypes.PLAYEROPTION_MODDER_1
+	giveTech(HUMAN, 'TECH_ECOLOGY')
+	def unit(szClass, iX, iY):
+		eUnit = gc.getCivilizationInfo(pPlayer.getCivilizationType()).getCivilizationUnits(findType(szClass))
+		return pPlayer.initUnit(eUnit, iX, iY, UnitAITypes.NO_UNITAI, DirectionTypes.NO_DIRECTION)
+	pWarrior = unit('UNITCLASS_WARRIOR', pCapital.getX(), pCapital.getY())
+	pWorker = unit('UNITCLASS_WORKER', pCapital.getX() + 2, pCapital.getY())
+	pFighter = unit('UNITCLASS_FIGHTER', pCapital.getX(), pCapital.getY())
+	def select(pUnit):
+		pUnit.getGroup().setActivityType(ActivityTypes.ACTIVITY_AWAKE)
+		CyInterface().selectUnit(pUnit, True, False, False)
+		CyCamera().JustLookAtPlot(pUnit.plot())
+		return t.wait(1.0)
+	def where():
+		kPos = CyCamera().GetCurrentPosition()
+		return (int(kPos.x), int(kPos.y))
+	def press(szKey, iRepeats = 0):
+		return t.key(ord(szKey), iRepeats, 1.0)
+	def heading(kBefore):
+		'Where the camera has gone since: (east or west, north or south), 0 for less than a third of a tile'
+		kAfter = where()
+		return tuple([cmp(iMoved, 0) * int(abs(iMoved) > 300) for iMoved in (kAfter[0] - kBefore[0], kAfter[1] - kBefore[1])])
+	def sentry():
+		return pWarrior.getGroup().getActivityType() == ActivityTypes.ACTIVITY_SENTRY
+
+	t.setOption(eOption, True)
+	yield select(pWarrior)
+	for szKey, kHeading in (('W', (0, 1)), ('D', (1, 0)), ('S', (0, -1)), ('A', (-1, 0))):
+		kBefore = where()
+		yield press(szKey, 20)
+		t.check('%s held' % szKey, heading(kBefore), kHeading)
+	t.check('S goes to the camera alone: no sentry', sentry(), False)
+	kBefore = where()
+	yield t.wait(1.0)
+	t.check('let go: the camera stops', where(), kBefore)
+	gc.getGame().doControl(ControlTypes.CONTROL_ISOMETRIC_CAMERA_RIGHT)
+	yield t.wait(2.5)
+	kBefore = where()
+	yield press('W', 20)
+	t.check('the camera turned by 45 degrees: W is still up on the screen', heading(kBefore), (-1, 1))
+	gc.getGame().doControl(ControlTypes.CONTROL_ISOMETRIC_CAMERA_LEFT)
+	yield t.wait(2.5)
+
+	yield select(pWarrior)
+	yield press('X')
+	t.check('X is sentry', sentry(), True)
+	pFallout = pWorker.plot()
+	pFallout.setImprovementType(-1)
+	pFallout.setFeatureType(findType('FEATURE_FALLOUT'), 0)
+	yield select(pWorker)
+	yield press('X')
+	t.check('X scrubs fallout', pWorker.getBuildType(), findType('BUILD_SCRUB_FALLOUT'))
+	pFallout.setFeatureType(-1, 0)
+	yield select(pWorker)
+	yield press('A', 5)
+	t.check('A does not automate', pWorker.isAutomated(), False)
+	yield select(pWorker)
+	yield press('V')
+	t.check('V automates', pWorker.isAutomated(), True)
+	yield select(pFighter)
+	yield press('X')
+	t.check('X is the air strike', CyInterface().getInterfaceMode(), InterfaceModeTypes.INTERFACEMODE_AIRSTRIKE)
+	CyInterface().setInterfaceMode(InterfaceModeTypes.INTERFACEMODE_SELECTION)
+
+	t.setOption(eOption, False)
+	yield select(pWarrior)
+	yield press('S')
+	t.check('off: S is sentry', sentry(), True)
+
+
 CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProduction, improvementSpecialists,
 	settledScientist, improvementWeight, ruleChanges, foodProduction, techShare, techShareFriends, freshWater, freeCitizens,
 	greatPeoplePool, timeZones, seaZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
@@ -3043,4 +3118,4 @@ CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProdu
 	pythonApi, coastalCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
 	settlerShip, followBorders, commander,
 	combatLevel, combatLevelActions, oldNames, escort, startBiasLatitude, outpost, claimsPlot, outpostAI, attractImmigrants, warEffort, liberateAI, agenda,
-	tradeCulture, keepTradeRoutes, naturalSpread, cultureVictory, cultureBank, labors, newBasicTraits]
+	tradeCulture, keepTradeRoutes, naturalSpread, cultureVictory, cultureBank, labors, newBasicTraits, wasdCamera]

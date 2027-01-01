@@ -317,7 +317,8 @@
 			<bShiftDown>0</bShiftDown>
 			<bCtrlDown>0</bCtrlDown>
 			<iHotKeyPriority>0</iHotKeyPriority>
-			<HotKeyAlt/>
+			<!-- X is a second key for S, which the camera takes while W, A, S and D move it (added by Trait Workshop) -->
+			<HotKeyAlt>KB_X</HotKeyAlt>
 			<bAltDownAlt>0</bAltDownAlt>
 			<bShiftDownAlt>0</bShiftDownAlt>
 			<bCtrlDownAlt>0</bCtrlDownAlt>

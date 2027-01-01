@@ -92,9 +92,10 @@
 		<DefineName>USE_ON_UNIT_SELECTED_CALLBACK</DefineName>
 		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
+	<!-- Changed by Trait Workshop: BtS 0. The camera that W, A, S and D move (CvWasdCamera.py) moves at every frame. -->
 	<Define>
 		<DefineName>USE_ON_UPDATE_CALLBACK</DefineName>
-		<iDefineIntVal>0</iDefineIntVal>
+		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>USE_ON_UNIT_CREATED_CALLBACK</DefineName>

@@ -50,6 +50,16 @@ A mode in which you only watch the AI play. It has no tag.
 - It is saved with the game.
 - Python: `CyGame.isObserveMode()`, `startObserveMode()`, `isObserveContinuous()`, `setObserveContinuous(bool)`.
 
+## Moving the camera with W, A, S and D
+
+Tick **"Move the camera with W, A, S, D"** on the options screen, and the camera moves while you hold W, A, S or D. There is no tag for this.
+
+- It is off at first. The value is stored in your profile, so you do not have to set it in every game.
+- While it is on, the commands on the plain W, A, S and D keys cannot be given with those keys. Use **Enter** for the next unit, **X** for sentry, air strike, sabotage and scrubbing fallout, **V** to automate a worker, and **J** to destroy production. X, V and J also work while the option is off.
+- Combinations with Ctrl, Shift or Alt (Ctrl+S to save and so on) do what they did before. The camera does not move while the city screen, another screen, a popup or a text box is open.
+- The checkbox uses the slot that BtS leaves free for mods (`PLAYEROPTION_MODDER_1`). Other mods that use the same slot share its value.
+- If you build on this mod and do not want the feature, set `USE_MODDERS_PLAYEROPTION_1` to 0 in `GlobalDefinesAlt.xml`.
+
 ## Giving and taking traits during the game
 
 This is how the traits of a player change while the game is running. It is a mechanism and not a tag.
