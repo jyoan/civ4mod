@@ -302,6 +302,41 @@ int CyPlayer::getUnionBonus(int /*BonusTypes*/ eBonus)
 	return (m_pPlayer ? m_pPlayer->getUnionBonus((BonusTypes)eBonus) : 0);
 }
 
+int CyPlayer::getTransitTradeGold()
+{
+	return (m_pPlayer ? m_pPlayer->getTransitTradeGold() : 0);
+}
+
+int CyPlayer::getTransitBonus(int /*BonusTypes*/ eBonus)
+{
+	return (m_pPlayer ? m_pPlayer->getTransitBonus((BonusTypes)eBonus) : 0);
+}
+
+int CyPlayer::getPresenceAttitude(int /*PlayerTypes*/ ePlayer)
+{
+	return (m_pPlayer ? m_pPlayer->getPresenceAttitude((PlayerTypes)ePlayer) : 0);
+}
+
+bool CyPlayer::AI_isWillingToTalk(int /*PlayerTypes*/ ePlayer)
+{
+	return ((m_pPlayer && ePlayer >= 0 && ePlayer < MAX_PLAYERS && ePlayer != m_pPlayer->getID()) ? GET_PLAYER(m_pPlayer->getID()).AI_isWillingToTalk((PlayerTypes)ePlayer) : false);
+}
+
+int CyUnit::getPresenceCombatPercent()
+{
+	return (m_pUnit ? m_pUnit->getPresenceCombatPercent() : 0);
+}
+
+int CyUnit::getPresenceCityAttackPercent(CyCity* pCity)
+{
+	return ((m_pUnit && pCity) ? m_pUnit->getPresenceCityAttackPercent(pCity->getCity()) : 0);
+}
+
+int CyCity::getPresenceMilitaryProductionModifier()
+{
+	return (m_pCity ? m_pCity->getPresenceMilitaryProductionModifier() : 0);
+}
+
 bool CyPlayer::isReexport()
 {
 	return m_pPlayer ? m_pPlayer->isReexport() : false;
@@ -2227,6 +2262,33 @@ bool CyTeam::isVassalNeutral(int /*TeamTypes*/ eTeam)
 int CyGame::getImprovementTransformTurns(int /*ImprovementTypes*/ eImprovement)
 {
 	return m_pGame ? m_pGame->getImprovementTransformTurns((ImprovementTypes) eImprovement) : -1;
+}
+
+// A deal between two players, with lists of TradeData for what each gives. Nobody is asked
+static void getTradesFromList(boost::python::list& kList, CLinkList<TradeData>& kTrades)
+{
+	int iLength = boost::python::extract<int>(kList.attr("__len__")());
+	int iI;
+
+	for (iI = 0; iI < iLength; iI++)
+	{
+		TradeData kItem = boost::python::extract<TradeData>(kList[iI]);
+
+		kTrades.insertAtEnd(kItem);
+	}
+}
+
+void CyGame::implementDeal(int /*PlayerTypes*/ eWho, int /*PlayerTypes*/ eOtherWho, boost::python::list& kOurs, boost::python::list& kTheirs)
+{
+	CLinkList<TradeData> ourTrades;
+	CLinkList<TradeData> theirTrades;
+
+	if (m_pGame && eWho >= 0 && eWho < MAX_PLAYERS && eOtherWho >= 0 && eOtherWho < MAX_PLAYERS && eWho != eOtherWho)
+	{
+		getTradesFromList(kOurs, ourTrades);
+		getTradesFromList(kTheirs, theirTrades);
+		m_pGame->implementDeal((PlayerTypes)eWho, (PlayerTypes)eOtherWho, &ourTrades, &theirTrades);
+	}
 }
 
 bool CyGame::isObserveMode() const

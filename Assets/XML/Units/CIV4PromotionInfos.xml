@@ -5033,6 +5033,71 @@
 			</ConditionalCombat>
 			<Button>,Art/Interface/Buttons/Promotions/CityGarrison1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,2,2</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_PRESENCE_OWN</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_PRESENCE_OWN</Description>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_TEST_COMMANDER</UnitCombatType>
+					<bUnitCombat>1</bUnitCombat>
+				</UnitCombat>
+			</UnitCombats>
+			<FreeXP>
+				<iPerTurn>1</iPerTurn>
+				<iTurns>3</iTurns>
+			</FreeXP>
+			<Presences>
+				<Presence>
+					<CityOwner>OWN</CityOwner>
+					<iMilitaryProductionModifier>20</iMilitaryProductionModifier>
+					<iCombatPercent>10</iCombatPercent>
+					<iRange>2</iRange>
+				</Presence>
+			</Presences>
+			<Button>,Art/Interface/Buttons/Promotions/CityGarrison1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,2,2</Button>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_PRESENCE_FOREIGN</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_PRESENCE_FOREIGN</Description>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_TEST_COMMANDER</UnitCombatType>
+					<bUnitCombat>1</bUnitCombat>
+				</UnitCombat>
+			</UnitCombats>
+			<Presences>
+				<Presence>
+					<CityOwner>FOREIGN</CityOwner>
+					<CityCondition>
+						<bCapital>1</bCapital>
+					</CityCondition>
+					<iAttitudeTurns>2</iAttitudeTurns>
+					<iMaxAttitude>3</iMaxAttitude>
+					<iAttitudeDecayTurns>1</iAttitudeDecayTurns>
+					<bRevealHiddenAttitude>1</bRevealHiddenAttitude>
+				</Presence>
+			</Presences>
+			<Button>,Art/Interface/Buttons/Promotions/Sentry.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,6</Button>
+		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_PRESENCE_ENEMY</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_PRESENCE_ENEMY</Description>
+			<UnitCombats>
+				<UnitCombat>
+					<UnitCombatType>UNITCOMBAT_TEST_COMMANDER</UnitCombatType>
+					<bUnitCombat>1</bUnitCombat>
+				</UnitCombat>
+			</UnitCombats>
+			<Presences>
+				<Presence>
+					<CityOwner>ENEMY</CityOwner>
+					<iCityAttackPercent>10</iCityAttackPercent>
+					<bRevealWarPlans>1</bRevealWarPlans>
+					<bAlwaysTalks>1</bAlwaysTalks>
+				</Presence>
+			</Presences>
+			<Button>,Art/Interface/Buttons/Promotions/CityRaider1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,2</Button>
+		</PromotionInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<PromotionInfo>
 			<Type>PROMOTION_BUSHIDO</Type>

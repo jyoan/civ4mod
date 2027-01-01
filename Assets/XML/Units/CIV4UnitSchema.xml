@@ -986,6 +986,7 @@
 		<element type="EraCombat" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="bAttackOnlyInOwnBorders" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bNoGrantedExperience" content="textOnly" dt:type="boolean"/>
 	<ElementType name="RefugeImprovement" content="textOnly"/>
 	<ElementType name="RefugeImprovements" content="eltOnly">
 		<element type="RefugeImprovement" minOccurs="0" maxOccurs="*"/>
@@ -1073,6 +1074,7 @@
 		<element type="EraCombats" minOccurs="0"/>
 		<element type="bAttackOnlyInOwnBorders" minOccurs="0"/>
 		<element type="RefugeImprovements" minOccurs="0"/>
+		<element type="bNoGrantedExperience" minOccurs="0"/>
 		<element type="ProductionTraits"/>
 		<element type="Flavors"/>
 		<element type="iAIWeight"/>
@@ -1423,9 +1425,38 @@
 		<element type="iStealChance" minOccurs="0"/>
 		<element type="iStealCount" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="iTurns" content="textOnly" dt:type="int"/>
 	<ElementType name="FreeXP" content="eltOnly">
 		<element type="iPerTurn" minOccurs="0"/>
 		<element type="iCap" minOccurs="0"/>
+		<element type="iTurns" minOccurs="0"/>
+	</ElementType>
+	<!-- Presences: what the unit does while it is in a city. CityOwner: OWN, FOREIGN (at peace) or ENEMY (at war) -->
+	<ElementType name="CityOwner" content="textOnly"/>
+	<ElementType name="iMilitaryProductionModifier" content="textOnly" dt:type="int"/>
+	<ElementType name="iCityAttackPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iAttitudeTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="iMaxAttitude" content="textOnly" dt:type="int"/>
+	<ElementType name="iAttitudeDecayTurns" content="textOnly" dt:type="int"/>
+	<ElementType name="bRevealWarPlans" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bRevealHiddenAttitude" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bAlwaysTalks" content="textOnly" dt:type="boolean"/>
+	<ElementType name="Presence" content="eltOnly">
+		<element type="CityOwner"/>
+		<element type="CityCondition" minOccurs="0"/>
+		<element type="iMilitaryProductionModifier" minOccurs="0"/>
+		<element type="iCombatPercent" minOccurs="0"/>
+		<element type="iRange" minOccurs="0"/>
+		<element type="iCityAttackPercent" minOccurs="0"/>
+		<element type="iAttitudeTurns" minOccurs="0"/>
+		<element type="iMaxAttitude" minOccurs="0"/>
+		<element type="iAttitudeDecayTurns" minOccurs="0"/>
+		<element type="bRevealWarPlans" minOccurs="0"/>
+		<element type="bRevealHiddenAttitude" minOccurs="0"/>
+		<element type="bAlwaysTalks" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="Presences" content="eltOnly">
+		<element type="Presence" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="bNoCap" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bGreatGeneral" content="textOnly" dt:type="boolean"/>
@@ -1579,6 +1610,7 @@
 		<element type="iExperiencePercent" minOccurs="0"/>
 		<element type="iUpgradeDiscount" minOccurs="0"/>
 		<element type="FreeXP" minOccurs="0"/>
+		<element type="Presences" minOccurs="0"/>
 		<element type="BarbarianExperience" minOccurs="0"/>
 		<element type="Expire" minOccurs="0"/>
 		<element type="CombatPromotions" minOccurs="0"/>

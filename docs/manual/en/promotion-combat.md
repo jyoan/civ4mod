@@ -52,7 +52,7 @@ All of these are percent (int). The war weariness against the opponent is in the
 
 ### ConditionalCombat/iWarWeariness, iWarWearinessMax
 
-- Value: ints. `iWarWeariness` is a percent factor, `iWarWearinessMax` is the upper limit of the result in percent (0 is no limit).
+- Value: ints. `iWarWeariness` is a percent factor, `iWarWearinessMax` is the upper limit of the result in percent (no limit when left out, -1 or 0).
 - The war weariness against the opponent's team is turned into the percent of the unhappiness that it would cause. This is the same calculation as for the unhappiness from war weariness, but only for the opponent's team; the opponent's `iEnemyWarWearinessModifier` is not used; and your own `iWarWearinessModifier` of traits, civics and buildings is not applied (even at -100% it is counted). War weariness is counted even if it causes no unhappiness; it goes down slowly during the war and by 99% at peace.
 - The combat strength is that percent times `iWarWeariness` / 100, limited by `iWarWearinessMax`.
 - With several promotions, both values are summed.
@@ -68,7 +68,7 @@ All of these are percent (int). The war weariness against the opponent is in the
 - When the opponent's team knows more technologies than the owner's team, the combat strength grows with the difference. It is 0 when the owner is ahead. A team of barbarians counts as an opponent (animals belong to it).
 - `iPerTech`: percent for each technology of the difference of the numbers of known technologies.
 - `iPerTechCost`: percent for each average technology of the difference of the total research cost (the base `iCost` of the XML) of the known technologies. The cost of an average technology is the total cost of all technologies / their number. It does not change with the game speed, the handicap or the number of cities, and a gap in the technologies of later eras counts more.
-- `iMax`: the upper limit of the result in percent (0 is no limit).
+- `iMax`: the upper limit of the result in percent (no limit when left out, -1 or 0).
 - With several promotions, all three values are summed. When both `iPerTech` and `iPerTechCost` are given, the limit is applied to their sum.
 
 ```xml
@@ -155,7 +155,7 @@ All of these are percent (int). The war weariness against the opponent is in the
 
 ### ConditionalCombat/BonusCombatPercents, iBonusCombatMaxPercent
 
-- Value: a list of `<BonusCombatPercent>`, each with `<BonusType>` and `<iCombatPercent>`; and an int `iBonusCombatMaxPercent` (the upper limit of each promotion; 0 is no limit).
+- Value: a list of `<BonusCombatPercent>`, each with `<BonusType>` and `<iCombatPercent>`; and an int `iBonusCombatMaxPercent` (the upper limit of each promotion; no limit when left out, -1 or 0).
 - The combat strength changes by `iCombatPercent` percent for each unit of the resource the owner has. The number is the one in the trade network of the capital (imports included), as for `BonusAffinities`.
 - With several promotions, the values of each are limited and then added.
 - The hover text of the unit shows "(of which +N% from resources)".

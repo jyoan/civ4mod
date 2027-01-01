@@ -108,7 +108,7 @@
 - `bClaimsPlot`: 1 なら、建てたタイルが都市なしで領土になる。
 - `Outpost` の子（どれも省略でき、省略した制限はかからない）:
   - `bOutsideCityRadius`: 建てる文明の**どの都市の都市圏の外**でもあること
-  - `iMaxCityDistance`: 自国のどれかの都市の中心から `plotDistance` でこの値以内
+  - `iMaxCityDistance`: 自国のどれかの都市の中心から `plotDistance` でこの値以内。省略か -1 なら制限なし
   - `iForeignCityExclusionRange`: 他の文明（蛮族を除く）の都市がこの値以内にないこと。あとから都市ができたら、`bClaimsPlot` の施設を失う（下）
   - `iCompensationGold`: 失ったときの金銭（下）
 - 場所の判定は `CvPlot::getOutpostSiteLimit`（どの制限で建てられないかを返す。`canBuild` の `bTestVisible` でないとき）。押せないボタンの説明には、当てはまらない制限の文だけが赤字で出る。

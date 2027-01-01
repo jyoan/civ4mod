@@ -23,6 +23,7 @@ How promotions are given:
 |---|---|---|
 | `iPerTurn` | int | Experience points that the unit gets at the start of each turn, after healing. |
 | `iCap` | int | The experience does not grow above this value by `iPerTurn`. Default 100. |
+| `iTurns` (v4) | int | The unit gets `iPerTurn` once in this many turns instead of each turn, counted from the turn in which it was made. These are turns of the normal speed; other speeds stretch them. Default 1. |
 
 The experience is not from a combat, so it is not changed by modifiers and does not give great general points.
 
@@ -92,7 +93,7 @@ All the values are summed over the promotions of the winner, and they work for b
 | `iGold` | int | Gold that the player gets for a victory, if the sum is positive. |
 | `iGoldPerStrength` | int (%) | Gold for a victory: this percent of the base combat strength (`iCombat`) of the unit that was killed. It is multiplied by the `iTrainPercent` of the game speed (100 on normal, 300 on marathon). It works against barbarians and animals too. It is shown in one message together with `iGold`. |
 | `iGoldStealPercent` | int (%) | The winner takes this percent of the treasury of the owner of the unit that was killed. |
-| `iGoldStealMax` | int | The most gold that `iGoldStealPercent` takes. 0 is no limit. |
+| `iGoldStealMax` | int | The most gold that `iGoldStealPercent` takes. No limit when left out, -1 or 0. |
 | `iHealPercent` | int (%) | The damage that the winner heals after a victory. |
 | `iCapturePercent` | int (%) | The chance that a new unit of the same kind as the killed unit appears on the tile of the winner. |
 | `iBarbarianCapturePercent` (v3) | int (%) | Added to `iCapturePercent` when the killed unit is a barbarian. Animals are not captured. |
@@ -407,6 +408,55 @@ The same node and the same tags exist in `UnitInfo` (`CIV4UnitInfos.xml`). The n
 	</BuildTypes>
 	<iWorkRate>100</iWorkRate>
 </Construction>
+```
+
+## Staying in a city (v4)
+
+### PromotionInfo/Presences
+
+What a unit with this promotion does while it is on the tile of a city. It is a list of `<Presence>`, so the effects can differ with the kind of city. Use it for governors, envoys, or agents among the enemy.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `CityOwner` | one of three | The cities in which it works: `OWN` (yours and those of your team), `FOREIGN` (another civilization, not at war with you) or `ENEMY` (at war with you). Always needed. |
+| `CityCondition` | conditions of a city | Only cities that meet them (`bCapital` for the capital and so on, the same as in [actions.md](actions.md)). Optional. |
+| `iMilitaryProductionModifier` | int (%) | Production of military units in the city. |
+| `iCombatPercent` | int (%) | Strength of your units up to `iRange` tiles from the city. |
+| `iRange` | int | The range of `iCombatPercent`. Only the tile of the city when left out. |
+| `iCityAttackPercent` | int (%) | Strength of your units that attack the city. |
+| `iAttitudeTurns` | int (turns) | Once in this many turns the attitude of the owner of the city toward you goes up by 1. |
+| `iMaxAttitude` | int | The most of this attitude. No limit when left out or -1. |
+| `iAttitudeDecayTurns` | int (turns) | After the unit has left, the attitude goes down by 1 once in this many turns. It stays when left out. |
+| `bRevealWarPlans` | boolean | You see the war plans of the owner of the city. |
+| `bRevealHiddenAttitude` | boolean | You see the hidden parts of the attitude of the owner of the city. |
+| `bAlwaysTalks` | boolean | The AI that owns the city never refuses to talk, not even in a war. It still decides as always what it accepts. |
+
+- The turns are those of the normal speed; other speeds stretch them.
+- The values of several units and promotions are added. For the attitude the largest limit counts.
+- The unit must be able to enter the city of another civilization (open borders, `bRivalTerritory` and so on). A unit that the enemy cannot see (`Invisible`), such as a great spy, can enter the city of an enemy and stay.
+- The AI sends a unit that cannot fight to the city where its presences are worth most, and keeps it there.
+- Python: `CyUnit.getPresenceCombatPercent()`, `getPresenceCityAttackPercent(pCity)`, `CyCity.getPresenceMilitaryProductionModifier()`, `CyPlayer.getPresenceAttitude(ePlayer)` (of this player toward `ePlayer`), `AI_isWillingToTalk(ePlayer)`, `CvPromotionInfo.getNumPresences()`, `getFreeXPTurns()`.
+
+```xml
+<FreeXP>
+	<iPerTurn>1</iPerTurn>
+	<iTurns>3</iTurns>
+</FreeXP>
+<Presences>
+	<Presence>
+		<CityOwner>OWN</CityOwner>
+		<iMilitaryProductionModifier>20</iMilitaryProductionModifier>
+	</Presence>
+	<Presence>
+		<CityOwner>FOREIGN</CityOwner>
+		<CityCondition>
+			<bCapital>1</bCapital>
+		</CityCondition>
+		<iAttitudeTurns>10</iAttitudeTurns>
+		<iMaxAttitude>3</iMaxAttitude>
+		<iAttitudeDecayTurns>10</iAttitudeDecayTurns>
+	</Presence>
+</Presences>
 ```
 
 ## Actions and Python hooks (v3)

@@ -431,7 +431,7 @@ AI が操作する指導者が、相手のどんな行いを好み、嫌うか�
 |---|---|---|---|
 | `AgendaType` | 名前 | 必須 | 何を数えるか。下の表から選びます。 |
 | `iAttitudeChange` | int | 必須 | 1 つごとに、相手への態度に足す値。嫌うなら負の値。 |
-| `iMaxAttitudeChange` | int | 0 | 合計の上限（`-4` なら -4 より下がらない）。0 なら上限なし。 |
+| `iMaxAttitudeChange` | int | -1 | 合計の上限を、正の数で書く（`4` なら +4 より上がらず、-4 より下がらない）。省略か -1 なら上限なし。 |
 | `AttitudeText` | テキストキー | なし | 態度の内訳の文を指導者ごとに変えるとき。`%D1` が態度の値、`%s2` が都市の名前。 |
 | `PediaText` | テキストキー | なし | ペディアの行を変えるとき。`%D1` が 1 つあたりの値、`%D2` が上限（なければ 0）。 |
 
@@ -456,7 +456,7 @@ AI が操作する指導者が、相手のどんな行いを好み、嫌うか�
 	<Agenda>
 		<AgendaType>AGENDA_OCCUPIED_CITIES</AgendaType>
 		<iAttitudeChange>-1</iAttitudeChange>
-		<iMaxAttitudeChange>-4</iMaxAttitudeChange>
+		<iMaxAttitudeChange>4</iMaxAttitudeChange>
 	</Agenda>
 </Agendas>
 <LiberateAttitudeThreshold>ATTITUDE_CAUTIOUS</LiberateAttitudeThreshold>

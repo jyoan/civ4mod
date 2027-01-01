@@ -4872,4 +4872,76 @@
 		<Spanish>Both Traits</Spanish>
 		<Japanese>2&#12388;&#12398;&#24535;&#21521;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TRANSIT_TRADE</Tag>
+		<English>Transit Trade (Test)</English>
+		<French>Transit Trade (Test)</French>
+		<German>Transit Trade (Test)</German>
+		<Italian>Transit Trade (Test)</Italian>
+		<Spanish>Transit Trade (Test)</Spanish>
+		<Japanese>&#20013;&#32153;&#20132;&#26131;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TRANSIT_TRADE_SHORT</Tag>
+		<English>TrT</English>
+		<French>TrT</French>
+		<German>TrT</German>
+		<Italian>TrT</Italian>
+		<Spanish>TrT</Spanish>
+		<Japanese>&#20013;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TRANSIT_TRADE_LIMITS</Tag>
+		<English>Transit Trade with Limits (Test)</English>
+		<French>Transit Trade with Limits (Test)</French>
+		<German>Transit Trade with Limits (Test)</German>
+		<Italian>Transit Trade with Limits (Test)</Italian>
+		<Spanish>Transit Trade with Limits (Test)</Spanish>
+		<Japanese>&#20013;&#32153;&#20132;&#26131;&#12398;&#19978;&#38480;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_TRANSIT_TRADE_LIMITS_SHORT</Tag>
+		<English>TrL</English>
+		<French>TrL</French>
+		<German>TrL</German>
+		<Italian>TrL</Italian>
+		<Spanish>TrL</Spanish>
+		<Japanese>&#38480;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_TRANSIT_TRADE</Tag>
+		<English>Transit Trade (Test)</English>
+		<French>Transit Trade (Test)</French>
+		<German>Transit Trade (Test)</German>
+		<Italian>Transit Trade (Test)</Italian>
+		<Spanish>Transit Trade (Test)</Spanish>
+		<Japanese>&#20013;&#32153;&#20132;&#26131;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_PRESENCE_OWN</Tag>
+		<English>At Home (Test)</English>
+		<French>At Home (Test)</French>
+		<German>At Home (Test)</German>
+		<Italian>At Home (Test)</Italian>
+		<Spanish>At Home (Test)</Spanish>
+		<Japanese>&#22269;&#20869;&#12408;&#12398;&#39376;&#22312;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_PRESENCE_FOREIGN</Tag>
+		<English>Abroad (Test)</English>
+		<French>Abroad (Test)</French>
+		<German>Abroad (Test)</German>
+		<Italian>Abroad (Test)</Italian>
+		<Spanish>Abroad (Test)</Spanish>
+		<Japanese>&#20182;&#22269;&#12408;&#12398;&#39376;&#22312;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_PRESENCE_ENEMY</Tag>
+		<English>Among Enemies (Test)</English>
+		<French>Among Enemies (Test)</French>
+		<German>Among Enemies (Test)</German>
+		<Italian>Among Enemies (Test)</Italian>
+		<Spanish>Among Enemies (Test)</Spanish>
+		<Japanese>&#25973;&#22269;&#12408;&#12398;&#39376;&#22312;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -937,8 +937,9 @@
 ## `UNIT_TEST_COMMANDER`（検証用指揮官）・`UNITCOMBAT_TEST_COMMANDER`・`PROMOTION_TEST_TACTIC_CITY`・`PROMOTION_TEST_TACTIC_HOME`
 
 - 2026-12-30。志向の `Commander` の確認用（`docs/test-data.md` の `TRAIT_TEST_COMMANDER`）。
-- 指揮官: 戦闘力 0・移動 2・建造不可（大将軍の 3D を流用）。兵科は「検証用指揮官」で、2 つの戦術の昇進はこの兵科だけが取れる。
+- 指揮官: 戦闘力 0・移動 2・建造不可（大将軍の 3D を流用）。`bNoGrantedExperience`（2027-01-02）。兵科は「検証用指揮官」で、2 つの戦術の昇進はこの兵科だけが取れる。
 - `PROMOTION_TEST_TACTIC_CITY`: 都市攻撃 +20%。`PROMOTION_TEST_TACTIC_HOME`: 自国の領土で +20%（`ConditionalCombat/iInBorders`）。
+- `PROMOTION_TEST_PRESENCE_OWN`・`PROMOTION_TEST_PRESENCE_FOREIGN`・`PROMOTION_TEST_PRESENCE_ENEMY`（2027-01-01）: `Presences` と `FreeXP/iTurns` の確認用。この兵科が取れる。自国の都市で軍事ユニットの生産 +20%・2 マス以内の戦闘力 +10%・3 ターンごとに経験値 1 ／ 他国の首都で 2 ターンごとに態度 +1（+3 まで、去ると 1 ターンに 1 戻る）・隠れた態度 ／ 敵の都市への攻撃 +10%・戦争計画・必ず交渉に応じる。自動テスト `presence`・`presenceAI`、説明文は `textsPresence`（大スパイに昇進を直接与える）。
 - `CIVIC_TEST_COMBAT_LEVEL`: `TRAIT_TEST_COMBAT_LEVEL` を与える（`docs/test-data.md`）。
 
 ## `IMPROVEMENT_TEST_OUTPOST`・`IMPROVEMENT_TEST_OUTPOST_GROWN`・`BUILD_TEST_OUTPOST`（検証用アウトバック）

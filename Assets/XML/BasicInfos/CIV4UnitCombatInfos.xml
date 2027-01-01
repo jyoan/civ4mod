@@ -61,5 +61,6 @@
 			<Description>TXT_KEY_UNITCOMBAT_TEST_COMMANDER</Description>
 			<Button>,Art/Interface/Buttons/Units/Warlord.dds,Art/Interface/Buttons/Unit_Resource_Atlas.dds,1,1</Button>
 		</UnitCombatInfo>
+	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</UnitCombatInfos>
 </Civ4UnitCombatInfos>

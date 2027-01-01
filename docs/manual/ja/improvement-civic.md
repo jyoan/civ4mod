@@ -99,7 +99,7 @@
 | `Outpost` の要素 | 型 | 初期値 | 内容 |
 |---|---|---|---|
 | `bOutsideCityRadius` | boolean | 0 | 1 なら、自国の都市圏の外にだけ作れます。 |
-| `iMaxCityDistance` | int | 0 | どれかの自国の都市から、このタイル数以内にだけ作れます。0 なら制限なし。 |
+| `iMaxCityDistance` | int | -1 | どれかの自国の都市から、このタイル数以内にだけ作れます。省略か -1 なら制限なし。 |
 | `iForeignCityExclusionRange` | int | 0 | 他の文明（蛮族を除く）の都市から、このタイル数以内には作れません。あとから都市ができると、`bClaimsPlot` の施設は失われます。0 なら制限なし。 |
 | `iCompensationGold` | int | 0 | `bClaimsPlot` の施設を、他の文明の都市か文化に奪われたときに得る金銭。ゲーム速度で増減します。 |
 

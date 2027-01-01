@@ -234,7 +234,7 @@ With this node the player gets technologies that other civilizations have. With 
 |---|---|
 | `iTeams` | The player gets a technology when this many of the civilizations it has met have it. The default is 1. |
 | `AttitudeThreshold` | Only AI leaders whose attitude to the player is at least this one count (`ATTITUDE_PLEASED`, `ATTITUDE_FRIENDLY` and so on). Humans do not count. Without it everyone counts. |
-| `iMaxPerTurn` | At most this many technologies each turn. The default and 0 mean no limit. |
+| `iMaxPerTurn` | At most this many technologies each turn. No limit when left out, -1 or 0. |
 
 - The prerequisites are not needed. The civilizations of one team count as one.
 - With `iTeams` alone the technology comes at once: when someone gets it, when the player meets a new civilization, and when the player gets the trait. Among several traits, the players of a team and the Internet, the smallest number is used.

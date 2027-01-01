@@ -35,7 +35,7 @@ A trait (`TraitInfo` in `CIV4TraitInfos.xml`) is the main place for new effects.
 
 | Chapter | Contents |
 |---|---|
-| [promotion.md](promotion.md) | Promotion tags: experience and expiry, results of a combat, movement, pillage, other abilities, and Python hooks. |
+| [promotion.md](promotion.md) | Promotion tags: experience and expiry, results of a combat, movement, pillage, other abilities, staying in a city, and Python hooks. |
 | [promotion-combat.md](promotion-combat.md) | Promotion tags that change the combat strength by percent (`ConditionalCombat`). |
 | [unit.md](unit.md) | Unit tags: traits that allow a unit, upgrade discounts, cost growth, what a city needs to build a unit (`CityPrereqs`), and more. |
 | [building-civ.md](building-civ.md) | Building, civilization and leader tags: the city radius, wonders, conditions to build, unique builds, the start bias, the likes and dislikes of the AI leaders. |
@@ -92,7 +92,7 @@ These rules are the same in all the chapters.
 
 ## Tags that are not 0 when left out
 
-When you write the parent node and leave out only one of these tags, it has this value. Besides these, a tag for an upper limit (`iMaxLevel`, `iMaxColonies`, `iMaxPercent` and the like) means "no limit" when it is left out or -1. The chapters describe each tag.
+When you write the parent node and leave out only one of these tags, it has this value. Besides these, a tag for an upper limit (`iMaxLevel`, `iMaxColonies`, `iMaxPercent` and the like) always means "no limit" when it is left out or -1. For some tags of 3.0 and before (`iMaxCities`, `GoldInterest/iMax`, `TechShare/iMaxPerTurn` and others) 0 is "no limit" too. The chapters describe each tag.
 
 | Tag of a trait | Value when left out |
 |---|---|

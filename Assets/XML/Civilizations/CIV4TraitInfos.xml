@@ -4006,6 +4006,26 @@
 			<!-- points for the ESPIONAGEMISSION_TEST_SEE_... missions -->
 			<PyOnBeginTurn>gainEspionagePoints(pPlayer, 50)</PyOnBeginTurn>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_TRANSIT_TRADE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_TRANSIT_TRADE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_TRANSIT_TRADE_SHORT</ShortDescription>
+			<TransitTrade>
+				<iTradeRoutePercent>50</iTradeRoutePercent>
+				<bSupplyBonuses>1</bSupplyBonuses>
+				<iMaxBonuses>1</iMaxBonuses>
+			</TransitTrade>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_TRANSIT_TRADE_LIMITS</Type>
+			<Description>TXT_KEY_TRAIT_TEST_TRANSIT_TRADE_LIMITS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_TRANSIT_TRADE_LIMITS_SHORT</ShortDescription>
+			<iMaxCities>-1</iMaxCities>
+			<TransitTrade>
+				<iTradeRoutePercent>100</iTradeRoutePercent>
+				<iMaxGold>1</iMaxGold>
+			</TransitTrade>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

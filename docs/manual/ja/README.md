@@ -35,7 +35,7 @@ XML を書いたことがなくても大丈夫です。この 2 つから始め�
 
 | 章 | 内容 |
 |---|---|
-| [promotion.md](promotion.md) | 昇進のタグ: 経験値と期限、戦闘の結果、移動、略奪、そのほかの能力、Python のフック。 |
+| [promotion.md](promotion.md) | 昇進のタグ: 経験値と期限、戦闘の結果、移動、略奪、そのほかの能力、都市での駐在、Python のフック。 |
 | [promotion-combat.md](promotion-combat.md) | 戦闘力を % で変える昇進のタグ（`ConditionalCombat`）。 |
 | [unit.md](unit.md) | ユニットのタグ: ユニットを許す志向、アップグレードの割引、費用の増加、都市がユニットを作る条件（`CityPrereqs`）など。 |
 | [building-civ.md](building-civ.md) | 建物・文明・指導者のタグ: 都市圏の半径、世界遺産、建設の条件、固有の建造物、開始位置の好み、AI の指導者の好き嫌い。 |
@@ -92,7 +92,7 @@ XML を書いたことがなくても大丈夫です。この 2 つから始め�
 
 ## 省略したときに 0 にならないタグ
 
-次のタグは、親のノードを書いて、そのタグだけを省略すると、この値になります。このほかに、上限のタグ（`iMaxLevel`・`iMaxColonies`・`iMaxPercent` など）は、省略か -1 で「上限なし」です。それぞれの説明は、各章にあります。
+次のタグは、親のノードを書いて、そのタグだけを省略すると、この値になります。このほかに、上限のタグ（`iMaxLevel`・`iMaxColonies`・`iMaxPercent` など）は、どれも省略か -1 で「上限なし」です。3.0 までのタグの一部（`iMaxCities`、`GoldInterest/iMax`、`TechShare/iMaxPerTurn` など）では、0 も「上限なし」です。それぞれの説明は、各章にあります。
 
 | 志向のタグ | 省略したときの値 |
 |---|---|

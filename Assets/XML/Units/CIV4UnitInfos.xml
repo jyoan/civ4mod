@@ -26859,6 +26859,7 @@
 			<TechTypes/>
 			<BonusType>NONE</BonusType>
 			<PrereqBonuses/>
+			<bNoGrantedExperience>1</bNoGrantedExperience>
 			<ProductionTraits/>
 			<Flavors>
 				<Flavor>

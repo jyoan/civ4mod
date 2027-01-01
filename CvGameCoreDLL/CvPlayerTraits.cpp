@@ -907,6 +907,7 @@ void CvPlayer::updateTraitDependents(std::vector<bool>& abObsoleteBuilding)
 	// (iDistantTradeRouteModifier) and the number of trade routes (iTradeRoutes of the CityEffects)
 	updateMaintenance();
 	updateTradeRoutes();
+	updateTransitTrade();	// TransitTrade
 
 	// YieldModifiers of the CityEffects: counted in CvCity::getBaseYieldRateModifier, which the yield ranks cache
 	invalidateYieldRankCache();
@@ -5577,6 +5578,7 @@ void CvPlayer::doTurnTraitWorkshop()
 	doRandomBasicTraits();	// RandomBasicTraits of the traits (added by Trait Workshop)
 	doGainTraitsOnFriendly();	// GainTraitsOnFriendly of the traits (added by Trait Workshop)
 	updateAttitudeCombatCounts();	// AttitudeCombatPercents of the promotions (added by Trait Workshop)
+	updatePresenceAttitudes();	// Presences of the promotions (added by Trait Workshop)
 	GC.getGameINLINE().updateJustWars();	// JustWar of the traits (added by Trait Workshop)
 	doTraitPythonHook(TRAIT_PYHOOK_BEGIN_TURN);	// PyOnBeginTurn (added by Trait Workshop)
 	doCivicBeginTurnEvents();	// OnBeginTurn of the civics (added by Trait Workshop)

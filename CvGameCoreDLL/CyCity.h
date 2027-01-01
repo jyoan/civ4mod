@@ -470,6 +470,7 @@ public:
 	int getSiegeTurns();	// added by Trait Workshop
 	int getSiegeTurnsLeft();	// added by Trait Workshop
 	int getSiegeGap();	// added by Trait Workshop
+	int getPresenceMilitaryProductionModifier();	// added by Trait Workshop
 	int getReceivedProduction();	// added by Trait Workshop
 	int getImprovementFreeSpecialists(int /*ImprovementTypes*/ iIndex);
 	void changeImprovementFreeSpecialists(int /*ImprovementTypes*/ iIndex, int iChange);

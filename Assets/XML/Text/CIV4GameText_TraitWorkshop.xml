@@ -301,6 +301,15 @@
 		<Japanese>&#21033;&#23376;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_FINANCIAL_ADVISOR_TRANSIT_TRADE</Tag>
+		<English>Transit Trade</English>
+		<French>Transit Trade</French>
+		<German>Transit Trade</German>
+		<Italian>Transit Trade</Italian>
+		<Spanish>Transit Trade</Spanish>
+		<Japanese>&#20013;&#32153;&#20132;&#26131;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PER_CITY_WORLD_WONDER</Tag>
 		<English>Per World Wonder in the city</English>
 		<French>Per World Wonder in the city</French>
@@ -1672,6 +1681,15 @@
 		<Italian>%D1: They declared a war we condemn</Italian>
 		<Spanish>%D1: They declared a war we condemn</Spanish>
 		<Japanese>%D1: &#23459;&#25126;&#12375;&#12383;&#25126;&#20105;&#12408;&#12398;&#38750;&#38627;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_ATTITUDE_PRESENCE</Tag>
+		<English>%D1: We have come to know your envoy</English>
+		<French>%D1: We have come to know your envoy</French>
+		<German>%D1: We have come to know your envoy</German>
+		<Italian>%D1: We have come to know your envoy</Italian>
+		<Spanish>%D1: We have come to know your envoy</Spanish>
+		<Japanese>%D1: &#39376;&#22312;&#12377;&#12427;&#20351;&#32773;&#12392;&#12398;&#35242;&#20132;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_UPGRADE_COST_MODIFIER</Tag>
@@ -5408,6 +5426,15 @@
 		<Italian>[ICON_BULLET]Cannot attack outside your borders</Italian>
 		<Spanish>[ICON_BULLET]Cannot attack outside your borders</Spanish>
 		<Japanese>[ICON_BULLET]&#33258;&#20998;&#12398;&#38936;&#22303;&#12398;&#22806;&#12391;&#12399;&#25915;&#25731;&#12391;&#12365;&#12394;&#12356;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_NO_GRANTED_EXPERIENCE</Tag>
+		<English>[ICON_BULLET]Gets no experience from great generals and goody huts</English>
+		<French>[ICON_BULLET]Gets no experience from great generals and goody huts</French>
+		<German>[ICON_BULLET]Gets no experience from great generals and goody huts</German>
+		<Italian>[ICON_BULLET]Gets no experience from great generals and goody huts</Italian>
+		<Spanish>[ICON_BULLET]Gets no experience from great generals and goody huts</Spanish>
+		<Japanese>[ICON_BULLET]&#22823;&#23558;&#36557;&#12420;&#37096;&#26063;&#12398;&#26449;&#12363;&#12425;&#32076;&#39443;&#20516;&#12434;&#21463;&#12369;&#21462;&#12425;&#12394;&#12356;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_GOLD_RANGE_GIVEN_TO_PLAYER</Tag>

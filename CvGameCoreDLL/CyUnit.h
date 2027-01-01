@@ -187,6 +187,8 @@ public:
 	int getTechGapCombatModifier(int ePlayer);	// added by Trait Workshop
 	int getDefenseCombatPercent();	// added by Trait Workshop
 	int getAttitudeCombatPercent();	// added by Trait Workshop
+	int getPresenceCombatPercent();	// added by Trait Workshop
+	int getPresenceCityAttackPercent(CyCity* pCity);	// added by Trait Workshop
 	int getAnarchyCombatModifier();	// added by Trait Workshop
 	int getGoldenAgeCombatModifier();	// added by Trait Workshop
 	int getEncirclementPercent(CyPlot* pCenter, CyPlot* pFront);	// added by Trait Workshop

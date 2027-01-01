@@ -710,6 +710,16 @@
 	<ElementType name="iTradeRouteCulturePercent" content="textOnly" dt:type="int"/>
 	<ElementType name="iTradeRouteCultureToCapitalPercent" content="textOnly" dt:type="int"/>
 	<ElementType name="bKeepTradeRoutesDuringWar" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iTradeRoutePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iMaxGold" content="textOnly" dt:type="int"/>
+	<ElementType name="bSupplyBonuses" content="textOnly" dt:type="boolean"/>
+	<ElementType name="iMaxBonuses" content="textOnly" dt:type="int"/>
+	<ElementType name="TransitTrade" content="eltOnly">
+		<element type="iTradeRoutePercent" minOccurs="0"/>
+		<element type="iMaxGold" minOccurs="0"/>
+		<element type="bSupplyBonuses" minOccurs="0"/>
+		<element type="iMaxBonuses" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="TradeYieldModifiers" content="eltOnly">
 		<element type="iYield" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -2374,6 +2384,7 @@
 		<element type="iTradeRouteCulturePercent" minOccurs="0"/>
 		<element type="iTradeRouteCultureToCapitalPercent" minOccurs="0"/>
 		<element type="bKeepTradeRoutesDuringWar" minOccurs="0"/>
+		<element type="TransitTrade" minOccurs="0"/>
 		<element type="TradeYieldModifiers" minOccurs="0"/>
 		<!-- Specialists and great people -->
 		<element type="iFreeSpecialist" minOccurs="0"/>

@@ -250,6 +250,7 @@ public:
 	int getNumDeals();
 	CyDeal* getDeal(int iID);
 	CyDeal* addDeal();
+	void implementDeal(int /*PlayerTypes*/ eWho, int /*PlayerTypes*/ eOtherWho, boost::python::list& kOurs, boost::python::list& kTheirs);	// added by Trait Workshop
 	void deleteDeal(int iID);
 	CvRandom& getMapRand();
 	int getMapRandNum(int iNum, TCHAR* pszLog);

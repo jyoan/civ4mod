@@ -1844,7 +1844,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 
 			// AttitudeCombatPercents, iAnarchy and iGoldenAge of the promotions (added by Trait Workshop): shown on their own lines
 			iModifier = pAttacker->getExtraCombatPercent() - pAttacker->getAttitudeCombatPercent() - pAttacker->getAnarchyCombatModifier() - pAttacker->getGoldenAgeCombatModifier()
-				- GET_PLAYER(pAttacker->getOwnerINLINE()).getCombatLevelPercent();
+				- pAttacker->getPresenceCombatPercent() - GET_PLAYER(pAttacker->getOwnerINLINE()).getCombatLevelPercent();
 
 			if (iModifier != 0)
 			{
@@ -1909,6 +1909,14 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 				{
 					szString.append(NEWLINE);
 					szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_CONQUERED_CITY_MOD", iModifier));
+				}
+
+				iModifier = pAttacker->getPresenceCityAttackPercent(pPlot->getPlotCity());	// Presences of the promotions (added by Trait Workshop)
+
+				if (iModifier != 0)
+				{
+					szString.append(NEWLINE);
+					szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_PRESENCE_CITY_MOD", iModifier));
 				}
 			}
 
@@ -2044,7 +2052,7 @@ bool CvGameTextMgr::setCombatPlotHelp(CvWStringBuffer &szString, CvPlot* pPlot)
 
 			// AttitudeCombatPercents, iAnarchy and iGoldenAge of the promotions (added by Trait Workshop): shown on their own lines
 			iModifier = pDefender->getExtraCombatPercent() - pDefender->getAttitudeCombatPercent() - pDefender->getAnarchyCombatModifier() - pDefender->getGoldenAgeCombatModifier()
-				- GET_PLAYER(pDefender->getOwnerINLINE()).getCombatLevelPercent();
+				- pDefender->getPresenceCombatPercent() - GET_PLAYER(pDefender->getOwnerINLINE()).getCombatLevelPercent();
 
 			if (iModifier != 0)
 			{
@@ -11546,7 +11554,7 @@ void CvGameTextMgr::setProductionHelp(CvWStringBuffer &szBuffer, CvCity& city)
 		// Military
 		if (unit.isMilitaryProduction())
 		{
-			int iMilitaryMod = city.getMilitaryProductionModifier() + GET_PLAYER(city.getOwnerINLINE()).getMilitaryProductionModifier();
+			int iMilitaryMod = city.getMilitaryProductionModifier() + GET_PLAYER(city.getOwnerINLINE()).getMilitaryProductionModifier() + city.getPresenceMilitaryProductionModifier();	// getPresence... added by Trait Workshop
 			if (0 != iMilitaryMod)
 			{
 				szBuffer.append(gDLL->getText("TXT_KEY_MISC_HELP_PROD_MILITARY", iMilitaryMod));

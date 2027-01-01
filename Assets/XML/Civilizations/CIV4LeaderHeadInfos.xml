@@ -32672,7 +32672,7 @@
 				<Agenda>
 					<AgendaType>AGENDA_OCCUPIED_CITIES</AgendaType>
 					<iAttitudeChange>-3</iAttitudeChange>
-					<iMaxAttitudeChange>-4</iMaxAttitudeChange>
+					<iMaxAttitudeChange>4</iMaxAttitudeChange>
 				</Agenda>
 			</Agendas>
 			<LiberateAttitudeThreshold>ATTITUDE_PLEASED</LiberateAttitudeThreshold>

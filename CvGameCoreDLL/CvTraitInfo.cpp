@@ -305,7 +305,7 @@ m_bNoForeignCultureAnger(false),
 m_bNoStateReligion(false),
 m_bNaturalSpreadIntoOwnCities(false),
 m_bNaturalSpreadStateReligion(false),
-m_iNaturalSpreadMaxReligions(0),
+m_iNaturalSpreadMaxReligions(-1),
 m_iNaturalSpreadChancePercent(0),
 m_iWonderGreatPeopleTurns(0),
 m_iWonderProductionCulturePercent(0),
@@ -384,6 +384,11 @@ m_iForeignTradeRouteModifier(0),
 m_iTradeRouteCulturePercent(0),
 m_iTradeRouteCultureToCapitalPercent(0),
 m_bKeepTradeRoutesDuringWar(false),
+m_bTransitTrade(false),
+m_iTransitTradeRoutePercent(0),
+m_iTransitTradeMaxGold(-1),
+m_bTransitTradeSupplyBonuses(false),
+m_iTransitTradeMaxBonuses(-1),
 m_bActionProgressScreen(false),
 m_iAllCityDefense(0),
 m_iBombardDefense(0),
@@ -663,12 +668,12 @@ int CvTraitInfo::getMaxCitiesLimit(WorldSizeTypes eWorldSize) const
 {
 	int iLimit;
 
-	if (m_iMaxCities == 0 && m_iMaxCitiesPercent == 0)
+	if (m_iMaxCities <= 0 && m_iMaxCitiesPercent <= 0)	// -1 as 0
 	{
 		return -1;
 	}
 
-	iLimit = m_iMaxCities;
+	iLimit = std::max(0, m_iMaxCities);
 	if (m_iMaxCitiesPercent != 0 && eWorldSize != NO_WORLDSIZE)
 	{
 		iLimit += (m_iMaxCitiesPercent * GC.getWorldInfo(eWorldSize).getTargetNumCities()) / 100;
@@ -3928,6 +3933,33 @@ bool CvTraitInfo::isKeepTradeRoutesDuringWar() const
 	return m_bKeepTradeRoutesDuringWar;
 }
 
+// TransitTrade (added by Trait Workshop): what the player gets from the trade between two other teams it can trade with itself
+// (CvPlayer::updateTransitTrade, CvTradeRoutes.cpp)
+bool CvTraitInfo::isTransitTrade() const
+{
+	return m_bTransitTrade;
+}
+
+int CvTraitInfo::getTransitTradeRoutePercent() const
+{
+	return m_iTransitTradeRoutePercent;
+}
+
+int CvTraitInfo::getTransitTradeMaxGold() const
+{
+	return m_iTransitTradeMaxGold;
+}
+
+bool CvTraitInfo::isTransitTradeSupplyBonuses() const
+{
+	return m_bTransitTradeSupplyBonuses;
+}
+
+int CvTraitInfo::getTransitTradeMaxBonuses() const
+{
+	return m_iTransitTradeMaxBonuses;
+}
+
 // iAllCityDefense (added by Trait Workshop): as the buildings, defense % of every city (CvPlayer::processTrait)
 int CvTraitInfo::getAllCityDefense() const
 {
@@ -6512,6 +6544,20 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_iTradeRouteCulturePercent, "iTradeRouteCulturePercent");
 	pXML->GetChildXmlValByName(&m_iTradeRouteCultureToCapitalPercent, "iTradeRouteCultureToCapitalPercent");
 	pXML->GetChildXmlValByName(&m_bKeepTradeRoutesDuringWar, "bKeepTradeRoutesDuringWar");
+	m_bTransitTrade = false;
+	m_iTransitTradeRoutePercent = 0;
+	m_iTransitTradeMaxGold = -1;
+	m_bTransitTradeSupplyBonuses = false;
+	m_iTransitTradeMaxBonuses = -1;
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "TransitTrade"))
+	{
+		m_bTransitTrade = true;
+		pXML->GetChildXmlValByName(&m_iTransitTradeRoutePercent, "iTradeRoutePercent");
+		pXML->GetChildXmlValByName(&m_iTransitTradeMaxGold, "iMaxGold", -1);
+		pXML->GetChildXmlValByName(&m_bTransitTradeSupplyBonuses, "bSupplyBonuses");
+		pXML->GetChildXmlValByName(&m_iTransitTradeMaxBonuses, "iMaxBonuses", -1);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
 	pXML->GetChildXmlValByName(&m_iAllCityDefense, "iAllCityDefense");
 	pXML->GetChildXmlValByName(&m_iBombardDefense, "iBombardDefense");
 	pXML->GetChildXmlValByName(&m_iEspionageDefense, "iEspionageDefense");
@@ -6718,7 +6764,7 @@ void CvTraitInfo::readNodes(CvXMLLoadUtility* pXML)
 		{
 			pXML->GetChildXmlValByName(&m_bNaturalSpreadIntoOwnCities, "bIntoOwnCities");
 			pXML->GetChildXmlValByName(&m_bNaturalSpreadStateReligion, "bStateReligion");
-			pXML->GetChildXmlValByName(&m_iNaturalSpreadMaxReligions, "iMaxReligions");
+			pXML->GetChildXmlValByName(&m_iNaturalSpreadMaxReligions, "iMaxReligions", -1);
 			pXML->GetChildXmlValByName(&m_iNaturalSpreadChancePercent, "iChancePercent");
 			gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 		}

@@ -62,13 +62,13 @@ bool CvPlayer::canSeeWonderProduction(PlayerTypes eTarget) const
 
 bool CvPlayer::canSeeWarPlans(PlayerTypes eTarget) const
 {
-	return isRevealWarPlans() || hasPassiveMission(*this, eTarget, &CvEspionageMissionInfo::isSeeWarPlans);
+	return isRevealWarPlans() || hasPassiveMission(*this, eTarget, &CvEspionageMissionInfo::isSeeWarPlans) || GET_PLAYER(eTarget).hasPresenceOf(getID(), &CvPresence::bRevealWarPlans);
 }
 
 // The hidden parts of the attitude of eTarget toward any player
 bool CvPlayer::canSeeHiddenAttitude(PlayerTypes eTarget) const
 {
-	return isRevealHiddenAttitude() || hasPassiveMission(*this, eTarget, &CvEspionageMissionInfo::isSeeHiddenAttitude);
+	return isRevealHiddenAttitude() || hasPassiveMission(*this, eTarget, &CvEspionageMissionInfo::isSeeHiddenAttitude) || GET_PLAYER(eTarget).hasPresenceOf(getID(), &CvPresence::bRevealHiddenAttitude);
 }
 
 // added by Trait Workshop: the world wonders ePlayer is building (bRevealWonderProduction) and the war plan of ePlayer

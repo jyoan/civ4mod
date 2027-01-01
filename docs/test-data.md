@@ -1429,6 +1429,13 @@
 - `TRAIT_TEST_NATURAL_SPREAD`: `Religion/NaturalSpread` の `bIntoOwnCities`、宗教は 2 つまで。`TRAIT_TEST_STATE_RELIGION_SPREAD`: `bStateReligion`。どちらも `iChancePercent` 99900 で、つながっていれば次のターンに広まる。
 - 自動テスト: `tradeCulture`・`keepTradeRoutes`・`naturalSpread`、説明文は `textsTradeAndReligion`。
 
+## `TRAIT_TEST_TRANSIT_TRADE`（検証用：中継交易）・`TRAIT_TEST_TRANSIT_TRADE_LIMITS`（検証用：中継交易の上限）・`CIVIC_TEST_TRANSIT_TRADE`
+
+- 2027-01-01。`CIVIC_TEST_TRANSIT_TRADE`（労働の区分）が `TRAIT_TEST_TRANSIT_TRADE` を与える。
+- `TRAIT_TEST_TRANSIT_TRADE`: `TransitTrade` の `iTradeRoutePercent` 50、`bSupplyBonuses`、`iMaxBonuses` 1。
+- `TRAIT_TEST_TRANSIT_TRADE_LIMITS`: 100%、`iMaxGold` 1、`bSupplyBonuses` なし。`iMaxCities` -1（上限なしになることの確認）。
+- 自動テスト: `transitTrade`、説明文は `textsTradeAndReligion`（取引は `CyGame.implementDeal` で作る）。
+
 ## `TRAIT_TEST_CULTURE_VICTORY`（検証用：1都市の文化勝利）・`TRAIT_TEST_CULTURE_BANK`（検証用：首都に入る文化）・`TRAIT_TEST_LABORS`（検証用：功業）・`CIVIC_TEST_CULTURE_VICTORY`
 
 - 2026-12-31。`CIVIC_TEST_CULTURE_VICTORY`（労働の区分）が 3 つの志向を与える。

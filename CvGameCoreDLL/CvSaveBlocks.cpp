@@ -38,6 +38,7 @@ void CvPlayer::constructTraitWorkshop()
 	m_paiBarbarianBonus = NULL;
 	m_paiSmuggledBonus = NULL;
 	m_paiUnionBonus = NULL;
+	m_paiTransitBonus = NULL;
 	m_bUnionHuman = false;
 	m_paiEraYear = NULL;
 	m_paiFreeTraitCount = NULL;
@@ -81,6 +82,12 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 	int iI;
 
 	m_iPeaceAngerTimes100 = 0;
+	m_iTransitTradeGold = 0;
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		m_aiPresenceAttitude[iI] = 0;
+		m_aiPresenceAttitudeDecay[iI] = 0;
+	}
 	m_bTakingSurrenderedCity = false;	// added by Trait Workshop: Siege of the traits, not saved
 	m_eExcommunicationReligion = NO_RELIGION;	// added by Trait Workshop
 	m_iExcommunicationUnhappiness = 0;
@@ -187,6 +194,13 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 			m_paiUnionBonus[iI] = 0;
 		}
 
+		FAssertMsg(m_paiTransitBonus==NULL, "about to leak memory, CvPlayer::m_paiTransitBonus");
+		m_paiTransitBonus = new int [GC.getNumBonusInfos()];
+		for (iI = 0; iI < GC.getNumBonusInfos(); iI++)
+		{
+			m_paiTransitBonus[iI] = 0;
+		}
+
 		FAssertMsg(m_paiFreeTraitCount==NULL, "about to leak memory, CvPlayer::m_paiFreeTraitCount");
 		m_paiFreeTraitCount = new int [GC.getNumTraitInfos()];
 		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
@@ -281,6 +295,7 @@ void CvPlayer::uninitTraitWorkshop()
 	SAFE_DELETE_ARRAY(m_paiBarbarianBonus);
 	SAFE_DELETE_ARRAY(m_paiSmuggledBonus);
 	SAFE_DELETE_ARRAY(m_paiUnionBonus);
+	SAFE_DELETE_ARRAY(m_paiTransitBonus);
 	m_bUnionHuman = false;	// before updateHuman of reset
 	SAFE_DELETE_ARRAY(m_paiEraYear);
 	SAFE_DELETE_ARRAY(m_paiFreeTraitCount);
@@ -302,7 +317,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 21;
+	uint uiFlag = 22;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -482,6 +497,12 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 		pStream->Write(m_aWarTradeCities[iI].eOwner);
 		pStream->Write(m_aWarTradeCities[iI].iID);
 	}
+
+	// TransitTrade of the traits (uiFlag 22)
+	pStream->Write(m_iTransitTradeGold);
+	pStream->Write(GC.getNumBonusInfos(), m_paiTransitBonus);
+	pStream->Write(MAX_PLAYERS, m_aiPresenceAttitude);	// Presences of the promotions
+	pStream->Write(MAX_PLAYERS, m_aiPresenceAttitudeDecay);
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -763,6 +784,15 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 			pStream->Read(&kCity.iID);
 			m_aWarTradeCities.push_back(kCity);
 		}
+	}
+
+	// TransitTrade of the traits
+	if (uiFlag > 21)
+	{
+		pStream->Read(&m_iTransitTradeGold);
+		pStream->Read(GC.getNumBonusInfos(), m_paiTransitBonus);
+		pStream->Read(MAX_PLAYERS, m_aiPresenceAttitude);	// Presences of the promotions
+		pStream->Read(MAX_PLAYERS, m_aiPresenceAttitudeDecay);
 	}
 
 	// Not saved: the traits held and the time zones with a city are counted again
@@ -1057,6 +1087,7 @@ void CvUnit::resetTraitWorkshop()
 	m_iTechGapPerTechCost = 0;
 	m_iTechGapMaxPercent = 0;
 	m_iAttitudeCombatCount = 0;
+	m_iPresenceCount = 0;
 	m_iAnarchyCombatPercent = 0;
 	m_iGoldenAgeCombatPercent = 0;
 	m_iNoDamagePenaltyCount = 0;

@@ -59,7 +59,7 @@ In the base game a religion spreads by itself (without a missionary) only into a
 |---|---|---|
 | `bIntoOwnCities` | boolean | Every religion spreads into the player's cities. |
 | `bStateReligion` | boolean | The player's state religion spreads into the cities of all civilizations. |
-| `iMaxReligions` | int | A city with this many religions gets no more. No limit when left out. |
+| `iMaxReligions` | int | A city with this many religions gets no more. No limit when left out or -1. |
 | `iChancePercent` | int (%) | Added to the chance of the base game: -50 is half, 100 is double. |
 
 - `bIntoOwnCities` or `bStateReligion` is needed; you can write both.

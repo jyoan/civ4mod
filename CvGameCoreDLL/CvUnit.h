@@ -485,6 +485,11 @@ public:
 	int getDefenseCombatPercent() const;	// added by Trait Workshop: ConditionalCombat/iDefense of the promotions. Exposed to Python
 	int getAttitudeCombatPercent() const;	// added by Trait Workshop: AttitudeCombatPercents of the promotions, after the caps. Exposed to Python
 	int getAttitudeCombatPercentOf(AttitudeTypes eAttitude) const;	// added by Trait Workshop: the part of eAttitude before the caps, for the help texts
+	// Presences of the promotions (added by Trait Workshop, CvPresences.cpp)
+	bool hasPresences() const;
+	bool canBeGivenExperience() const;	// bNoGrantedExperience of the units (added by Trait Workshop)
+	int getPresenceCombatPercent() const;	// Exposed to Python: from the units in the cities nearby
+	int getPresenceCityAttackPercent(const CvCity* pCity) const;	// Exposed to Python: from the units in the city
 	int getAnarchyCombatModifier() const;	// added by Trait Workshop: ConditionalCombat/iAnarchy of the promotions, now. Exposed to Python
 	int getGoldenAgeCombatModifier() const;	// added by Trait Workshop: ConditionalCombat/iGoldenAge of the promotions, now. Exposed to Python
 	int getEncirclementPercent(const CvPlot* pCenter, const CvPlot* pFront, int* piSide = NULL, int* piRear = NULL) const;	// added by Trait Workshop: Encirclement of the promotions. Exposed to Python
@@ -1004,6 +1009,7 @@ protected:
 	int m_iTechGapPerTechCost;			// added by Trait Workshop: sum over the promotions (not saved)
 	int m_iTechGapMaxPercent;			// added by Trait Workshop: sum over the promotions (not saved)
 	int m_iAttitudeCombatCount;				// added by Trait Workshop: promotions with AttitudeCombatPercents (not saved)
+	int m_iPresenceCount;					// added by Trait Workshop: promotions with Presences (not saved)
 	int m_iAnarchyCombatPercent;			// added by Trait Workshop: sum over the promotions (not saved)
 	int m_iGoldenAgeCombatPercent;			// added by Trait Workshop: sum over the promotions (not saved)
 	std::vector<int> m_aiBonusAffinity;	// added by Trait Workshop: BonusAffinities of the unit and its promotions, [bonus], empty when none (not saved)

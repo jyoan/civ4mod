@@ -89,3 +89,11 @@
 - セーブ（キャッシュ）: `CvUnitInfo` `uiFlag=13`。
 - 戦闘力のある労働者は、`iCombatLimit` を 100 にする（労働者の 0 のままだと一度も攻撃できない。2026-12-29 に直した）。`NotUnitAIs` には `UNITAI_WORKER` 以外を書く。`NotUnitAIs` を書かないと、AI の役割の判定が戦闘・探索の役にも使い（開始時の無料ユニットなど）、その個体には自動化と「道を敷いて移動」が出ない（2026-12-26）。
 - 検証: `UNIT_TEST_GUARD_WORKER`
+
+### `UnitInfo/bNoGrantedExperience`
+
+- 2027-01-02（イブラヒムのため。大将軍 1 人と同じタイルに置くと、経験値 20 をすべて受け取れてしまう）。コードは `CvUnit::canBeGivenExperience`（`CvUnitTags.cpp`）。
+- 大将軍の経験値の分け前（`canGiveExperience`・`giveExperience`。数にも入らない）と、部族の村の経験値（`canReceiveGoody`）を受け取らない。BtS の `canAcquirePromotionAny` の代わりにこの関数を呼ぶ。
+- 戦闘・`FreeXP`・`Actions`・Python・イベントの経験値はそのまま。
+- 説明文 `TXT_KEY_UNIT_NO_GRANTED_EXPERIENCE`。キャッシュ: `CvUnitInfo` `uiFlag=17`。
+- 検証: `UNIT_TEST_COMMANDER`（自動テスト `noGrantedExperience`）

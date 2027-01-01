@@ -194,7 +194,7 @@
 - 持ち主がその資源を持つ数 1 つにつき戦闘力 %（2026-11-28。モンゴル）。
 - 書式は `<BonusCombatPercent>` が `BonusType` + `iCombatPercent`。
 - 数は `BonusAffinities` と同じく首都の交易網の中の数（`CvPlayer::getNumAvailableBonuses`。輸入も含む）。
-- `ConditionalCombat/iBonusCombatMaxPercent` は昇進ごとの合計の上限（0 なら上限なし）。昇進が複数あれば、それぞれの値を足す。
+- `ConditionalCombat/iBonusCombatMaxPercent` は昇進ごとの合計の上限（省略・-1・0 なら上限なし）。昇進が複数あれば、それぞれの値を足す。
 - 追加の戦闘力（`CvUnit::getExtraCombatPercent`）に含めるので、そのつど計算され、資源の数が変わるとすぐに変わる。
 - ユニットのマウスオーバーに `TXT_KEY_UNIT_BONUS_COMBAT_NOW`（「（うち資源から +N%）」）。
 - 昇進の説明に `TXT_KEY_PROMOTION_BONUS_COMBAT`・`TXT_KEY_PROMOTION_BONUS_COMBAT_MAX`。
@@ -211,7 +211,7 @@
   - 相手の `iEnemyWarWearinessModifier` は入れない
   - 自分の志向・社会制度・建物の `iWarWearinessModifier` をかける前（-100% でも数える）
   - 厭戦感情は不満が 0 でも数え続け、戦争中は少しずつ減り、和平で 99% 減る
-- その割合 × `ConditionalCombat/iWarWeariness` / 100 が戦闘力 %。`ConditionalCombat/iWarWearinessMax` が上限（0 なら上限なし）。
+- その割合 × `ConditionalCombat/iWarWeariness` / 100 が戦闘力 %。`ConditionalCombat/iWarWearinessMax` が上限（省略・-1・0 なら上限なし。昇進が複数あれば足すので、-1 は 0 として読む）。
 - どちらも持っている昇進の合計（`CvUnit::getWarWearinessCombatModifier`。セーブせず読み込み時に数え直す）。
 - 攻撃・防御のどちらでも効き、勝率の内訳に `TXT_KEY_COMBAT_PLOT_WAR_WEARINESS_MOD`。
 - 昇進の説明に `TXT_KEY_PROMOTION_WAR_WEARINESS_COMBAT`・`_MAX`。
@@ -270,7 +270,7 @@
   - 費用は XML の基本値（`CvTechInfo::getResearchCost`）。`CvTeam::getResearchCost` は難易度・都市の数・ゲーム速度で変わるので使わない。
   - 平均的な技術 1 個の費用 = 全技術の費用の合計 ÷ 技術の数（費用が 0 以下の技術は数えない）。
   - 差は 1/100 個分まで数える（切り捨て）。後ろの時代の技術の差ほど大きく効く。
-- `iMax`: ユニットの合計の上限（省略時 0 = 上限なし）。昇進が複数あれば、3 つとも足す。
+- `iMax`: ユニットの合計の上限（省略・-1・0 なら上限なし。-1 は 0 として読む）。昇進が複数あれば、3 つとも足す。
 - `iPerTech` と `iPerTechCost` の両方があれば、足してから上限をかける。
 - 蛮族のチームも相手として数える（動物も蛮族のチーム）。持ち主と同じチームは対象外。
 - 昇進を持つユニットだけ、戦闘のたびに全技術を数える（`CvUnit::getTechGapCombatModifier`）。攻撃・防御のどちらでも効き、AI の勝率の計算も同じ関数を通る。

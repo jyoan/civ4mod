@@ -106,6 +106,8 @@ void CvDeal::kill(bool bKillTeam)
 
 	GC.getGameINLINE().deleteDeal(getID());
 
+	GC.getGameINLINE().updateTransitTrade();	// TransitTrade of the traits (added by Trait Workshop): without this deal
+
 	// FoundingOverlord of the traits (added by Trait Workshop): a cancelled vassal agreement makes the master declare war, after the
 	// deal is gone. Not while declareWar cancels the deals (that war is already on its way)
 	if (!CvTeam::isCancellingWarDeals())
@@ -297,6 +299,8 @@ void CvDeal::addTrades(CLinkList<TradeData>* pFirstList, CLinkList<TradeData>* p
 			GET_TEAM(eSecondTeam).addTeam(eFirstTeam);
 		}
 	}
+
+	GC.getGameINLINE().updateTransitTrade();	// TransitTrade of the traits (added by Trait Workshop)
 }
 
 

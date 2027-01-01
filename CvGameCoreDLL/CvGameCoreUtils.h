@@ -241,6 +241,7 @@ DllExport CvUnit* getUnit(IDInfo unit);	// Exposed to Python
 
 bool isBeforeUnitCycle(const CvUnit* pFirstUnit, const CvUnit* pSecondUnit);
 bool isPromotionValid(PromotionTypes ePromotion, UnitTypes eUnit, bool bLeader);	// Exposed to Python
+int getPresenceTurns(int iTurns);	// added by Trait Workshop (CvPresences.cpp): turns of the normal speed in this game
 
 int getPopulationAsset(int iPopulation);								// Exposed to Python
 int getLandPlotsAsset(int iLandPlots);									// Exposed to Python

@@ -133,6 +133,17 @@
 <bAttackOnlyInOwnBorders>1</bAttackOnlyInOwnBorders>
 ```
 
+## UnitInfo/bNoGrantedExperience（v4）
+
+- 値: 0 か 1。既定 0。
+- よそから与えられる経験値を受け取らない: 大将軍が同じタイルのユニットに分ける経験値と、部族の村の経験値。大将軍はこのユニットを数えず、ほかのユニットだけで分ける。
+- 戦闘、昇進の `FreeXP`、`Actions` と Python で得る経験値は、そのまま入る。
+- 戦えないユニットが昇進を取れるとき（時間や出来事で育つ総督など）に付ける。付けないと、大将軍と 2 人だけのタイルで、大将軍の経験値をすべて受け取れる。
+
+```xml
+<bNoGrantedExperience>1</bNoGrantedExperience>
+```
+
 ## UnitInfo/RefugeImprovements（v3）
 
 - 値: `<RefugeImprovement>`（施設の名前）のリスト。

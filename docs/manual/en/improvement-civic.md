@@ -99,7 +99,7 @@ The mod uses `PrereqOrTraits` in several infos. It is a list of `<TraitType>`: t
 | Element of `Outpost` | Type | Default | Meaning |
 |---|---|---|---|
 | `bOutsideCityRadius` | boolean | 0 | If 1, only outside the city radius of your cities. |
-| `iMaxCityDistance` | int | 0 | At most this many tiles from one of your cities. 0 is no limit. |
+| `iMaxCityDistance` | int | -1 | At most this many tiles from one of your cities. No limit when left out or -1. |
 | `iForeignCityExclusionRange` | int | 0 | Not within this many tiles of a city of another civilization (not of the barbarians). When such a city appears later, an improvement with `bClaimsPlot` is lost. 0 is no limit. |
 | `iCompensationGold` | int | 0 | The gold you get when an improvement with `bClaimsPlot` is lost to a city or to the culture of another civilization. Scaled by the game speed. |
 
