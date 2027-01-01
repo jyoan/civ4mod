@@ -936,7 +936,10 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit)
 						{
 							if (!pLoopUnit->isNukeImmune() && !pLoopUnit->isDelayedDeath())
 							{
-								iNukeDamage = (GC.getDefineINT("NUKE_UNIT_DAMAGE_BASE") + GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("NUKE_UNIT_DAMAGE_RAND_1"), "Nuke Damage 1") + GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("NUKE_UNIT_DAMAGE_RAND_2"), "Nuke Damage 2"));
+								// One random number per statement, in the order the compiler had for the expression of BtS (changed by Trait Workshop)
+								iNukeDamage = GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("NUKE_UNIT_DAMAGE_RAND_2"), "Nuke Damage 2");
+								iNukeDamage += GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("NUKE_UNIT_DAMAGE_RAND_1"), "Nuke Damage 1");
+								iNukeDamage += GC.getDefineINT("NUKE_UNIT_DAMAGE_BASE");
 
 								if (pLoopCity != NULL)
 								{
@@ -974,7 +977,11 @@ void CvPlot::nukeExplosion(int iRange, CvUnit* pNukeUnit)
 						}
 					}
 
-					iNukedPopulation = ((pLoopCity->getPopulation() * (GC.getDefineINT("NUKE_POPULATION_DEATH_BASE") + GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("NUKE_POPULATION_DEATH_RAND_1"), "Population Nuked 1") + GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("NUKE_POPULATION_DEATH_RAND_2"), "Population Nuked 2"))) / 100);
+					// One random number per statement, in the order the compiler had for the expression of BtS (changed by Trait Workshop)
+					iNukedPopulation = GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("NUKE_POPULATION_DEATH_RAND_2"), "Population Nuked 2");
+					iNukedPopulation += GC.getGameINLINE().getSorenRandNum(GC.getDefineINT("NUKE_POPULATION_DEATH_RAND_1"), "Population Nuked 1");
+					iNukedPopulation += GC.getDefineINT("NUKE_POPULATION_DEATH_BASE");
+					iNukedPopulation = ((pLoopCity->getPopulation() * iNukedPopulation) / 100);
 
 					iNukedPopulation *= std::max(0, (pLoopCity->getNukeModifier() + 100));
 					iNukedPopulation /= 100;
@@ -8420,6 +8427,8 @@ void CvPlot::addUnit(CvUnit* pUnit, bool bUpdate)
 
 	FAssertMsg(pUnit->at(getX_INLINE(), getY_INLINE()), "pUnit is expected to be at getX_INLINE and getY_INLINE");
 
+	changeUnitIndex(pUnit, 1);	// added by Trait Workshop (CvSpeed.cpp)
+
 	pUnitNode = headUnitNode();
 
 	while (pUnitNode != NULL)
@@ -8464,6 +8473,7 @@ void CvPlot::removeUnit(CvUnit* pUnit, bool bUpdate)
 		{
 			FAssertMsg(::getUnit(pUnitNode->m_data)->at(getX_INLINE(), getY_INLINE()), "The current unit instance is expected to be at getX_INLINE and getY_INLINE");
 			m_units.deleteNode(pUnitNode);
+			changeUnitIndex(pUnit, -1);	// added by Trait Workshop (CvSpeed.cpp)
 			break;
 		}
 		else

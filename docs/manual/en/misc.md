@@ -125,6 +125,15 @@ Where the patch and the changes of this mod meet:
 - The gold from the surplus of production: the calculation of the patch is used whether the option Multiple Production is on or not, and the message is shown only when it is on.
 - `TerrainImpassables` of a unit: BtS did not check them on a tile with a feature, and the patch always checks them. `Movement/ImpassablePlotPassages` of promotions follows the patch.
 
+### Shorter turns of the AI (FastBtS)
+
+The turns of the AI take less time. The mod includes the improvements of **FastBtS(Mikado_ex)**, with the permission of Mikado_ex and changed for the rules of this mod. Many thanks! What happens in the game does not change (the same save gives the same result).
+
+- Included: the AI goes on without waiting for the next update of the screen; less work to find a path, to judge the danger of a tile, to find the upgrades of a unit and to read the values of `GlobalDefines`; a wrong name in a list of the XML no longer overwrites memory (it is skipped, with a line in `xml.log`); only one random number in each statement. Mikado_ex wrote the repeated update, the upgrades and the index of the enemy units after the description of the Sloptimized SDK (<https://github.com/cmdupuis3/beyond-the-sword-sdk>).
+- Not included: counting units of the same kind together in the path finder, because the tags of this mod change the rules of movement for single units.
+- From this mod: the effects of traits are looked up in the traits of the player only, not in all traits.
+- The source is `CvSpeed.cpp`. If you move it to your own mod, please name FastBtS(Mikado_ex) too.
+
 ### Other fixes of this mod
 
 - **The second pass of modular loading (`ModularLoading`).** For the Infos that are read in two passes (technologies, promotions, improvements, projects, civilizations, events), the second pass gave the entries of a module file to the Infos from the start of the main file. For example, adding improvements in a module took away the upgrades and the pillage results of the first improvements. Now an entry is matched by its `Type`.

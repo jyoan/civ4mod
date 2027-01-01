@@ -321,10 +321,11 @@ int CvCity::getCityPlotBuildingProductionModifier(BuildingTypes eBuilding) const
 
 	CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
 
-	for (iTrait = 0; iTrait < GC.getNumTraitInfos(); iTrait++)
+	const std::vector<TraitTypes>& aeTraits = kOwner.getHeldTraits();
+	for (iTrait = 0; iTrait < (int)aeTraits.size(); iTrait++)
 	{
-		CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iTrait);
-		if (kTrait.getNumCityPlotBuildingProductionModifiers() == 0 || !kOwner.hasTrait((TraitTypes)iTrait))
+		CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iTrait]);
+		if (kTrait.getNumCityPlotBuildingProductionModifiers() == 0)
 		{
 			continue;
 		}
@@ -1391,14 +1392,12 @@ void CvCity::updateMiseryChanges()
 			aiHealthyCommercePercent[iI] = 0;
 		}
 
-		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		const std::vector<TraitTypes>& aeTraits = kOwner.getHeldTraits();
+		for (iI = 0; iI < (int)aeTraits.size(); iI++)
 		{
-			if (kOwner.hasTrait((TraitTypes)iI))
-			{
-				const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
-				addMiseryChanges(aiHappyYieldPercent, aiHappyCommercePercent, 1, kTrait.getHappyYieldPercentArray(), kTrait.getHappyCommercePercentArray());
-				addMiseryChanges(aiHealthyYieldPercent, aiHealthyCommercePercent, 1, kTrait.getHealthyYieldPercentArray(), kTrait.getHealthyCommercePercentArray());
-			}
+			const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+			addMiseryChanges(aiHappyYieldPercent, aiHappyCommercePercent, 1, kTrait.getHappyYieldPercentArray(), kTrait.getHappyCommercePercentArray());
+			addMiseryChanges(aiHealthyYieldPercent, aiHealthyCommercePercent, 1, kTrait.getHealthyYieldPercentArray(), kTrait.getHealthyCommercePercentArray());
 		}
 
 		// The percents are added up first, then rounded down
@@ -1428,14 +1427,12 @@ void CvCity::updateMiseryChanges()
 			}
 		}
 
-		for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+		const std::vector<TraitTypes>& aeTraits = kOwner.getHeldTraits();
+		for (iI = 0; iI < (int)aeTraits.size(); iI++)
 		{
-			if (kOwner.hasTrait((TraitTypes)iI))
-			{
-				const CvTraitInfo& kTrait = GC.getTraitInfo((TraitTypes)iI);
-				addMiseryChanges(aiAngryYield, aiAngryCommerce, iAngry, kTrait.getAngryYieldChangeArray(), kTrait.getAngryCommerceChangeArray());
-				addMiseryChanges(aiUnhealthyYield, aiUnhealthyCommerce, iUnhealthy, kTrait.getUnhealthyYieldChangeArray(), kTrait.getUnhealthyCommerceChangeArray());
-			}
+			const CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+			addMiseryChanges(aiAngryYield, aiAngryCommerce, iAngry, kTrait.getAngryYieldChangeArray(), kTrait.getAngryCommerceChangeArray());
+			addMiseryChanges(aiUnhealthyYield, aiUnhealthyCommerce, iUnhealthy, kTrait.getUnhealthyYieldChangeArray(), kTrait.getUnhealthyCommerceChangeArray());
 		}
 
 		for (iI = 0; iI < GC.getNumCivicInfos(); iI++)

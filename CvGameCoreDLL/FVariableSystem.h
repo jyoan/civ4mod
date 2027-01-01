@@ -115,6 +115,7 @@ class FVariableSystem
 		bool GetValue( const char * szVariable, const char * & pszValue ) const;
 		bool GetValue( const char * szVariable, const wchar * & pszValue ) const;
 		const FVariable * GetVariable( const char * szVariable ) const;
+		const FVariableHash::value_type * GetEntry( const char * szVariable ) const;	// added by Trait Workshop (CvSpeed.cpp)
 
 		// Variable additions/modifiers. If a variable does not exist, it will be added.
 		void SetValue( const char * szVariable, bool bValue );

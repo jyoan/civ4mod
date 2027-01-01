@@ -1628,7 +1628,6 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 	CvSelectionGroup* pSelectionGroup;
 	CvPlot* pFromPlot;
 	CvPlot* pToPlot;
-	bool bAIControl;
 
 	if (parent == NULL)
 	{
@@ -1691,6 +1690,16 @@ int pathValid(FAStarNode* parent, FAStarNode* node, int data, const void* pointe
 	{
 		return FALSE;
 	}
+
+	return getPathValidFrom(parent, pFromPlot, pSelectionGroup, finder);
+}
+
+
+// The rest of pathValid, which depends only on the plot the group leaves and is the same for its 8 neighbours (split off by Trait
+// Workshop). What depends on the next plot goes into pathValid: getPathValidFrom keeps the answer of this one (CvSpeed.cpp)
+int pathValidFrom(FAStarNode* parent, CvPlot* pFromPlot, CvSelectionGroup* pSelectionGroup, FAStar* finder)
+{
+	bool bAIControl;
 
 	if (pSelectionGroup->atPlot(pFromPlot))
 	{
@@ -1777,6 +1786,8 @@ int pathAdd(FAStarNode* parent, FAStarNode* node, int data, const void* pointer,
 
 	if (data == ASNC_INITIALADD)
 	{
+		resetPathValid();	// added by Trait Workshop (CvSpeed.cpp)
+
 		bool bMaxMoves = (gDLL->getFAStarIFace()->GetInfo(finder) & MOVE_MAX_MOVES);
 		if (bMaxMoves)
 		{

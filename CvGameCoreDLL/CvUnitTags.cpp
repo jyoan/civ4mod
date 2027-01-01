@@ -917,6 +917,30 @@ static bool isImpassablePlotPassageMatch(const CvPromotionInfo& kPromotion, int 
 	return (kPromotion.getImpassablePlotPassageTerrain(iPassage) == pPlot->getTerrainType());
 }
 
+// The promotions with ImpassablePlotPassages (added by Trait Workshop): the path finder asks for them at every impassable plot. The infos do
+// not change after the start: the list is made once
+static const std::vector<int>& getPassagePromotions()
+{
+	static std::vector<int> aiPromotions;
+	static int iNumInfos = 0;
+	int iI;
+
+	if (iNumInfos != GC.getNumPromotionInfos())
+	{
+		iNumInfos = GC.getNumPromotionInfos();
+		aiPromotions.clear();
+		for (iI = 0; iI < iNumInfos; iI++)
+		{
+			if (GC.getPromotionInfo((PromotionTypes)iI).getNumImpassablePlotPassages() > 0)
+			{
+				aiPromotions.push_back(iI);
+			}
+		}
+	}
+
+	return aiPromotions;
+}
+
 // ImpassablePlotPassages of the unit's promotions (added by Trait Workshop): the lowest damage percent of the promotions that let
 // it enter the impassable pPlot, -1 if none does. TERRAIN_PEAK stands for peak plots. Checked in the order of
 // CvPlot::isImpassable: the peak, the feature, the terrain.
@@ -940,11 +964,12 @@ int CvUnit::getImpassablePlotPassageDamage(const CvPlot* pPlot) const
 
 	ePeakTerrain = getPeakTerrain();
 
-	for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+	const std::vector<int>& aiPromotions = getPassagePromotions();
+	for (iI = 0; iI < (int)aiPromotions.size(); iI++)
 	{
-		CvPromotionInfo& kPromotion = GC.getPromotionInfo((PromotionTypes)iI);
+		CvPromotionInfo& kPromotion = GC.getPromotionInfo((PromotionTypes)aiPromotions[iI]);
 
-		if (kPromotion.getNumImpassablePlotPassages() > 0 && isHasPromotion((PromotionTypes)iI))
+		if (isHasPromotion((PromotionTypes)aiPromotions[iI]))
 		{
 			for (iJ = 0; iJ < kPromotion.getNumImpassablePlotPassages(); iJ++)
 			{
@@ -979,11 +1004,12 @@ int CvUnit::getImpassablePlotPassageMoveCost(const CvPlot* pPlot) const
 
 	ePeakTerrain = getPeakTerrain();
 
-	for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+	const std::vector<int>& aiPromotions = getPassagePromotions();
+	for (iI = 0; iI < (int)aiPromotions.size(); iI++)
 	{
-		CvPromotionInfo& kPromotion = GC.getPromotionInfo((PromotionTypes)iI);
+		CvPromotionInfo& kPromotion = GC.getPromotionInfo((PromotionTypes)aiPromotions[iI]);
 
-		if (kPromotion.getNumImpassablePlotPassages() > 0 && isHasPromotion((PromotionTypes)iI))
+		if (isHasPromotion((PromotionTypes)aiPromotions[iI]))
 		{
 			for (iJ = 0; iJ < kPromotion.getNumImpassablePlotPassages(); iJ++)
 			{
@@ -1014,11 +1040,12 @@ bool CvUnit::isImpassablePlotPassageRemoveFeature(const CvPlot* pPlot) const
 		return false;
 	}
 
-	for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
+	const std::vector<int>& aiPromotions = getPassagePromotions();
+	for (iI = 0; iI < (int)aiPromotions.size(); iI++)
 	{
-		CvPromotionInfo& kPromotion = GC.getPromotionInfo((PromotionTypes)iI);
+		CvPromotionInfo& kPromotion = GC.getPromotionInfo((PromotionTypes)aiPromotions[iI]);
 
-		if (kPromotion.getNumImpassablePlotPassages() > 0 && isHasPromotion((PromotionTypes)iI))
+		if (isHasPromotion((PromotionTypes)aiPromotions[iI]))
 		{
 			for (iJ = 0; iJ < kPromotion.getNumImpassablePlotPassages(); iJ++)
 			{
@@ -1237,6 +1264,7 @@ void CvUnit::updatePromotionCounts()
 	m_iNoDamagePenaltyCount = countPromotions(&CvPromotionInfo::isNoDamagePenalty);
 	m_iAIControlCount = countPromotions(&CvPromotionInfo::isAIControl);
 	m_iHiddenNationalityCount = countPromotions(&CvPromotionInfo::isHiddenNationality);
+	CvPlot::resetUnitIndex();	// CvSpeed.cpp
 	m_iMoveStopCount = countPromotions(&CvPromotionInfo::hasMoveStop);
 
 	// BonusAffinities of the unit type and the promotions it has
@@ -2476,6 +2504,7 @@ void CvUnit::processPromotionTraitWorkshop(PromotionTypes eIndex, int iChange, b
 			setBlockading(false);
 		}
 		m_iHiddenNationalityCount += iChange;
+		CvPlot::resetUnitIndex();	// the unit is counted in another slot (CvSpeed.cpp)
 		if (bOldHidden != isHiddenNationality() && getGroup() != NULL && getGroup()->getNumUnits() > 1)
 		{
 			joinGroup(NULL, true);

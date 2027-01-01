@@ -337,6 +337,7 @@ public:
 	int AI_cultureVictoryTechValue(TechTypes eTech) const;
 	
 	bool AI_isDoStrategy(int iStrategy) const;
+	bool AI_isStrategyHashCached() const;	// added by Trait Workshop
 	void AI_forceUpdateStrategies();
 
 	void AI_nowHasTech(TechTypes eTech);

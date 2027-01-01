@@ -18,6 +18,9 @@
 #include "CvGameTextMgr.h"
 #include "FProfiler.h"
 #include "FVariableSystem.h"
+
+const FVariableHash::value_type* findDefineEntry(const char* szName);	// added by Trait Workshop (CvSpeed.cpp)
+void resetDefineEntries();	// added by Trait Workshop (CvSpeed.cpp)
 #include "CvInitCore.h"
 
 #define COPY(dst, src, typeName) \
@@ -415,6 +418,7 @@ void CvGlobals::uninit()
 	SAFE_DELETE(m_iniInitCore);
 	gDLL->uninitGlobals();	// free globals allocated outside the dll
 	SAFE_DELETE(m_VarSystem);
+	resetDefineEntries();	// added by Trait Workshop (CvSpeed.cpp)
 
 	// already deleted outside of the dll, set to null for safety
 	m_messageQueue=NULL;
@@ -446,6 +450,7 @@ void CvGlobals::clearTypesMap()
 	if (m_VarSystem)
 	{
 		m_VarSystem->UnInit();
+		resetDefineEntries();	// added by Trait Workshop (CvSpeed.cpp)
 	}
 }
 
@@ -2698,9 +2703,8 @@ void CvGlobals::cacheGlobals()
 
 int CvGlobals::getDefineINT( const char * szName ) const
 {
-	int iReturn = 0;
-	GC.getDefinesVarSystem()->GetValue( szName, iReturn );
-	return iReturn;
+	const FVariableHash::value_type* pEntry = findDefineEntry(szName);	// changed by Trait Workshop: keeps where it was (CvSpeed.cpp)
+	return ((pEntry != NULL) ? pEntry->second->m_iValue : 0);
 }
 
 float CvGlobals::getDefineFLOAT( const char * szName ) const

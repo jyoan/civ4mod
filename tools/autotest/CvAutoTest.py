@@ -47,6 +47,7 @@ TURN_SLICES = 2			# slices between the start of a turn and what is done in it
 LOAD_SLICES = 8			# slices after a save or a load
 PRESS_SLICES = 8		# slices for a click on a popup
 PRESSES = 40			# so many clicks at most: each vote leaves two popups
+TURN_SECONDS = 120.0		# the same for one turn of the AI alone, which takes 15 seconds and more after turn 200
 WAIT_SECONDS = 60.0		# nothing has come for so long: the case ends with an error
 ANSWER_SECONDS = 10.0	# for a picture or a click by tools\run_autotest.ps1
 ALIVE_SECONDS = 2.0		# between two signs of life for tools\run_autotest.ps1
@@ -343,11 +344,11 @@ class Runner:
 
 	#### Waiting
 
-	def waitFor(self, szWhat, function):
-		fEnd = time.clock() + WAIT_SECONDS
+	def waitFor(self, szWhat, function, fSeconds = WAIT_SECONDS):
+		fEnd = time.clock() + fSeconds
 		while not function():
 			if time.clock() > fEnd:
-				raise RuntimeError('waited %d seconds for %s' % (WAIT_SECONDS, szWhat))
+				raise RuntimeError('waited %d seconds for %s' % (fSeconds, szWhat))
 			yield 0
 
 	def isHumanTurn(self, iTurn):
@@ -618,15 +619,30 @@ class Runner:
 		game.setObserveContinuous(True)
 		iFirst = game.getGameTurn()
 		iTurn = iFirst
+		bStalled = False
 		fStart = time.clock()
 		fTurn = fStart
 		while iTurn - iFirst < CvAutoTestConfig.AI_TURNS and fTurn - fStart < CvAutoTestConfig.AI_SECONDS:
 			iTurn += 1
-			for iSlices in self.waitFor('turn %d of the AI' % iTurn, lambda: game.getGameTurn() >= iTurn):
-				yield iSlices
+			try:
+				for iSlices in self.waitFor('turn %d of the AI' % iTurn, lambda: game.getGameTurn() >= iTurn, TURN_SECONDS):
+					yield iSlices
+			except RuntimeError:
+				bStalled = True
+			if bStalled:
+				for iTime in range(5):		# the same units in the same places, or units that go to and fro?
+					self.writeStalled(iTime)
+					yield 7
+				self.keepAutoSave('stalled')
+				watcher.stop()
+				watcher.write()
+				csv.close()
+				raise RuntimeError('waited %d seconds for turn %d of the AI' % (TURN_SECONDS, iTurn))
 			watcher.endTurn(iTurn)
 			fNow = time.clock()
 			self.writePlayers(csv, iTurn, fNow - fTurn)
+			if iTurn % 50 == 0:
+				self.keepAutoSave('turn%d' % iTurn)
 			if iTurn % 10 == 0:
 				self.write('  turn %d of the AI: %.1f seconds, %d players' % (iTurn, fNow - fTurn, game.countCivPlayersAlive()))
 			fTurn = fNow
@@ -636,6 +652,36 @@ class Runner:
 		csv.close()
 		self.write('AI %d turns in %.1f seconds' % (iTurn - iFirst, fTurn - fStart))
 		t.check('the AI has played alone', iTurn > iFirst, True)
+
+	def writeStalled(self, iTime):
+		'The turn of a player does not end: its units that can still move, have a mission or fight. Written several times'
+		for iPlayer in range(gc.getMAX_PLAYERS()):
+			pPlayer = gc.getPlayer(iPlayer)
+			if not pPlayer.isAlive() or not pPlayer.isTurnActive():
+				continue
+			self.write('  stalled %d: the turn of player %d, %s' % (iTime, iPlayer, gc.getLeaderHeadInfo(pPlayer.getLeaderType()).getType()))
+			(pUnit, iIter) = pPlayer.firstUnit(False)
+			while pUnit:
+				pGroup = pUnit.getGroup()
+				iMissions = pGroup.getLengthMissionQueue()
+				if pUnit.getID() == pGroup.getHeadUnit().getID() and (pGroup.readyToMove(True) or iMissions > 0 or pUnit.isFighting()):
+					szMission = ''
+					if iMissions > 0:
+						szMission = ', mission %d to %d %d' % (pGroup.getMissionType(0), pGroup.getMissionData1(0), pGroup.getMissionData2(0))
+					self.write('    %s %d at %d %d, %d in the group, moves left %d, ready %s, fighting %s, activity %d, AI %s%s' % (
+						gc.getUnitInfo(pUnit.getUnitType()).getType(), pUnit.getID(), pUnit.getX(), pUnit.getY(), pGroup.getNumUnits(), pUnit.movesLeft(),
+						bool(pGroup.readyToMove(True)), bool(pUnit.isFighting()), pGroup.getActivityType(), gc.getUnitAIInfo(pUnit.getUnitAIType()).getType(), szMission))
+				(pUnit, iIter) = pPlayer.nextUnit(iIter, False)
+
+	def keepAutoSave(self, szName):
+		'The last autosave, for a look at a stalled turn or a start for other tests: the saves of a test go away at its end'
+		szFolder = os.path.join(os.path.dirname(CvAutoTestConfig.QUICK_FOLDER), 'auto')
+		aNewest = [(os.path.getmtime(os.path.join(szFolder, szFile)), szFile) for szFile in os.listdir(szFolder)]	# not szName: Python 2.4 keeps the last one
+		aNewest.sort()
+		if aNewest:
+			szPath = os.path.join(os.path.dirname(CvAutoTestConfig.CSV_PATH), 'AutoTest_%s.CivBeyondSwordSave' % szName)
+			writeFile(szPath, readFile(os.path.join(szFolder, aNewest[-1][1])))
+			self.write('  the last autosave, %s, is now %s' % (aNewest[-1][1], os.path.basename(szPath)))
 
 	def writePlayers(self, csv, iTurn, fSeconds):
 		for iPlayer in range(gc.getMAX_CIV_PLAYERS()):

@@ -2046,7 +2046,7 @@ void CvXMLLoadUtility::SetVariableListTagPair(int **ppiList, const TCHAR* szRoot
 						{
 							iIndexVal = FindInInfoClass(szTextVal);
 
-							if (iIndexVal != -1)
+							if (isValidListIndex(iIndexVal, iInfoBaseLength, szTextVal))	// changed by Trait Workshop (CvSpeed.cpp)
 							{
 								GetNextXmlVal(&piList[iIndexVal]);
 							}
@@ -2114,7 +2114,7 @@ void CvXMLLoadUtility::SetVariableListTagPair(bool **ppbList, const TCHAR* szRoo
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal = FindInInfoClass(szTextVal);
-							if (iIndexVal != -1)
+							if (isValidListIndex(iIndexVal, iInfoBaseLength, szTextVal))	// changed by Trait Workshop (CvSpeed.cpp)
 							{
 								GetNextXmlVal(&pbList[iIndexVal]);
 							}
@@ -2182,7 +2182,7 @@ void CvXMLLoadUtility::SetVariableListTagPair(float **ppfList, const TCHAR* szRo
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal = FindInInfoClass(szTextVal);
-							if (iIndexVal != -1)
+							if (isValidListIndex(iIndexVal, iInfoBaseLength, szTextVal))	// changed by Trait Workshop (CvSpeed.cpp)
 							{
 								GetNextXmlVal(&pfList[iIndexVal]);
 							}
@@ -2250,7 +2250,7 @@ void CvXMLLoadUtility::SetVariableListTagPair(CvString **ppszList, const TCHAR* 
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal = FindInInfoClass(szTextVal);
-							if (iIndexVal != -1)
+							if (isValidListIndex(iIndexVal, iInfoBaseLength, szTextVal))	// changed by Trait Workshop (CvSpeed.cpp)
 							{
 								GetNextXmlVal(pszList[iIndexVal]);
 							}
@@ -2318,7 +2318,7 @@ void CvXMLLoadUtility::SetVariableListTagPair(int **ppiList, const TCHAR* szRoot
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal = GC.getTypesEnum(szTextVal);
-							if (iIndexVal != -1)
+							if (isValidListIndex(iIndexVal, iTagListLength, szTextVal))	// changed by Trait Workshop (CvSpeed.cpp)
 							{
 								GetNextXmlVal(&piList[iIndexVal]);
 							}
@@ -2387,7 +2387,7 @@ void CvXMLLoadUtility::SetVariableListTagPairForAudioScripts(int **ppiList, cons
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal =	GC.getTypesEnum(szTextVal);
-							if (iIndexVal != -1)
+							if (isValidListIndex(iIndexVal, iTagListLength, szTextVal))	// changed by Trait Workshop (CvSpeed.cpp)
 							{
 								GetNextXmlVal(szTemp);
 								if ( szTemp.GetLength() > 0 )
@@ -2459,7 +2459,7 @@ void CvXMLLoadUtility::SetVariableListTagPairForAudioScripts(int **ppiList, cons
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal = FindInInfoClass(szTextVal);
-							if (iIndexVal != -1)
+							if (isValidListIndex(iIndexVal, iInfoBaseLength, szTextVal))	// changed by Trait Workshop (CvSpeed.cpp)
 							{
 								GetNextXmlVal(szTemp);
 								if ( szTemp.GetLength() > 0 )
@@ -2531,7 +2531,7 @@ void CvXMLLoadUtility::SetVariableListTagPair(bool **ppbList, const TCHAR* szRoo
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal =	GC.getTypesEnum(szTextVal);
-							if (iIndexVal != -1)
+							if (isValidListIndex(iIndexVal, iTagListLength, szTextVal))	// changed by Trait Workshop (CvSpeed.cpp)
 							{
 								GetNextXmlVal(&pbList[iIndexVal]);
 							}
@@ -2599,7 +2599,7 @@ void CvXMLLoadUtility::SetVariableListTagPair(CvString **ppszList, const TCHAR* 
 						if (GetChildXmlVal(szTextVal))
 						{
 							iIndexVal =	GC.getTypesEnum(szTextVal);
-							if (iIndexVal != -1)
+							if (isValidListIndex(iIndexVal, iTagListLength, szTextVal))	// changed by Trait Workshop (CvSpeed.cpp)
 							{
 								GetNextXmlVal(pszList[iIndexVal]);
 							}

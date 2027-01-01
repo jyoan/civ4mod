@@ -145,3 +145,6 @@ This does not apply to the parts made by others:
 - Kael and the team of Fall from Heaven 2: the spell system, and the names of
   several tags (the effects of resources, improvements and promotions).
 - The team of Caveman2Cosmos: the names of several tags.
+- FastBtS(Mikado_ex): the improvements that make the turns of the AI shorter.
+  Many thanks to Mikado_ex for the permission. Some of them were written after
+  the description of the Sloptimized SDK.

@@ -29,6 +29,7 @@ The code of the mod is mostly in its own files. Copy them into your source folde
 | `CvStartBias.h`, `CvStartBias.cpp` | The start bias of the civilizations and the traits, for `CvPlayer::findStartingPlot`. |
 | `CvInterfaceTags.cpp` | The interface: the clicks and the help of the widgets (`CvDLLWidgetData`), the popups (`CvDLLButtonPopup`), the messages between the computers (`CvNetModNetMessage`) and the plots picked for a build (`CvGame`). |
 | `CvInfosReadUtils.h`, `CvGameTextMgrUtils.h` | Helpers shared by several files: reading lists of tags from the XML and the cache, and parts of the help texts. |
+| `CvSpeed.cpp` | The shorter turns of the AI, from FastBtS(Mikado_ex) (see "Shorter turns of the AI" in [misc.md](misc.md)). `pathValidFrom` (`CvGameCoreUtils.cpp`) is the part of `pathValid` that depends only on the plot the group leaves: put a condition about the next plot into `pathValid`. |
 | `CvInfoBlocks.cpp` | The tags of the mod in the info classes: their default values, the arrays that the destructors free, the reading from the XML and the cache (see "Infos" below). |
 | `CvSaveBlocks.cpp` | The data of the mod in the classes of the game: its initialization and its block in the saves (see "The members of the classes of the game" and "Saves" below). |
 | `CvSaveLegacy.cpp` | Loading the saves of Trait Workshop before 3.0. **Leave it out** (see "Saves"). |

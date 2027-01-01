@@ -4871,7 +4871,10 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 
 	szBuffer = GC.getGoodyInfo(eGoody).getDescription();
 
-	iGold = GC.getGoodyInfo(eGoody).getGold() + GC.getGameINLINE().getSorenRandNum(GC.getGoodyInfo(eGoody).getGoldRand1(), "Goody Gold 1") + GC.getGameINLINE().getSorenRandNum(GC.getGoodyInfo(eGoody).getGoldRand2(), "Goody Gold 2");
+	// One random number per statement, in the order the compiler had for the expression of BtS (changed by Trait Workshop)
+	iGold = GC.getGameINLINE().getSorenRandNum(GC.getGoodyInfo(eGoody).getGoldRand2(), "Goody Gold 2");
+	iGold += GC.getGameINLINE().getSorenRandNum(GC.getGoodyInfo(eGoody).getGoldRand1(), "Goody Gold 1");
+	iGold += GC.getGoodyInfo(eGoody).getGold();
 	iGold  = (iGold * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent()) / 100;
 
 	if (iGold != 0)
@@ -6196,8 +6199,11 @@ RouteTypes CvPlayer::getBestRoute(CvPlot* pPlot) const
 	iBestValue = 0;
 	eBestRoute = NO_ROUTE;
 
-	for (iI = 0; iI < GC.getNumBuildInfos(); iI++)
+	int iNumRouteBuilds = 0;
+	const BuildTypes* aeRouteBuilds = getRouteBuilds(iNumRouteBuilds);	// changed by Trait Workshop: not all the builds (CvSpeed.cpp)
+	for (int iRouteBuild = 0; iRouteBuild < iNumRouteBuilds; iRouteBuild++)
 	{
+		iI = aeRouteBuilds[iRouteBuild];
 		eRoute = ((RouteTypes)(GC.getBuildInfo((BuildTypes)iI).getRoute()));
 
 		if (eRoute != NO_ROUTE)

@@ -173,8 +173,10 @@ void CvUnit::init(int iID, UnitTypes eUnit, UnitAITypes eUnitAI, PlayerTypes eOw
 	}
 
 	FAssertMsg((GC.getNumTraitInfos() > 0), "GC.getNumTraitInfos() is less than or equal to zero but is expected to be larger than zero in CvUnit::init");
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeHeldTraits = GET_PLAYER(getOwnerINLINE()).getHeldTraits();	// changed by Trait Workshop: not all the traits
+	for (int iHeld = 0; iHeld < (int)aeHeldTraits.size(); iHeld++)
 	{
+		iI = aeHeldTraits[iHeld];
 		if (GET_PLAYER(getOwnerINLINE()).hasTrait((TraitTypes)iI))
 		{
 			for (iJ = 0; iJ < GC.getNumPromotionInfos(); iJ++)
@@ -4673,8 +4675,10 @@ bool CvUnit::airBomb(int iX, int iY)
 	{
 		if (pPlot->getImprovementType() != NO_IMPROVEMENT)
 		{
-			if (GC.getGameINLINE().getSorenRandNum(airBombCurrRate(), "Air Bomb - Offense") >=
-					GC.getGameINLINE().getSorenRandNum(GC.getImprovementInfo(pPlot->getImprovementType()).getAirBombDefense(), "Air Bomb - Defense"))
+			// One random number per statement, in the order the compiler had for the expression of BtS (changed by Trait Workshop)
+			int iBombDefense = GC.getGameINLINE().getSorenRandNum(GC.getImprovementInfo(pPlot->getImprovementType()).getAirBombDefense(), "Air Bomb - Defense");
+			int iBombOffense = GC.getGameINLINE().getSorenRandNum(airBombCurrRate(), "Air Bomb - Offense");
+			if (iBombOffense >= iBombDefense)
 			{
 				szBuffer = gDLL->getText("TXT_KEY_MISC_YOU_UNIT_DESTROYED_IMP", getNameKey(), GC.getImprovementInfo(pPlot->getImprovementType()).getTextKeyWide());
 				gDLL->getInterfaceIFace()->addMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_PILLAGE", MESSAGE_TYPE_INFO, getButton(), (ColorTypes)GC.getInfoTypeForString("COLOR_GREEN"), pPlot->getX_INLINE(), pPlot->getY_INLINE());

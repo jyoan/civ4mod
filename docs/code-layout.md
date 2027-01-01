@@ -24,6 +24,16 @@ CLAUDE.md の「セーブデータ」「Mod の設計方針」の補足。C++ �
 - BtS のファイルの `static` の補助関数・変数をほかのファイルからも使うときは、クラスの `static` メンバーにするか、宣言を共有のヘッダー（`CvInfosReadUtils.h` など）に書く
 - BtS の関数の中（AI の評価・説明文・ルールの判定）に足すコードは、3 行ほどまでならそのまま書く。それより長いときは、関数にして上のファイルに置き、BtS の関数には呼び出しの 1 行（`iValue += AI_〜();` など）だけを書く。BtS の途中の変数は引数で渡し、変えるものは参照で受け取る
 
+### 速さ（`CvSpeed.cpp`）
+
+AI のターンの時間の半分以上は、この Mod が「すべての志向（約 300）を調べるループ」に使っていた（2027-01-02 に `tools\profile_game.py` で計測）。
+
+- **志向の値を調べる関数は `getHeldTraits()` を回す**。`for (iI = 0; iI < GC.getNumTraitInfos(); iI++) if (hasTrait(...))` と書かない。例外は、ループの中で志向を増減させうる処理（フック・`processTrait`）: 一覧が途中で作り直される
+- `pathValid` は `pathValidFrom`（出発するタイルだけで決まる部分。8 方向で 1 回だけ計算する）を呼ぶ。出発するタイルだけで決まる条件は `pathValidFrom` に足す。隣のタイルによる条件は `pathValid` に足す
+- `isEnemyUnitNear` は、ユニットの位置の索引（8 × 8 タイルごと）を見る。ユニットを誰が敵とみなすかを変える規則（国籍を隠すなど）を足すときは、`isUnitIndexHostile` と、値が変わる所の `resetUnitIndex` も直す
+- 1 つの文で `getSorenRandNum` を 2 回呼ばない（引く順序をコンパイラが決めるため、ビルドの設定で結果が変わる）
+- 速さだけの変更は、`tools\compare_dll.py` で、変更前の DLL と全状態が一致することを確かめる
+
 ### コンパイラの上限に達しているファイル
 
 次のファイルには `.def` を足せない。足す先を変える。
@@ -33,6 +43,8 @@ CLAUDE.md の「セーブデータ」「Mod の設計方針」の補足。C++ �
 | `CyPlayerInterface1.cpp`・`CyPlayerInterface2.cpp` | C1067 | `CyPlayer` は `CyPlayerInterface3.cpp` |
 | `CyCityInterface1.cpp` | C1067 | `CyCity` は `CyCityInterface2.cpp` |
 | `CyInfoInterface3.cpp` | C1204（同じファイルの別の関数に分けても出る） | `CvTraitInfo` は `CyInfoInterface4.cpp` の `CyInfoPythonInterfaceTrait2` |
+
+`CyInfoInterface3.cpp` は、`.def` を足さなくても、共通のヘッダー（`CvGameCoreUtils.h` など）に新しい型のテンプレート（`std::vector<BuildTypes>` など）が 1 つ増えただけで上限を超えた（2027-01-02）。共通のヘッダーの宣言には、すでに使っている型を使う。
 
 ## セーブデータ
 

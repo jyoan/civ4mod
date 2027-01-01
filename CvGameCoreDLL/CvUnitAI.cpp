@@ -472,6 +472,18 @@ void CvUnitAI::AI_upgrade()
 	UnitAITypes eUnitAI = AI_getUnitAIType();
 	CvArea* pArea = area();
 
+	// Only the unit types it can be upgraded to (added by Trait Workshop, CvSpeed.cpp)
+	std::vector<UnitTypes> aeUpgrades;
+	if (kPlayer.AI_isStrategyHashCached() && !isReadyForUpgrade())
+	{
+		return;
+	}
+	getUpgradeUnits(aeUpgrades);
+	if (aeUpgrades.empty())
+	{
+		return;
+	}
+
 	int iCurrentValue = kPlayer.AI_unitValue(getUnitType(), eUnitAI, pArea);
 	
 	for (int iPass = 0; iPass < 2; iPass++)
@@ -479,8 +491,9 @@ void CvUnitAI::AI_upgrade()
 		int iBestValue = 0;
 		UnitTypes eBestUnit = NO_UNIT;
 
-		for (int iI = 0; iI < GC.getNumUnitInfos(); iI++)
+		for (int iUpgrade = 0; iUpgrade < (int)aeUpgrades.size(); iUpgrade++)	// changed by Trait Workshop
 		{
+			int iI = aeUpgrades[iUpgrade];
 			if ((iPass > 0) || GC.getUnitInfo((UnitTypes)iI).getUnitAIType(AI_getUnitAIType()))
 			{
 				int iNewValue = kPlayer.AI_unitValue(((UnitTypes)iI), eUnitAI, pArea);

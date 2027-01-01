@@ -29,6 +29,7 @@ Mod のコードの大部分は、Mod 自身のファイルにあります。自
 | `CvStartBias.h`、`CvStartBias.cpp` | 文明と志向の開始位置の偏り。`CvPlayer::findStartingPlot` が使います。 |
 | `CvInterfaceTags.cpp` | 画面の部分: ウィジェットのクリックとヘルプ（`CvDLLWidgetData`）、ポップアップ（`CvDLLButtonPopup`）、コンピューターの間のメッセージ（`CvNetModNetMessage`）、作業のタイル選び（`CvGame`）。 |
 | `CvInfosReadUtils.h`、`CvGameTextMgrUtils.h` | 複数のファイルで共有する補助関数: XML とキャッシュからタグの一覧を読む関数、説明文の部品。 |
+| `CvSpeed.cpp` | AI のターンの短縮。FastBtS(Mikado_ex) の改善を取り込んだもの（[misc.md](misc.md) の「AI のターンの短縮」）。`pathValidFrom`（`CvGameCoreUtils.cpp`）は、`pathValid` のうち出発するタイルだけで決まる部分です。進む先のタイルに関する条件は `pathValid` に足してください。 |
 | `CvInfoBlocks.cpp` | Info のクラスの Mod のタグ: 初期値、デストラクタで解放する配列、XML とキャッシュからの読み込み（下の「Info」を参照）。 |
 | `CvSaveBlocks.cpp` | ゲームのクラスにある Mod のデータ: その初期化と、セーブの中のブロック（下の「ゲームのクラスのメンバー」と「セーブ」を参照）。 |
 | `CvSaveLegacy.cpp` | 3.0 より前の Trait Workshop のセーブの読み込み。**組み込みません**（「セーブ」を参照）。 |

@@ -58,12 +58,10 @@ AttitudeTypes CvPlayer::getExcommunicationAttitude() const
 		return NO_ATTITUDE;
 	}
 
-	for (iI = 0; iI < GC.getNumTraitInfos(); iI++)
+	const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+	for (iI = 0; iI < (int)aeTraits.size(); iI++)
 	{
-		if (hasTrait((TraitTypes)iI))
-		{
-			iBest = std::max(iBest, GC.getTraitInfo((TraitTypes)iI).getExcommunicationAttitude());
-		}
+		iBest = std::max(iBest, GC.getTraitInfo(aeTraits[iI]).getExcommunicationAttitude());
 	}
 
 	return (AttitudeTypes)iBest;
