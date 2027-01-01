@@ -5077,7 +5077,7 @@
 			<Pillage>
 				<bNoMoveCost>1</bNoMoveCost>
 				<iHealPercent>25</iHealPercent>
-				<iExperience>3</iExperience>
+				<iExperience>1</iExperience>
 			</Pillage>
 			<Button>Art/Interface/Buttons/Promotions/PROMOTION_RAIDING.dds</Button>
 		</PromotionInfo>

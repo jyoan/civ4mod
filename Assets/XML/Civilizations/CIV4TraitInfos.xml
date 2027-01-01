@@ -5446,8 +5446,8 @@
 			<Description>TXT_KEY_TRAIT_GRAND_EMBASSY</Description>
 			<ShortDescription>TXT_KEY_TRAIT_GRAND_EMBASSY_SHORT</ShortDescription>
 			<KnownTechCost>
-				<iModifier>-10</iModifier>
-				<iLimit>-75</iLimit>
+				<iModifier>-5</iModifier>
+				<iLimit>-40</iLimit>
 			</KnownTechCost>
 		</TraitInfo>
 		<TraitInfo>

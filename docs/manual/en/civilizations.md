@@ -546,7 +546,7 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 - In short: cold land becomes strength. Fewer but larger cities with wide areas.
 
 **Peter** (Philosophical, Expansive): **Grand Embassy** (`TRAIT_GRAND_EMBASSY`)
-- Effect: -10% research cost for each civilization you have met that knows the technology (at most -75%).
+- Effect: -5% research cost for each civilization you have met that knows the technology (at most -40%).
 - In short: an emperor who catches up by learning from others. The further behind in a technology, the cheaper it is.
 
 **Catherine** (Creative, Imperialistic): **Enlightened Absolutism** (`TRAIT_ENLIGHTENED_ABSOLUTISM`)
@@ -596,7 +596,7 @@ This is the Native America of 2.0 (renamed in v3; the People of the Forest and t
 - In short: raiding inland up the rivers. Mobility with no border between sea and land.
 
 **Ragnar** (Financial, Aggressive): **Raiding** (`TRAIT_RAIDING`)
-- Effect: land combat units pillage without using moves, heal when they pillage, and get +3 experience for pillaging an improvement outside your territory.
+- Effect: land combat units pillage without using moves, heal when they pillage, and get +1 experience for pillaging an improvement outside your territory.
 - In short: a king whose army grows by plunder. Land from the longships and grow stronger while raiding.
 
 **Erik the Red** (Expansive, Maritime; v3): **Greenland** (`TRAIT_GREEN_ISLAND`)
