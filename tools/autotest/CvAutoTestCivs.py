@@ -732,6 +732,51 @@ def bankOfEngland(t):
 	yield 0
 
 
+def greatExhibition(t):
+	"""Victoria: a world wonder gives great person points, no research. Her project needs Steam Power; finished, she gets what 3 civilizations
+	know, at once and later, and the city gains culture for each of the great people born in the world"""
+	import CvHookUtils
+	pCity = join('LEADER_VICTORIA', 'CIVILIZATION_ENGLAND', 18, 2)
+	pPlayer = gc.getPlayer(NEW)
+	checkTraits(t, 'IMPERIALIST FINANCIAL GREAT_EXHIBITION SUN_NEVER_SETS')
+	iResearch = pCity.getBaseCommerceRate(CommerceTypes.COMMERCE_RESEARCH)
+	pCity.setNumRealBuilding(findType('BUILDING_STONEHENGE'), 1)
+	t.check('research for a world wonder', pCity.getBaseCommerceRate(CommerceTypes.COMMERCE_RESEARCH) - iResearch, 0)
+	eProject = findType('PROJECT_CRYSTAL_PALACE')
+	def canCreate():
+		return bool(pCity.canCreate(eProject, False, False))
+	bBefore = canCreate()
+	giveTech(NEW, 'TECH_STEAM_POWER')
+	t.check('the project without and with Steam Power', (bBefore, canCreate()), (False, True))
+	giveTech(HUMAN, 'TECH_STEAM_POWER')
+	t.check('for another civilization', bool(gc.getPlayer(HUMAN).getCapitalCity().canCreate(eProject, False, False)), False)
+	(szAll, szTwo) = ('TECH_MONARCHY', 'TECH_DRAMA')
+	for iPlayer in (HUMAN, INDIA, MANSA):
+		giveTech(iPlayer, szAll)
+		if iPlayer != MANSA:
+			giveTech(iPlayer, szTwo)
+	t.check('known by 3, by 2, before the project', (hasTech(NEW, szAll), hasTech(NEW, szTwo)), (False, False))
+	iBorn = CvHookUtils.countGreatPeopleBorn()
+	eArtist = findType('UNIT_ARTIST')
+	for (iPlayer, iNum) in ((NEW, 1), (HUMAN, 2), (INDIA, 3)):
+		pCapital = gc.getPlayer(iPlayer).getCapitalCity()
+		for i in range(iNum):
+			pCapital.createGreatPeople(eArtist, True, False)
+	pCity.createGreatPeople(eArtist, False, False)		# a free one
+	t.check('great people born in the world', CvHookUtils.countGreatPeopleBorn() - iBorn, 6)
+	iCulture = pCity.getCulture(NEW)
+	pCity.clearOrderQueue()
+	pCity.pushOrder(OrderTypes.ORDER_CREATE, eProject, -1, False, False, True, True)
+	pCity.popOrder(0, True, False)
+	iPercent = gc.getGameSpeedInfo(CyGame().getGameSpeedType()).getUnitGreatWorkPercent()
+	t.check('culture of the city', pCity.getCulture(NEW) - iCulture, (iBorn + 6) * 100 * iPercent / 100)
+	t.check('known by 3, by 2, with the project', (hasTech(NEW, szAll), hasTech(NEW, szTwo)), (True, False))
+	giveTech(MANSA, szTwo)
+	t.check('when the third one learns it', hasTech(NEW, szTwo), True)
+	t.check('a second time', canCreate(), False)
+	yield 0
+
+
 def worldNotEnough(t):
 	"""Philip II of Spain: 12 zones of the map from west to east, and the capital gets 5 % production and commerce for each one with a city. A zone
 	with fewer than 10 plots of land counts once a ship has been there. A golden age when all of them count"""
@@ -1676,7 +1721,7 @@ def cityOfFlowers(t):
 
 
 CIVS = [secretOfIron, bushidoAndKokudaka, astronomicalDiaries, hydraulicCity, ranks, themata, fiveEmperors, imperialEstates, countingCoup, treatyOfKadesh, hallOfWorthies,
-	lakeCapital, greenIsland, corvee, sunKing, emancipation, godKingWorks, bloodAndIron, bankOfEngland, worldNotEnough, shoreOfDilmun, divineWind,
+	lakeCapital, greenIsland, corvee, sunKing, emancipation, godKingWorks, bloodAndIron, bankOfEngland, greatExhibition, worldNotEnough, shoreOfDilmun, divineWind,
 	lawOfWarAndPeace, goldenDonkey, newPairs, twelveLabors, cityOfFlowers, blackHills, steppeUnity, finestHour, cosmopolitanism, palaceStores, uniqueUnits,
 	tributeShip, uniqueBuildings]
 CASES = CASES + CIVS

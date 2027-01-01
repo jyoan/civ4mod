@@ -220,8 +220,8 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 - In short: any warship can become a privateer. Even in peace, you can raid the sea trade of others in disguise.
 
 **Victoria** (Imperialistic, Financial): **Great Exhibition** (`TRAIT_GREAT_EXHIBITION`)
-- Effect: +1 research in all cities for each world wonder you have. A world wonder completed by production gives its city 10 turns of the great person points of the wonder.
-- In short: world wonders make research and great people. The more wonders, the higher the science of the whole country.
+- Effect: a world wonder completed by production gives its city 10 turns of the great person points of the wonder. When the unique project, the Crystal Palace Exhibition (Steam Power, cost 1000), is finished, you get every technology known to 3 civilizations you have met for the rest of the game, and the city gains 100 culture (scaled by game speed) for each of the great people born in the world so far.
+- In short: a queen who gathers the technologies and the great minds of the world in London. Wonders bring great people, and in the age of steam the exhibition makes the work of the world your own.
 
 **Churchill** (Charismatic, Protective): **Never Surrender** (`TRAIT_FINEST_HOUR`)
 - Effect: +15% production in all cities while at war with a civilization that declared war on you, or while your enemies together have more military power than you (v3). Another +15% while enemy land units are in your territory (v3). Air units get Interception I.

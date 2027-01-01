@@ -5317,13 +5317,9 @@
 			<Type>TRAIT_GREAT_EXHIBITION</Type>
 			<Description>TXT_KEY_TRAIT_GREAT_EXHIBITION</Description>
 			<ShortDescription>TXT_KEY_TRAIT_GREAT_EXHIBITION_SHORT</ShortDescription>
+			<!-- the effect of PROJECT_CRYSTAL_PALACE, which needs this trait: the same numbers as there -->
+			<Help>TXT_KEY_TRAIT_GREAT_EXHIBITION_HELP</Help>
 			<iWonderGreatPeopleTurns>10</iWonderGreatPeopleTurns>
-			<GlobalWorldWonderCommerceChanges>
-				<iCommerce>0</iCommerce>
-				<iCommerce>1</iCommerce>
-				<iCommerce>0</iCommerce>
-				<iCommerce>0</iCommerce>
-			</GlobalWorldWonderCommerceChanges>
 		</TraitInfo>
 		<TraitInfo>
 			<Type>TRAIT_AGE_OF_PERICLES</Type>

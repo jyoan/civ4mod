@@ -1430,5 +1430,45 @@
 				</Action>
 			</Actions>
 		</ProjectInfo>
+		<ProjectInfo>
+			<Type>PROJECT_CRYSTAL_PALACE</Type>
+			<Description>TXT_KEY_PROJECT_CRYSTAL_PALACE</Description>
+			<Civilopedia>TXT_KEY_PROJECT_CRYSTAL_PALACE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_PROJECT_CRYSTAL_PALACE_STRATEGY</Strategy>
+			<VictoryPrereq>NONE</VictoryPrereq>
+			<TechPrereq>TECH_STEAM_POWER</TechPrereq>
+			<PrereqOrTraits>
+				<TraitType>TRAIT_GREAT_EXHIBITION</TraitType>
+			</PrereqOrTraits>
+			<AnyonePrereqProject>NONE</AnyonePrereqProject>
+			<iMaxGlobalInstances>-1</iMaxGlobalInstances>
+			<iMaxTeamInstances>1</iMaxTeamInstances>
+			<iCost>1000</iCost>
+			<iNukeInterception>0</iNukeInterception>
+			<iTechShare>3</iTechShare>
+			<EveryoneSpecialUnit>NONE</EveryoneSpecialUnit>
+			<EveryoneSpecialBuilding>NONE</EveryoneSpecialBuilding>
+			<bSpaceship>0</bSpaceship>
+			<bAllowsNukes>0</bAllowsNukes>
+			<Button>,Art/Interface/Buttons/TechTree/Steam Power.dds,Art/Interface/Buttons/TechTree_Atlas.dds,1,12</Button>
+			<PrereqProjects/>
+			<VictoryThresholds/>
+			<VictoryMinThresholds/>
+			<iVictoryDelayPercent>0</iVictoryDelayPercent>
+			<iSuccessRate>0</iSuccessRate>
+			<BonusProductionModifiers/>
+			<CreateSound/>
+			<MovieDefineTag>NONE</MovieDefineTag>
+			<Actions>
+				<Action>
+					<When>OnBuilt</When>
+					<Do>
+						<Python>addCultureForGreatPeople(pCity, 100)</Python>
+						<PythonText>TXT_KEY_ACTION_CRYSTAL_PALACE</PythonText>
+					</Do>
+					<iAIValue>30</iAIValue>
+				</Action>
+			</Actions>
+		</ProjectInfo>
 	</ProjectInfos>
 </Civ4ProjectInfo>

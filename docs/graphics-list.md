@@ -1244,3 +1244,17 @@ v3 で足した文明・指導者の画像をまとめて Codex に依頼する�
 | UNIT_FLORENCE_CONDOTTIERE | an Italian mercenary captain of the 1430s in full plate armour and a large round red hat, on a white horse, holding a commander's baton | 兜の騎士と見分けられるように、大きな丸い帽子と指揮棒を描く |
 | BUILDING_FLORENCE_BOTTEGA | a Renaissance workshop open to a street, an unfinished painting on an easel, a marble bust and a small furnace glowing at the back | 溶鉱炉と見分けられるように、絵と胸像を手前に大きく描く |
 | PROMOTION_CONDOTTA | a rolled parchment contract with a red wax seal beside three gold coins, flat bright shapes | 人は描かない |
+
+## AX. 水晶宮の万国博覧会（2027-01-01）
+
+`civ-design` のヴィクトリアの固有プロジェクトの分。仕様と作り方は J・K と同じ。画像は `art-src/exhibition/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/exhibition/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| PROJECT_CRYSTAL_PALACE（水晶宮の万国博覧会） | `Buttons/Projects/` | 蒸気機関（技術） | 共通（ボタン） |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| PROJECT_CRYSTAL_PALACE | the Crystal Palace of 1851, a long hall of white iron and glass with a high arched transept, small flags of many nations along the roof, a green park in front | 中央のアーチの屋根を大きく描く |

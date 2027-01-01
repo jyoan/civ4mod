@@ -41,7 +41,7 @@
 | RAMESSES | 我が名はオジマンディアス `ETERNAL_MONUMENTS` | NoObsolescence （世界遺産13種など） |
 | **ENGLAND** | 日の沈まぬ帝国 `SUN_NEVER_SETS` | UnitCombatProductionModifiers {UNITCOMBAT_NAVAL iProductionModifier=25}<br>FreePromotionSets {{{PROMOTION_SUN_NEVER_SETS bFreePromotion=1}} bFreePromotionAllUnitCombats=1 {DOMAIN_LAND DOMAIN_SEA}} {{{PROMOTION_ROYAL_NAVY bFreePromotion=1} {PROMOTION_COMBAT1 bFreePromotion=1}} {{UNITCOMBAT_NAVAL bFreePromotionUnitCombat=1}}}<br>昇進 SUN_NEVER_SETS: ConditionalCombat iOverseas=15<br>昇進 ROYAL_NAVY: iMovesChange 1 |
 | ELIZABETH | 私掠免状 `LETTERS_OF_MARQUE` | FreePromotionSets {{{PROMOTION_BLUE_WATER bFreePromotion=1}} {UNITCLASS_CARAVEL UNITCLASS_GALLEON UNITCLASS_FRIGATE UNITCLASS_SHIP_OF_THE_LINE UNITCLASS_TRANSPORT UNITCLASS_DESTROYER UNITCLASS_BATTLESHIP UNITCLASS_MISSILE_CRUISER UNITCLASS_STEALTH_DESTROYER UNITCLASS_SUBMARINE UNITCLASS_ATTACK_SUBMARINE UNITCLASS_CARRIER}} |
-| VICTORIA | 万国博覧会 `GREAT_EXHIBITION` | iWonderGreatPeopleTurns 10<br>GlobalWorldWonderCommerceChanges [0,1,0,0] |
+| VICTORIA | 万国博覧会 `GREAT_EXHIBITION` | iWonderGreatPeopleTurns 10 |
 | CHURCHILL | ネバーサレンダー `FINEST_HOUR` | FreePromotionSets {{{PROMOTION_INTERCEPTION1 bFreePromotion=1}} {{UNITCOMBAT_AIR bFreePromotionUnitCombat=1}}} |
 | CHURCHILL | →最も輝ける時（戦時） `FINEST_HOUR_WAR` | YieldModifiers [0,15,0] |
 | CHURCHILL | →我らは海岸で戦う（侵攻時） `FINEST_HOUR_INVADED` | YieldModifiers [0,15,0] |

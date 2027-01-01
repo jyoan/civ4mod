@@ -133,6 +133,16 @@ def aiStopsWorld(t):
 	yield until(t, 'the curse of Macha', 60, lambda: gc.getGame().getProjectCreatedCount(eProject) > 0)
 
 
+def aiHoldsExhibition(t):
+	'Victoria makes the project of the Great Exhibition'
+	pCity = join('LEADER_VICTORIA', 'CIVILIZATION_ENGLAND', 18, 2)
+	noOtherWars()
+	makeRich(pCity, 100)
+	giveTech(NEW, 'TECH_STEAM_POWER')
+	eProject = findType('PROJECT_CRYSTAL_PALACE')
+	yield until(t, 'the Great Exhibition', 60, lambda: gc.getGame().getProjectCreatedCount(eProject) > 0)
+
+
 def aiAdoptsHeir(t):
 	'Nerva adopts Trajan'
 	pCity = join('LEADER_NERVA', 'CIVILIZATION_ROME', 18, 2)
@@ -255,5 +265,5 @@ def aiSeeksTimeZones(t):
 	yield 0
 
 
-AIUSE = [aiErasesReligion, aiHiresWar, aiBuysCity, aiBesiegesCity, aiProvokesWar, aiStopsWorld, aiAdoptsHeir, aiMakesLaws, aiEnfeoffs,
+AIUSE = [aiErasesReligion, aiHiresWar, aiBuysCity, aiBesiegesCity, aiProvokesWar, aiStopsWorld, aiHoldsExhibition, aiAdoptsHeir, aiMakesLaws, aiEnfeoffs,
 	aiBuildsChinampas, aiFarmsRivers, aiSettlesOcean, aiSettlesTundra, aiSeeksTimeZones]

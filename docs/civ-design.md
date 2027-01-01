@@ -99,7 +99,7 @@
 | 昇進の `ConditionalCombat/iOverseas`、艦船への `iMovesChange` の昇進と戦闘術Ⅰ、`UnitCombatProductionModifiers` の海洋 | イギリス |
 | 都市のタイルを丘陵にする（`PyOnCityFounded` の `makeCityPlotHills`） | エチオピア |
 | `Conscription` の一式（`iMaxConscript`・`iPopulationModifier`・`iMinCityPopulationChange`・`iMinCulturePercentChange`・`iPopAngerChange`・`iAngerLengthPercent`・`bNoExperiencePenalty`） | ズールー |
-| `GlobalWorldWonderCommerceChanges` の研究、`iWonderGreatPeopleTurns` | ヴィクトリア |
+| プロジェクトの `iTechShare`（技術共有）、`addCultureForGreatPeople`（世界の偉人の数だけ文化）、`iWonderGreatPeopleTurns` | ヴィクトリア |
 | `iGoldenAgeModifier`、`GoldenAge/iGreatPeopleRateModifier`、`PyOnGreatPersonBorn` の `extendGoldenAge`、`bGoldenAge` + `CommerceModifiers` の文化 | ペリクレス |
 | 昇進の `CombatSpoils/iGoldStealPercent`・`CombatSpoils/iGoldPerStrength`（2026-11-28 に `CombatSpoils/iGold` から替えた） | ブレヌス |
 | `NoObsolescence/SpecialBuildings` の僧院、`PyOnReligionFounded`、`PyOnBuildingBuilt` の僧院で宣教師、`SpecialBuildingProductionModifiers` の大聖堂 | ユスティニアヌス1世 |
@@ -303,7 +303,7 @@
 | イギリス（文明） | 日の沈まぬ帝国: 海外（首都と別の地域）で戦うユニットの戦闘力 +15%。艦船の移動力 +1。艦船の生産 +25%、艦船に戦闘術Ⅰ（2026-11-28。作業船は兵科がないので対象外） | 昇進の `ConditionalCombat/iOverseas`（全戦闘ユニット）、BtS の昇進の `iMovesChange`（海洋）、`UnitCombatProductionModifiers`（海洋）、`FreePromotionSets`（`PROMOTION_COMBAT1`） | 実装済み、ゲームで確認済み `TRAIT_SUN_NEVER_SETS` |
 | エチオピア（文明） | 高地の王国: 建設した都市のタイルが平原の丘陵になる（2026-11-19 にアドワの戦い（自国の領土の経験値 +50%・戦闘力 +15%）から作り直した。名前は仮）。岩窟教会: 都市圏の丘陵 1 つにつき宗教建築の生産 +10%（都市のタイルは数えない。2026-11-28） | `PyOnCityFounded` の `makeCityPlotHills`、`CityPlotBuildingProductionModifiers`（`TERRAIN_HILL`・`bReligiousBuildings`・10） | 実装済み `TRAIT_HIGHLAND_KINGDOM` |
 | ズールー（文明） | アマブト（年齢連隊）: 社会制度なしで毎ターン 2 体まで徴兵できる（マップの大きさで補正。デュエル・タイニーでも 1 体）。失う人口の計算 -50%（歩兵・機械化歩兵も 1 人）、必要な人口 -2（徴兵の分と合わせて 4）、必要な自国の文化 -10%（0%）、不満 -1 人（2 人）、不満の期間 -25%、徴兵したユニットも都市の経験値を全部得る（イカンダの +3 で昇進 1 つ）。2026-11-26 に `iFreeExperience` +2 から作り直した | `Conscription` の一式 | 実装済み、ゲームで確認済み `TRAIT_AMABUTHO` |
-| ヴィクトリア | 万国博覧会: 持っている世界遺産 1 つにつき、全都市の研究 +1。世界遺産を生産で完成させると、その都市に遺産の偉人ポイント 10 ターン分（ゲームの速度で調整。2026-11-28） | `GlobalWorldWonderCommerceChanges`、`iWonderGreatPeopleTurns` 10 | 実装済み、ゲームで確認済み `TRAIT_GREAT_EXHIBITION` |
+| ヴィクトリア | 万国博覧会: 世界遺産を生産で完成させると、その都市に遺産の偉人ポイント 10 ターン分（ゲームの速度で調整。2026-11-28）。固有プロジェクト「水晶宮の万国博覧会」（2027-01-01。蒸気機関。コスト 1000・数値は仮）: 完成すると、以後、出会った 3 文明が持つ技術を得る。完成させた都市に、世界で生まれた偉人 1 人につき文化 100。2027-01-01 まであった「世界遺産 1 つにつき全都市の研究 +1」は、遺産の数×都市の数で伸びて強すぎたので外した | `iWonderGreatPeopleTurns` 10、`PROJECT_CRYSTAL_PALACE`（`iTechShare` 3、`Actions` の `addCultureForGreatPeople(pCity, 100)`） | 実装済み `TRAIT_GREAT_EXHIBITION` |
 | ペリクレス | ペリクレス時代: 黄金時代の期間 +50%、黄金時代の偉人ポイント +100%。黄金時代中に偉人（大将軍を除く）が生まれると黄金時代が 2 ターン延びる（ゲームの速度で調整。1 回の黄金時代で通常の長さまで）。黄金時代中は文化 +25%（2026-11-28） | `iGoldenAgeModifier`、`GoldenAge/iGreatPeopleRateModifier`、`PyOnGreatPersonBorn`（`extendGoldenAge`）・`PyOnGoldenAgeStart`（カウンターを 0 に）、`bGoldenAge` で `TRAIT_AGE_OF_PERICLES_GOLDEN`（`CommerceModifiers`）、`Help` | 実装済み、ゲームで確認済み `TRAIT_AGE_OF_PERICLES` |
 | ブレヌス | 敗者に災いあれ: 戦闘に勝つたびに、負けた側の国庫の 5% を奪い、倒したユニットの基本の戦闘力 × 2 の金を得る（生産の速度で調整。2026-11-28 に金 +5 から替えた） | 昇進の `CombatSpoils/iGoldStealPercent`（上限なし）・`CombatSpoils/iGoldPerStrength` 200（全戦闘ユニット） | 実装済み、ゲームで確認済み `TRAIT_VAE_VICTIS` |
 | ユスティニアヌス1世 | ハギア・ソフィア: 僧院が陳腐化しない。宗教を創始すると、聖都にその宗教の宣教師 +2 体（BtS の 1 体と合わせて 3 体。2026-11-22 に追加）。僧院を生産（購入を含む）で建てると、その都市にその宗教の宣教師が 1 体（上限を無視）。大聖堂の生産 +100%（2026-11-28） | `NoObsolescence/SpecialBuildings`（`SPECIALBUILDING_MONASTERY`）、`PyOnReligionFounded`（`createMissionaries(pPlayer, eReligion, 2, pCity)`）、`PyOnBuildingBuilt`（`isSpecialBuildingIn`・`createMissionaries`）、`SpecialBuildingProductionModifiers`（大聖堂）、`Help` | 実装済み `TRAIT_HAGIA_SOPHIA`（僧院はゲームで確認済み） |
@@ -1791,6 +1791,7 @@ AI: AI のアメリカはいつも要求に応じ、戦争なしで属国を抜�
 | `LEADER_MEDB`（メイヴ） | ケルトの 3 人目の指導者（2026-12-25）。AI の性格・絵・外交の音楽はブーディカの複製で、貢ぎ物の要求が多く、断られると不意打ちしやすい。好きな社会制度は主従制、欲しい資源は牛。フレーバーは金 5・軍事 2。金融志向・拡張志向・`TRAIT_CATTLE_RAID` |
 | `TRAIT_CATTLE_RAID`（クアルンゲの牛捕り、短縮名「牛捕り」） | メイヴの志向。効果のタグはなく、`PROJECT_CURSE_OF_MACHA` を作る条件にだけ使う。説明は `Help` に手で書いてある |
 | `PROJECT_CURSE_OF_MACHA`（マハの呪い） | 固有プロジェクト。多神教、費用 200、`iStockPerEra` 1、`iCostGrowthPercent` 50。`Actions` は 2 つ: 効果（`stopTheWorld`、`scaleBySpeed(2, 'Anarchy')` ターン、交戦中の文明は 2 倍）と、AI のための `bAtWar`・`iAIValue` 100（隠し。戦争中のメッセージも出す）。ボタンは多神教の技術 |
+| `PROJECT_CRYSTAL_PALACE`（水晶宮の万国博覧会） | ヴィクトリアの固有プロジェクト（2027-01-01）。蒸気機関、費用 1000、チームに 1 つ、`iTechShare` 3。`Actions` で世界の偉人 1 人につき文化 100（`iAIValue` 30）。数は志向の `Help` にも手で書いてある。ボタンは蒸気機関の技術 |
 
 ## 確認の記録
 
