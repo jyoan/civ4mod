@@ -132,6 +132,7 @@ class Case:
 		self.iFailed = 0
 		self.iPictures = 0
 		self.aOldCivics = []
+		self.aOldOptions = []
 		self.aBuilt = []		# (improvement, x, y) of every improvement built since the start of the case
 		self.aAcquired = []		# (old owner, new owner, conquest, trade) of every city that has changed hands since then
 
@@ -160,6 +161,18 @@ class Case:
 		for iPlayer, eOption, eCivic in self.aOldCivics:
 			gc.getPlayer(iPlayer).setCivics(eOption, eCivic)
 		self.aOldCivics = []
+
+	def setOption(self, eOption, bValue):
+		"""The option of the player (a checkbox of the options screen) has the value until the end of the case. The game keeps it in the
+		profile of the player, so it is put back after every case, also one with an error"""
+		eOption = int(eOption)
+		self.aOldOptions.insert(0, (eOption, gc.getPlayer(gc.getGame().getActivePlayer()).isOption(eOption)))
+		CyMessageControl().sendPlayerOption(eOption, bValue)
+
+	def restoreOptions(self):
+		for eOption, bValue in self.aOldOptions:
+			CyMessageControl().sendPlayerOption(eOption, bValue)
+		self.aOldOptions = []
 
 	def getMessages(self, szText):
 		'The messages of the hooks since the start of the case that have the text in them'
@@ -508,6 +521,7 @@ class Runner:
 		if self.case.iPictures > 0:
 			szPictures = ', %d pictures' % self.case.iPictures
 		self.write('RESULT %s %s (%d ok, %d failed%s)' % (szResult, self.case.szName, self.case.iPassed, self.case.iFailed, szPictures))
+		self.case.restoreOptions()
 		if not self.bDirty:
 			self.case.restore()
 		self.case = None

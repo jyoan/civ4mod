@@ -11,3 +11,4 @@
 - 2027-01-01: `Actions` の説明文で、済んだ航海・時間帯の条件に「達成済み」が 2 回出る不具合を修正（途中経過は済む前だけ書く）。`labors`・`timeZones`・`textsCultureVictory` が合格
 - 2027-01-01: 相手の情報が見えるパッシブの諜報任務（`bSeeWonderProduction`・`bSeeWarPlans`・`bSeeHiddenAttitude`）を自動テストで確認（`textsPassiveEspionage` 43 件。指導者の顔と右下の名前のツールチップも。関係する `attitude`・`buyCity`・`textsBuyCity` も合格）。諜報顧問と、遺産・戦争計画のお知らせは画像で確認（`screenPassiveEspionage`）
 - 2027-01-01: 志向の目標の一覧の画面（`bActionProgressScreen`、`CyPlayer.getTraitActionGoals`）を自動テストで確認（`labors` 17 件、画面は `screenActionProgress`: 右上のボタン、一覧と指導者の絵、行を選ぶと説明が替わる）。ヘラクレスの画面はユーザーが確認。
+- 2027-01-01: WASD でカメラを移動するオプション（`CvWasdCamera.py`）を自動テストで確認（`wasdCamera` 13 件: 押し続けると 4 方向に動き、離すと止まる。回したカメラでは画面の向き。X の歩哨・放射能の除去・空爆、V の自動化。オフでは S が歩哨。AI 30 ターンも）。キーはメッセージで送ったもので、本物のキーボードでの滑らかさと、移動のあとのホイール・矢印キーは未確認

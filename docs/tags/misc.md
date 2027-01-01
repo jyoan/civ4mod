@@ -57,6 +57,17 @@
 - 勝者が決まると連続再生が止まり、ふつうのゲームと同じ終了画面になる。
 - セーブに入る（`CvGame` の `uiFlag` 2）
 
+### WASD でカメラを移動
+
+- ファイル: `CvWasdCamera.py`・`CvEventManager.py`・`GlobalDefinesAlt.xml`（`USE_MODDERS_PLAYEROPTION_1`）・`PythonCallbackDefines.xml`（`USE_ON_UPDATE_CALLBACK`）（2027-01-01）
+- オプション画面の「WASDでカメラを移動」（`PLAYEROPTION_MODDER_1` のチェックボックス。テキストは `TXT_KEY_PLAYER_OPTION_MODDER_1`）がオンの間、W・A・S・D を押すと画面が上・左・下・右に動く。カメラを回していても画面の向きで動く。速さはカメラの距離に比例（`CvWasdCamera.SPEED`）
+- 値はプレイヤーのプロフィールに保存される（セーブではない）。同じ枠を使うほかの Mod とは共有される
+- オンの間は素の W・A・S・D のコマンドが使えないので、別のキーを足した（オフでも効く）: 歩哨（`MISSION_SENTRY`）・空爆（`INTERFACEMODE_AIRSTRIKE`）・破壊工作（`MISSION_SABOTAGE`）・放射能の除去（`BUILD_SCRUB_FALLOUT`）は **X**、労働者の自動化（`AUTOMATE_BUILD`）は **V**、生産物の破壊（`MISSION_DESTROY`）は **J**。W の次のユニットは Enter でできる
+- `BuildInfo` の `HotKeyAlt` などは BtS のスキーマになかったので `CIV4UnitSchema.xml` に足した（読むコードは BtS の `CvHotkeyInfo` にある）。ボタンのマウスオーバーに出るのは元のキーだけ（BtS と同じ）
+- Ctrl・Shift・Alt と一緒のときと、都市画面・ポップアップ・ほかの画面・文字の入力欄が開いているときは何もしない
+- 移動には毎フレームの `Update` が要るので `USE_ON_UPDATE_CALLBACK` を 1 にした。移動のあとは `SetZoom(GetZoom())` を呼ぶ（呼ばないと Ctrl＋←／→ の回転が画面に出ない）
+- 表示だけで、ゲーム状態と乱数には触れない
+
 ### 地域区分
 
 - ファイル: （タグなし）

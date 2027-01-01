@@ -49,4 +49,10 @@
 		<DefineName>MAX_WITHDRAWAL_PROBABILITY</DefineName>
 		<iDefineIntVal>90</iDefineIntVal>
 	</Define>
+	<!-- Added by Trait Workshop: BtS 0 (GlobalDefines.xml). The spare checkbox of the options screen is used for moving the camera with W,
+		A, S and D (CvWasdCamera.py). -->
+	<Define>
+		<DefineName>USE_MODDERS_PLAYEROPTION_1</DefineName>
+		<iDefineIntVal>1</iDefineIntVal>
+	</Define>
 </Civ4Defines>
