@@ -11,6 +11,7 @@ import CvReligionScreen
 import CvCorporationScreen
 import CvCivicsScreen
 import CvVictoryScreen
+import CvActionProgressScreen	# added by Trait Workshop
 import CvEspionageAdvisor
 
 import CvOptionsScreen
@@ -185,6 +186,12 @@ victoryScreen = CvVictoryScreen.CvVictoryScreen(VICTORY_SCREEN)
 def showVictoryScreen():
 	if (-1 != CyGame().getActivePlayer()):
 		victoryScreen.interfaceScreen()
+
+# the goals of a trait with bActionProgressScreen (added by Trait Workshop)
+actionProgressScreen = CvActionProgressScreen.CvActionProgressScreen()
+def showActionProgressScreen():
+	if (-1 != CyGame().getActivePlayer()):
+		actionProgressScreen.interfaceScreen()
 
 #################################################
 ## Civilopedia
@@ -892,6 +899,7 @@ HandleInputMap = {  MAIN_INTERFACE : mainInterface,
 					TECH_SPLASH : techSplashScreen,
 					REPLAY_SCREEN : replayScreen,
 					VICTORY_SCREEN : victoryScreen,
+					ACTION_PROGRESS_SCREEN : actionProgressScreen,	# added by Trait Workshop
 					TOP_CIVS : topCivs,
 					HALL_OF_FAME : hallOfFameScreen,
 					VICTORY_MOVIE_SCREEN : victoryMovie,

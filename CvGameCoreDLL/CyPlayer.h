@@ -488,6 +488,7 @@ public:
 	int getJustWarCombatPercent(int /*TeamTypes*/ eTeam);	// added by Trait Workshop
 	std::wstring getJustWarCausesText(int /*TeamTypes*/ eTeam);	// added by Trait Workshop
 	int getFarthestVoyage();	// added by Trait Workshop
+	python::list getTraitActionGoals(int /*TraitTypes*/ eTrait, bool bDetails);	// added by Trait Workshop
 	// TimeZones of the traits (added by Trait Workshop)
 	int getNumTimeZones();
 	int getTimeZone(int iX);

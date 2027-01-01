@@ -384,6 +384,7 @@ m_iForeignTradeRouteModifier(0),
 m_iTradeRouteCulturePercent(0),
 m_iTradeRouteCultureToCapitalPercent(0),
 m_bKeepTradeRoutesDuringWar(false),
+m_bActionProgressScreen(false),
 m_iAllCityDefense(0),
 m_iBombardDefense(0),
 m_iEspionageDefense(0),
@@ -4444,6 +4445,13 @@ const CvActionList& CvTraitInfo::getActions() const
 	return m_kActions;
 }
 
+// bActionProgressScreen (added by Trait Workshop): the holder has a button on the main screen that opens a screen with how far the
+// named Actions of the trait are (CvActionProgressScreen.py)
+bool CvTraitInfo::isActionProgressScreen() const
+{
+	return m_bActionProgressScreen;
+}
+
 int CvTraitInfo::getNumActions() const
 {
 	return m_kActions.getNumActions();
@@ -7060,6 +7068,7 @@ bool CvTraitInfo::read(CvXMLLoadUtility* pXML)
 	readBuildingEffects(pXML);
 	readSpaceship(pXML);
 	readConditionalFreeTraits(pXML);
+	pXML->GetChildXmlValByName(&m_bActionProgressScreen, "bActionProgressScreen");	// added by Trait Workshop
 	m_kActions.read(pXML);		// resolveActions() finds the types
 	readFreePromotionSets(pXML);
 	readPlotYieldChanges(pXML);

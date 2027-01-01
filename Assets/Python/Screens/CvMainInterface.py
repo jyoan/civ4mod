@@ -5,6 +5,7 @@ import CvUtil
 import ScreenInput
 import CvScreenEnums
 import CvEventInterface
+import CvActionProgressScreen	# added by Trait Workshop
 import time
 
 # globals
@@ -144,6 +145,7 @@ class CvMainInterface:
 		self.m_iNumPlotListButtons = (xResolution - (iMultiListXL+iMultiListXR) - 68) / 34
 		
 		screen.setDimensions(0, 0, xResolution, yResolution)
+		self.szActionProgressButton = None	# added by Trait Workshop: the screen is made anew
 
 		# Set up our global variables...
 		g_NumEmphasizeInfos = gc.getNumEmphasizeInfos()
@@ -691,6 +693,7 @@ class CvMainInterface:
 			screen.hideEndTurn( "EndTurnText" )
 
 		self.updateEndTurnButton()
+		self.updateActionProgressButton(screen, xResolution)	# added by Trait Workshop
 		
 		if (CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_HIDE_ALL and CyInterface().getShowInterface() != InterfaceVisibility.INTERFACE_ADVANCED_START):
 			self.updateTimeText()
@@ -701,6 +704,23 @@ class CvMainInterface:
 			screen.hide( "TimeText" )		
 
 		return 0
+
+	# The button of a trait with bActionProgressScreen, under the advisor buttons: "Labors 4/12" (added by Trait Workshop)
+	szActionProgressButton = None
+	def updateActionProgressButton(self, screen, xResolution):
+		szLabel = None
+		if CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW and not CyInterface().isCityScreenUp():
+			ePlayer = gc.getGame().getActivePlayer()
+			eTrait = CvActionProgressScreen.getScreenTrait(ePlayer)
+			if eTrait >= 0:
+				szLabel = CvActionProgressScreen.getButtonText(ePlayer, eTrait)
+		if szLabel != self.szActionProgressButton:
+			self.szActionProgressButton = szLabel
+			if szLabel is None:
+				screen.hide("ActionProgressButton")
+			else:
+				screen.setButtonGFC("ActionProgressButton", szLabel, "", xResolution - 174, 62, 166, 28, WidgetTypes.WIDGET_GENERAL, -1, -1, ButtonStyles.BUTTON_STYLE_STANDARD)
+				screen.show("ActionProgressButton")
 
 	# Will redraw the interface
 	def redraw( self ):
@@ -3229,6 +3249,11 @@ class CvMainInterface:
 
 	# Will handle the input for this screen...
 	def handleInput (self, inputClass):
+		# the button of a trait with bActionProgressScreen (added by Trait Workshop)
+		if inputClass.getNotifyCode() == NotifyCode.NOTIFY_CLICKED and inputClass.getFunctionName() == "ActionProgressButton":
+			import CvScreensInterface
+			CvScreensInterface.showActionProgressScreen()
+			return 1
 		return 0
 	
 	def update(self, fDelta):

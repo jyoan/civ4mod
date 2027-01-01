@@ -1434,7 +1434,7 @@
 - 2026-12-31。`CIVIC_TEST_CULTURE_VICTORY`（労働の区分）が 3 つの志向を与える。
 - `TRAIT_TEST_CULTURE_VICTORY`: `CultureVictory`（1 都市、200%）、`iVictoryLandPercentChange` -10、`ExtraCultureLevels` 140% と 170%。自動テスト `cultureVictory`。
 - `TRAIT_TEST_CULTURE_BANK`: `iTradeRouteCultureToCapitalPercent` 50。自動テスト `cultureBank`。
-- `TRAIT_TEST_LABORS`: `Actions` が 4 つ（3 つ目の技術で資金 10、鹿のキャンプ 2 つで農耕志向、宗教が 2 つある都市で騎馬志向、両方の志向で資金 1000）と、両方の志向で海洋志向を得る `ConditionalFreeTraits`。自動テスト `labors`。
+- `TRAIT_TEST_LABORS`: `Actions` の目標が 6 つ（3 つ目の技術で資金 10、鹿のキャンプ 2 つで農耕志向、宗教が 2 つある都市で騎馬志向、レベル 3 のユニット（昇進か 4 回の勝利）、90% の航海、両方の志向で資金 1000）と、両方の志向で海洋志向を得る `ConditionalFreeTraits`。`bActionProgressScreen` 1。自動テスト `labors`、画面は `screenActionProgress`。
 - 説明文は `textsCultureVictory`、画面は `screenCultureVictory`（`-Cases SCREENS`）。
 - 基本志向の `TRAIT_AGRICULTURAL`・`TRAIT_EQUESTRIAN` は自動テスト `newBasicTraits`。
 

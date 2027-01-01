@@ -181,6 +181,23 @@ public class AutoTestWindow {
 		Send(window, 0x0201, 1, x, y, 80);		// WM_LBUTTONDOWN
 		Send(window, 0x0202, 0, x, y, 80);		// WM_LBUTTONUP
 	}
+	// A key (virtual key code) down and up, with repeats in between as a held key sends them. The game reads posted keys only after the
+	// messages of an activation
+	[DllImport("user32.dll")] static extern uint MapVirtualKey(uint code, uint type);
+	public static void Key(IntPtr window, int key, int repeats) {
+		Send(window, 0x001C, 1, 0, 0, 20);		// WM_ACTIVATEAPP
+		Send(window, 0x0006, 1, 0, 0, 20);		// WM_ACTIVATE
+		Send(window, 0x0007, 0, 0, 0, 200);		// WM_SETFOCUS
+		uint down = 1u | (MapVirtualKey((uint)key, 0) << 16);
+		PostMessage(window, 0x0100, (IntPtr)key, (IntPtr)unchecked((int)down));		// WM_KEYDOWN
+		Thread.Sleep(80);
+		for (int i = 0; i < repeats; i++) {
+			PostMessage(window, 0x0100, (IntPtr)key, (IntPtr)unchecked((int)(down | 0x40000000u)));
+			Thread.Sleep(33);
+		}
+		PostMessage(window, 0x0101, (IntPtr)key, (IntPtr)unchecked((int)(down | 0xC0000000u)));	// WM_KEYUP
+		Thread.Sleep(80);
+	}
 	// At a part of the width and the height
 	public static void ClickAt(IntPtr window, double x, double y) {
 		RECT rect;
@@ -252,6 +269,7 @@ function Invoke-Screen($window, [string]$what, [string[]]$words) {
 			}
 		}
 		'CLICK' { [AutoTestWindow]::Click($window, $words[0], $words[1]) }
+		'KEY' { [AutoTestWindow]::Key($window, $words[0], $words[1]) }
 	}
 	[IO.File]::WriteAllText($answer, $what)
 }

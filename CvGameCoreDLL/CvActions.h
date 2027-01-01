@@ -71,6 +71,23 @@ protected:
 // LeaderType of Do and iMaxPopulation of CityCondition, 3: before bDefensivePact of If, 4: before iCombatLevel of Do
 const int ACTION_STREAM_VERSION = 6;
 
+// A named Action of a trait as a goal, with what the player has done for it: for the screen of bActionProgressScreen
+// (added by Trait Workshop). Actions with the same Description are ways to the same goal
+struct CvActionGoal
+{
+	CvString szName;			// Description of the Action: a text key
+	bool bDone;
+	int iCount;					// how far, of iNeeded; iNeeded 0 when there is nothing to count
+	int iNeeded;
+	bool bPercent;				// iCount and iNeeded are percent
+	bool bFinal;				// If/PrereqAndTraits: it needs what other goals give
+	std::vector<int> aiTraits;	// the traits that Do gives
+	CvWString szReward;			// what Do gives; only with details
+	CvWString szHelp;			// the lines of the help; only with details
+
+	CvActionGoal() : bDone(false), iCount(0), iNeeded(0), bPercent(false), bFinal(false) {}
+};
+
 class CvActionList
 {
 public:
@@ -94,6 +111,10 @@ public:
 	const char* getPyCondition(int i) const;	// If/PyCondition, or an empty string
 	// "When you found a city (Capital): 1 Scout"; empty with bHidden. bShowRecord: with the numbers of the active player so far
 	CvWString getHelpText(int i, bool bShowRecord) const;
+
+	// The named Actions as goals of kPlayer, one for each Description. bDetails: also the counts on the way (which look over the map,
+	// the cities and the units) and the texts, which are those the active player reads
+	void getGoals(const CvPlayer& kPlayer, std::vector<CvActionGoal>& aGoals, bool bDetails) const;
 
 	// OnMove stops the unit for sure (bFinishMoves): hasMoveStop() for any tile, isMoveStop() for the tile pPlot that the unit enters.
 	// Only an Action that depends on no chance, count, turn or Python is known beforehand. The path of the unit uses it

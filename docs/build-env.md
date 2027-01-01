@@ -175,6 +175,7 @@ build.bat がビルド後（配置の前）に実行する（約 2 秒。`build.
 - 写真は `Logs\AutoTest_pictures\名前.png`。項目の結果は `LOOK`（人か Claude が写真を見て決める）。`python -I tools\picture_sheet.py "congress_*"` で並べて 1 枚にできる。**合格した写真は消し、不合格のものと、ユーザーに相談するものだけを残す**
 - 項目では `yield t.picture('名前')` で撮り、`yield t.click(x, y)` で押し、`yield t.wait(秒)` で待つ。ペディアは `t.openPedia('TRAIT_…')`・`t.closePedia()`。都市の画面は `openCity`、地図の場所は `lookAt`、ユニットの選択は `selectUnit`、ゲームのポップアップを出すのは `showPopups`（`CvAutoTestScreens.py`）
 - 窓だけを写す（ほかの窓の後ろにあってもよい）。クリックは窓へのメッセージで、マウスは動かない。そのため、**マウスを重ねて出る説明は撮れない**（ゲームは本物のマウスの位置を見る）。ホイールも効かないので、長い文はスクロールバーの、つまみの下を押して進める
+- キーは `yield t.key(仮想キーコード, くり返しの回数)`（`ord('W')` など）。押して離す。くり返しは押し続けたときと同じメッセージ。窓にメッセージを送るので、ゲームが本物のキーの状態を見る処理（矢印キーのスクロールなど）は動かない
 - 重ねて出る説明は、文だけを項目で調べる（`CvAutoTestTexts.py`）。`overWidget(WidgetTypes.WIDGET_…, iData1, iData2)`（画面の部品）・`overPlot(x, y[, True])`（タイル。`True` は Alt を押したとき）・`overCityBar(pCity)` で文を得て、`says(t, 'どこの文か', 文, 'TXT_KEY_…', (数字や名前, ))` で、そのキーの行があるかを確かめる。DLL の `CyGameTextMgr.getWidgetHelp`・`getPlotHelp` を呼ぶ（本体が呼ぶのと同じ関数）。都市の画面の文は `openCity`、ユニットの文は `selectUnit` のあとに
 
 AI だけのゲームを地球の地図で流す（`-World`）:

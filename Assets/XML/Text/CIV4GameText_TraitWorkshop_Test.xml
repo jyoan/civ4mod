@@ -4845,4 +4845,31 @@
 		<Spanish>Can See War Plans (Test)</Spanish>
 		<Japanese>&#25126;&#20105;&#35336;&#30011;&#12434;&#35211;&#12427;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_LABOR_VETERAN</Tag>
+		<English>A Veteran</English>
+		<French>A Veteran</French>
+		<German>A Veteran</German>
+		<Italian>A Veteran</Italian>
+		<Spanish>A Veteran</Spanish>
+		<Japanese>&#27508;&#25126;&#12398;&#20853;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_LABOR_VOYAGE</Tag>
+		<English>A Far Voyage</English>
+		<French>A Far Voyage</French>
+		<German>A Far Voyage</German>
+		<Italian>A Far Voyage</Italian>
+		<Spanish>A Far Voyage</Spanish>
+		<Japanese>&#36960;&#27915;&#33322;&#28023;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TEST_LABOR_BOTH</Tag>
+		<English>Both Traits</English>
+		<French>Both Traits</French>
+		<German>Both Traits</German>
+		<Italian>Both Traits</Italian>
+		<Spanish>Both Traits</Spanish>
+		<Japanese>2&#12388;&#12398;&#24535;&#21521;</Japanese>
+	</TEXT>
 </Civ4GameText>

@@ -2963,6 +2963,21 @@ def labors(t):
 	giveTrait(HUMAN, 'TRAIT_TEST_LABORS')
 	def traits():
 		return [hasTrait(HUMAN, szTrait) for szTrait in ('TRAIT_AGRICULTURAL', 'TRAIT_EQUESTRIAN', 'TRAIT_MARITIME')]
+	# the goals of bActionProgressScreen: (done, count, needed, percent, final) of the goal with the name of the key
+	def goals(bDetails = True):
+		return pPlayer.getTraitActionGoals(findType('TRAIT_TEST_LABORS'), bDetails)
+	def name(szKey):
+		return CyTranslator().getText(szKey, ())
+	def goal(szKey):
+		for aGoal in goals():
+			if aGoal[0] == name(szKey):
+				return tuple(aGoal[1:6])
+	aszGoals = ['TXT_KEY_TEST_LABOR_' + szKey for szKey in ('FIRST_TECHS', 'CAMPS', 'RELIGIONS', 'VETERAN', 'VOYAGE', 'BOTH')]
+	t.check('one goal for each name', [aGoal[0] for aGoal in goals()], [name(szKey) for szKey in aszGoals])
+	t.check('a goal of nothing yet', goal('TXT_KEY_TEST_LABOR_FIRST_TECHS'), (False, 0, 3, False, False))
+	t.check('the level of the best unit', goal('TXT_KEY_TEST_LABOR_VETERAN'), (False, 1, 3, False, False))
+	t.check('the voyage, in percent', goal('TXT_KEY_TEST_LABOR_VOYAGE')[2:4], (90, True))
+	t.check('the final one needs two traits', goal('TXT_KEY_TEST_LABOR_BOTH'), (False, 0, 2, False, True))
 	aiGold = []
 	for szTech in ('TECH_WRITING', 'TECH_IRON_WORKING', 'TECH_MATHEMATICS', 'TECH_HORSEBACK_RIDING', 'TECH_POLYTHEISM', 'TECH_MONOTHEISM'):
 		if not hasTech(HUMAN, szTech):
@@ -2979,6 +2994,7 @@ def labors(t):
 	apPlots[2].setBonusType(findType('BONUS_FUR'))
 	apPlots[0].setImprovementType(eCamp)
 	t.check('one camp on deer', traits(), [False, False, False])
+	t.check('one camp on deer: the goal', goal('TXT_KEY_TEST_LABOR_CAMPS'), (False, 1, 2, False, False))
 	apPlots[0].setImprovementType(ImprovementTypes.NO_IMPROVEMENT)
 	apPlots[0].setImprovementType(eCamp)
 	t.check('the same one built again', traits(), [False, False, False])
@@ -2990,13 +3006,17 @@ def labors(t):
 		pCapital.setHasReligion(iReligion, False, False, False)
 	pCapital.setHasReligion(0, True, True, False)
 	t.check('one religion', traits(), [True, False, False])
+	t.check('one religion: the goals', (goal('TXT_KEY_TEST_LABOR_CAMPS'), goal('TXT_KEY_TEST_LABOR_RELIGIONS')), ((True, 0, 0, False, False), (False, 1, 2, False, False)))
 	pCapital.setHasReligion(1, True, True, False)
 	t.check('two religions; both traits give the third', traits(), [True, True, True])
+	t.check('the final goal before the turn', goal('TXT_KEY_TEST_LABOR_BOTH'), (False, 2, 2, False, True))
 	iGold = pPlayer.getGold()
 	yield 1
 	iGold1 = pPlayer.getGold()
 	yield 1
 	t.check('all done: the gold once', (iGold1 - iGold > 900, pPlayer.getGold() - iGold1 < 900), (True, True))
+	t.check('what is done, with and without details', ([aGoal[1] for aGoal in goals()], [aGoal[1] for aGoal in goals(False)]),
+		([True, True, True, False, False, True], [True, True, True, False, False, True]))
 
 
 def newBasicTraits(t):

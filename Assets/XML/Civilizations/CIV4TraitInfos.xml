@@ -3899,6 +3899,7 @@
 					</PrereqAndTraits>
 				</ConditionalFreeTrait>
 			</ConditionalFreeTraits>
+			<bActionProgressScreen>1</bActionProgressScreen>
 			<Actions>
 				<Action>
 					<Description>TXT_KEY_TEST_LABOR_FIRST_TECHS</Description>
@@ -3948,6 +3949,42 @@
 					</Do>
 				</Action>
 				<Action>
+					<Description>TXT_KEY_TEST_LABOR_VETERAN</Description>
+					<When>OnUnitPromoted</When>
+					<If>
+						<UnitCondition>
+							<iMinLevel>3</iMinLevel>
+						</UnitCondition>
+						<iMaxTimes>1</iMaxTimes>
+					</If>
+					<Do>
+						<iGold>1</iGold>
+					</Do>
+				</Action>
+				<Action>
+					<Description>TXT_KEY_TEST_LABOR_VETERAN</Description>
+					<When>OnCombatWon</When>
+					<If>
+						<iEveryTimes>4</iEveryTimes>
+						<iMaxTimes>1</iMaxTimes>
+					</If>
+					<Do>
+						<iGold>1</iGold>
+					</Do>
+				</Action>
+				<Action>
+					<Description>TXT_KEY_TEST_LABOR_VOYAGE</Description>
+					<When>OnFarthestVoyage</When>
+					<If>
+						<iVoyagePercent>90</iVoyagePercent>
+						<iMaxTimes>1</iMaxTimes>
+					</If>
+					<Do>
+						<iGold>1</iGold>
+					</Do>
+				</Action>
+				<Action>
+					<Description>TXT_KEY_TEST_LABOR_BOTH</Description>
 					<When>OnBeginTurn</When>
 					<If>
 						<PrereqAndTraits>

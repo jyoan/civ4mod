@@ -248,6 +248,35 @@ int CyPlayer::getFarthestVoyage()
 	return (m_pPlayer ? m_pPlayer->getFarthestVoyage() : 0);
 }
 
+// The named Actions of a trait as goals, for the screen of bActionProgressScreen (CvActionList::getGoals)
+python::list CyPlayer::getTraitActionGoals(int /*TraitTypes*/ eTrait, bool bDetails)
+{
+	python::list kList;
+	std::vector<CvActionGoal> aGoals;
+	int iI, iJ;
+
+	if (m_pPlayer == NULL || eTrait < 0 || eTrait >= GC.getNumTraitInfos())
+	{
+		return kList;
+	}
+
+	GC.getTraitInfo((TraitTypes)eTrait).getActions().getGoals(*m_pPlayer, aGoals, bDetails);
+	for (iI = 0; iI < (int)aGoals.size(); iI++)
+	{
+		const CvActionGoal& kGoal = aGoals[iI];
+		python::list kTraits;
+
+		for (iJ = 0; iJ < (int)kGoal.aiTraits.size(); iJ++)
+		{
+			kTraits.append(kGoal.aiTraits[iJ]);
+		}
+		kList.append(python::make_tuple(std::wstring(gDLL->getText(kGoal.szName.GetCString())), kGoal.bDone, kGoal.iCount, kGoal.iNeeded, kGoal.bPercent, kGoal.bFinal,
+			kTraits, std::wstring(kGoal.szReward), std::wstring(kGoal.szHelp)));
+	}
+
+	return kList;
+}
+
 int CyPlayer::getUnionPlayer()
 {
 	return (m_pPlayer ? m_pPlayer->getUnionPlayer() : NO_PLAYER);

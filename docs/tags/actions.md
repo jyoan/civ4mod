@@ -169,3 +169,15 @@
 - 説明文には出さない。
 - キャッシュの形式: `CvTechInfo` `uiFlag=5`、`CvUnitInfo` 10、`CvCivicInfo` 13、`CvBuildingInfo` 21、`CvPromotionInfo` 37、`CvImprovementInfo` 15（`CvActionList::read` の `bAIValues`）
 - 検証: `IMPROVEMENT_TEST_EVENTS`（`docs/test-data-other.md`）
+
+## `TraitInfo/bActionProgressScreen`
+
+- ファイル: `CIV4TraitInfos.xml`（`Actions` の前）
+- 2027-01-01（ヘラクレスの功業の画面）。持ち主のメイン画面の右上に、ボタン「志向の短い名前 4/12」が出る。押すと目標の一覧の画面が開く（名前・進み具合・報酬の表、指導者の顔、選んだ目標の説明）。
+- 目標になるのは、名前（`Action/Description`）があり `bHidden` でない Action。同じ名前の Action は 1 つの目標で、どれか 1 つが `iMaxTimes` に達すれば達成。`iMaxTimes` のない Action は達成にならない。
+- `PrereqAndTraits` のある目標は仕上げとして扱い、達成数に数えない。
+- 進み具合が出る条件: `iEveryTimes`・`iMinPlots`・`PrereqAndTraits`・`iVoyagePercent`（%）・`iTimeZones`・`UnitCondition/iMinLevel`（いちばん高いレベル）・`CityCondition/iMinReligions`（いちばん宗教の多い都市）。ほかは達成か未達成だけ。
+- 報酬の欄は、`Do` で与える志向の名前。志向を与えない目標は、効果の説明文。
+- 持てる画面は 1 つ。このタグのある志向を 2 つ持つと、番号の小さい志向の画面になる。
+- DLL: `CvActionList::getGoals`。Python: `CyPlayer.getTraitActionGoals(eTrait, bDetails)`、`CvActionProgressScreen.py`、`CvMainInterface.updateActionProgressButton`
+- 検証: `TRAIT_TEST_LABORS`。自動テスト `labors`、画面は `screenActionProgress`（`-Cases SCREENS`）

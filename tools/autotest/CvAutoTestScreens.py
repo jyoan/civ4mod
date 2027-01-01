@@ -253,4 +253,24 @@ def screenPassiveEspionage(t):
 	yield t.picture('passive_espionage_4_war_plan', 0.3)
 
 
-SCREENS = [screenFoodProduction, screenRuleChanges, screenCongress, screenMessages, screenCommander, screenCultureVictory, screenPassiveEspionage]
+def screenActionProgress(t):
+	"""bActionProgressScreen: 1. the button on the main screen, 2. the screen of the goals, with some of them done or on the way,
+	3. after a click on another goal"""
+	noOtherWars()
+	giveTrait(HUMAN, 'TRAIT_TEST_LABORS')
+	giveTech(HUMAN, 'TECH_WRITING')
+	CyMap().plot(4, 8).setBonusType(findType('BONUS_DEER'))
+	CyMap().plot(4, 8).setImprovementType(findType('IMPROVEMENT_CAMP'))
+	for iReligion in range(2):
+		gc.getPlayer(HUMAN).getCapitalCity().setHasReligion(iReligion, True, True, False)
+	yield endTalks(t)
+	yield t.picture('action_progress_1_button', 1.5)
+	yield t.click(1189, 76)
+	yield t.picture('action_progress_2_screen', 1.5)
+	yield t.click(248, 230)
+	yield t.picture('action_progress_3_row', 1.0)
+	CyGInterfaceScreen('ActionProgressScreen', CvScreenEnums.ACTION_PROGRESS_SCREEN).hideScreen()
+
+
+SCREENS = [screenFoodProduction, screenRuleChanges, screenCongress, screenMessages, screenCommander, screenCultureVictory, screenPassiveEspionage,
+	screenActionProgress]

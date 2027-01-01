@@ -348,6 +348,7 @@ Action で足りないときは、Python のフック（志向は [trait-hooks.m
 - どの数値も負にできます（ユニットの数と `iGoldenAgePercent` は正だけ）。減る量は、今ある量までです。
 - `<Action>` の最初（`When` の前）に `<Description>`（テキストキー。v4）を書くと、その Action の名前になります。説明文の行の頭と、メッセージの志向の名前の代わりに出ます。
 - 志向の `Actions` では、その志向を持つプレイヤーが説明文を読むと、`iEveryTimes`・`iMinPlots`・`PrereqAndTraits` の進み具合（「現在1/3」）が出ます。`iMaxTimes` に達した Action には「達成済み」と出ます（v4）。
+- `TraitInfo` の `bActionProgressScreen` を 1 にすると（`Actions` の前に書く。v4）、持ち主の画面の右上に「志向の短い名前 4/12」のボタンが出て、目標の一覧の画面が開けます。名前（`Description`）のある Action が目標になり、同じ名前の Action は 1 つにまとまります（どれか 1 つで達成）。`PrereqAndTraits` のある目標は仕上げとして扱い、数に入れません。`iMaxTimes` のない Action は達成になりません。
 - `<Action>` の中（`Do` の隣）に `<bHidden>1</bHidden>` を書くと、説明文に出ません。
 - ユニットの `Actions` と、そのユニットが持っている昇進の `Actions` は、ゲーム中にユニットを指したときの説明にも出ます。もう終わっている `OnCreated` と、昇進の `OnPromoted` は出ません（ペディアには出ます）。
 

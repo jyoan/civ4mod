@@ -10,3 +10,4 @@
 - 2027-01-01: フィレンツェ共和国（花の都・メディチ銀行・コンドッティエーレ・ボッテガ）を自動テストで確認（`cityOfFlowers`。`civ-design` の `CIVS` 全 36 項目と AI 10 ターンが合格）。功業の一覧の「達成済み」が 1 回だけ出ることも `twelveLabors` で確認。文化勝利で実際にゲームが終わるところと、AI のコジモの強さは未確認
 - 2027-01-01: `Actions` の説明文で、済んだ航海・時間帯の条件に「達成済み」が 2 回出る不具合を修正（途中経過は済む前だけ書く）。`labors`・`timeZones`・`textsCultureVictory` が合格
 - 2027-01-01: 相手の情報が見えるパッシブの諜報任務（`bSeeWonderProduction`・`bSeeWarPlans`・`bSeeHiddenAttitude`）を自動テストで確認（`textsPassiveEspionage` 43 件。指導者の顔と右下の名前のツールチップも。関係する `attitude`・`buyCity`・`textsBuyCity` も合格）。諜報顧問と、遺産・戦争計画のお知らせは画像で確認（`screenPassiveEspionage`）
+- 2027-01-01: 志向の目標の一覧の画面（`bActionProgressScreen`、`CyPlayer.getTraitActionGoals`）を自動テストで確認（`labors` 17 件、画面は `screenActionProgress`: 右上のボタン、一覧と指導者の絵、行を選ぶと説明が替わる）。ヘラクレスの画面はユーザーが確認。
