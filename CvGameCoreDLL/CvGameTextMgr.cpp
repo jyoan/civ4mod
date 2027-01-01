@@ -10868,7 +10868,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	TeamTypes eTeam = (TeamTypes) kPlayer.getTeam();
 	CvTeamAI& kTeam = GET_TEAM(eTeam);
-	// bRevealHiddenAttitude of the traits of the active player (added by Trait Workshop): also between two AI players
+	// bRevealHiddenAttitude of the traits or the espionage of the active player (added by Trait Workshop): also between two AI players
 	static const char* aszHiddenAttitudeKeys[NUM_HIDDEN_ATTITUDE_TYPES] =
 	{
 		"TXT_KEY_MISC_ATTITUDE_HIDDEN_PERSONALITY",
@@ -10884,7 +10884,7 @@ void CvGameTextMgr::getAttitudeString(CvWStringBuffer& szBuffer, PlayerTypes ePl
 	PlayerTypes eActivePlayer = GC.getGameINLINE().getActivePlayer();
 	if (NO_PLAYER != eTargetPlayer && NO_PLAYER != eActivePlayer && GC.getGameINLINE().isFinalInitialized() && GET_PLAYER(eActivePlayer).getLeaderType() != NO_LEADER)
 	{
-		bRevealHidden = GET_PLAYER(eActivePlayer).isRevealHiddenAttitude();
+		bRevealHidden = GET_PLAYER(eActivePlayer).canSeeHiddenAttitude(ePlayer);
 	}
 		
 	szBuffer.append(gDLL->getText("TXT_KEY_ATTITUDE_TOWARDS", GC.getAttitudeInfo(GET_PLAYER(ePlayer).AI_getAttitude(eTargetPlayer)).getTextKeyWide(), GET_PLAYER(eTargetPlayer).getNameKey()));

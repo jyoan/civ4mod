@@ -35,6 +35,7 @@ A node with three tags that show the inside of other civilizations in the toolti
 - The parts: the character of the leader (`iBaseAttitude`), the difficulty (`iAttitudeChange` of the difficulty of the other), nearness in the attitude toward peace (between AIs only), respect for warmongering (between AIs only), the difference in the number of team members, the difference in rank (`iWorseRankDifferenceAttitudeChange`, `iBetterRankDifferenceAttitudeChange`), both being at the bottom (+1), and being on the losing side of a war (`iLostWarAttitudeChange`).
 - The sum of the lines shown is the value of the attitude (before it is limited to -100 to 100).
 
+- To show the same information only for the civilizations the player has enough espionage points against, use a passive espionage mission (`bSeeWonderProduction` and the others in `espionage.md`).
 - The texts show one line for each tag.
 - Python: `CyPlayer.isRevealWonderProduction()`, `isRevealWarPlans()`, `isRevealHiddenAttitude()`, and the same names in `CvTraitInfo`.
 

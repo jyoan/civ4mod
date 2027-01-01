@@ -8985,6 +8985,9 @@ public:
 	bool isSwitchAnyCivic() const;	// added by Trait Workshop
 	bool isSwitchAnyReligion() const;	// added by Trait Workshop
 	bool isSwitchNoReligion() const;	// added by Trait Workshop
+	bool isSeeWonderProduction() const;	// added by Trait Workshop
+	bool isSeeWarPlans() const;	// added by Trait Workshop
+	bool isSeeHiddenAttitude() const;	// added by Trait Workshop
 	const std::vector<int>& getSmuggleBonusesVector() const;	// added by Trait Workshop
 	// BuyCity (added by Trait Workshop)
 	bool isBuyCityNoCapital() const;
@@ -9041,6 +9044,9 @@ protected:
 	bool m_bSwitchAnyCivic;	// added by Trait Workshop
 	bool m_bSwitchAnyReligion;	// added by Trait Workshop
 	bool m_bSwitchNoReligion;	// added by Trait Workshop
+	bool m_bSeeWonderProduction;	// added by Trait Workshop
+	bool m_bSeeWarPlans;	// added by Trait Workshop
+	bool m_bSeeHiddenAttitude;	// added by Trait Workshop
 	std::vector<int> m_aiSmuggleBonuses;	// added by Trait Workshop
 	bool m_bBuyCityNoCapital;	// added by Trait Workshop
 	bool m_bBuyCityArmy;	// added by Trait Workshop

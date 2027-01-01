@@ -670,6 +670,9 @@ public:
 	bool isRevealWonderProduction();	// added by Trait Workshop
 	bool isRevealWarPlans();	// added by Trait Workshop
 	bool isRevealHiddenAttitude();	// added by Trait Workshop
+	bool canSeeWonderProduction(int /*PlayerTypes*/ eTarget);	// added by Trait Workshop
+	bool canSeeWarPlans(int /*PlayerTypes*/ eTarget);	// added by Trait Workshop
+	bool canSeeHiddenAttitude(int /*PlayerTypes*/ eTarget);	// added by Trait Workshop
 	bool isLongCountCalendar();	// added by Trait Workshop
 	bool isImprovementUpgradeUnworked();	// added by Trait Workshop
 	bool isUnsettleGreatPeople();	// added by Trait Workshop

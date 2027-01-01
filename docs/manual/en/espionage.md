@@ -117,6 +117,47 @@ Anyone can use them, as nothing is written in `PrereqOrTraits`. Give them a `Pre
 
 `ESPIONAGEMISSION_SUBVERT_RELIGION`: factor 90000 (60000 in the base game mission), `iDifficultyMod` 50.
 
+## EspionageMissionInfo/bSeeWonderProduction, bSeeWarPlans, bSeeHiddenAttitude
+
+- Value: boolean, default false.
+- For a passive mission (`bIsPassive` 1). While the player has at least as many espionage points against a civilization as the mission costs, the player sees the information about that civilization. It needs no spy and uses up no points. It works like `bSeeDemographics` and `bSeeResearch` of the base game.
+
+| Tag | What the player sees |
+|---|---|
+| `bSeeWonderProduction` | The world wonders that the cities of the other civilization are building. |
+| `bSeeWarPlans` | The war plans of the other civilization (AI only). |
+| `bSeeHiddenAttitude` | The parts of the attitude of that civilization that the base game hides (also its attitude toward other AIs). |
+
+- What is shown, and where, is the same as with `Reveal` of the traits (`trait-diplomacy.md`). `Reveal` always shows it for every civilization, a mission only for those the player has enough points against. One of the two is enough.
+- The messages about a new world wonder and a new war plan also come only from civilizations the player has enough points against at that moment.
+- The cost is `iCost`. As with the other passive missions, it rises with the espionage points that the other civilization has against the player.
+- One mission can have several of these tags.
+- Without `PrereqOrTraits`, every civilization can use the mission.
+- The tags only show information, so the AI gains nothing from them.
+- No mission of this mod uses these tags.
+
+```xml
+<EspionageMissionInfo>
+	<Type>ESPIONAGEMISSION_SEE_WAR_PLANS</Type>
+	...
+	<iCost>150</iCost>
+	<bIsPassive>1</bIsPassive>
+	<bIsTwoPhases>0</bIsTwoPhases>
+	<bTargetsCity>0</bTargetsCity>
+	<bSelectPlot>0</bSelectPlot>
+	<TechPrereq>NONE</TechPrereq>
+	...
+	<PrereqOrTraits>
+		<TraitType>TRAIT_SPY_NETWORK</TraitType>
+	</PrereqOrTraits>
+	<bSeeWarPlans>1</bSeeWarPlans>
+</EspionageMissionInfo>
+```
+
+### Python
+
+- `CyPlayer.canSeeWonderProduction(ePlayer)`, `canSeeWarPlans(ePlayer)`, `canSeeHiddenAttitude(ePlayer)`: true if the player sees this information about that player, by `Reveal` of the traits or by a mission.
+
 ## EspionageMissionInfo/SmuggleBonuses
 
 - Value: a list of `<BonusType>` elements (v3). Optional (the default is an empty list = the mission does not smuggle).

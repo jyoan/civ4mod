@@ -9,3 +9,4 @@
 - 2027-01-01: ヘラクレス（`TRAIT_TWELVE_LABORS`。12 の功業と黄金期）と、v3 の指導者 13 人の基本志向の入れ替えを自動テストで確認（`twelveLabors`・`newPairs`。`civ-design` の `CIVS` 全 35 項目と AI 30 ターンが合格）。牡牛は船の 3 勝だけを確かめ、海外の都市のほうは未確認。AI のヘラクレスの強さも未確認
 - 2027-01-01: フィレンツェ共和国（花の都・メディチ銀行・コンドッティエーレ・ボッテガ）を自動テストで確認（`cityOfFlowers`。`civ-design` の `CIVS` 全 36 項目と AI 10 ターンが合格）。功業の一覧の「達成済み」が 1 回だけ出ることも `twelveLabors` で確認。文化勝利で実際にゲームが終わるところと、AI のコジモの強さは未確認
 - 2027-01-01: `Actions` の説明文で、済んだ航海・時間帯の条件に「達成済み」が 2 回出る不具合を修正（途中経過は済む前だけ書く）。`labors`・`timeZones`・`textsCultureVictory` が合格
+- 2027-01-01: 相手の情報が見えるパッシブの諜報任務（`bSeeWonderProduction`・`bSeeWarPlans`・`bSeeHiddenAttitude`）を自動テストで確認（`textsPassiveEspionage` 43 件。指導者の顔と右下の名前のツールチップも。関係する `attitude`・`buyCity`・`textsBuyCity` も合格）。諜報顧問と、遺産・戦争計画のお知らせは画像で確認（`screenPassiveEspionage`）

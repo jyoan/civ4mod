@@ -19,7 +19,7 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 
 - ファイル: `CIV4TraitInfos.xml`
 - 他の文明の内情が、右下の指導者名と指導者の顔（外交画面・外交顧問）のツールチップに出る。
-- どれかの志向が持っていれば有効（`CvPlayer::isRevealWonderProduction`・`isRevealWarPlans`）。
+- どれかの志向が持っていれば有効（`CvPlayer::isRevealWonderProduction`・`isRevealWarPlans`）。パッシブの諜報任務でも、ポイントが足りる相手の分が見える（`espionage.md` の `bSeeWonderProduction`・`bSeeWarPlans`）。
 - **`Reveal/bWonderProduction`**: 相手の都市のうち、生産の先頭が世界遺産の都市ごとに「建造中「遺産名」：「都市名」」（`TXT_KEY_REVEALED_WONDER_PRODUCTION`）。
 - 都市がこちらの地図で未確認なら都市名は「？？？」（`TXT_KEY_REVEALED_UNKNOWN`）。
 - 人間の相手にも出る。
@@ -48,7 +48,7 @@ AI の態度・情報の公開・接触前の諜報・属国・取引・ユニ�
 - ファイル: `CIV4TraitInfos.xml`
 - AI の態度のうち、BtS の外交のツールチップに出ない補正も、ほかの補正と同じく緑（プラス）・赤（マイナス）の行で出す（`CvGameTextMgr::getAttitudeString`）。
 - 操作中のプレイヤーの志向で判定するので、外交顧問での AI 同士の態度にも出る。
-- どれかの志向が持っていれば有効（`CvPlayer::isRevealHiddenAttitude`）。
+- どれかの志向が持っていれば有効（`CvPlayer::isRevealHiddenAttitude`）。パッシブの諜報任務でも見える（`espionage.md` の `bSeeHiddenAttitude`）。
 - 項目は `CvPlayerAI::AI_getHiddenAttitude`（`HiddenAttitudeTypes`）: 指導者の性格（`iBaseAttitude`）、難易度（相手の難易度の `iAttitudeChange`）、和平への姿勢の近さ（AI 同士だけ。`4 - |PeaceWeight の差|`）、好戦性への敬意（AI 同士だけ。`iWarmongerRespect` の小さい方）、チームの人数の差、順位の差（`iWorseRankDifferenceAttitudeChange`・`iBetterRankDifferenceAttitudeChange`）、ともに下位（+1）、戦争での劣勢（`iLostWarAttitudeChange`）。
 - これらは `CvPlayerAI::AI_getAttitudeVal` から値を変えずに移したもので、態度の計算もこの関数を使う（表示と計算がずれない）。
 - 表示される行の合計が態度の値になる（-100〜100 に収める前）。

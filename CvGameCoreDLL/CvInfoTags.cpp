@@ -3882,6 +3882,23 @@ bool CvEspionageMissionInfo::isSwitchNoReligion() const
 	return m_bSwitchNoReligion;
 }
 
+// bSeeWonderProduction, bSeeWarPlans and bSeeHiddenAttitude (added by Trait Workshop), for passive missions: while the player has the
+// espionage points, the player sees what Reveal of the traits shows, for this target only (CvPlayer::canSeeWonderProduction ...)
+bool CvEspionageMissionInfo::isSeeWonderProduction() const
+{
+	return m_bSeeWonderProduction;
+}
+
+bool CvEspionageMissionInfo::isSeeWarPlans() const
+{
+	return m_bSeeWarPlans;
+}
+
+bool CvEspionageMissionInfo::isSeeHiddenAttitude() const
+{
+	return m_bSeeHiddenAttitude;
+}
+
 // SmuggleBonuses (added by Trait Workshop): on a plot of another civilization with one of the resources, the mission adds the
 // resource to the capital of the player (CvSmuggling.cpp). Empty: the mission does not smuggle
 const std::vector<int>& CvEspionageMissionInfo::getSmuggleBonusesVector() const

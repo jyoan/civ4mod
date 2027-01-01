@@ -3962,6 +3962,13 @@
 				</Action>
 			</Actions>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_PASSIVE_ESPIONAGE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_PASSIVE_ESPIONAGE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_PASSIVE_ESPIONAGE_SHORT</ShortDescription>
+			<!-- points for the ESPIONAGEMISSION_TEST_SEE_... missions -->
+			<PyOnBeginTurn>gainEspionagePoints(pPlayer, 50)</PyOnBeginTurn>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<TraitInfo>
 			<Type>TRAIT_BUSHIDO</Type>

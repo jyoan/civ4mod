@@ -271,5 +271,69 @@ def textsCultureVictory(t):
 	yield closeCity(t)
 
 
-TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsBuyCity, textsTechs, textsFollowBorders, textsCommander, textsTradeAndReligion, textsCultureVictory]
+def textsPassiveEspionage(t):
+	"""bSeeHiddenAttitude, bSeeWonderProduction, bSeeWarPlans of passive missions: each one from its own number of points on, against this civilization only;
+	and Reveal of a trait shows them without any points"""
+	(pPlayer, eIndia, eMansa) = (gc.getPlayer(HUMAN), gc.getPlayer(INDIA).getTeam(), gc.getPlayer(MANSA).getTeam())
+	pDelhi = gc.getPlayer(INDIA).getCapitalCity()
+	(eAttitude, eWonder, eWar) = [findType('ESPIONAGEMISSION_TEST_SEE_' + szType) for szType in ('HIDDEN_ATTITUDE', 'WONDER_PRODUCTION', 'WAR_PLANS')]
+	noOtherWars()
+	teamOf(HUMAN).meet(eMansa, False)
+	produceNow(pDelhi, 'BUILDING_PYRAMID')
+	teamOf(INDIA).AI_setWarPlan(eMansa, WarPlanTypes.WARPLAN_PREPARING_LIMITED)
+	def points(iPoints):
+		teamOf(HUMAN).setEspionagePointsAgainstTeam(eIndia, iPoints)
+	def cost(eMission):
+		return pPlayer.getEspionageMissionCost(eMission, INDIA, None, -1)
+	def seen(iPlayer = INDIA):
+		return (pPlayer.canSeeHiddenAttitude(iPlayer), pPlayer.canSeeWonderProduction(iPlayer), pPlayer.canSeeWarPlans(iPlayer))
+	def says3(szWhere, bAttitude, bWonder, bWar):
+		'The three kinds of lines in the help of the face of the leader of India, and of the name at the bottom right of the main screen'
+		szWar = CyTranslator().getText('TXT_KEY_REVEALED_WAR_PLAN', (gc.getPlayer(MANSA).getCivilizationShortDescription(0), u'|')).split(u'|')[0]
+		for szWidget, szHelp in (('the face', overWidget(WidgetTypes.WIDGET_LEADERHEAD, INDIA, HUMAN)), ('the name', overWidget(WidgetTypes.WIDGET_CONTACT_CIV, INDIA, -1))):
+			szPlace = '%s, %s' % (szWhere, szWidget)
+			says(t, szPlace, szHelp, 'TXT_KEY_MISC_ATTITUDE_HIDDEN_PERSONALITY', (gc.getLeaderHeadInfo(gc.getPlayer(INDIA).getLeaderType()).getBaseAttitude(), ), bAttitude)
+			says(t, szPlace, szHelp, 'TXT_KEY_REVEALED_WONDER_PRODUCTION', (gc.getBuildingInfo(findType('BUILDING_PYRAMID')).getDescription(), pDelhi.getName()), bWonder)
+			t.check('%s: a war plan' % szPlace, szHelp.find(szWar) >= 0, bWar)
+	pDelhi.plot().setRevealed(pPlayer.getTeam(), True, False, -1)
+	points(100000)
+	t.check('points without the trait', seen(), (False, False, False))
+	says3('points without the trait', False, False, False)
+	t.check('costs without the trait', [cost(eMission) for eMission in (eAttitude, eWonder, eWar)], [-1, -1, -1])
+
+	giveTrait(HUMAN, 'TRAIT_TEST_PASSIVE_ESPIONAGE')
+	aiCosts = [cost(eMission) for eMission in (eAttitude, eWonder, eWar)]
+	t.note('costs %s' % aiCosts)
+	t.check('the costs rise', 0 < aiCosts[0] < aiCosts[1] < aiCosts[2], True)
+	points(0)
+	t.check('the trait without points', seen(), (False, False, False))
+	points(aiCosts[0] - 1)
+	t.check('one point less than the first', seen(), (False, False, False))
+	says3('one point less than the first', False, False, False)
+	points(aiCosts[0])
+	t.check('the first', seen(), (True, False, False))
+	says3('the first', True, False, False)
+	points(aiCosts[1])
+	t.check('the second', seen(), (True, True, False))
+	says3('the second', True, True, False)
+	points(aiCosts[2])
+	t.check('all', seen(), (True, True, True))
+	says3('all', True, True, True)
+	t.check('the points are still there', teamOf(HUMAN).getEspionagePointsAgainstTeam(eIndia), aiCosts[2])
+	teamOf(HUMAN).setEspionagePointsAgainstTeam(eMansa, 0)
+	t.check('nothing of Mansa', seen(MANSA), (False, False, False))
+	iOld = teamOf(INDIA).getEspionagePointsAgainstTeam(pPlayer.getTeam())
+	teamOf(INDIA).setEspionagePointsAgainstTeam(pPlayer.getTeam(), iOld + 500)
+	t.check('the points of India against the player raise the costs', (cost(eWar) > aiCosts[2], seen()[2]), (True, False))
+	teamOf(INDIA).setEspionagePointsAgainstTeam(pPlayer.getTeam(), iOld)
+
+	points(0)
+	giveTrait(HUMAN, 'TRAIT_TEST')
+	t.check('Reveal of a trait, without points', (seen(), seen(MANSA)), ((True, True, True), (True, True, True)))
+	szHelp = re.sub(u'<[^>]*>', u'', texts.parseTraits(findType('TRAIT_TEST_PASSIVE_ESPIONAGE'), -1, False))
+	t.check('the help of the trait names the missions', [szHelp.find(gc.getEspionageMissionInfo(eMission).getDescription()) >= 0 for eMission in (eAttitude, eWonder, eWar)], [True, True, True])
+	yield 0
+
+
+TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsBuyCity, textsTechs, textsFollowBorders, textsCommander, textsTradeAndReligion, textsCultureVictory, textsPassiveEspionage]
 CASES = CASES + TEXTS

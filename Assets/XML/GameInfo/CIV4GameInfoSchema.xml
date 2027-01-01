@@ -1717,6 +1717,9 @@
 	<ElementType name="bSwitchAnyCivic" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bSwitchAnyReligion" content="textOnly" dt:type="boolean"/>
 	<ElementType name="bSwitchNoReligion" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bSeeWonderProduction" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bSeeWarPlans" content="textOnly" dt:type="boolean"/>
+	<ElementType name="bSeeHiddenAttitude" content="textOnly" dt:type="boolean"/>
 	<ElementType name="SmuggleBonuses" content="eltOnly">
 		<element type="BonusType" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -1771,6 +1774,9 @@
 		<element type="bSwitchAnyCivic" minOccurs="0"/>
 		<element type="bSwitchAnyReligion" minOccurs="0"/>
 		<element type="bSwitchNoReligion" minOccurs="0"/>
+		<element type="bSeeWonderProduction" minOccurs="0"/>
+		<element type="bSeeWarPlans" minOccurs="0"/>
+		<element type="bSeeHiddenAttitude" minOccurs="0"/>
 		<element type="SmuggleBonuses" minOccurs="0"/>
 		<element type="BuyCity" minOccurs="0"/>
 	</ElementType>
