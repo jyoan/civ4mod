@@ -759,6 +759,24 @@
 		<Japanese>[ICON_BULLET]&#36039;&#28304;&#12395;&#12424;&#12427;[ICON_STRENGTH]&#12399;&#26368;&#22823;+%d1%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CIVIC_COMBAT</Tag>
+		<English>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations with %s2</English>
+		<French>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations with %s2</French>
+		<German>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations with %s2</German>
+		<Italian>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations with %s2</Italian>
+		<Spanish>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations with %s2</Spanish>
+		<Japanese>[ICON_BULLET]%s2&#12434;&#25505;&#29992;&#12375;&#12390;&#12356;&#12427;&#25991;&#26126;&#12392;&#12398;&#25126;&#38360;&#12391;[ICON_STRENGTH]%D1%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_CIVIC_COMBAT_NOT_OWN</Tag>
+		<English>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations with %s2 (not while you have it too)</English>
+		<French>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations with %s2 (not while you have it too)</French>
+		<German>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations with %s2 (not while you have it too)</German>
+		<Italian>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations with %s2 (not while you have it too)</Italian>
+		<Spanish>[ICON_BULLET]%D1%% [ICON_STRENGTH] against civilizations with %s2 (not while you have it too)</Spanish>
+		<Japanese>[ICON_BULLET]%s2&#12434;&#25505;&#29992;&#12375;&#12390;&#12356;&#12427;&#25991;&#26126;&#12392;&#12398;&#25126;&#38360;&#12391;[ICON_STRENGTH]%D1%%&#65288;&#33258;&#22269;&#12418;&#25505;&#29992;&#12375;&#12390;&#12356;&#12427;&#38291;&#12399;&#21177;&#12363;&#12394;&#12356;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PROMOTION_ATTACK_FROM</Tag>
 		<English>[ICON_BULLET]%D1%% Attack from %s2</English>
 		<French>[ICON_BULLET]%D1%% Attack from %s2</French>

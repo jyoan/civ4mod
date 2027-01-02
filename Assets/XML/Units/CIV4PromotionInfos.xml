@@ -5098,6 +5098,24 @@
 			</Presences>
 			<Button>,Art/Interface/Buttons/Promotions/CityRaider1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,5,2</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_TEST_CIVIC_COMBAT</Type>
+			<Description>TXT_KEY_PROMOTION_TEST_CIVIC_COMBAT</Description>
+			<ConditionalCombat>
+				<CivicCombatPercents>
+					<CivicCombatPercent>
+						<CivicType>CIVIC_HEREDITARY_RULE</CivicType>
+						<iCombatPercent>20</iCombatPercent>
+						<bNotOwnCivic>1</bNotOwnCivic>
+					</CivicCombatPercent>
+					<CivicCombatPercent>
+						<CivicType>CIVIC_THEOCRACY</CivicType>
+						<iCombatPercent>5</iCombatPercent>
+					</CivicCombatPercent>
+				</CivicCombatPercents>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Promotions/Combat1.dds,Art/Interface/Buttons/Promotions_Atlas.dds,8,2</Button>
+		</PromotionInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 		<PromotionInfo>
 			<Type>PROMOTION_BUSHIDO</Type>

@@ -1246,6 +1246,7 @@ void CvUnit::updatePromotionCounts()
 	m_iEncirclementCount = countPromotions(&CvPromotionInfo::isEncirclement);
 	updateFacingPromotions();
 	m_iBonusCombatCount = countPromotions(&CvPromotionInfo::isBonusCombat);
+	m_iCivicCombatCount = countPromotions(&CvPromotionInfo::isCivicCombat);
 	m_iAttackFromPlotCount = countPromotions(&CvPromotionInfo::isAttackFromPlot);
 	m_iWarWearinessCombatPercent = sumPromotionValues(&CvPromotionInfo::getWarWearinessCombatPercent);
 	m_iWarWearinessCombatMaxPercent = sumPromotionValues(&CvPromotionInfo::getWarWearinessCombatMaxPercent);
@@ -2184,6 +2185,44 @@ int CvUnit::getOtherReligionCombatModifier(PlayerTypes ePlayer) const
 	return m_iOtherReligionCombatPercent;
 }
 
+// ConditionalCombat/CivicCombatPercents of the promotions (added by Trait Workshop): against the units of ePlayer, for each civic of the
+// list ePlayer has adopted (or one that replaces it, isCivicOrReplacing). bNotOwnCivic: not while the owner of this unit has it too.
+// The barbarians, and with them the units that hide their nationality (getCombatOwner), have no government. Worked out each time, so it
+// follows a revolution at once
+int CvUnit::getCivicCombatModifier(PlayerTypes ePlayer) const
+{
+	int iPercent = 0;
+	int iPromotion;
+	int iI;
+
+	if (m_iCivicCombatCount <= 0 || getOwnerINLINE() == NO_PLAYER || ePlayer == NO_PLAYER || GET_PLAYER(ePlayer).isBarbarian())
+	{
+		return 0;
+	}
+
+	for (iPromotion = 0; iPromotion < GC.getNumPromotionInfos(); iPromotion++)
+	{
+		if (!isHasPromotion((PromotionTypes)iPromotion))
+		{
+			continue;
+		}
+
+		const CvPromotionInfo& kPromotion = GC.getPromotionInfo((PromotionTypes)iPromotion);
+		for (iI = 0; iI < kPromotion.getNumCivicCombats(); iI++)
+		{
+			CivicTypes eCivic = (CivicTypes)kPromotion.getCivicCombatCivic(iI);
+
+			if (GET_PLAYER(ePlayer).isCivicOrReplacing(eCivic) &&
+				!(kPromotion.isCivicCombatNotOwnCivic(iI) && GET_PLAYER(getOwnerINLINE()).isCivicOrReplacing(eCivic)))
+			{
+				iPercent += kPromotion.getCivicCombatPercent(iI);
+			}
+		}
+	}
+
+	return iPercent;
+}
+
 // iStateReligionCityAttack of the promotions (added by Trait Workshop): attacking a city that has the state religion of the owner
 int CvUnit::getStateReligionCityAttackModifier(const CvCity* pCity) const
 {
@@ -2399,6 +2438,10 @@ int CvUnit::getAttackedCombatModifier(const CvUnit* pAttacker, const CvPlot* pAt
 	iTempModifier += getTechGapCombatModifier(pAttacker->getOwnerINLINE());
 	iTempModifier -= pAttacker->getTechGapCombatModifier(getOwnerINLINE());
 
+	// ConditionalCombat/CivicCombatPercents of the promotions of both units (added by Trait Workshop)
+	iTempModifier += getCivicCombatModifier(pAttacker->getCombatOwner(getTeam(), pAttackedPlot));
+	iTempModifier -= pAttacker->getCivicCombatModifier(getCombatOwner(pAttacker->getTeam(), pAttackedPlot));
+
 	// ConditionalCombat/iBarbarian of the promotions of both units (added by Trait Workshop)
 	iTempModifier += getBarbarianCombatModifier(pAttacker->getOwnerINLINE());
 	iTempModifier -= pAttacker->getBarbarianCombatModifier(getOwnerINLINE());
@@ -2461,6 +2504,7 @@ void CvUnit::processPromotionTraitWorkshop(PromotionTypes eIndex, int iChange, b
 		updateFacingPromotions();
 	}
 	m_iBonusCombatCount += (GC.getPromotionInfo(eIndex).isBonusCombat() ? iChange : 0);
+	m_iCivicCombatCount += (GC.getPromotionInfo(eIndex).isCivicCombat() ? iChange : 0);
 	m_iAttackFromPlotCount += (GC.getPromotionInfo(eIndex).isAttackFromPlot() ? iChange : 0);
 	m_iWarWearinessCombatPercent += GC.getPromotionInfo(eIndex).getWarWearinessCombatPercent() * iChange;
 	m_iWarWearinessCombatMaxPercent += GC.getPromotionInfo(eIndex).getWarWearinessCombatMaxPercent() * iChange;

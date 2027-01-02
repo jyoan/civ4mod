@@ -173,6 +173,27 @@
 
 資源によって基本の戦闘力そのものを変えるには、`promotion.md` の `BonusAffinities` を使う。
 
+### ConditionalCombat/CivicCombatPercents（v4）
+
+- 値: `<CivicCombatPercent>` のリスト。中身は `<CivicType>`、`<iCombatPercent>`、省略できる `<bNotOwnCivic>`。
+- その社会制度を採用している文明のユニットとの戦闘で、戦闘力が `iCombatPercent`% 変わる。攻撃でも防御でも効く。
+- `bNotOwnCivic` が 1 なら、自国も同じ社会制度を採用している間は効かない（省略時 0）。
+- 相手が当てはまる項目はすべて足す。昇進が複数あれば、それも足す。
+- `ReplacedCivic` で置き換えた社会制度も、元の社会制度と同じに数える。
+- 蛮族と、国籍を隠したユニットには効かない。
+- AI の指導者にその社会制度を嫌わせるには、指導者の `DislikedCivics` を別に書く。
+- Python: `CvPromotionInfo.getNumCivicCombats()`・`getCivicCombatCivic(i)`・`getCivicCombatPercent(i)`・`isCivicCombatNotOwnCivic(i)`、`CyUnit.getCivicCombatModifier(ePlayer)`。
+
+```xml
+<CivicCombatPercents>
+	<CivicCombatPercent>
+		<CivicType>CIVIC_HEREDITARY_RULE</CivicType>
+		<iCombatPercent>25</iCombatPercent>
+		<bNotOwnCivic>1</bNotOwnCivic>
+	</CivicCombatPercent>
+</CivicCombatPercents>
+```
+
 ## ConditionalCombat/Encirclement
 
 - 値: `iSidePercent`・`iRearPercent`・`iMaxUnitsPerPlot`（どれも整数。省略できる）を持つノード。

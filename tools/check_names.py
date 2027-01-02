@@ -42,6 +42,7 @@ OLD_NAMES_ITEM = 'TRAIT_TEST_OLD_NAMES'
 
 # New tags that break a rule on purpose: 'Parent/Child' or 'Tag', with the reason
 ALLOWED = {
+	'bNotOwnCivic': 'a condition of the bonus (not while the owner has the civic too), not a value',
 }
 
 LIMIT_WORDS = ('Cap', 'Capped', 'Limit', 'Threshold', 'Distance')

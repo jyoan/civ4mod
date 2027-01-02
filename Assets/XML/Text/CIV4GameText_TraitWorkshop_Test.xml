@@ -4944,4 +4944,13 @@
 		<Spanish>Among Enemies (Test)</Spanish>
 		<Japanese>&#25973;&#22269;&#12408;&#12398;&#39376;&#22312;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_PROMOTION_TEST_CIVIC_COMBAT</Tag>
+		<English>Against a Civic (Test)</English>
+		<French>Against a Civic (Test)</French>
+		<German>Against a Civic (Test)</German>
+		<Italian>Against a Civic (Test)</Italian>
+		<Spanish>Against a Civic (Test)</Spanish>
+		<Japanese>&#31038;&#20250;&#21046;&#24230;&#12398;&#25973;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

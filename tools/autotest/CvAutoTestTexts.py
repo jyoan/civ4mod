@@ -124,6 +124,31 @@ def textsJustWar(t):
 	yield 0
 
 
+def textsCivicCombat(t):
+	'CivicCombatPercents: the lines in the help of the promotion, and the line in the odds of a fight for the attacker and for the defender'
+	ePromotion = findType('PROMOTION_TEST_CIVIC_COMBAT')
+	szHelp = re.sub(u'<[^>]*>', u'', texts.getPromotionHelp(ePromotion, False))
+	says(t, 'the promotion', szHelp, 'TXT_KEY_PROMOTION_CIVIC_COMBAT_NOT_OWN', (20, gc.getCivicInfo(findType('CIVIC_HEREDITARY_RULE')).getDescription()))
+	says(t, 'the promotion', szHelp, 'TXT_KEY_PROMOTION_CIVIC_COMBAT', (5, gc.getCivicInfo(findType('CIVIC_THEOCRACY')).getDescription()))
+	declareWar(HUMAN, INDIA)
+	t.adopt(HUMAN, 'CIVIC_DESPOTISM')
+	t.adopt(INDIA, 'CIVIC_DESPOTISM')
+	t.adopt(HUMAN, 'CIVIC_PAGANISM')
+	t.adopt(INDIA, 'CIVIC_PAGANISM')
+	pEnemy = addUnit(INDIA, 'UNIT_WARRIOR', 10, 2)
+	pWarrior = addUnit(HUMAN, 'UNIT_WARRIOR', 9, 2)
+	pWarrior.setHasPromotion(ePromotion, True)
+	yield selectUnit(t, pWarrior)
+	says(t, 'against Despotism', overPlot(10, 2, True), 'TXT_KEY_COMBAT_PLOT_CIVIC_MOD', (20, ), False)
+	t.adopt(INDIA, 'CIVIC_HEREDITARY_RULE')
+	says(t, 'against Hereditary Rule', overPlot(10, 2, True), 'TXT_KEY_COMBAT_PLOT_CIVIC_MOD', (20, ))
+	pWarrior.setHasPromotion(ePromotion, False)
+	pEnemy.setHasPromotion(ePromotion, True)
+	says(t, 'the enemy has the promotion', overPlot(10, 2, True), 'TXT_KEY_COMBAT_PLOT_CIVIC_MOD', (20, ), False)
+	t.adopt(HUMAN, 'CIVIC_THEOCRACY')
+	says(t, 'the enemy has the promotion, and the human Theocracy', overPlot(10, 2, True), 'TXT_KEY_COMBAT_PLOT_CIVIC_MOD', (5, ))
+
+
 def textsBuyCity(t):
 	'The price of a city: its people, its defenders, and who marches in'
 	giveTrait(HUMAN, 'TRAIT_TEST_BUY_CITY')
@@ -373,5 +398,5 @@ def textsPassiveEspionage(t):
 	yield 0
 
 
-TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsBuyCity, textsTechs, textsFollowBorders, textsCommander, textsTradeAndReligion, textsPresence, textsCultureVictory, textsPassiveEspionage]
+TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsCivicCombat, textsBuyCity, textsTechs, textsFollowBorders, textsCommander, textsTradeAndReligion, textsPresence, textsCultureVictory, textsPassiveEspionage]
 CASES = CASES + TEXTS

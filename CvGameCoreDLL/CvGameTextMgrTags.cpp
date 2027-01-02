@@ -607,6 +607,14 @@ void CvGameTextMgr::parsePromotionSpecialEffects(CvWStringBuffer& szBuffer, Prom
 		}
 	}
 
+	// ConditionalCombat/CivicCombatPercents (added by Trait Workshop)
+	for (int iCivicCombat = 0; iCivicCombat < GC.getPromotionInfo(ePromotion).getNumCivicCombats(); ++iCivicCombat)
+	{
+		szBuffer.append(pcNewline);
+		szBuffer.append(gDLL->getText(GC.getPromotionInfo(ePromotion).isCivicCombatNotOwnCivic(iCivicCombat) ? "TXT_KEY_PROMOTION_CIVIC_COMBAT_NOT_OWN" : "TXT_KEY_PROMOTION_CIVIC_COMBAT",
+			GC.getPromotionInfo(ePromotion).getCivicCombatPercent(iCivicCombat), getLinkText(GC.getCivicInfo((CivicTypes)GC.getPromotionInfo(ePromotion).getCivicCombatCivic(iCivicCombat)).getDescription()).GetCString()));
+	}
+
 	// iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent (added by Trait Workshop)
 	if (GC.getPromotionInfo(ePromotion).getWarWearinessCombatPercent() != 0)
 	{
@@ -1883,6 +1891,15 @@ void CvGameTextMgr::setCombatPlotHelpAttackerMods(CvWStringBuffer& szString, CvU
 		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_TECH_GAP_MOD", iModifier));
 	}
 
+	// ConditionalCombat/CivicCombatPercents of the promotions of the attacker (added by Trait Workshop)
+	iModifier = pAttacker->getCivicCombatModifier(pDefender->getCombatOwner(pAttacker->getTeam(), pDefender->plot()));
+
+	if (iModifier != 0)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_CIVIC_MOD", iModifier));
+	}
+
 	// AttackFromTerrains / AttackFromFeatures of the promotions of the attacker (added by Trait Workshop)
 	iModifier = pAttacker->getAttackFromPlotPercent(pAttacker->plot());
 
@@ -2034,6 +2051,15 @@ void CvGameTextMgr::setCombatPlotHelpDefenderMods(CvWStringBuffer& szString, CvU
 	{
 		szString.append(NEWLINE);
 		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_TECH_GAP_MOD", iModifier));
+	}
+
+	// ConditionalCombat/CivicCombatPercents of the promotions of the defender (added by Trait Workshop)
+	iModifier = pDefender->getCivicCombatModifier(pAttacker->getCombatOwner(pDefender->getTeam(), pDefender->plot()));
+
+	if (iModifier != 0)
+	{
+		szString.append(NEWLINE);
+		szString.append(gDLL->getText("TXT_KEY_COMBAT_PLOT_CIVIC_MOD", iModifier));
 	}
 }
 

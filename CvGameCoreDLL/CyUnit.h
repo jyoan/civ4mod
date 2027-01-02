@@ -185,6 +185,7 @@ public:
 	int getRevengeCombatModifier(int ePlayer);	// added by Trait Workshop
 	int getJustWarCombatModifier(int ePlayer);	// added by Trait Workshop
 	int getTechGapCombatModifier(int ePlayer);	// added by Trait Workshop
+	int getCivicCombatModifier(int ePlayer);	// added by Trait Workshop
 	int getDefenseCombatPercent();	// added by Trait Workshop
 	int getAttitudeCombatPercent();	// added by Trait Workshop
 	int getPresenceCombatPercent();	// added by Trait Workshop
