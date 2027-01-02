@@ -99,7 +99,7 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 - In short: a tolerant conqueror who can use a captured city at once. Much less cleanup after a conquest than for anyone else.
 
 **Harun al-Rashid** (Maritime, Creative): **One Thousand and One Nights** (`TRAIT_THOUSAND_AND_ONE_NIGHTS`)
-- Effect: random events happen 150% more often, and bad events are less likely (barbarian uprisings are not stopped). Building the unique building One Thousand and One Nights (replaces the National Epic) gives the trait Scheherazade: events happen another +150% more often, and any event can be made a dream so that nothing happens. Once it is built, the unique event chains of Aladdin, Sindbad, Ali Baba and the Fisherman and the Genie begin one by one, and when all four are over comes the thousand and first night.
+- Effect: random events happen 150% more often, and bad events are less likely (barbarian uprisings are not stopped). Building the unique building One Thousand and One Nights (replaces the National Epic) gives the trait Scheherazade: events happen another +150% more often, and any event can be made a dream so that nothing happens. Once it is built, the unique event chains of Aladdin, Sindbad, Ali Baba and the Fisherman and the Genie begin one by one, and when all four are over comes the thousand and first night. The stories bring gems with a mine, a world wonder finished in a night, the map of an unknown land and more. Sindbad gains more with every voyage, but from the third one on his ship can be wrecked.
 - In short: a caliph whom stories find one after another. After the book is built, the choices read like a series of tales.
 
 ## Aztec

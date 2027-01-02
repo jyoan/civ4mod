@@ -307,6 +307,26 @@ def screenHadriansWall(t):
 		yield t.picture(szName, 2.0)
 
 
-SCREENS = SCREENS + [screenSunKing, screenGodKing, screenTimeZones, screenOrientalism, screenDivineWind, screenSarissa, screenPickPlot, screenBoughtCity,
+def screenStories(t):
+	'Harun al-Rashid: the popups of the stories, each choice with what it does and if the story ends'
+	makeSea()
+	(pPlayer, pCapital) = playAs('LEADER_HARUN')
+	pCapital.setNumRealBuilding(findType('BUILDING_THOUSAND_AND_ONE_NIGHTS'), 1)
+	pShip = addUnit(HUMAN, 'UNIT_GALLEY', 5, 10)
+	showPopups(t)
+	for szTrigger, iCity, iUnit in (('SINDBAD_4', -1, pShip.getID()), ('ALADDIN_3', pCapital.getID(), -1), ('ALI_BABA_3', pCapital.getID(), -1), ('FISHERMAN_3', pCapital.getID(), -1)):
+		kData = pPlayer.initTriggeredData(findType('EVENTTRIGGER_' + szTrigger), True, iCity, 5, 10, PlayerTypes.NO_PLAYER, -1, ReligionTypes.NO_RELIGION, CorporationTypes.NO_CORPORATION, iUnit, BuildingTypes.NO_BUILDING)
+		t.check('the event came: ' + szTrigger, kData is not None, True)
+		kTrigger = gc.getEventTriggerInfo(findType('EVENTTRIGGER_' + szTrigger))
+		for i in range(kTrigger.getNumEvents()):
+			szHelp = overWidget(WidgetTypes.WIDGET_CHOOSE_EVENT, kTrigger.getEvent(i), kData.iId)
+			t.note('%s: %s' % (gc.getEventInfo(kTrigger.getEvent(i)).getType(), szHelp.replace('\n', ' / ')))
+			bEnds = szHelp.find(CyTranslator().getText('TXT_KEY_EVENT_STORY_ENDS', ())) >= 0
+			t.check('the text under the mouse says that the story ends', bEnds, True)
+		yield t.picture('story_' + szTrigger.lower(), 1.5)
+		yield t.click(1010, 204, 1.0)
+
+
+SCREENS = SCREENS + [screenStories, screenSunKing, screenGodKing, screenTimeZones, screenOrientalism, screenDivineWind, screenSarissa, screenPickPlot, screenBoughtCity,
 	screenLostCity, screenJustWar, screenBismarck, screenGenghisKhan, screenHallOfWorthies, screenSecretOfIron, screenLabyrinth,
 	screenHadriansWall]

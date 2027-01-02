@@ -4223,28 +4223,21 @@ ALI_BABA_THIEVES_OIL = 3	# the thieves near the city when Morgiana pours the boi
 ALI_BABA_THIEVES_MARKS = 1	# when she marks every door (EVENT_ALI_BABA_MARKS)
 
 def createAliBabaThieves(argsList, iNum):
-	"The forty thieves: iNum barbarian swordsmen within 2 plots of the city of the event, with a message of the number"
+	"The forty thieves: iNum barbarian swordsmen within 2 plots of the city of the event, with a message of the number, and their cave"
 	kTriggeredData = argsList[1]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	iCreated = CvHookUtils.createBarbarianUnits(player.getCity(kTriggeredData.iCityId), 'UNITCLASS_SWORDSMAN', iNum, 2)
 	if iCreated > 0:
 		CvHookUtils.showMessage(player, 'TXT_KEY_EVENT_ALI_BABA_THIEVES_CAME', (iCreated,))
+	openSesameCave(player, kTriggeredData)
 
 def applyAliBabaOil(argsList):
 	"PythonCallback of EVENT_ALI_BABA_OIL"
 	createAliBabaThieves(argsList, ALI_BABA_THIEVES_OIL)
 
-def getHelpAliBabaOil(argsList):
-	"PythonHelp of EVENT_ALI_BABA_OIL"
-	return localText.getText('TXT_KEY_EVENT_ALI_BABA_THIEVES_HELP', (ALI_BABA_THIEVES_OIL,))
-
 def applyAliBabaMarks(argsList):
 	"PythonCallback of EVENT_ALI_BABA_MARKS"
 	createAliBabaThieves(argsList, ALI_BABA_THIEVES_MARKS)
-
-def getHelpAliBabaMarks(argsList):
-	"PythonHelp of EVENT_ALI_BABA_MARKS"
-	return localText.getText('TXT_KEY_EVENT_ALI_BABA_THIEVES_HELP', (ALI_BABA_THIEVES_MARKS,))
 
 def applyFishermanBeg(argsList):
 	"PythonCallback of EVENT_FISHERMAN_BEG: the genie comes out as a barbarian unit within 2 plots of the city"
@@ -4253,6 +4246,326 @@ def applyFishermanBeg(argsList):
 	if CvHookUtils.createBarbarianUnits(player.getCity(kTriggeredData.iCityId), 'UNITCLASS_GENIE', 1, 2) > 0:
 		CvHookUtils.showMessage(player, 'TXT_KEY_EVENT_FISHERMAN_GENIE_CAME')
 
-def getHelpFishermanBeg(argsList):
-	"PythonHelp of EVENT_FISHERMAN_BEG"
+STORY_END_CHANCE = 100
+
+def getStoryLine(eEvent):
+	"The line of a choice of a story that says if the story ends with it, or after how many turns it goes on. '' for other events"
+	kEvent = gc.getEventInfo(eEvent)
+	for szPrefix, szEnd in STORIES:
+		if not kEvent.getType().startswith(szPrefix):
+			continue
+		if kEvent.getAdditionalEventChance(gc.getInfoTypeForString(szEnd)) == STORY_END_CHANCE:
+			return localText.getText('TXT_KEY_EVENT_STORY_ENDS', ())
+		for iEvent in range(gc.getNumEventInfos()):
+			iTurns = kEvent.getAdditionalEventTime(iEvent)
+			if iTurns > 0:
+				iTurns = iTurns * gc.getGameSpeedInfo(CyGame().getGameSpeedType()).getGrowthPercent() / 100
+				return localText.getText('TXT_KEY_EVENT_STORY_GOES_ON', (max(1, iTurns),))
+	return u''
+
+def getHelpStory(argsList):
+	"PythonHelp of every choice of the stories: what the Python of the choice does (STORY_HELPS), then if the story ends or goes on"
+	(eEvent, kTriggeredData) = (argsList[0], argsList[1])
+	szType = gc.getEventInfo(eEvent).getType()
+	lszLines = []
+	for szPrefix, getHelp in STORY_HELPS:
+		if szType.startswith(szPrefix):
+			lszLines.append(getHelp(szType, kTriggeredData))
+	lszLines.append(getStoryLine(eEvent))
+	return u'\n'.join([szLine for szLine in lszLines if szLine])
+
+def storyPart(szType):
+	"The number at the end of the type: EVENT_SINDBAD_VOW_3 is 3"
+	return int(szType[szType.rfind('_') + 1:])
+
+def getStoryCity(player):
+	"The city with the book One Thousand and One Nights, the capital without it"
+	eBook = player.getCivilizationBuilding(gc.getInfoTypeForString('BUILDINGCLASS_NATIONAL_EPIC'))
+	for pCity in CvHookUtils.playerCities(player):
+		if eBook != -1 and pCity.getNumRealBuilding(eBook) > 0:
+			return pCity
+	return player.getCapitalCity()
+
+def getEventCity(player, kTriggeredData):
+	"The city of the event, the city of the book if it is lost"
+	pCity = player.getCity(kTriggeredData.iCityId)
+	if pCity is None or pCity.isNone():
+		pCity = getStoryCity(player)
+	return pCity
+
+def findStoryPlot(player, pNear, lValues):
+	"""A plot of the player for a find of a story, without a resource, an improvement and a city, in the radius of the city nearest to
+	pNear that has one. lValues: functions of the plot, the best kind of plot first; a plot for which none is true does not count"""
+	lCities = [(plotDistance(pNear.getX(), pNear.getY(), pCity.getX(), pCity.getY()), pCity.getID()) for pCity in CvHookUtils.playerCities(player)]
+	lCities.sort()
+	for iDistance, iCity in lCities:
+		pCity = player.getCity(iCity)
+		lpPlots = []
+		for i in range(pCity.getNumCityPlots()):
+			pPlot = pCity.getCityIndexPlot(i)
+			if pPlot is None or pPlot.isNone() or pPlot.isCity() or pPlot.isImpassable() or pPlot.isPeak() or pPlot.isLake():
+				continue
+			if pPlot.getOwner() != player.getID() or pPlot.getBonusType(-1) != -1 or pPlot.getImprovementType() != -1:
+				continue
+			lpPlots.append(pPlot)
+		for isValid in lValues:
+			lpValid = [pPlot for pPlot in lpPlots if isValid(pPlot)]
+			if lpValid:
+				return lpValid[CyGame().getSorenRandNum(len(lpValid), "Find of a story")]
+	return None
+
+def addStoryBonus(player, szBonus, lValues, szImprovement = ''):
+	"""The resource appears on a plot near the city of the book (findStoryPlot), with the improvement at once. The terrain of the
+	resource does not matter. Without a plot the city produces the resource instead"""
+	pCity = getStoryCity(player)
+	eBonus = gc.getInfoTypeForString(szBonus)
+	pPlot = findStoryPlot(player, pCity, lValues)
+	if pPlot is None:
+		pCity.changeFreeBonus(eBonus, 1)
+		CvHookUtils.showMessage(player, 'TXT_KEY_EVENT_STORY_BONUS_CITY', (pCity.getNameKey(), gc.getBonusInfo(eBonus).getTextKey()))
+		return
+	if szImprovement:
+		pPlot.setFeatureType(-1, -1)
+	pPlot.setBonusType(eBonus)
+	if szImprovement:
+		pPlot.setImprovementType(gc.getInfoTypeForString(szImprovement))
+	CvHookUtils.showPlotMessage(player, 'TXT_KEY_EVENT_STORY_BONUS_PLOT', (gc.getBonusInfo(eBonus).getTextKey(),), gc.getBonusInfo(eBonus).getButton(), pPlot)
+
+def isOcean(pPlot):
+	return pPlot.isWater() and pPlot.getTerrainType() == gc.getInfoTypeForString('TERRAIN_OCEAN')
+
+def isSea(pPlot):
+	return pPlot.isWater()
+
+def isHill(pPlot):
+	return pPlot.isHills()
+
+def isLand(pPlot):
+	return not pPlot.isWater()
+
+SERENDIB_MAP_RANGE = 5		# the king of Serendib shows the plots up to this distance from a plot of an unknown land
+SERENDIB_MAP_TRIES = 12		# of so many random plots, the one with the most unknown land around is taken
+SERENDIB_GOLD = 150			# his gift when no unknown land is left
+
+def unknownLandPlots(player):
+	eTeam = player.getTeam()
+	lpPlots = []
+	for i in range(CyMap().numPlots()):
+		pPlot = CyMap().plotByIndex(i)
+		if not pPlot.isWater() and not pPlot.isRevealed(eTeam, False):
+			lpPlots.append(pPlot)
+	return lpPlots
+
+def storyPlotsAround(pCenter, iRange):
+	lpPlots = []
+	for iDX in range(-iRange, iRange + 1):
+		for iDY in range(-iRange, iRange + 1):
+			pPlot = plotXY(pCenter.getX(), pCenter.getY(), iDX, iDY)
+			if not pPlot.isNone():
+				lpPlots.append(pPlot)
+	return lpPlots
+
+def revealSerendib(player):
+	"The sixth voyage: the map of an unknown land, gold when there is none"
+	lpUnknown = unknownLandPlots(player)
+	if not lpUnknown:
+		player.changeGold(SERENDIB_GOLD)
+		return
+	eTeam = player.getTeam()
+	(iBest, pBest) = (-1, None)
+	for iTry in range(SERENDIB_MAP_TRIES):
+		pPlot = lpUnknown[CyGame().getSorenRandNum(len(lpUnknown), "Map of Serendib")]
+		iCount = len([pLoop for pLoop in storyPlotsAround(pPlot, SERENDIB_MAP_RANGE) if not pLoop.isWater() and not pLoop.isRevealed(eTeam, False)])
+		if iCount > iBest:
+			(iBest, pBest) = (iCount, pPlot)
+	for pPlot in storyPlotsAround(pBest, SERENDIB_MAP_RANGE):
+		pPlot.setRevealed(eTeam, True, False, -1)
+	CvHookUtils.showPlotMessage(player, 'TXT_KEY_EVENT_SINDBAD_MAP', (), gc.getUnitInfo(gc.getInfoTypeForString('UNIT_EXPLORER')).getButton(), pBest)
+
+CYCLOPS_DAMAGE = 50			# % of damage the ship has after the third voyage, at least
+CYCLOPS_PROMOTIONS = ['PROMOTION_NAVIGATION1', 'PROMOTION_NAVIGATION2', 'PROMOTION_MORALE']	# the first one the ship does not have
+
+def nextCyclopsPromotion(pUnit):
+	if pUnit is not None and not pUnit.isNone():
+		for szPromotion in CYCLOPS_PROMOTIONS:
+			if not pUnit.isHasPromotion(gc.getInfoTypeForString(szPromotion)):
+				return gc.getInfoTypeForString(szPromotion)
+	return -1
+
+SINDBAD_VOW_CULTURE = [1, 2, 3, 5, 7, 10, 14]	# culture of the book every turn, for a vow after 1, 2... 7 voyages
+
+# The ship of a voyage that goes on. Not iUnitExperience of the event: with it nobody can choose the event when the ship has no
+# promotion left to take (CvUnit::canApplyEvent)
+SINDBAD_EXPERIENCE = 2
+
+def applySindbad(argsList):
+	"PythonCallback of both choices of the voyages (EVENT_SINDBAD_TREASURE_n, _VOW_n): the find of the voyage. The fourth one is gold (XML)"
+	kTriggeredData = argsList[1]
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	iVoyage = storyPart(gc.getEventInfo(argsList[0]).getType())
+	if iVoyage == 1:
+		addStoryBonus(player, 'BONUS_WHALE', [isOcean, isSea])
+	elif iVoyage == 2:
+		addStoryBonus(player, 'BONUS_GEMS', [isHill, isLand], 'IMPROVEMENT_MINE')
+	elif iVoyage == 3:
+		pUnit = player.getUnit(kTriggeredData.iUnitId)
+		ePromotion = nextCyclopsPromotion(pUnit)
+		if ePromotion != -1:
+			pUnit.setHasPromotion(ePromotion, True)
+			pUnit.setDamage(max(pUnit.getDamage(), CYCLOPS_DAMAGE), -1)
+	elif iVoyage in (5, 7):
+		eBonus = gc.getInfoTypeForString(SINDBAD_CITY_BONUSES[iVoyage])
+		pCity = getStoryCity(player)
+		pCity.changeFreeBonus(eBonus, 1)
+		CvHookUtils.showMessage(player, 'TXT_KEY_EVENT_STORY_BONUS_CITY', (pCity.getNameKey(), gc.getBonusInfo(eBonus).getTextKey()))
+	elif iVoyage == 6:
+		revealSerendib(player)
+	if gc.getEventInfo(argsList[0]).getType().startswith('EVENT_SINDBAD_TREASURE_'):
+		pUnit = player.getUnit(kTriggeredData.iUnitId)
+		if pUnit is not None and not pUnit.isNone():
+			pUnit.changeExperience(SINDBAD_EXPERIENCE, -1, False, False, False)
+	else:
+		pCity = getStoryCity(player)
+		(eClass, eCulture) = (gc.getInfoTypeForString('BUILDINGCLASS_NATIONAL_EPIC'), CommerceTypes.COMMERCE_CULTURE)
+		pCity.setBuildingCommerceChange(eClass, eCulture, pCity.getBuildingCommerceChange(eClass, eCulture) + SINDBAD_VOW_CULTURE[iVoyage - 1])
+
+SINDBAD_CITY_BONUSES = {5: 'BONUS_SPICES', 7: 'BONUS_IVORY'}	# the voyage: what the city of the book produces from then on
+
+def getSindbadHelp(szType, kTriggeredData):
+	player = gc.getPlayer(kTriggeredData.ePlayer)
+	iVoyage = storyPart(szType)
+	if iVoyage in (1, 2):
+		return localText.getText('TXT_KEY_EVENT_SINDBAD_FIND_%d' % iVoyage, ())
+	if iVoyage == 3:
+		ePromotion = nextCyclopsPromotion(player.getUnit(kTriggeredData.iUnitId))
+		if ePromotion != -1:
+			return localText.getText('TXT_KEY_EVENT_SINDBAD_FIND_3', (gc.getPromotionInfo(ePromotion).getTextKey(), CYCLOPS_DAMAGE))
+	if iVoyage in (5, 7):
+		pCity = getStoryCity(player)
+		return localText.getText('TXT_KEY_EVENT_STORY_BONUS_CITY', (pCity.getNameKey(), gc.getBonusInfo(gc.getInfoTypeForString(SINDBAD_CITY_BONUSES[iVoyage])).getTextKey()))
+	if iVoyage == 6:
+		if unknownLandPlots(player):
+			return localText.getText('TXT_KEY_EVENT_SINDBAD_FIND_6', ())
+		return localText.getText('TXT_KEY_EVENT_SINDBAD_FIND_6_GOLD', (SERENDIB_GOLD,))
+	return u''
+
+def canContinueSindbad(argsList):
+	"PythonCanDo of EVENT_SINDBAD_VOYAGE_n_DONE: no next voyage after a wreck (EVENT_SINDBAD_WRECK), which ends the story"
+	player = gc.getPlayer(argsList[1].ePlayer)
+	return player.getEventOccured(gc.getInfoTypeForString('EVENT_SINDBAD_END')) == None
+
+def applySindbadWreck(argsList):
+	"PythonCallback of EVENT_SINDBAD_WRECK"
+	CvHookUtils.showMessage(gc.getPlayer(argsList[1].ePlayer), 'TXT_KEY_EVENT_SINDBAD_WRECKED')
+
+def getMetCivilizations(player):
+	"The other living civilizations that the player has met"
+	pTeam = gc.getTeam(player.getTeam())
+	lPlayers = []
+	for i in range(gc.getMAX_CIV_PLAYERS()):
+		pOther = gc.getPlayer(i)
+		if pOther.isAlive() and not pOther.isMinorCiv() and pOther.getTeam() != player.getTeam() and pTeam.isHasMet(pOther.getTeam()):
+			lPlayers.append(pOther)
+	return lPlayers
+
+def applyAladdinGifts(argsList):
+	"PythonCallback of EVENT_ALADDIN_GIFTS_n: every civilization the player has met likes the player more by n"
+	player = gc.getPlayer(argsList[1].ePlayer)
+	for pOther in getMetCivilizations(player):
+		pOther.AI_changeMemoryCount(player.getID(), MemoryTypes.MEMORY_EVENT_GOOD_TO_US, storyPart(gc.getEventInfo(argsList[0]).getType()))
+
+def getAladdinGiftsHelp(szType, kTriggeredData):
+	return localText.getText('TXT_KEY_EVENT_ALADDIN_GIFTS_HELP', (storyPart(szType), len(getMetCivilizations(gc.getPlayer(kTriggeredData.ePlayer)))))
+
+ALADDIN_PALACE_CULTURE = 50		# x the wish, when the city builds nothing the genie can finish
+
+def getPalaceBuilding(pCity, iWish):
+	"""The building in production that the genie finishes, -1 for none: no wonder with the first wish, a national wonder too with the
+	second, a world wonder too with the third"""
+	eBuilding = pCity.getProductionBuilding()
+	if eBuilding == -1:
+		return -1
+	eClass = gc.getBuildingInfo(eBuilding).getBuildingClassType()
+	if (isWorldWonderClass(eClass) or isTeamWonderClass(eClass)) and iWish < 3:
+		return -1
+	if isNationalWonderClass(eClass) and iWish < 2:
+		return -1
+	return eBuilding
+
+def applyAladdinPalace(argsList):
+	"PythonCallback of EVENT_ALADDIN_PALACE_n: what the city builds is finished at the end of the turn, or culture"
+	kTriggeredData = argsList[1]
+	pCity = getEventCity(gc.getPlayer(kTriggeredData.ePlayer), kTriggeredData)
+	iWish = storyPart(gc.getEventInfo(argsList[0]).getType())
+	if getPalaceBuilding(pCity, iWish) != -1:
+		pCity.setProduction(max(pCity.getProduction(), pCity.getProductionNeeded()))
+	else:
+		CvHookUtils.addCulture(pCity, ALADDIN_PALACE_CULTURE * iWish)
+
+def getAladdinPalaceHelp(szType, kTriggeredData):
+	pCity = getEventCity(gc.getPlayer(kTriggeredData.ePlayer), kTriggeredData)
+	iWish = storyPart(szType)
+	eBuilding = getPalaceBuilding(pCity, iWish)
+	if eBuilding != -1:
+		szHelp = localText.getText('TXT_KEY_EVENT_ALADDIN_PALACE_HELP', (pCity.getNameKey(), gc.getBuildingInfo(eBuilding).getTextKey()))
+	else:
+		szHelp = localText.getText('TXT_KEY_EVENT_ALADDIN_PALACE_HELP_CULTURE', (pCity.getNameKey(), ALADDIN_PALACE_CULTURE * iWish))
+	return szHelp + u'\n' + localText.getText('TXT_KEY_EVENT_ALADDIN_PALACE_HELP_%d' % iWish, ())
+
+SESAME_CAVE_COMMERCE = 4	# the commerce of the plot of the cave
+
+def openSesameCave(player, kTriggeredData):
+	"The cave of the forty thieves belongs to the city: a hill (without one, another land plot) gives commerce for the rest of the game"
+	pPlot = findStoryPlot(player, getEventCity(player, kTriggeredData), [isHill, isLand])
+	if pPlot is None:
+		return
+	CyGame().setPlotExtraYield(pPlot.getX(), pPlot.getY(), YieldTypes.YIELD_COMMERCE, SESAME_CAVE_COMMERCE)
+	CvHookUtils.showPlotMessage(player, 'TXT_KEY_EVENT_ALI_BABA_CAVE', (SESAME_CAVE_COMMERCE,), gc.getBonusInfo(gc.getInfoTypeForString('BONUS_GOLD')).getButton(), pPlot)
+
+def getAliBabaHelp(szType, kTriggeredData):
+	iNum = ALI_BABA_THIEVES_OIL
+	if szType == 'EVENT_ALI_BABA_MARKS':
+		iNum = ALI_BABA_THIEVES_MARKS
+	return localText.getText('TXT_KEY_EVENT_ALI_BABA_THIEVES_HELP', (iNum,)) + u'\n' + localText.getText('TXT_KEY_EVENT_ALI_BABA_CAVE_HELP', (SESAME_CAVE_COMMERCE,))
+
+FISH_RELIGIONS = 4			# the fish of four colors were the people of four faiths
+FISH_CULTURE = 60			# when no religion can come to the city
+
+def getFishReligions(pCity):
+	"The founded religions that the city does not have, up to FISH_RELIGIONS in the order of the infos"
+	leReligions = [i for i in range(gc.getNumReligionInfos()) if CyGame().isReligionFounded(i) and not pCity.isHasReligion(i)]
+	return leReligions[:FISH_RELIGIONS]
+
+def applyFishermanFish(argsList):
+	"PythonCallback of EVENT_FISHERMAN_FISH: the people of the lake are men again and live in the city (the population is in the XML)"
+	kTriggeredData = argsList[1]
+	pCity = getEventCity(gc.getPlayer(kTriggeredData.ePlayer), kTriggeredData)
+	leReligions = getFishReligions(pCity)
+	for eReligion in leReligions:
+		pCity.setHasReligion(eReligion, True, True, True)
+	if not leReligions:
+		CvHookUtils.addCulture(pCity, FISH_CULTURE)
+
+def getFishermanFishHelp(szType, kTriggeredData):
+	pCity = getEventCity(gc.getPlayer(kTriggeredData.ePlayer), kTriggeredData)
+	leReligions = getFishReligions(pCity)
+	if not leReligions:
+		return localText.getText('TXT_KEY_EVENT_FISHERMAN_FISH_HELP_CULTURE', (pCity.getNameKey(), FISH_CULTURE))
+	return localText.getText('TXT_KEY_EVENT_FISHERMAN_FISH_HELP', (pCity.getNameKey(), u', '.join([gc.getReligionInfo(i).getDescription() for i in leReligions])))
+
+def getFishermanBegHelp(szType, kTriggeredData):
 	return localText.getText('TXT_KEY_EVENT_FISHERMAN_BEG_HELP', ())
+
+def getSindbadShipHelp(szType, kTriggeredData):
+	pUnit = gc.getPlayer(kTriggeredData.ePlayer).getUnit(kTriggeredData.iUnitId)
+	if pUnit is None or pUnit.isNone():
+		return u''
+	return localText.getText('TXT_KEY_EVENT_UNIT_EXPERIENCE', (SINDBAD_EXPERIENCE, pUnit.getNameKey()))
+
+def getSindbadVowHelp(szType, kTriggeredData):
+	return localText.getText('TXT_KEY_EVENT_SINDBAD_VOW_HELP', (gc.getBuildingInfo(gc.getInfoTypeForString('BUILDING_THOUSAND_AND_ONE_NIGHTS')).getTextKey(), SINDBAD_VOW_CULTURE[storyPart(szType) - 1]))
+
+# the start of the types: the function (type, triggered data) with the text of what the Python of these choices does
+STORY_HELPS = [('EVENT_SINDBAD_TREASURE_', getSindbadHelp), ('EVENT_SINDBAD_TREASURE_', getSindbadShipHelp), ('EVENT_SINDBAD_VOW_', getSindbadHelp), ('EVENT_SINDBAD_VOW_', getSindbadVowHelp), ('EVENT_ALADDIN_GIFTS_', getAladdinGiftsHelp),
+	('EVENT_ALADDIN_PALACE_', getAladdinPalaceHelp), ('EVENT_ALI_BABA_OIL', getAliBabaHelp), ('EVENT_ALI_BABA_MARKS', getAliBabaHelp),
+	('EVENT_FISHERMAN_FISH', getFishermanFishHelp), ('EVENT_FISHERMAN_BEG', getFishermanBegHelp)]

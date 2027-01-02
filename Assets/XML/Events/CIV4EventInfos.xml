@@ -29621,7 +29621,7 @@
 			<PythonCallback/>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -29638,7 +29638,7 @@
 			<bPickCity>1</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>60</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -29704,10 +29704,10 @@
 				</EventTime>
 			</EventTimes>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applyAladdinGifts</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -29727,7 +29727,7 @@
 			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
-			<iCulture>50</iCulture>
+			<iCulture>0</iCulture>
 			<iEspionagePoints>0</iEspionagePoints>
 			<bGoldenAge>0</bGoldenAge>
 			<iFreeUnitSupport>0</iFreeUnitSupport>
@@ -29754,7 +29754,7 @@
 			<BuildingExtraCommerces/>
 			<BuildingExtraHappies/>
 			<BuildingExtraHealths/>
-			<iHappy>1</iHappy>
+			<iHappy>0</iHappy>
 			<iHealth>0</iHealth>
 			<iHurryAnger>0</iHurryAnger>
 			<iHappyTurns>0</iHappyTurns>
@@ -29790,10 +29790,10 @@
 				</EventTime>
 			</EventTimes>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applyAladdinPalace</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -29879,7 +29879,7 @@
 			<PythonCallback/>
 			<PythonExpireCheck/>
 			<PythonCanDo>canDoUnchosen</PythonCanDo>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -29896,7 +29896,7 @@
 			<bPickCity>1</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>120</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -29962,10 +29962,10 @@
 				</EventTime>
 			</EventTimes>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applyAladdinGifts</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo>canDoUnchosen</PythonCanDo>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -29985,7 +29985,7 @@
 			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
-			<iCulture>100</iCulture>
+			<iCulture>0</iCulture>
 			<iEspionagePoints>0</iEspionagePoints>
 			<bGoldenAge>0</bGoldenAge>
 			<iFreeUnitSupport>0</iFreeUnitSupport>
@@ -30012,7 +30012,7 @@
 			<BuildingExtraCommerces/>
 			<BuildingExtraHappies/>
 			<BuildingExtraHealths/>
-			<iHappy>2</iHappy>
+			<iHappy>0</iHappy>
 			<iHealth>0</iHealth>
 			<iHurryAnger>0</iHurryAnger>
 			<iHappyTurns>0</iHappyTurns>
@@ -30048,10 +30048,10 @@
 				</EventTime>
 			</EventTimes>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applyAladdinPalace</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo>canDoUnchosen</PythonCanDo>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -30137,7 +30137,7 @@
 			<PythonCallback/>
 			<PythonExpireCheck/>
 			<PythonCanDo>canDoUnchosen</PythonCanDo>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -30154,7 +30154,7 @@
 			<bPickCity>1</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>180</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -30220,10 +30220,10 @@
 			</AdditionalEvents>
 			<EventTimes/>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applyAladdinGifts</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo>canDoUnchosen</PythonCanDo>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -30243,7 +30243,7 @@
 			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
-			<iCulture>150</iCulture>
+			<iCulture>0</iCulture>
 			<iEspionagePoints>0</iEspionagePoints>
 			<bGoldenAge>0</bGoldenAge>
 			<iFreeUnitSupport>0</iFreeUnitSupport>
@@ -30270,7 +30270,7 @@
 			<BuildingExtraCommerces/>
 			<BuildingExtraHappies/>
 			<BuildingExtraHealths/>
-			<iHappy>3</iHappy>
+			<iHappy>0</iHappy>
 			<iHealth>0</iHealth>
 			<iHurryAnger>0</iHurryAnger>
 			<iHappyTurns>0</iHappyTurns>
@@ -30306,10 +30306,10 @@
 			</AdditionalEvents>
 			<EventTimes/>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applyAladdinPalace</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo>canDoUnchosen</PythonCanDo>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -30554,7 +30554,7 @@
 			<PythonCanDo/>
 			<PythonHelp/>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>1000</iAIValue>
+			<iAIValue>0</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_SINDBAD_TREASURE_1</Type>
@@ -30569,7 +30569,7 @@
 			<bPickCity>0</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>20</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -30587,7 +30587,7 @@
 			<UnitClass>NONE</UnitClass>
 			<iNumFreeUnits>0</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
-			<iUnitExperience>2</iUnitExperience>
+			<iUnitExperience>0</iUnitExperience>
 			<iUnitImmobileTurns>0</iUnitImmobileTurns>
 			<UnitPromotion/>
 			<UnitName>TXT_KEY_EVENT_SINDBAD_SHIP</UnitName>
@@ -30635,12 +30635,12 @@
 				</EventTime>
 			</EventTimes>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applySindbad</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>1000</iAIValue>
+			<iAIValue>60000</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_SINDBAD_VOW_1</Type>
@@ -30655,7 +30655,7 @@
 			<bPickCity>0</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>40</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -30721,16 +30721,16 @@
 			</AdditionalEvents>
 			<EventTimes/>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applySindbad</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>0</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_SINDBAD_TREASURE_2</Type>
-			<Description>TXT_KEY_EVENT_SINDBAD_TREASURE</Description>
+			<Description>TXT_KEY_EVENT_SINDBAD_TREASURE_RISK</Description>
 			<LocalInfoText/>
 			<WorldNewsTexts/>
 			<OtherPlayerPopup/>
@@ -30741,7 +30741,7 @@
 			<bPickCity>0</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>40</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -30759,7 +30759,7 @@
 			<UnitClass>NONE</UnitClass>
 			<iNumFreeUnits>0</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
-			<iUnitExperience>2</iUnitExperience>
+			<iUnitExperience>0</iUnitExperience>
 			<iUnitImmobileTurns>0</iUnitImmobileTurns>
 			<UnitPromotion/>
 			<UnitName>TXT_KEY_EVENT_SINDBAD_SHIP</UnitName>
@@ -30799,7 +30799,12 @@
 			<iAttitudeModifier>0</iAttitudeModifier>
 			<iTheirEnemyAttitudeModifier>0</iTheirEnemyAttitudeModifier>
 			<iPopulationChange>0</iPopulationChange>
-			<AdditionalEvents/>
+			<AdditionalEvents>
+				<EventChance>
+					<Event>EVENT_SINDBAD_WRECK</Event>
+					<iEventChance>10</iEventChance>
+				</EventChance>
+			</AdditionalEvents>
 			<EventTimes>
 				<EventTime>
 					<Event>EVENT_SINDBAD_VOYAGE_2_DONE</Event>
@@ -30807,12 +30812,12 @@
 				</EventTime>
 			</EventTimes>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applySindbad</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>1000</iAIValue>
+			<iAIValue>60000</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_SINDBAD_VOW_2</Type>
@@ -30827,7 +30832,7 @@
 			<bPickCity>0</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>80</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -30893,16 +30898,16 @@
 			</AdditionalEvents>
 			<EventTimes/>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applySindbad</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>0</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_SINDBAD_TREASURE_3</Type>
-			<Description>TXT_KEY_EVENT_SINDBAD_TREASURE</Description>
+			<Description>TXT_KEY_EVENT_SINDBAD_TREASURE_RISK</Description>
 			<LocalInfoText/>
 			<WorldNewsTexts/>
 			<OtherPlayerPopup/>
@@ -30913,7 +30918,7 @@
 			<bPickCity>0</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>60</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -30931,7 +30936,7 @@
 			<UnitClass>NONE</UnitClass>
 			<iNumFreeUnits>0</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
-			<iUnitExperience>2</iUnitExperience>
+			<iUnitExperience>0</iUnitExperience>
 			<iUnitImmobileTurns>0</iUnitImmobileTurns>
 			<UnitPromotion/>
 			<UnitName>TXT_KEY_EVENT_SINDBAD_SHIP</UnitName>
@@ -30971,7 +30976,12 @@
 			<iAttitudeModifier>0</iAttitudeModifier>
 			<iTheirEnemyAttitudeModifier>0</iTheirEnemyAttitudeModifier>
 			<iPopulationChange>0</iPopulationChange>
-			<AdditionalEvents/>
+			<AdditionalEvents>
+				<EventChance>
+					<Event>EVENT_SINDBAD_WRECK</Event>
+					<iEventChance>15</iEventChance>
+				</EventChance>
+			</AdditionalEvents>
 			<EventTimes>
 				<EventTime>
 					<Event>EVENT_SINDBAD_VOYAGE_3_DONE</Event>
@@ -30979,12 +30989,12 @@
 				</EventTime>
 			</EventTimes>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applySindbad</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>1000</iAIValue>
+			<iAIValue>60000</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_SINDBAD_VOW_3</Type>
@@ -30999,7 +31009,7 @@
 			<bPickCity>0</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>120</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -31065,188 +31075,16 @@
 			</AdditionalEvents>
 			<EventTimes/>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applySindbad</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>0</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_SINDBAD_TREASURE_4</Type>
-			<Description>TXT_KEY_EVENT_SINDBAD_TREASURE</Description>
-			<LocalInfoText/>
-			<WorldNewsTexts/>
-			<OtherPlayerPopup/>
-			<QuestFailText/>
-			<bQuest>0</bQuest>
-			<bGlobal>0</bGlobal>
-			<bTeam>0</bTeam>
-			<bPickCity>0</bPickCity>
-			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
-			<bDeclareWar>0</bDeclareWar>
-			<iGold>80</iGold>
-			<bGoldToPlayer>0</bGoldToPlayer>
-			<iRandomGold>0</iRandomGold>
-			<iCulture>0</iCulture>
-			<iEspionagePoints>0</iEspionagePoints>
-			<bGoldenAge>0</bGoldenAge>
-			<iFreeUnitSupport>0</iFreeUnitSupport>
-			<iInflationMod>0</iInflationMod>
-			<iSpaceProductionMod>0</iSpaceProductionMod>
-			<Tech>NONE</Tech>
-			<TechFlavors/>
-			<iTechPercent>0</iTechPercent>
-			<iTechCostPercent>0</iTechCostPercent>
-			<iTechMinTurnsLeft>0</iTechMinTurnsLeft>
-			<PrereqTech>NONE</PrereqTech>
-			<UnitClass>NONE</UnitClass>
-			<iNumFreeUnits>0</iNumFreeUnits>
-			<bDisbandUnit>0</bDisbandUnit>
-			<iUnitExperience>2</iUnitExperience>
-			<iUnitImmobileTurns>0</iUnitImmobileTurns>
-			<UnitPromotion/>
-			<UnitName>TXT_KEY_EVENT_SINDBAD_SHIP</UnitName>
-			<UnitCombatPromotions/>
-			<UnitClassPromotions/>
-			<BuildingClass>NONE</BuildingClass>
-			<iBuildingChange>0</iBuildingChange>
-			<BuildingExtraYields/>
-			<BuildingExtraCommerces/>
-			<BuildingExtraHappies/>
-			<BuildingExtraHealths/>
-			<iHappy>0</iHappy>
-			<iHealth>0</iHealth>
-			<iHurryAnger>0</iHurryAnger>
-			<iHappyTurns>0</iHappyTurns>
-			<iRevoltTurns>0</iRevoltTurns>
-			<iMinPillage>0</iMinPillage>
-			<iMaxPillage>0</iMaxPillage>
-			<iFood>0</iFood>
-			<iFoodPercent>0</iFoodPercent>
-			<FreeSpecialistCounts/>
-			<FeatureType>NONE</FeatureType>
-			<iFeatureChange>0</iFeatureChange>
-			<ImprovementType>NONE</ImprovementType>
-			<iImprovementChange>0</iImprovementChange>
-			<BonusType>NONE</BonusType>
-			<iBonusChange>0</iBonusChange>
-			<RouteType>NONE</RouteType>
-			<iRouteChange>0</iRouteChange>
-			<BonusRevealed>NONE</BonusRevealed>
-			<BonusGift>NONE</BonusGift>
-			<PlotExtraYields/>
-			<iConvertOwnCities>0</iConvertOwnCities>
-			<iConvertOtherCities>0</iConvertOtherCities>
-			<iMaxNumReligions>-1</iMaxNumReligions>
-			<iOurAttitudeModifier>0</iOurAttitudeModifier>
-			<iAttitudeModifier>0</iAttitudeModifier>
-			<iTheirEnemyAttitudeModifier>0</iTheirEnemyAttitudeModifier>
-			<iPopulationChange>0</iPopulationChange>
-			<AdditionalEvents/>
-			<EventTimes>
-				<EventTime>
-					<Event>EVENT_SINDBAD_VOYAGE_4_DONE</Event>
-					<iEventTime>5</iEventTime>
-				</EventTime>
-			</EventTimes>
-			<ClearEvents/>
-			<PythonCallback/>
-			<PythonExpireCheck/>
-			<PythonCanDo/>
-			<PythonHelp/>
-			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>1000</iAIValue>
-		</EventInfo>
-		<EventInfo>
-			<Type>EVENT_SINDBAD_VOW_4</Type>
-			<Description>TXT_KEY_EVENT_SINDBAD_VOW</Description>
-			<LocalInfoText/>
-			<WorldNewsTexts/>
-			<OtherPlayerPopup/>
-			<QuestFailText/>
-			<bQuest>0</bQuest>
-			<bGlobal>0</bGlobal>
-			<bTeam>0</bTeam>
-			<bPickCity>0</bPickCity>
-			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
-			<bDeclareWar>0</bDeclareWar>
-			<iGold>160</iGold>
-			<bGoldToPlayer>0</bGoldToPlayer>
-			<iRandomGold>0</iRandomGold>
-			<iCulture>0</iCulture>
-			<iEspionagePoints>0</iEspionagePoints>
-			<bGoldenAge>0</bGoldenAge>
-			<iFreeUnitSupport>0</iFreeUnitSupport>
-			<iInflationMod>0</iInflationMod>
-			<iSpaceProductionMod>0</iSpaceProductionMod>
-			<Tech>NONE</Tech>
-			<TechFlavors/>
-			<iTechPercent>0</iTechPercent>
-			<iTechCostPercent>0</iTechCostPercent>
-			<iTechMinTurnsLeft>0</iTechMinTurnsLeft>
-			<PrereqTech>NONE</PrereqTech>
-			<UnitClass>NONE</UnitClass>
-			<iNumFreeUnits>0</iNumFreeUnits>
-			<bDisbandUnit>0</bDisbandUnit>
-			<iUnitExperience>0</iUnitExperience>
-			<iUnitImmobileTurns>0</iUnitImmobileTurns>
-			<UnitPromotion/>
-			<UnitName>TXT_KEY_EVENT_SINDBAD_SHIP</UnitName>
-			<UnitCombatPromotions/>
-			<UnitClassPromotions/>
-			<BuildingClass>NONE</BuildingClass>
-			<iBuildingChange>0</iBuildingChange>
-			<BuildingExtraYields/>
-			<BuildingExtraCommerces/>
-			<BuildingExtraHappies/>
-			<BuildingExtraHealths/>
-			<iHappy>0</iHappy>
-			<iHealth>0</iHealth>
-			<iHurryAnger>0</iHurryAnger>
-			<iHappyTurns>0</iHappyTurns>
-			<iRevoltTurns>0</iRevoltTurns>
-			<iMinPillage>0</iMinPillage>
-			<iMaxPillage>0</iMaxPillage>
-			<iFood>0</iFood>
-			<iFoodPercent>0</iFoodPercent>
-			<FreeSpecialistCounts/>
-			<FeatureType>NONE</FeatureType>
-			<iFeatureChange>0</iFeatureChange>
-			<ImprovementType>NONE</ImprovementType>
-			<iImprovementChange>0</iImprovementChange>
-			<BonusType>NONE</BonusType>
-			<iBonusChange>0</iBonusChange>
-			<RouteType>NONE</RouteType>
-			<iRouteChange>0</iRouteChange>
-			<BonusRevealed>NONE</BonusRevealed>
-			<BonusGift>NONE</BonusGift>
-			<PlotExtraYields/>
-			<iConvertOwnCities>0</iConvertOwnCities>
-			<iConvertOtherCities>0</iConvertOtherCities>
-			<iMaxNumReligions>-1</iMaxNumReligions>
-			<iOurAttitudeModifier>0</iOurAttitudeModifier>
-			<iAttitudeModifier>0</iAttitudeModifier>
-			<iTheirEnemyAttitudeModifier>0</iTheirEnemyAttitudeModifier>
-			<iPopulationChange>0</iPopulationChange>
-			<AdditionalEvents>
-				<EventChance>
-					<Event>EVENT_SINDBAD_END</Event>
-					<iEventChance>100</iEventChance>
-				</EventChance>
-			</AdditionalEvents>
-			<EventTimes/>
-			<ClearEvents/>
-			<PythonCallback/>
-			<PythonExpireCheck/>
-			<PythonCanDo/>
-			<PythonHelp/>
-			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>0</iAIValue>
-		</EventInfo>
-		<EventInfo>
-			<Type>EVENT_SINDBAD_TREASURE_5</Type>
-			<Description>TXT_KEY_EVENT_SINDBAD_TREASURE</Description>
+			<Description>TXT_KEY_EVENT_SINDBAD_TREASURE_RISK</Description>
 			<LocalInfoText/>
 			<WorldNewsTexts/>
 			<OtherPlayerPopup/>
@@ -31275,7 +31113,7 @@
 			<UnitClass>NONE</UnitClass>
 			<iNumFreeUnits>0</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
-			<iUnitExperience>2</iUnitExperience>
+			<iUnitExperience>0</iUnitExperience>
 			<iUnitImmobileTurns>0</iUnitImmobileTurns>
 			<UnitPromotion/>
 			<UnitName>TXT_KEY_EVENT_SINDBAD_SHIP</UnitName>
@@ -31315,7 +31153,189 @@
 			<iAttitudeModifier>0</iAttitudeModifier>
 			<iTheirEnemyAttitudeModifier>0</iTheirEnemyAttitudeModifier>
 			<iPopulationChange>0</iPopulationChange>
-			<AdditionalEvents/>
+			<AdditionalEvents>
+				<EventChance>
+					<Event>EVENT_SINDBAD_WRECK</Event>
+					<iEventChance>20</iEventChance>
+				</EventChance>
+			</AdditionalEvents>
+			<EventTimes>
+				<EventTime>
+					<Event>EVENT_SINDBAD_VOYAGE_4_DONE</Event>
+					<iEventTime>5</iEventTime>
+				</EventTime>
+			</EventTimes>
+			<ClearEvents/>
+			<PythonCallback>applySindbad</PythonCallback>
+			<PythonExpireCheck/>
+			<PythonCanDo/>
+			<PythonHelp>getHelpStory</PythonHelp>
+			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
+			<iAIValue>60000</iAIValue>
+		</EventInfo>
+		<EventInfo>
+			<Type>EVENT_SINDBAD_VOW_4</Type>
+			<Description>TXT_KEY_EVENT_SINDBAD_VOW</Description>
+			<LocalInfoText/>
+			<WorldNewsTexts/>
+			<OtherPlayerPopup/>
+			<QuestFailText/>
+			<bQuest>0</bQuest>
+			<bGlobal>0</bGlobal>
+			<bTeam>0</bTeam>
+			<bPickCity>0</bPickCity>
+			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
+			<bDeclareWar>0</bDeclareWar>
+			<iGold>100</iGold>
+			<bGoldToPlayer>0</bGoldToPlayer>
+			<iRandomGold>0</iRandomGold>
+			<iCulture>0</iCulture>
+			<iEspionagePoints>0</iEspionagePoints>
+			<bGoldenAge>0</bGoldenAge>
+			<iFreeUnitSupport>0</iFreeUnitSupport>
+			<iInflationMod>0</iInflationMod>
+			<iSpaceProductionMod>0</iSpaceProductionMod>
+			<Tech>NONE</Tech>
+			<TechFlavors/>
+			<iTechPercent>0</iTechPercent>
+			<iTechCostPercent>0</iTechCostPercent>
+			<iTechMinTurnsLeft>0</iTechMinTurnsLeft>
+			<PrereqTech>NONE</PrereqTech>
+			<UnitClass>NONE</UnitClass>
+			<iNumFreeUnits>0</iNumFreeUnits>
+			<bDisbandUnit>0</bDisbandUnit>
+			<iUnitExperience>0</iUnitExperience>
+			<iUnitImmobileTurns>0</iUnitImmobileTurns>
+			<UnitPromotion/>
+			<UnitName>TXT_KEY_EVENT_SINDBAD_SHIP</UnitName>
+			<UnitCombatPromotions/>
+			<UnitClassPromotions/>
+			<BuildingClass>NONE</BuildingClass>
+			<iBuildingChange>0</iBuildingChange>
+			<BuildingExtraYields/>
+			<BuildingExtraCommerces/>
+			<BuildingExtraHappies/>
+			<BuildingExtraHealths/>
+			<iHappy>0</iHappy>
+			<iHealth>0</iHealth>
+			<iHurryAnger>0</iHurryAnger>
+			<iHappyTurns>0</iHappyTurns>
+			<iRevoltTurns>0</iRevoltTurns>
+			<iMinPillage>0</iMinPillage>
+			<iMaxPillage>0</iMaxPillage>
+			<iFood>0</iFood>
+			<iFoodPercent>0</iFoodPercent>
+			<FreeSpecialistCounts/>
+			<FeatureType>NONE</FeatureType>
+			<iFeatureChange>0</iFeatureChange>
+			<ImprovementType>NONE</ImprovementType>
+			<iImprovementChange>0</iImprovementChange>
+			<BonusType>NONE</BonusType>
+			<iBonusChange>0</iBonusChange>
+			<RouteType>NONE</RouteType>
+			<iRouteChange>0</iRouteChange>
+			<BonusRevealed>NONE</BonusRevealed>
+			<BonusGift>NONE</BonusGift>
+			<PlotExtraYields/>
+			<iConvertOwnCities>0</iConvertOwnCities>
+			<iConvertOtherCities>0</iConvertOtherCities>
+			<iMaxNumReligions>-1</iMaxNumReligions>
+			<iOurAttitudeModifier>0</iOurAttitudeModifier>
+			<iAttitudeModifier>0</iAttitudeModifier>
+			<iTheirEnemyAttitudeModifier>0</iTheirEnemyAttitudeModifier>
+			<iPopulationChange>0</iPopulationChange>
+			<AdditionalEvents>
+				<EventChance>
+					<Event>EVENT_SINDBAD_END</Event>
+					<iEventChance>100</iEventChance>
+				</EventChance>
+			</AdditionalEvents>
+			<EventTimes/>
+			<ClearEvents/>
+			<PythonCallback>applySindbad</PythonCallback>
+			<PythonExpireCheck/>
+			<PythonCanDo/>
+			<PythonHelp>getHelpStory</PythonHelp>
+			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
+			<iAIValue>0</iAIValue>
+		</EventInfo>
+		<EventInfo>
+			<Type>EVENT_SINDBAD_TREASURE_5</Type>
+			<Description>TXT_KEY_EVENT_SINDBAD_TREASURE_RISK</Description>
+			<LocalInfoText/>
+			<WorldNewsTexts/>
+			<OtherPlayerPopup/>
+			<QuestFailText/>
+			<bQuest>0</bQuest>
+			<bGlobal>0</bGlobal>
+			<bTeam>0</bTeam>
+			<bPickCity>0</bPickCity>
+			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
+			<bDeclareWar>0</bDeclareWar>
+			<iGold>0</iGold>
+			<bGoldToPlayer>0</bGoldToPlayer>
+			<iRandomGold>0</iRandomGold>
+			<iCulture>0</iCulture>
+			<iEspionagePoints>0</iEspionagePoints>
+			<bGoldenAge>0</bGoldenAge>
+			<iFreeUnitSupport>0</iFreeUnitSupport>
+			<iInflationMod>0</iInflationMod>
+			<iSpaceProductionMod>0</iSpaceProductionMod>
+			<Tech>NONE</Tech>
+			<TechFlavors/>
+			<iTechPercent>0</iTechPercent>
+			<iTechCostPercent>0</iTechCostPercent>
+			<iTechMinTurnsLeft>0</iTechMinTurnsLeft>
+			<PrereqTech>NONE</PrereqTech>
+			<UnitClass>NONE</UnitClass>
+			<iNumFreeUnits>0</iNumFreeUnits>
+			<bDisbandUnit>0</bDisbandUnit>
+			<iUnitExperience>0</iUnitExperience>
+			<iUnitImmobileTurns>0</iUnitImmobileTurns>
+			<UnitPromotion/>
+			<UnitName>TXT_KEY_EVENT_SINDBAD_SHIP</UnitName>
+			<UnitCombatPromotions/>
+			<UnitClassPromotions/>
+			<BuildingClass>NONE</BuildingClass>
+			<iBuildingChange>0</iBuildingChange>
+			<BuildingExtraYields/>
+			<BuildingExtraCommerces/>
+			<BuildingExtraHappies/>
+			<BuildingExtraHealths/>
+			<iHappy>0</iHappy>
+			<iHealth>0</iHealth>
+			<iHurryAnger>0</iHurryAnger>
+			<iHappyTurns>0</iHappyTurns>
+			<iRevoltTurns>0</iRevoltTurns>
+			<iMinPillage>0</iMinPillage>
+			<iMaxPillage>0</iMaxPillage>
+			<iFood>0</iFood>
+			<iFoodPercent>0</iFoodPercent>
+			<FreeSpecialistCounts/>
+			<FeatureType>NONE</FeatureType>
+			<iFeatureChange>0</iFeatureChange>
+			<ImprovementType>NONE</ImprovementType>
+			<iImprovementChange>0</iImprovementChange>
+			<BonusType>NONE</BonusType>
+			<iBonusChange>0</iBonusChange>
+			<RouteType>NONE</RouteType>
+			<iRouteChange>0</iRouteChange>
+			<BonusRevealed>NONE</BonusRevealed>
+			<BonusGift>NONE</BonusGift>
+			<PlotExtraYields/>
+			<iConvertOwnCities>0</iConvertOwnCities>
+			<iConvertOtherCities>0</iConvertOtherCities>
+			<iMaxNumReligions>-1</iMaxNumReligions>
+			<iOurAttitudeModifier>0</iOurAttitudeModifier>
+			<iAttitudeModifier>0</iAttitudeModifier>
+			<iTheirEnemyAttitudeModifier>0</iTheirEnemyAttitudeModifier>
+			<iPopulationChange>0</iPopulationChange>
+			<AdditionalEvents>
+				<EventChance>
+					<Event>EVENT_SINDBAD_WRECK</Event>
+					<iEventChance>25</iEventChance>
+				</EventChance>
+			</AdditionalEvents>
 			<EventTimes>
 				<EventTime>
 					<Event>EVENT_SINDBAD_VOYAGE_5_DONE</Event>
@@ -31323,12 +31343,12 @@
 				</EventTime>
 			</EventTimes>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applySindbad</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>1000</iAIValue>
+			<iAIValue>60000</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_SINDBAD_VOW_5</Type>
@@ -31343,7 +31363,7 @@
 			<bPickCity>0</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>200</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -31409,16 +31429,16 @@
 			</AdditionalEvents>
 			<EventTimes/>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applySindbad</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>0</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_SINDBAD_TREASURE_6</Type>
-			<Description>TXT_KEY_EVENT_SINDBAD_TREASURE</Description>
+			<Description>TXT_KEY_EVENT_SINDBAD_TREASURE_RISK</Description>
 			<LocalInfoText/>
 			<WorldNewsTexts/>
 			<OtherPlayerPopup/>
@@ -31429,7 +31449,7 @@
 			<bPickCity>0</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>120</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -31447,7 +31467,7 @@
 			<UnitClass>NONE</UnitClass>
 			<iNumFreeUnits>0</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
-			<iUnitExperience>2</iUnitExperience>
+			<iUnitExperience>0</iUnitExperience>
 			<iUnitImmobileTurns>0</iUnitImmobileTurns>
 			<UnitPromotion/>
 			<UnitName>TXT_KEY_EVENT_SINDBAD_SHIP</UnitName>
@@ -31487,7 +31507,12 @@
 			<iAttitudeModifier>0</iAttitudeModifier>
 			<iTheirEnemyAttitudeModifier>0</iTheirEnemyAttitudeModifier>
 			<iPopulationChange>0</iPopulationChange>
-			<AdditionalEvents/>
+			<AdditionalEvents>
+				<EventChance>
+					<Event>EVENT_SINDBAD_WRECK</Event>
+					<iEventChance>30</iEventChance>
+				</EventChance>
+			</AdditionalEvents>
 			<EventTimes>
 				<EventTime>
 					<Event>EVENT_SINDBAD_VOYAGE_6_DONE</Event>
@@ -31495,12 +31520,12 @@
 				</EventTime>
 			</EventTimes>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applySindbad</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>1000</iAIValue>
+			<iAIValue>0</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_SINDBAD_VOW_6</Type>
@@ -31515,7 +31540,7 @@
 			<bPickCity>0</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>240</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -31581,12 +31606,12 @@
 			</AdditionalEvents>
 			<EventTimes/>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applySindbad</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>0</iAIValue>
+			<iAIValue>60000</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_SINDBAD_VOW_7</Type>
@@ -31601,7 +31626,7 @@
 			<bPickCity>0</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>280</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -31667,10 +31692,10 @@
 			</AdditionalEvents>
 			<EventTimes/>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applySindbad</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>0</iAIValue>
 		</EventInfo>
@@ -31831,7 +31856,7 @@
 			<ClearEvents/>
 			<PythonCallback/>
 			<PythonExpireCheck/>
-			<PythonCanDo/>
+			<PythonCanDo>canContinueSindbad</PythonCanDo>
 			<PythonHelp/>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
@@ -31912,7 +31937,7 @@
 			<ClearEvents/>
 			<PythonCallback/>
 			<PythonExpireCheck/>
-			<PythonCanDo/>
+			<PythonCanDo>canContinueSindbad</PythonCanDo>
 			<PythonHelp/>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
@@ -31993,7 +32018,7 @@
 			<ClearEvents/>
 			<PythonCallback/>
 			<PythonExpireCheck/>
-			<PythonCanDo/>
+			<PythonCanDo>canContinueSindbad</PythonCanDo>
 			<PythonHelp/>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
@@ -32074,7 +32099,7 @@
 			<ClearEvents/>
 			<PythonCallback/>
 			<PythonExpireCheck/>
-			<PythonCanDo/>
+			<PythonCanDo>canContinueSindbad</PythonCanDo>
 			<PythonHelp/>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
@@ -32155,7 +32180,7 @@
 			<ClearEvents/>
 			<PythonCallback/>
 			<PythonExpireCheck/>
-			<PythonCanDo/>
+			<PythonCanDo>canContinueSindbad</PythonCanDo>
 			<PythonHelp/>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
@@ -32239,7 +32264,7 @@
 			<PythonCanDo/>
 			<PythonHelp/>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>1000</iAIValue>
+			<iAIValue>0</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_ALI_BABA_LITTLE</Type>
@@ -32323,7 +32348,7 @@
 			<PythonCallback/>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -32340,7 +32365,7 @@
 			<bPickCity>1</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>150</iGold>
+			<iGold>80</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
@@ -32409,7 +32434,7 @@
 			<PythonCallback/>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -32495,7 +32520,7 @@
 			<PythonCallback/>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -32581,7 +32606,7 @@
 			<PythonCallback/>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -32667,7 +32692,7 @@
 			<PythonCallback>applyAliBabaOil</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp>getHelpAliBabaOil</PythonHelp>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -32753,7 +32778,7 @@
 			<PythonCallback>applyAliBabaMarks</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp>getHelpAliBabaMarks</PythonHelp>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -32998,7 +33023,7 @@
 			<PythonCanDo/>
 			<PythonHelp/>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>1000</iAIValue>
+			<iAIValue>0</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_FISHERMAN_OPEN</Type>
@@ -33082,7 +33107,7 @@
 			<PythonCallback/>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -33168,7 +33193,7 @@
 			<PythonCallback/>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>0</iAIValue>
 		</EventInfo>
@@ -33254,7 +33279,7 @@
 			<PythonCallback/>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -33340,7 +33365,7 @@
 			<PythonCallback>applyFishermanBeg</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp>getHelpFishermanBeg</PythonHelp>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>0</iAIValue>
 		</EventInfo>
@@ -33357,10 +33382,10 @@
 			<bPickCity>1</bPickCity>
 			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
 			<bDeclareWar>0</bDeclareWar>
-			<iGold>120</iGold>
+			<iGold>0</iGold>
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
-			<iCulture>60</iCulture>
+			<iCulture>0</iCulture>
 			<iEspionagePoints>0</iEspionagePoints>
 			<bGoldenAge>0</bGoldenAge>
 			<iFreeUnitSupport>0</iFreeUnitSupport>
@@ -33414,7 +33439,7 @@
 			<iOurAttitudeModifier>0</iOurAttitudeModifier>
 			<iAttitudeModifier>0</iAttitudeModifier>
 			<iTheirEnemyAttitudeModifier>0</iTheirEnemyAttitudeModifier>
-			<iPopulationChange>0</iPopulationChange>
+			<iPopulationChange>1</iPopulationChange>
 			<AdditionalEvents>
 				<EventChance>
 					<Event>EVENT_FISHERMAN_END</Event>
@@ -33423,10 +33448,10 @@
 			</AdditionalEvents>
 			<EventTimes/>
 			<ClearEvents/>
-			<PythonCallback/>
+			<PythonCallback>applyFishermanFish</PythonCallback>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -33512,7 +33537,7 @@
 			<PythonCallback/>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
 		</EventInfo>
@@ -33598,7 +33623,7 @@
 			<PythonCallback/>
 			<PythonExpireCheck/>
 			<PythonCanDo/>
-			<PythonHelp/>
+			<PythonHelp>getHelpStory</PythonHelp>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>0</iAIValue>
 		</EventInfo>
@@ -33843,7 +33868,7 @@
 			<PythonCanDo/>
 			<PythonHelp/>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
-			<iAIValue>1000</iAIValue>
+			<iAIValue>0</iAIValue>
 		</EventInfo>
 		<EventInfo>
 			<Type>EVENT_NIGHT_1001_FEAST</Type>
@@ -34006,6 +34031,92 @@
 			<PythonHelp/>
 			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>1000</iAIValue>
+		</EventInfo>
+		<EventInfo>
+			<Type>EVENT_SINDBAD_WRECK</Type>
+			<Description>TXT_KEY_EVENT_SINDBAD_WRECK</Description>
+			<LocalInfoText/>
+			<WorldNewsTexts/>
+			<OtherPlayerPopup/>
+			<QuestFailText/>
+			<bQuest>0</bQuest>
+			<bGlobal>0</bGlobal>
+			<bTeam>0</bTeam>
+			<bPickCity>0</bPickCity>
+			<bPickOtherPlayerCity>0</bPickOtherPlayerCity>
+			<bDeclareWar>0</bDeclareWar>
+			<iGold>0</iGold>
+			<bGoldToPlayer>0</bGoldToPlayer>
+			<iRandomGold>0</iRandomGold>
+			<iCulture>0</iCulture>
+			<iEspionagePoints>0</iEspionagePoints>
+			<bGoldenAge>0</bGoldenAge>
+			<iFreeUnitSupport>0</iFreeUnitSupport>
+			<iInflationMod>0</iInflationMod>
+			<iSpaceProductionMod>0</iSpaceProductionMod>
+			<Tech>NONE</Tech>
+			<TechFlavors/>
+			<iTechPercent>0</iTechPercent>
+			<iTechCostPercent>0</iTechCostPercent>
+			<iTechMinTurnsLeft>0</iTechMinTurnsLeft>
+			<PrereqTech>NONE</PrereqTech>
+			<UnitClass>NONE</UnitClass>
+			<iNumFreeUnits>0</iNumFreeUnits>
+			<bDisbandUnit>1</bDisbandUnit>
+			<iUnitExperience>0</iUnitExperience>
+			<iUnitImmobileTurns>0</iUnitImmobileTurns>
+			<UnitPromotion/>
+			<UnitName/>
+			<UnitCombatPromotions/>
+			<UnitClassPromotions/>
+			<BuildingClass>NONE</BuildingClass>
+			<iBuildingChange>0</iBuildingChange>
+			<BuildingExtraYields/>
+			<BuildingExtraCommerces/>
+			<BuildingExtraHappies/>
+			<BuildingExtraHealths/>
+			<iHappy>0</iHappy>
+			<iHealth>0</iHealth>
+			<iHurryAnger>0</iHurryAnger>
+			<iHappyTurns>0</iHappyTurns>
+			<iRevoltTurns>0</iRevoltTurns>
+			<iMinPillage>0</iMinPillage>
+			<iMaxPillage>0</iMaxPillage>
+			<iFood>0</iFood>
+			<iFoodPercent>0</iFoodPercent>
+			<FreeSpecialistCounts/>
+			<FeatureType>NONE</FeatureType>
+			<iFeatureChange>0</iFeatureChange>
+			<ImprovementType>NONE</ImprovementType>
+			<iImprovementChange>0</iImprovementChange>
+			<BonusType>NONE</BonusType>
+			<iBonusChange>0</iBonusChange>
+			<RouteType>NONE</RouteType>
+			<iRouteChange>0</iRouteChange>
+			<BonusRevealed>NONE</BonusRevealed>
+			<BonusGift>NONE</BonusGift>
+			<PlotExtraYields/>
+			<iConvertOwnCities>0</iConvertOwnCities>
+			<iConvertOtherCities>0</iConvertOtherCities>
+			<iMaxNumReligions>-1</iMaxNumReligions>
+			<iOurAttitudeModifier>0</iOurAttitudeModifier>
+			<iAttitudeModifier>0</iAttitudeModifier>
+			<iTheirEnemyAttitudeModifier>0</iTheirEnemyAttitudeModifier>
+			<iPopulationChange>0</iPopulationChange>
+			<AdditionalEvents>
+				<EventChance>
+					<Event>EVENT_SINDBAD_END</Event>
+					<iEventChance>100</iEventChance>
+				</EventChance>
+			</AdditionalEvents>
+			<EventTimes/>
+			<ClearEvents/>
+			<PythonCallback>applySindbadWreck</PythonCallback>
+			<PythonExpireCheck/>
+			<PythonCanDo/>
+			<PythonHelp>getHelpStory</PythonHelp>
+			<Button>,Art/Interface/Buttons/Process/Blank.dds,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
+			<iAIValue>0</iAIValue>
 		</EventInfo>
 	</EventInfos>
 </Civ4EventInfos>

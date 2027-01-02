@@ -1734,9 +1734,10 @@ def uniqueBuildings(t):
 	t.check('cost of a gusuku, of a castle', [gc.getBuildingInfo(findType(szBuilding)).getProductionCost() for szBuilding in aBuildings[:2]], [80, 100])
 
 
-# Other starts of the scenario, for run_autotest.ps1 -Scenario: what changes in its file. worldEdges is made for them, and for nothing else, so
-# it is not in CIVS
+# Other starts of the scenario, for run_autotest.ps1 -Scenario: what changes in its file. worldEdges and, with the
+# random events on, storyChain are made for them, and for nothing else, so they are not in CIVS
 SCENARIOS = {
+	'STORIES': [('\tOption=GAMEOPTION_NO_EVENTS\n', '')],
 	'ROUND': [('wrap X=0', 'wrap X=1'), ('wrap Y=0', 'wrap Y=1')],
 	'ZIUSUDRA': [('wrap X=0', 'wrap X=1'), ('wrap Y=0', 'wrap Y=1'),
 		('LeaderType=LEADER_MANSA_MUSA\n\tCivType=CIVILIZATION_TEST_AI', 'LeaderType=LEADER_ZIUSUDRA\n\tCivType=CIVILIZATION_SUMERIA')],
@@ -1926,7 +1927,132 @@ def cityOfFlowers(t):
 	yield 0
 
 
-CIVS = [secretOfIron, bushidoAndKokudaka, astronomicalDiaries, hydraulicCity, ranks, themata, fiveEmperors, imperialEstates, countingCoup, treatyOfKadesh, hallOfWorthies,
+class StoryData:
+	'What the functions of the random events read of the data of an event'
+	def __init__(self, pCity, pUnit = None):
+		(self.ePlayer, self.iCityId, self.iUnitId) = (pCity.getOwner(), pCity.getID(), -1)
+		if pUnit is not None:
+			self.iUnitId = pUnit.getID()
+
+
+def joinHarun():
+	'Harun with the book, in a city between a hill and a sea, with land and water of his own around it'
+	makeSea(range(20, 24), range(0, 5))
+	CyMap().plot(17, 2).setPlotType(PlotTypes.PLOT_HILLS, True, True)
+	pCity = join('LEADER_HARUN', 'CIVILIZATION_ARABIA', 18, 2)
+	pCity.setNumRealBuilding(findType('BUILDING_THOUSAND_AND_ONE_NIGHTS'), 1)
+	for x in range(16, 21):
+		for y in range(0, 5):
+			CyMap().plot(x, y).setOwner(NEW)
+	noOtherWars()
+	return pCity
+
+
+def storyFinds(t):
+	'Harun al-Rashid: what the Python of the choices of the stories does, and that every choice says if the story ends'
+	import CvRandomEventInterface as Stories
+	pCity = joinHarun()
+	pPlayer = gc.getPlayer(NEW)
+	pShip = addUnit(NEW, 'UNIT_GALLEY', 20, 2)
+	def choose(szFunction, szEvent, pUnit = None):
+		kData = StoryData(pCity, pUnit)
+		t.check('help of ' + szEvent, len(Stories.getHelpStory((findType(szEvent), kData))) > 0, True)
+		getattr(Stories, szFunction)((findType(szEvent), kData))
+	def ownPlots(szBonus):
+		aPlots = [CyMap().plotByIndex(i) for i in range(CyMap().numPlots())]
+		return [(pPlot.isWater(), pPlot.isHills(), pPlot.getImprovementType()) for pPlot in aPlots if pPlot.getOwner() == NEW and pPlot.getBonusType(-1) == findType(szBonus)]
+	choose('applySindbad', 'EVENT_SINDBAD_TREASURE_1')
+	t.check('whales in the sea', ownPlots('BONUS_WHALE'), [(True, False, -1)])
+	choose('applySindbad', 'EVENT_SINDBAD_VOW_2')
+	t.check('gems with a mine on the hill', ownPlots('BONUS_GEMS'), [(False, True, findType('IMPROVEMENT_MINE'))])
+	iExperience = pShip.getExperience()
+	choose('applySindbad', 'EVENT_SINDBAD_TREASURE_3', pShip)
+	t.check('experience of the ship', pShip.getExperience() - iExperience, 2)
+	t.check('the ship: navigation, damage', (bool(pShip.isHasPromotion(findType('PROMOTION_NAVIGATION1'))), pShip.getDamage()), (True, 50))
+	def revealed():
+		return len([i for i in range(CyMap().numPlots()) if CyMap().plotByIndex(i).isRevealed(pPlayer.getTeam(), False)])
+	aiBefore = (pCity.getFreeBonus(findType('BONUS_SPICES')), pCity.getFreeBonus(findType('BONUS_IVORY')), revealed())
+	for iVoyage in (5, 6, 7):
+		choose('applySindbad', 'EVENT_SINDBAD_VOW_%d' % iVoyage)
+	t.check('spices, ivory of the city', (pCity.getFreeBonus(findType('BONUS_SPICES')) - aiBefore[0], pCity.getFreeBonus(findType('BONUS_IVORY')) - aiBefore[1]), (1, 1))
+	t.check('the map shows new plots', revealed() > aiBefore[2] + 10, True)
+	choose('applyAladdinGifts', 'EVENT_ALADDIN_GIFTS_2')
+	t.check('memory of India', gc.getPlayer(INDIA).AI_getMemoryCount(NEW, MemoryTypes.MEMORY_EVENT_GOOD_TO_US), 2)
+	for szBuilding, szTech, aiDone in (('BUILDING_BARRACKS', '', (1, 2, 3)), ('BUILDING_STONEHENGE', 'TECH_MYSTICISM', (3, ))):
+		if szTech:
+			giveTech(NEW, szTech)
+		for iWish in (1, 2, 3):
+			produce(pCity, szBuilding)
+			pCity.setProduction(0)
+			iCulture = pCity.getCulture(NEW)
+			choose('applyAladdinPalace', 'EVENT_ALADDIN_PALACE_%d' % iWish)
+			bDone = iWish in aiDone
+			iExpected = 50 * iWish
+			if bDone:
+				iExpected = 0
+			t.check('wish %d for %s: finished, culture' % (iWish, szBuilding), (pCity.getProduction() >= pCity.getProductionNeeded(), pCity.getCulture(NEW) - iCulture), (bDone, iExpected))
+	yield 1
+	t.check('the wonder stands on the next turn', pCity.getNumRealBuilding(findType('BUILDING_STONEHENGE')), 1)
+	def commerce():
+		return sum([CyMap().plot(x, y).getYield(YieldTypes.YIELD_COMMERCE) for x in range(16, 21) for y in range(0, 5)])
+	iCommerce = commerce()
+	choose('applyAliBabaMarks', 'EVENT_ALI_BABA_MARKS')
+	t.check('commerce of the cave', commerce() - iCommerce, 4)
+	iCulture = pCity.getCulture(NEW)
+	aiMissing = [i for i in range(gc.getNumReligionInfos()) if CyGame().isReligionFounded(i) and not pCity.isHasReligion(i)]
+	choose('applyFishermanFish', 'EVENT_FISHERMAN_FISH')
+	t.check('religions that came (of %d)' % len(aiMissing), len([i for i in aiMissing if pCity.isHasReligion(i)]), min(4, len(aiMissing)))
+	t.check('culture only without a religion', pCity.getCulture(NEW) - iCulture, [60, 0][len(aiMissing) > 0])
+	(szEnds, aszWrong) = (CyTranslator().getText('TXT_KEY_EVENT_STORY_ENDS', ()), [])
+	for i in range(gc.getNumEventInfos()):
+		szType = gc.getEventInfo(i).getType()
+		for szPrefix, szEnd in Stories.STORIES:
+			if szType.startswith(szPrefix) and szType != szEnd and not szType.endswith('_DONE'):
+				szLine = Stories.getStoryLine(i)
+				if not szLine or (szLine == szEnds) != (gc.getEventInfo(i).getAdditionalEventChance(findType(szEnd)) == 100):
+					aszWrong.append(szType)
+	t.check('choices without the right line', aszWrong, [])
+
+
+def storyChain(t):
+	'''Harun as an AI goes through the four stories to the last night. Sindbad makes a vow, mostly after the sixth voyage, or the ship is wrecked before it.
+	Only with -Scenario STORIES: a game that starts without random events never has them'''
+	pCity = joinHarun()
+	pPlayer = gc.getPlayer(NEW)
+	iShip = addUnit(NEW, 'UNIT_GALLEY', 20, 2).getID()
+	giveTech(NEW, 'TECH_FISHING')
+	pPlot = CyMap().plot(20, 3)
+	pPlot.setBonusType(findType('BONUS_FISH'))
+	pPlot.setImprovementType(findType('IMPROVEMENT_FISHING_BOATS'))
+	eEpic = findType('BUILDINGCLASS_NATIONAL_EPIC')
+	def occurred(szEvent):
+		return pPlayer.getEventOccured(findType(szEvent)) != None
+	for iTurn in range(110):
+		yield 1
+		if pPlot.getImprovementType() != findType('IMPROVEMENT_FISHING_BOATS'):
+			t.note('the boats were lost in turn %d: new ones' % (iTurn + 1))
+			pPlot.setImprovementType(findType('IMPROVEMENT_FISHING_BOATS'))
+		if occurred('EVENT_NIGHT_1001_FEAST') or occurred('EVENT_NIGHT_1001_BOOK'):
+			break
+	t.note('%d turns' % (iTurn + 1))
+	t.note('the boats: improvement %d, owner %d; events of the fisherman: %s' % (pPlot.getImprovementType(), pPlot.getOwner(),
+		[gc.getEventInfo(i).getType() for i in range(gc.getNumEventInfos()) if gc.getEventInfo(i).getType().startswith('EVENT_FISHERMAN_') and pPlayer.getEventOccured(i) != None]))
+	t.check('the ends of the stories', [occurred('EVENT_%s_END' % sz) for sz in ('ALADDIN', 'SINDBAD', 'ALI_BABA', 'FISHERMAN')], [True] * 4)
+	t.check('the last night', occurred('EVENT_NIGHT_1001_FEAST') or occurred('EVENT_NIGHT_1001_BOOK'), True)
+	aiVoyages = [i for i in range(1, 7) if occurred('EVENT_SINDBAD_TREASURE_%d' % i)]
+	bWreck = occurred('EVENT_SINDBAD_WRECK')
+	t.note('voyages that went on: %s, wreck: %s' % (aiVoyages, bWreck))
+	iCulture = pCity.getBuildingCommerceChange(eEpic, CommerceTypes.COMMERCE_CULTURE)
+	if bWreck:
+		iLast = max(aiVoyages)
+		t.check('after the wreck: culture, the next voyage', (iCulture, occurred('EVENT_SINDBAD_VOYAGE_%d_DONE' % iLast)), (0, False))
+	else:
+		# The AI mostly waits for the sixth voyage, but there is chance in its choice
+		iVow = len(aiVoyages) + 1
+		t.check('without a wreck: a vow after voyage %d, culture' % iVow, (occurred('EVENT_SINDBAD_VOW_%d' % iVow), iCulture), (True, [1, 2, 3, 5, 7, 10, 14][iVow - 1]))
+
+
+CIVS = [storyFinds, secretOfIron, bushidoAndKokudaka, astronomicalDiaries, hydraulicCity, ranks, themata, fiveEmperors, imperialEstates, countingCoup, treatyOfKadesh, hallOfWorthies,
 	lakeCapital, greenIsland, corvee, sunKing, emancipation, godKingWorks, bloodAndIron, bankOfEngland, greatExhibition, newModelArmy, navigationActs, periplus, ibrahim, personalUnion, worldNotEnough, shoreOfDilmun, divineWind,
 	lawOfWarAndPeace, goldenDonkey, newPairs, twelveLabors, cityOfFlowers, blackHills, steppeUnity, finestHour, cosmopolitanism, palaceStores, uniqueUnits,
 	tributeShip, uniqueBuildings]
