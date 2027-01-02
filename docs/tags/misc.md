@@ -68,6 +68,15 @@
 - 移動には毎フレームの `Update` が要るので `USE_ON_UPDATE_CALLBACK` を 1 にした。移動のあとは `SetZoom(GetZoom())` を呼ぶ（呼ばないと Ctrl＋←／→ の回転が画面に出ない）
 - 表示だけで、ゲーム状態と乱数には触れない
 
+### カメラの回転（Ctrl＋←／→）
+
+- ファイル: `CvCameraTurn.py`・`CvEventManager.py`・`CvPlotTags.cpp`（2027-01-02）
+- Ctrl＋←／→ を押すたびにカメラが 45 度回り、8 回で元の向きに戻る。BtS の同じキーは左右 45 度で止まり、南が上の地図（`CvSouthUp.py`）では動かないので、Python がキーを使い切る（`onKbdEvent` が 1 を返す）
+- 押しっぱなしでは 1 回だけ回る。キーを離したイベントが届かなかったときは、1.2 秒（`HELD`）たてばまた回せる
+- `SetBaseTurn` は次にカメラが動くまで画面に出ないので、`SetZoom(GetZoom())` を続けて呼ぶ。角度はセーブに入らず、ロードで 0 に戻る
+- 産出のアイコン: BtS はタイルの中心から南に 40 だけずらして描くので、回した地図では上や横にずれて見える。`CyMap.setYieldIconTurn(角度)` で、ずらす向きをカメラに合わせる（全タイルの `updateSymbolDisplay`）。本体は `getSymbolOffsetY` の値は使うが `getSymbolOffsetX` の値は使わない（2027-01-02 に測った）ので、東西のずれは、アイコンを置く間だけ `getPointX` がずれた座標を返して作る（`CvPlot::updateSymbolPosition`）。`CvCameraTurn.onGameUpdate` が、ほかのスクリプトやロードで変わった角度にも合わせる
+- 表示だけで、ゲーム状態と乱数には触れない
+
 ### 地域区分
 
 - ファイル: （タグなし）

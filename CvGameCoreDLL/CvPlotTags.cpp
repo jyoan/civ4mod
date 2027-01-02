@@ -5,7 +5,7 @@
 // of the features and the units, the shape of the plot (getShapeTerrain), the yields of the traits and the plot builder.
 //
 // At the end: the larger parts of the mod in movementCost, setImprovementType, setRevealed and doFeature, and
-// CvMapGenerator::addUniqueImprovements.
+// CvMapGenerator::addUniqueImprovements; and the place of the yield icons on a map that is turned with the camera.
 
 #include "CvGameCoreDLL.h"
 #include "CvPlot.h"
@@ -1228,4 +1228,59 @@ void CvMapGenerator::addUniqueImprovements()
 			}
 		}
 	}
+}
+
+
+// The yield icons on a turned map (added by Trait Workshop). BtS puts them 40 units to the south of the middle of the plot, which is below
+// on the screen only while the north is at the top; the icons themselves always face the camera. So the offset turns with the camera. Only
+// the picture on this computer: not saved, no part of the game. CvCameraTurn.py sets the turn, as the DLL cannot ask the camera.
+//
+// The exe takes the Y from getSymbolOffsetY, but never uses what getSymbolOffsetX returns (measured). To the east and west, the plot itself
+// gives a shifted place (getPointX) while the exe places an icon. When the exe does so by itself, the icon only lacks the X.
+static float g_fYieldIconTurn = 0.0f;	// degrees, as CyCamera.SetBaseTurn
+static float g_fYieldIconCos = 1.0f;
+static float g_fYieldIconSin = 0.0f;
+static float g_fSymbolShiftX = 0.0f;
+
+NiPoint2 CvPlot::getTurnedSymbolOffset()
+{
+	float fUp = (-(GC.getPLOT_SIZE() / 2.0f) + 50.0f);	// up on the screen, the number of BtS
+
+	return NiPoint2(-fUp * g_fYieldIconSin, fUp * g_fYieldIconCos);
+}
+
+float CvPlot::getSymbolShiftX()
+{
+	return g_fSymbolShiftX;
+}
+
+void CvPlot::updateSymbolPosition(CvSymbol* pSymbol)
+{
+	g_fSymbolShiftX = getTurnedSymbolOffset().x;
+	gDLL->getSymbolIFace()->updatePosition(pSymbol);
+	g_fSymbolShiftX = 0.0f;
+}
+
+void CvMap::setYieldIconTurn(float fTurn)
+{
+	int iI;
+
+	if (fTurn == g_fYieldIconTurn)
+	{
+		return;
+	}
+
+	g_fYieldIconTurn = fTurn;
+	g_fYieldIconCos = (float)cos(fTurn * 3.14159265 / 180.0);
+	g_fYieldIconSin = (float)sin(fTurn * 3.14159265 / 180.0);
+
+	for (iI = 0; iI < numPlotsINLINE(); iI++)
+	{
+		plotByIndexINLINE(iI)->updateSymbolDisplay();
+	}
+}
+
+float CvMap::getYieldIconTurn() const
+{
+	return g_fYieldIconTurn;
 }

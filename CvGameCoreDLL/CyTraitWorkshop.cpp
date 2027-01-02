@@ -2162,6 +2162,19 @@ bool CyMap::isExtraWrapY()
 	return m_pMap ? m_pMap->isExtraWrapY() : false;
 }
 
+void CyMap::setYieldIconTurn(float fTurn)
+{
+	if (m_pMap)
+	{
+		m_pMap->setYieldIconTurn(fTurn);
+	}
+}
+
+float CyMap::getYieldIconTurn()
+{
+	return m_pMap ? m_pMap->getYieldIconTurn() : 0.0f;
+}
+
 bool CyMap::isExtraMeltIce()
 {
 	return m_pMap ? m_pMap->isExtraMeltIce() : false;

@@ -5,7 +5,9 @@
 # Every case compares the values before and after the change it tests, or with and without the tag, so that a value that is always
 # the same does not pass.
 
+import math
 import re
+import CvCameraTurn
 from CvPythonExtensions import *
 from CvAutoTest import findType, RELOAD, RESTART
 
@@ -3493,6 +3495,43 @@ def wasdCamera(t):
 	t.check('off: S is sentry', sentry(), True)
 
 
+def cameraTurn(t):
+	"""CvCameraTurn.py: Ctrl+Left and Ctrl+Right turn the camera by 45 degrees, eight times all the way round, and a held key turns it
+	once; the yield icons go with it. The keys of the tool come without Ctrl, so a spy adds it"""
+	def up():
+		'The direction that is up on the screen, to the nearest 45 degrees: 0 north, 90 east'
+		kPosition = CyCamera().GetCurrentPosition()
+		kLookAt = NiPoint3()
+		CyCamera().GetLookAt(kLookAt)
+		return int(round(math.degrees(math.atan2(kLookAt.x - kPosition.x, kLookAt.y - kPosition.y)) / 45.0)) * 45 % 360
+	def state():
+		return (up(), int(CyMap().getYieldIconTurn()))
+	function = CvCameraTurn.onKbdEvent
+	def spy(eventType, key, bCtrl, bShift, bAlt):
+		return function(eventType, key, True, bShift, bAlt)
+	(iLeft, iRight) = (0x25, 0x27)
+	CvCameraTurn.setTurn(0.0)
+	yield t.wait(1.0)
+	t.check('the north is at the top', state(), (0, 0))
+	CvCameraTurn.onKbdEvent = spy
+	aSeen = []
+	for i in range(8):
+		yield t.key(iRight, 0, 1.0)
+		aSeen.append(state())
+	t.check('eight times to the right: up on the screen, turn of the icons', aSeen, [((360 - iTurn) % 360, iTurn % 360) for iTurn in range(45, 361, 45)])
+	yield t.key(iLeft, 0, 1.0)
+	t.check('once to the left', state(), (45, 315))
+	yield t.key(iLeft, 15, 1.0)
+	t.check('held: once', state(), (90, 270))
+	CvCameraTurn.onKbdEvent = function
+	t.check('the arrow without Ctrl is left to the game', CvCameraTurn.onKbdEvent(6, int(InputTypes.KB_RIGHT), False, False, False), False)
+	CyCamera().SetBaseTurn(0.0)
+	CyCamera().SetZoom(CyCamera().GetZoom())
+	CvCameraTurn.onGameUpdate()
+	yield t.wait(1.0)
+	t.check('the icons follow another script', state(), (0, 0))
+
+
 CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProduction, improvementSpecialists,
 	settledScientist, improvementWeight, ruleChanges, foodProduction, techShare, techShareFriends, freshWater, freeCitizens,
 	greatPeoplePool, timeZones, seaZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
@@ -3500,4 +3539,4 @@ CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProdu
 	pythonApi, coastalCombat, civicCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
 	settlerShip, followBorders, commander,
 	combatLevel, combatLevelActions, oldNames, escort, startBiasLatitude, outpost, claimsPlot, outpostAI, attractImmigrants, warEffort, liberateAI, agenda,
-	tradeCulture, keepTradeRoutes, transitTrade, incomingTradeRoutes, presence, presenceAI, noGrantedExperience, naturalSpread, cultureVictory, cultureBank, labors, newBasicTraits, wasdCamera]
+	tradeCulture, keepTradeRoutes, transitTrade, incomingTradeRoutes, presence, presenceAI, noGrantedExperience, naturalSpread, cultureVictory, cultureBank, labors, newBasicTraits, wasdCamera, cameraTurn]

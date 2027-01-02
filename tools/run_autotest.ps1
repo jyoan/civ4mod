@@ -190,6 +190,7 @@ public class AutoTestWindow {
 		Send(window, 0x0006, 1, 0, 0, 20);		// WM_ACTIVATE
 		Send(window, 0x0007, 0, 0, 0, 200);		// WM_SETFOCUS
 		uint down = 1u | (MapVirtualKey((uint)key, 0) << 16);
+		if (key >= 0x21 && key <= 0x28 || key == 0x2D || key == 0x2E) down |= 0x01000000u;		// the arrows and their neighbours: without this the keys of the number pad
 		PostMessage(window, 0x0100, (IntPtr)key, (IntPtr)unchecked((int)down));		// WM_KEYDOWN
 		Thread.Sleep(80);
 		for (int i = 0; i < repeats; i++) {

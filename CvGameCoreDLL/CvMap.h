@@ -211,6 +211,8 @@ public:
 	bool isExtraWrapX() const;	// Exposed to Python (added by Trait Workshop)
 	bool isExtraWrapY() const;	// Exposed to Python (added by Trait Workshop)
 	bool isExtraMeltIce() const;	// Exposed to Python (added by Trait Workshop)
+	void setYieldIconTurn(float fTurn);	// Exposed to Python (added by Trait Workshop, CvPlotTags.cpp): the yield icons for a camera turned so
+	float getYieldIconTurn() const;	// Exposed to Python (added by Trait Workshop)
 
 	// MapWrap/bOwnerWrapX, bOwnerWrapY of the traits (added by Trait Workshop, CvMapWrap.cpp): the units of a player cross an edge of the
 	// map that is not connected. isWrapX, isWrapY, isWrap, plot and pointToPlot are for the exe: they follow the active

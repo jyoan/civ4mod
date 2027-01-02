@@ -60,6 +60,14 @@ Tick **"Move the camera with W, A, S, D"** on the options screen, and the camera
 - The checkbox uses the slot that BtS leaves free for mods (`PLAYEROPTION_MODDER_1`). Other mods that use the same slot share its value.
 - If you build on this mod and do not want the feature, set `USE_MODDERS_PLAYEROPTION_1` to 0 in `GlobalDefinesAlt.xml`.
 
+## Turning the camera
+
+Each press of **Ctrl+Left** or **Ctrl+Right** turns the camera by 45 degrees. Eight presses bring it back to where it was. There is no tag for this.
+
+- In BtS, the same keys stop at 45 degrees to either side.
+- The yield icons keep their place in the tile on a turned map.
+- The turn is not saved. After a load, the north is at the top again.
+
 ## Giving and taking traits during the game
 
 This is how the traits of a player change while the game is running. It is a mechanism and not a tag.

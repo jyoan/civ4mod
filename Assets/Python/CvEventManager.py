@@ -23,6 +23,7 @@ import CvAdvisorUtils
 import CvTechChooser
 import CvHookUtils
 import CvSouthUp	# the south-up map (added by Trait Workshop)
+import CvCameraTurn	# added by Trait Workshop
 
 gc = CyGlobalContext()
 localText = CyTranslator()
@@ -259,6 +260,9 @@ class CvEventManager:
 		# W, A, S and D move the camera while the option is on (added by Trait Workshop)
 		if CvWasdCamera.onKbdEvent(eventType, int(key), self.bCtrl, self.bShift, self.bAlt):
 			return 1
+		# Ctrl+Left and Ctrl+Right turn the camera all the way round (added by Trait Workshop)
+		if CvCameraTurn.onKbdEvent(eventType, int(key), self.bCtrl, self.bShift, self.bAlt):
+			return 1
 		
 		if (self.bAllowCheats):
 			# notify debug tools of input to allow it to override the control
@@ -271,10 +275,6 @@ class CvEventManager:
 			
 			CvCameraControls.g_CameraControls.handleInput( theKey )
 			
-			# Ctrl+Left/Right turns the south-up map back (added by Trait Workshop)
-			if (CvSouthUp.onKbdEvent(theKey, self.bCtrl)):
-				return 1
-
 			# AI observe mode (added by Trait Workshop)
 			if (self.observeKey(theKey)):
 				return 1
@@ -997,6 +997,7 @@ class CvEventManager:
 		genericArgs = argsList[0][0]	# tuple of tuple of my args
 		turnSlice = genericArgs[0]
 		CvSouthUp.onGameUpdate()	# added by Trait Workshop
+		CvCameraTurn.onGameUpdate()	# added by Trait Workshop
 	
 	def onMouseEvent(self, argsList):
 		'mouse handler - returns 1 if the event was consumed'
