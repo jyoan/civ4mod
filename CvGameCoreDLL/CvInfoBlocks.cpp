@@ -1869,6 +1869,7 @@ void CvBuildingInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 	pXML->GetChildXmlValByName(&m_bNewCityStateReligion, "bNewCityStateReligion");
 	pXML->GetChildXmlValByName(&m_iOccupationTimeModifier, "iOccupationTimeModifier");
 	pXML->GetChildXmlValByName(&m_iOccupationTimeModifierPerCity, "iOccupationTimeModifierPerCity");
+	m_kExtraTrainedUnits.read(pXML);	// ExtraTrainedUnits (CvExtraTrainedUnits.cpp)
 
 	pXML->GetChildXmlValByName(&m_iBaseFreeUnits, "iBaseFreeUnits");	// added by Trait Workshop
 	pXML->GetChildXmlValByName(&m_bPrereqMetAllCivs, "bPrereqMetAllCivs");	// added by Trait Workshop
@@ -2219,11 +2220,18 @@ void CvBuildingInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFlag
 	{
 		stream->Read(&m_iOccupationTimeModifierPerCity);
 	}
+
+	// uiFlag < 30: cache written before ExtraTrainedUnits existed (added by Trait Workshop)
+	m_kExtraTrainedUnits.clear();
+	if (uiFlag > 29)
+	{
+		m_kExtraTrainedUnits.read(stream);
+	}
 }
 
 void CvBuildingInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=29;	// 29: Description, Bonuses, iMinPlots, iMinReligions and PrereqAndTraits in the Actions, 28: iCombatLevel in the Actions, 27: bDefensivePact in the Actions, 26: iOccupationTimeModifierPerCity, 25: bPrereqMetAllCivs, 24: LeaderType and iMaxPopulation in the Actions, 23: bOutmatched and bInvaded in the Actions, 22: FeatureYieldChanges, 21: iAIValue of the Actions, 20: CvInfoEvents (the Python hooks and the Actions), 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by Trait Workshop)
+	uint uiFlag=30;	// 30: ExtraTrainedUnits, 29: Description, Bonuses, iMinPlots, iMinReligions and PrereqAndTraits in the Actions, 28: iCombatLevel in the Actions, 27: bDefensivePact in the Actions, 26: iOccupationTimeModifierPerCity, 25: bPrereqMetAllCivs, 24: LeaderType and iMaxPopulation in the Actions, 23: bOutmatched and bInvaded in the Actions, 22: FeatureYieldChanges, 21: iAIValue of the Actions, 20: CvInfoEvents (the Python hooks and the Actions), 9: FreeTraits, 10: world wonder changes, 11: city prerequisites, 12: city radius prerequisites, 13: civic prerequisites, 14: building changes, 15: changes per population, 16: GlobalBuildingExtraCommerces, 17: changes per angry citizen and per unhealthiness, 18: Python hooks, 19: iBaseFreeUnits (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(GC.getNumUnitCombatInfos(), m_pabUpgradeAnywhereUnitCombat);
@@ -2276,6 +2284,7 @@ void CvBuildingInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	writeBuildingChanges(stream, m_aFeatureYieldChanges);
 	stream->Write(m_bPrereqMetAllCivs);
 	stream->Write(m_iOccupationTimeModifierPerCity);
+	m_kExtraTrainedUnits.write(stream);
 }
 
 // --- CvCivilizationInfo

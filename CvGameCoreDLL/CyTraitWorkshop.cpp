@@ -342,6 +342,17 @@ int CyCity::getPresenceMilitaryProductionModifier()
 	return (m_pCity ? m_pCity->getPresenceMilitaryProductionModifier() : 0);
 }
 
+// ExtraTrainedUnits of the traits and the buildings
+int CyCity::getNextExtraTrainedUnits(int /*UnitTypes*/ eUnit)
+{
+	return (m_pCity ? m_pCity->getNextExtraTrainedUnits((UnitTypes)eUnit) : 0);
+}
+
+int CyCity::getExtraTrainedUnitsPercent(int /*UnitTypes*/ eUnit)
+{
+	return (m_pCity ? m_pCity->getExtraTrainedUnitsPercent((UnitTypes)eUnit) : 0);
+}
+
 bool CyPlayer::isReexport()
 {
 	return m_pPlayer ? m_pPlayer->isReexport() : false;

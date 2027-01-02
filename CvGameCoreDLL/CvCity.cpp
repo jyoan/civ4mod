@@ -2527,14 +2527,14 @@ int CvCity::getProductionExperience(UnitTypes eUnit)
 }
 
 
-void CvCity::addProductionExperience(CvUnit* pUnit, bool bConscript)
+void CvCity::addProductionExperience(CvUnit* pUnit, bool bConscript, int iPercent)	// iPercent added by Trait Workshop
 {
 	int iI;
 
 	if (pUnit->canAcquirePromotionAny())
 	{
 		// bNoConscriptExperiencePenalty of the traits (added by Trait Workshop): drafted units get all of it
-		pUnit->changeExperience(getProductionExperience(pUnit->getUnitType()) / ((bConscript && !GET_PLAYER(getOwnerINLINE()).isNoConscriptExperiencePenalty()) ? 2 : 1));
+		pUnit->changeExperience(getProductionExperience(pUnit->getUnitType()) * iPercent / 100 / ((bConscript && !GET_PLAYER(getOwnerINLINE()).isNoConscriptExperiencePenalty()) ? 2 : 1));
 	}
 
 	for (iI = 0; iI < GC.getNumPromotionInfos(); iI++)
@@ -3010,7 +3010,8 @@ int CvCity::getProductionNeeded() const
 
 int CvCity::getProductionNeeded(UnitTypes eUnit) const
 {
-	return GET_PLAYER(getOwnerINLINE()).getProductionNeeded(eUnit);
+	// changed by Trait Workshop: iCostPercent of ExtraTrainedUnits of the buildings
+	return std::max(1, GET_PLAYER(getOwnerINLINE()).getProductionNeeded(eUnit) * std::max(0, 100 + getExtraTrainedUnitsCostPercent(eUnit)) / 100);
 }
 
 int CvCity::getProductionNeeded(BuildingTypes eBuilding) const
@@ -11359,6 +11360,8 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 			addProductionExperience(pUnit);
 
 			applyHurryExperience(pUnit, eTrainUnit);	// iExperience of Hurrys of the traits (added by Trait Workshop)
+
+			createExtraTrainedUnits(pUnit);	// ExtraTrainedUnits of the traits and the buildings (added by Trait Workshop)
 
 			pRallyPlot = getRallyPlot();
 

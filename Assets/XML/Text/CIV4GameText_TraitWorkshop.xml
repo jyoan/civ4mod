@@ -319,6 +319,69 @@
 		<Japanese>&#22806;&#22269;&#12363;&#12425;&#12398;&#20132;&#26131;&#36335;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_EXTRA_TRAINED_UNITS</Tag>
+		<English>[ICON_BULLET]%d2_Num more of the same unit when a city trains: %s1_Units</English>
+		<French>[ICON_BULLET]%d2_Num more of the same unit when a city trains: %s1_Units</French>
+		<German>[ICON_BULLET]%d2_Num more of the same unit when a city trains: %s1_Units</German>
+		<Italian>[ICON_BULLET]%d2_Num more of the same unit when a city trains: %s1_Units</Italian>
+		<Spanish>[ICON_BULLET]%d2_Num more of the same unit when a city trains: %s1_Units</Spanish>
+		<Japanese>[ICON_BULLET]%s1_Units&#12434;&#29983;&#29987;&#12377;&#12427;&#12392;&#12289;&#21516;&#12376;&#12518;&#12491;&#12483;&#12488;&#12434;&#12418;&#12358;%d2_Num&#20307;&#24471;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EXTRA_TRAINED_UNITS_EVERY</Tag>
+		<English>[ICON_BULLET]%d2_Num more of the same unit for every %d3_Times that are trained: %s1_Units</English>
+		<French>[ICON_BULLET]%d2_Num more of the same unit for every %d3_Times that are trained: %s1_Units</French>
+		<German>[ICON_BULLET]%d2_Num more of the same unit for every %d3_Times that are trained: %s1_Units</German>
+		<Italian>[ICON_BULLET]%d2_Num more of the same unit for every %d3_Times that are trained: %s1_Units</Italian>
+		<Spanish>[ICON_BULLET]%d2_Num more of the same unit for every %d3_Times that are trained: %s1_Units</Spanish>
+		<Japanese>[ICON_BULLET]%s1_Units&#12434;%d3_Times&#20307;&#29983;&#29987;&#12377;&#12427;&#12372;&#12392;&#12395;&#12289;&#21516;&#12376;&#12518;&#12491;&#12483;&#12488;&#12434;&#12418;&#12358;%d2_Num&#20307;&#24471;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EXTRA_TRAINED_UNITS_ANY</Tag>
+		<English>any unit</English>
+		<French>any unit</French>
+		<German>any unit</German>
+		<Italian>any unit</Italian>
+		<Spanish>any unit</Spanish>
+		<Japanese>&#12518;&#12491;&#12483;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EXTRA_TRAINED_UNITS_EXPERIENCE</Tag>
+		<English>[ICON_BULLET]The extra units get %d1_Percent%% of the experience that the city gives</English>
+		<French>[ICON_BULLET]The extra units get %d1_Percent%% of the experience that the city gives</French>
+		<German>[ICON_BULLET]The extra units get %d1_Percent%% of the experience that the city gives</German>
+		<Italian>[ICON_BULLET]The extra units get %d1_Percent%% of the experience that the city gives</Italian>
+		<Spanish>[ICON_BULLET]The extra units get %d1_Percent%% of the experience that the city gives</Spanish>
+		<Japanese>[ICON_BULLET]&#36861;&#21152;&#12398;&#12518;&#12491;&#12483;&#12488;&#12398;&#32076;&#39443;&#20516;&#12399;&#12289;&#37117;&#24066;&#12391;&#24471;&#12427;&#20998;&#12398;%d1_Percent%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EXTRA_TRAINED_UNITS_COST</Tag>
+		<English>[ICON_BULLET]%D1_Percent%% [ICON_PRODUCTION] cost of these units</English>
+		<French>[ICON_BULLET]%D1_Percent%% [ICON_PRODUCTION] cost of these units</French>
+		<German>[ICON_BULLET]%D1_Percent%% [ICON_PRODUCTION] cost of these units</German>
+		<Italian>[ICON_BULLET]%D1_Percent%% [ICON_PRODUCTION] cost of these units</Italian>
+		<Spanish>[ICON_BULLET]%D1_Percent%% [ICON_PRODUCTION] cost of these units</Spanish>
+		<Japanese>[ICON_BULLET]&#12371;&#12428;&#12425;&#12398;&#12518;&#12491;&#12483;&#12488;&#12398;&#29983;&#29987;&#12467;&#12473;&#12488;%D1_Percent%%</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_EXTRA_TRAINED_UNITS</Tag>
+		<English>[ICON_BULLET]%d1_Num more of the same unit when it is completed</English>
+		<French>[ICON_BULLET]%d1_Num more of the same unit when it is completed</French>
+		<German>[ICON_BULLET]%d1_Num more of the same unit when it is completed</German>
+		<Italian>[ICON_BULLET]%d1_Num more of the same unit when it is completed</Italian>
+		<Spanish>[ICON_BULLET]%d1_Num more of the same unit when it is completed</Spanish>
+		<Japanese>[ICON_BULLET]&#23436;&#25104;&#12377;&#12427;&#12392;&#12289;&#21516;&#12376;&#12518;&#12491;&#12483;&#12488;&#12434;&#12418;&#12358;%d1_Num&#20307;&#24471;&#12427;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MISC_EXTRA_TRAINED_UNITS</Tag>
+		<English>%s3_City has trained %d2_Num more: %s1_Unit</English>
+		<French>%s3_City has trained %d2_Num more: %s1_Unit</French>
+		<German>%s3_City has trained %d2_Num more: %s1_Unit</German>
+		<Italian>%s3_City has trained %d2_Num more: %s1_Unit</Italian>
+		<Spanish>%s3_City has trained %d2_Num more: %s1_Unit</Spanish>
+		<Japanese>%s3_City&#12391;%s1_Unit&#12364;&#12418;&#12358;%d2_Num&#20307;&#35477;&#29983;&#12375;&#12383;&#65281;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PER_CITY_WORLD_WONDER</Tag>
 		<English>Per World Wonder in the city</English>
 		<French>Per World Wonder in the city</French>

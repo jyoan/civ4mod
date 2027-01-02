@@ -106,6 +106,7 @@ XML を書いたことがなくても大丈夫です。この 2 つから始め�
 | `Borders/Occupation/iTurnsAfterPeace` | 10 (`PEACE_TREATY_LENGTH`) |
 | `Borders/EnemyAttrition/iLimit` | 100 |
 | `Siege/iMaxOpenPlots`, `iSurrenderTurns`, `iGarrisonDamage`, `iGarrisonDamageLimit` | 1, 5, 10, 90 |
+| `ExtraTrainedUnits/ExtraTrainedUnit/iExtraUnits`（建物も） | 1 |
 
 ## 名前が変わったタグ
 

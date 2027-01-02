@@ -4044,6 +4044,48 @@
 				<iMaxGold>1</iMaxGold>
 			</IncomingTradeRoutes>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_EXTRA_TRAINED</Type>
+			<Description>TXT_KEY_TRAIT_TEST_EXTRA_TRAINED</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_EXTRA_TRAINED_SHORT</ShortDescription>
+			<ExtraTrainedUnits>
+				<ExtraTrainedUnit>
+					<UnitCombats>
+						<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+					</UnitCombats>
+					<iExperiencePercent>50</iExperiencePercent>
+				</ExtraTrainedUnit>
+				<ExtraTrainedUnit>
+					<UnitClasses>
+						<UnitClassType>UNITCLASS_WARRIOR</UnitClassType>
+					</UnitClasses>
+					<iExtraUnits>2</iExtraUnits>
+					<iEveryTimes>3</iEveryTimes>
+					<iCostPercent>50</iCostPercent>
+				</ExtraTrainedUnit>
+				<ExtraTrainedUnit>
+					<UnitTypes>
+						<UnitType>UNIT_JAPAN_SAMURAI</UnitType>
+					</UnitTypes>
+					<iExperiencePercent>100</iExperiencePercent>
+				</ExtraTrainedUnit>
+			</ExtraTrainedUnits>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_EXTRA_TRAINED_ALL</Type>
+			<Description>TXT_KEY_TRAIT_TEST_EXTRA_TRAINED_ALL</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_EXTRA_TRAINED_ALL_SHORT</ShortDescription>
+			<ExtraTrainedUnits>
+				<ExtraTrainedUnit>
+					<iEveryTimes>2</iEveryTimes>
+				</ExtraTrainedUnit>
+				<ExtraTrainedUnit>
+					<Domains>
+						<DomainType>DOMAIN_SEA</DomainType>
+					</Domains>
+				</ExtraTrainedUnit>
+			</ExtraTrainedUnits>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>

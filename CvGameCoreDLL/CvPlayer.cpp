@@ -5792,7 +5792,7 @@ int CvPlayer::getProductionNeeded(UnitTypes eUnit) const
 	iProductionNeeded += getUnitExtraCost(eUnitClass);
 
 	// iUnitCostModifier of the traits (added by Trait Workshop)
-	iProductionNeeded *= std::max(0, 100 + getUnitCostModifier());
+	iProductionNeeded *= std::max(0, 100 + getUnitCostModifier() + sumTraitValues(&CvTraitInfo::getExtraTrainedUnitsCostPercent, eUnit));	// and iCostPercent of ExtraTrainedUnits
 	iProductionNeeded /= 100;
 
 	// Python cost modifier

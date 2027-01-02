@@ -17,6 +17,7 @@
 #pragma warning( disable: 4127 )
 
 #include "CvActions.h"	// added by Trait Workshop
+#include "CvExtraTrainedUnits.h"	// added by Trait Workshop
 #include "CvUnitEvents.h"	// added by Trait Workshop
 #include "CvInfoEvents.h"	// added by Trait Workshop
 
@@ -2478,6 +2479,11 @@ public:
 	bool isNewCityStateReligion() const;			// Exposed to Python
 	int getOccupationTimeModifier() const;			// Exposed to Python
 	int getOccupationTimeModifierPerCity() const;	// Exposed to Python (added by Trait Workshop)
+	// ExtraTrainedUnits (added by Trait Workshop, CvExtraTrainedUnits.cpp): units that come with a unit trained in the city of the building
+	const CvExtraTrainedUnitList& getExtraTrainedUnits() const;
+	void resolveExtraTrainedUnits();
+	int getExtraTrainedUnitsPercent(int iUnit) const;		// Exposed to Python: how many for 100 trained units of the type
+	int getExtraTrainedUnitsCostPercent(int iUnit) const;	// Exposed to Python: % to the cost of the unit
 	int getNumPrereqOrTraits() const;				// Exposed to Python
 	int getPrereqOrTraits(int i) const;				// Exposed to Python
 	const std::vector<int>& getPrereqOrTraitsVector() const;
@@ -2755,6 +2761,7 @@ protected:
 	int m_iNewCityPopulation;
 	int m_iOccupationTimeModifier;
 	int m_iOccupationTimeModifierPerCity;	// added by Trait Workshop
+	CvExtraTrainedUnitList m_kExtraTrainedUnits;	// added by Trait Workshop
 	bool m_bNewCityStateReligion;
 	int* m_piProductionTraits;
 	int* m_piHappinessTraits;
@@ -6239,6 +6246,11 @@ public:
 	bool isIncomingTradeRoutesPreferred() const;	// Exposed to Python: IncomingTradeRoutes/bPreferred (added by Trait Workshop)
 	int getIncomingTradeRoutePercent() const;	// Exposed to Python: IncomingTradeRoutes/iTradeRoutePercent
 	int getIncomingTradeMaxGold() const;	// Exposed to Python: IncomingTradeRoutes/iMaxGold, -1 for no limit
+	// ExtraTrainedUnits (added by Trait Workshop, CvExtraTrainedUnits.cpp): units that come with a unit trained by the player
+	const CvExtraTrainedUnitList& getExtraTrainedUnits() const;
+	void resolveExtraTrainedUnits();
+	int getExtraTrainedUnitsPercent(int iUnit) const;		// Exposed to Python: how many for 100 trained units of the type
+	int getExtraTrainedUnitsCostPercent(int iUnit) const;	// Exposed to Python: % to the cost of the unit
 	int getAllCityDefense() const;	// Exposed to Python (added by Trait Workshop)
 	int getBombardDefense() const;	// Exposed to Python (added by Trait Workshop)
 	int getEspionageDefense() const;	// Exposed to Python (added by Trait Workshop)
@@ -6885,6 +6897,7 @@ protected:
 	bool m_bIncomingTradeRoutesPreferred;	// IncomingTradeRoutes (added by Trait Workshop)
 	int m_iIncomingTradeRoutePercent;
 	int m_iIncomingTradeMaxGold;
+	CvExtraTrainedUnitList m_kExtraTrainedUnits;	// added by Trait Workshop
 	int m_iAllCityDefense;	// added by Trait Workshop
 	int m_iBombardDefense;	// added by Trait Workshop
 	int m_iEspionageDefense;	// added by Trait Workshop

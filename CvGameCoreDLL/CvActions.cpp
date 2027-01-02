@@ -3330,6 +3330,7 @@ bool CvActionList::isMoveStop(CvUnit* pUnit, CvPlot* pPlot) const
 // FoundingVassal of the traits (added by Trait Workshop): the leaders and the civilizations are loaded after readPass3
 void resolveTraitWorkshopTypes()
 {
+	resolveExtraTrainedUnits();	// CvExtraTrainedUnits.cpp
 	for (int iVassalTrait = 0; iVassalTrait < GC.getNumTraitInfos(); ++iVassalTrait)
 	{
 		GC.getTraitInfo((TraitTypes)iVassalTrait).readFoundingVassalTypes();

@@ -255,6 +255,34 @@ def textsTradeAndReligion(t):
 	yield closeCity(t)
 
 
+def textsExtraTrainedUnits(t):
+	'The help of a trait and a building with ExtraTrainedUnits, and of a unit in the city that trains it'
+	def name(kInfo):
+		return kInfo.getDescription()
+	def plain(szText):
+		return re.sub(u'<[^>]*>', u'', szText)
+	(szMounted, szArcher) = [name(gc.getUnitCombatInfo(findType(szType))) for szType in ('UNITCOMBAT_MOUNTED', 'UNITCOMBAT_ARCHER')]
+	szHelp = plain(texts.parseTraits(findType('TRAIT_TEST_EXTRA_TRAINED'), -1, False))
+	for szKey, tArgs in (
+			('TXT_KEY_EXTRA_TRAINED_UNITS', (szMounted, 1)), ('TXT_KEY_EXTRA_TRAINED_UNITS_EXPERIENCE', (50, )),
+			('TXT_KEY_EXTRA_TRAINED_UNITS_EVERY', (name(gc.getUnitClassInfo(findType('UNITCLASS_WARRIOR'))), 2, 3)), ('TXT_KEY_EXTRA_TRAINED_UNITS_COST', (50, )),
+			('TXT_KEY_EXTRA_TRAINED_UNITS', (name(gc.getUnitInfo(findType('UNIT_JAPAN_SAMURAI'))), 1))):
+		says(t, 'the help of TRAIT_TEST_EXTRA_TRAINED', szHelp, szKey, tArgs)
+	szHelp = plain(texts.parseTraits(findType('TRAIT_TEST_EXTRA_TRAINED_ALL'), -1, False))
+	says(t, 'any unit', szHelp, 'TXT_KEY_EXTRA_TRAINED_UNITS_EVERY', (CyTranslator().getText('TXT_KEY_EXTRA_TRAINED_UNITS_ANY', ()), 1, 2))
+	says(t, 'the ships', szHelp, 'TXT_KEY_EXTRA_TRAINED_UNITS', (name(gc.getDomainInfo(DomainTypes.DOMAIN_SEA)), 1))
+	szHelp = plain(texts.getBuildingHelp(findType('BUILDING_TEST_EXTRA_TRAINED'), False, False, False, None))
+	szUnits = u'%s, %s (%s)' % (szArcher, name(gc.getUnitInfo(findType('UNIT_SPEARMAN'))), name(gc.getDomainInfo(DomainTypes.DOMAIN_LAND)))
+	says(t, 'the help of the building', szHelp, 'TXT_KEY_EXTRA_TRAINED_UNITS_EVERY', (szUnits, 1, 2))
+	t.note(szHelp)
+	pCapital = gc.getPlayer(HUMAN).getCapitalCity()
+	eHorse = findType('UNIT_HORSE_ARCHER')
+	says(t, 'the unit without the trait', plain(texts.getUnitHelp(eHorse, False, False, False, pCapital)), 'TXT_KEY_UNIT_EXTRA_TRAINED_UNITS', (1, ), False)
+	giveTrait(HUMAN, 'TRAIT_TEST_EXTRA_TRAINED')
+	says(t, 'the unit in the city', plain(texts.getUnitHelp(eHorse, False, False, False, pCapital)), 'TXT_KEY_UNIT_EXTRA_TRAINED_UNITS', (1, ))
+	yield 0
+
+
 def textsPresence(t):
 	'The help of the promotions with Presences, and the lines in the odds of a fight for a unit in the city nearby and in the city attacked'
 	def helpOf(szName):
@@ -405,5 +433,5 @@ def textsPassiveEspionage(t):
 	yield 0
 
 
-TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsCivicCombat, textsBuyCity, textsTechs, textsFollowBorders, textsCommander, textsTradeAndReligion, textsPresence, textsCultureVictory, textsPassiveEspionage]
+TEXTS = [textsGreatPeople, textsCity, textsTimeZones, textsCombat, textsJustWar, textsCivicCombat, textsBuyCity, textsTechs, textsFollowBorders, textsCommander, textsTradeAndReligion, textsPresence, textsCultureVictory, textsPassiveEspionage, textsExtraTrainedUnits]
 CASES = CASES + TEXTS

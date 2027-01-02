@@ -1459,3 +1459,10 @@
 - この志向だけが使えるパッシブの任務が 3 つ: `ESPIONAGEMISSION_TEST_SEE_HIDDEN_ATTITUDE`（50）・`_WONDER_PRODUCTION`（75）・`_WAR_PLANS`（150）。
 - `TRAIT_TEST` は `Reveal` を持つので、この確認には使わない（ポイントがなくても見える）。
 - 自動テスト `textsPassiveEspionage`、画面は `screenPassiveEspionage`（`-Cases SCREENS`）。
+
+## `TRAIT_TEST_EXTRA_TRAINED`（検証用：追加のユニット）・`TRAIT_TEST_EXTRA_TRAINED_ALL`（検証用：追加のユニット・全種類）・`CIVIC_TEST_EXTRA_TRAINED`
+
+- 2027-01-02。`ExtraTrainedUnits` の確認用。`CIVIC_TEST_EXTRA_TRAINED`（労働の区分）が `TRAIT_TEST_EXTRA_TRAINED` を与える。
+- `TRAIT_TEST_EXTRA_TRAINED`: 騎乗ユニット（兵科）は 1 体付き、経験値 50%。戦士（ユニットの種類）は 3 体ごとに 2 体付き、コスト +50%、経験値なし。侍（`UnitTypes`。メイス兵には付かない）は 1 体付き、経験値 100%。
+- `TRAIT_TEST_EXTRA_TRAINED_ALL`: 一覧なし（全ユニット）で 2 体ごとに 1 体と、`Domains` だけ（海）で毎回 1 体。
+- 自動テスト: `extraTrainedUnits`、説明文は `textsExtraTrainedUnits`。

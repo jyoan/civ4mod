@@ -147,6 +147,42 @@
 </UnitCombatProductionModifiers>
 ```
 
+### TraitInfo/ExtraTrainedUnits（v4）
+
+都市がユニットを生産すると、同じユニットがさらに付いてきます。同名のタグが `BuildingInfo`（`CIV4BuildingInfos.xml`）にもあり、そちらはその建物がある都市だけで効きます。
+
+値は `<ExtraTrainedUnit>` のリストで、1 つの中に次を書きます。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `UnitCombats` | `<UnitCombatType>` のリスト | 対象の兵科 |
+| `UnitClasses` | `<UnitClassType>` のリスト | 対象のユニットの種類（固有ユニットも含む） |
+| `UnitTypes` | `<UnitType>` のリスト | 対象のユニットそのもの（固有ユニットだけを指せる） |
+| `Domains` | `<DomainType>` のリスト | さらに、この領域のユニットだけに絞る |
+| `iExtraUnits` | 整数 | 付いてくる数。省略すると 1 |
+| `iEveryTimes` | 整数 | N 体生産するごとに 1 回。省略すると毎回 |
+| `iCostPercent` | 整数（%） | 対象のユニットの生産コストの増減 |
+| `iExperiencePercent` | 整数（%） | 付いてくるユニットが受け取る、都市の経験値の割合。省略すると 0 |
+
+- `UnitCombats`・`UnitClasses`・`UnitTypes` は、どれか 1 つに当てはまれば対象です。3 つとも省略すると全ユニットが対象です。
+- 数に限りのあるユニット（世界・国家ユニットと宣教師など）には付きません。徴兵・イベント・`Actions` で得たユニットにも付きません。
+- `iEveryTimes` は、志向では自分の全都市を通して、建物では都市ごとに数えます。`iCostPercent` は、付いてこない回の分にもかかります。
+- 付いてくるユニットは次のターンから動けます。都市の無償の昇進は、`iExperiencePercent` に関係なく付きます。生産の出来事（`OnUnitBuilt`・`PyOnUnitBuilt`）は、生産した 1 体にだけ起きます。
+- 別の種類のユニットを付けたいときは、`Actions` の `OnUnitBuilt` を使います（[actions.md](actions.md)）。
+- AI は、付いてくる分だけそのユニットと建物を高く評価します。
+- Python: `CyCity.getNextExtraTrainedUnits(eUnit)`（次の 1 体に付いてくる数）・`getExtraTrainedUnitsPercent(eUnit)`（100 体につき何体付くか）。
+
+```xml
+<ExtraTrainedUnits>
+	<ExtraTrainedUnit>
+		<UnitCombats>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</UnitCombats>
+		<iExperiencePercent>50</iExperiencePercent>
+	</ExtraTrainedUnit>
+</ExtraTrainedUnits>
+```
+
 ### TraitInfo/DomainFreeExperiences、DomainProductionModifiers、iHealRateChange
 
 同じ名前の建物のタグの志向版。全都市に効く。

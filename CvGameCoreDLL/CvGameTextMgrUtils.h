@@ -25,6 +25,10 @@ CvWString getCityConditionNames(const CityCondition& kCondition);
 CvWString getCityConditionText(const CityCondition& kCondition);
 // A value in 1/100 with its sign: "+1" or "+0.50" (added by Trait Workshop)
 CvWString formatHundredths(int iValue);
+// ExtraTrainedUnits (added by Trait Workshop; see CvExtraTrainedUnits.cpp): the lines of a trait or a building, and the line of a unit
+// that the city would train
+void appendExtraTrainedUnitsHelp(CvWStringBuffer& szBuffer, const CvExtraTrainedUnitList& kList, const wchar* pcNewline);
+void appendNextExtraTrainedUnits(CvWStringBuffer& szBuffer, const CvCity* pCity, UnitTypes eUnit);
 // iTradeRouteCultureToCapitalPercent of the traits (added by Trait Workshop; see CvGameTextMgrTags.cpp): the line of the help of a
 // trade route of the city, and that of the culture of the capital
 void appendTradeRouteCultureToCapital(CvWStringBuffer& szBuffer, const CvCity* pCity, const CvCity* pOtherCity);

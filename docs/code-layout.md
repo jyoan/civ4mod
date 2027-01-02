@@ -42,9 +42,9 @@ AI のターンの時間の半分以上は、この Mod が「すべての志向
 |---|---|---|
 | `CyPlayerInterface1.cpp`・`CyPlayerInterface2.cpp` | C1067 | `CyPlayer` は `CyPlayerInterface3.cpp` |
 | `CyCityInterface1.cpp` | C1067 | `CyCity` は `CyCityInterface2.cpp` |
-| `CyInfoInterface3.cpp` | C1204（同じファイルの別の関数に分けても出る） | `CvTraitInfo` は `CyInfoInterface4.cpp` の `CyInfoPythonInterfaceTrait2` |
+| `CyInfoInterface3.cpp` | C1204（同じファイルの別の関数に分けても出る。2027-01-02 に半分を `CyInfoInterface5.cpp` に移した） | `CvTraitInfo` は `CyInfoInterface4.cpp` の `CyInfoPythonInterfaceTrait2` |
 
-`CyInfoInterface3.cpp` は、`.def` を足さなくても、共通のヘッダー（`CvGameCoreUtils.h` など）に新しい型のテンプレート（`std::vector<BuildTypes>` など）が 1 つ増えただけで上限を超えた（2027-01-02）。共通のヘッダーの宣言には、すでに使っている型を使う。
+`CyInfoInterface3.cpp` は、`.def` を足さなくても、`CvInfos.h` などの共通のヘッダーが増えるだけで上限を超えた（2027-01-02 に 2 回）。そこで後ろ半分を `CyInfoInterface5.cpp` に分け、余裕を作った。また出たら、同じようにクラスの登録を別のファイルの関数に移し、元の関数の最後から呼ぶ。
 
 ## セーブデータ
 

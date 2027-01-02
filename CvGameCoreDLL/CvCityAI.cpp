@@ -2451,7 +2451,7 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 					{
 						if (canTrain(eLoopUnit))
 						{
-							iOriginalValue = GET_PLAYER(getOwnerINLINE()).AI_unitValue(eLoopUnit, eUnitAI, area());
+							iOriginalValue = AI_extraTrainedUnitsValue(GET_PLAYER(getOwnerINLINE()).AI_unitValue(eLoopUnit, eUnitAI, area()), eLoopUnit);	// ExtraTrainedUnits (changed by Trait Workshop)
 
 							if (iOriginalValue > iBestOriginalValue)
 							{
@@ -2482,7 +2482,7 @@ UnitTypes CvCityAI::AI_bestUnitAI(UnitAITypes eUnitAI, bool bAsync, AdvisorTypes
 					{
 						if (canTrain(eLoopUnit))
 						{
-							iValue = GET_PLAYER(getOwnerINLINE()).AI_unitValue(eLoopUnit, eUnitAI, area());
+							iValue = AI_extraTrainedUnitsValue(GET_PLAYER(getOwnerINLINE()).AI_unitValue(eLoopUnit, eUnitAI, area()), eLoopUnit);	// ExtraTrainedUnits (changed by Trait Workshop)
 
 							if ((iValue > ((iBestOriginalValue * 2) / 3)) && ((eUnitAI != UNITAI_EXPLORE) || (iValue >= iBestOriginalValue)))
 							{
@@ -3092,6 +3092,7 @@ int CvCityAI::AI_buildingValueThreshold(BuildingTypes eBuilding, int iFocusFlags
 			if ((iFocusFlags & BUILDINGFOCUS_EXPERIENCE) || (iPass > 0))
 			{
 				iValue += (kBuilding.getFreeExperience() * ((iHasMetCount > 0) ? 12 : 6));
+				iValue += AI_extraTrainedUnitsBuildingValue(eBuilding);	// ExtraTrainedUnits (added by Trait Workshop)
 
 				for (iI = 0; iI < GC.getNumUnitCombatInfos(); iI++)
 				{
