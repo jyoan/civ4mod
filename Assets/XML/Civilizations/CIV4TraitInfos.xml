@@ -8084,5 +8084,15 @@
 				</FreePromotionSet>
 			</FreePromotionSets>
 		</TraitInfo>
+		<!-- (added by Trait Workshop) Cromwell: the others trade with England first, in English ships -->
+		<TraitInfo>
+			<Type>TRAIT_NAVIGATION_ACTS</Type>
+			<Description>TXT_KEY_TRAIT_NAVIGATION_ACTS</Description>
+			<ShortDescription>TXT_KEY_TRAIT_NAVIGATION_ACTS_SHORT</ShortDescription>
+			<IncomingTradeRoutes>
+				<bPreferred>1</bPreferred>
+				<iTradeRoutePercent>25</iTradeRoutePercent>
+			</IncomingTradeRoutes>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

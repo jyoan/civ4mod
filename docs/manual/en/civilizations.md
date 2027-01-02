@@ -23,7 +23,7 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 | [Celtia](#celtia) | **Druid Forest**<br>Living with the forest. The more forest you keep, the more happiness and military strength. | Brennus: Vae Victis<br>Boudica: Queen of Revenge<br>Medb (v3): Cattle Raid of Cooley |
 | [China](#china) | **Hundred Schools**<br>Which thinker goes to which city shapes the state. Planning the combination is a pleasure no other civilization offers. | Qin Shi Huang: Corvee<br>Mao Zedong: Great Leap Forward<br>Duke of Zhou (v3): Enfeoffment |
 | [Egypt](#egypt) | **Gift of the Nile**<br>The only civilization that can make rivers. Dig canals into the desert and spread a new Nile with your own hands. | Hatshepsut: Expedition to Punt<br>Ramesses II: My Name Is Ozymandias |
-| [England](#england) | **The Empire on which the Sun Never Sets**<br>A sea empire at its best beyond the sea. Strong expeditions, carried by a fleet that is fast and cheap. | Elizabeth: Letters of Marque<br>Victoria: Great Exhibition<br>Churchill: Never Surrender<br>William III (v3): Bank of England<br>Oliver Cromwell (v4): New Model Army |
+| [England](#england) | **The Empire on which the Sun Never Sets**<br>A sea empire at its best beyond the sea. Strong expeditions, carried by a fleet that is fast and cheap. | Elizabeth: Letters of Marque<br>Victoria: Great Exhibition<br>Churchill: Never Surrender<br>William III (v3): Bank of England<br>Oliver Cromwell (v4): New Model Army, Navigation Acts |
 | [Ethiopia](#ethiopia) | **Highland Kingdom, Periplus of the Erythraean Sea**<br>Every city on a hill, and a share in gold and resources of the trade between the others who have open borders with you. | Zara Yaqob: King of Faith |
 | [France](#france) | **Revolution**<br>Changing civics pays. The price of anarchy becomes a golden age, and the defense holds during it. | Louis XIV: Sun King<br>Napoleon: Grande Armee<br>De Gaulle: Resistance |
 | [Germany](#germany) | **Industrialization, Ruhr Industrial Region**<br>Strategic resources become industry, and railroads bring the production of the whole country together in one city. | Frederick: Miracle of the House of Brandenburg<br>Bismarck: Blood and Iron |
@@ -231,9 +231,9 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 - Effect: your treasury can fall below zero without strikes, down to 20 turns of your expenses. There is no interest. You cannot buy anything with borrowed money. Banks (the Stock Exchange) are built twice as fast.
 - In short: a king who runs the country on debt. Set gold to 0%, do your research now and pay later. It helps most when a war or a wave of new cities drives up the costs.
 
-**Oliver Cromwell** (Equestrian, Charismatic; v4): **New Model Army** (`TRAIT_NEW_MODEL_ARMY`)
-- Effect: all combat units get +25% strength against civilizations with Hereditary Rule (not while you have Hereditary Rule too). An AI Cromwell dislikes civilizations with Hereditary Rule and does not adopt it.
-- In short: a Lord Protector who hates crowns. Give up the happiness of Hereditary Rule, and your army is stronger than the armies of the kings as long as the world belongs to kings.
+**Oliver Cromwell** (Equestrian, Charismatic; v4): **New Model Army** (`TRAIT_NEW_MODEL_ARMY`), **Navigation Acts** (`TRAIT_NAVIGATION_ACTS`)
+- Effect: all combat units get +25% strength against civilizations with Hereditary Rule (not while you have Hereditary Rule too). An AI Cromwell dislikes civilizations with Hereditary Rule and does not adopt it. The cities of civilizations with open borders to England give their foreign trade routes to English cities before those of anyone else, and 25% of the commerce of these routes comes to you as gold every turn (they lose nothing).
+- In short: a Lord Protector who hates crowns. Give up the happiness of Hereditary Rule, and your army is stronger than the armies of the kings as long as the world belongs to kings. Open your borders to those you do not fight: the more cities you have, the more of the world's trade comes to England.
 
 ## Ethiopia
 

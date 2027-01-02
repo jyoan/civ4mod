@@ -737,7 +737,7 @@ def newModelArmy(t):
 	want it for itself"""
 	pCity = join('LEADER_CROMWELL', 'CIVILIZATION_ENGLAND', 18, 2)
 	pPlayer = gc.getPlayer(NEW)
-	checkTraits(t, 'CHARISMATIC EQUESTRIAN NEW_MODEL_ARMY SUN_NEVER_SETS')
+	checkTraits(t, 'CHARISMATIC EQUESTRIAN NAVIGATION_ACTS NEW_MODEL_ARMY SUN_NEVER_SETS')
 	(eKings, eDespots) = (findType('CIVIC_HEREDITARY_RULE'), findType('CIVIC_DESPOTISM'))
 	ePromotion = findType('PROMOTION_NEW_MODEL_ARMY')
 	aUnits = [addUnit(NEW, szUnit, 18, 2) for szUnit in ('UNIT_WARRIOR', 'UNIT_HORSE_ARCHER', 'UNIT_CATAPULT', 'UNIT_WORKER')]
@@ -769,6 +769,41 @@ def newModelArmy(t):
 	t.note('value of Hereditary Rule and Despotism: Cromwell %s, Victoria %s' % (aCromwell, aVictoria))
 	t.check('the AI prefers Despotism with Cromwell, Hereditary Rule is worth more to Victoria', (bWorse, aVictoria[0] > aCromwell[0]), (True, True))
 	yield 0
+
+
+def navigationActs(t):
+	'Cromwell: the one foreign trade route of the human goes to small England instead of the large India, and a quarter of its commerce to him'
+	pCity = join('LEADER_CROMWELL', 'CIVILIZATION_ENGLAND', 18, 2)
+	(pHuman, pIndia, pPlayer) = (gc.getPlayer(HUMAN), gc.getPlayer(INDIA), gc.getPlayer(NEW))
+	noOtherWars()
+	eRoad = findType('ROUTE_ROAD')
+	for x in range(5, 19):
+		CyMap().plot(x, 7).setRouteType(eRoad)
+	for y in range(2, 7):
+		CyMap().plot(18, y).setRouteType(eRoad)
+	for iPlayer in (HUMAN, INDIA, NEW):
+		giveTech(iPlayer, 'TECH_WRITING')
+	for iOther in (INDIA, NEW):
+		teamOf(HUMAN).signOpenBorders(gc.getPlayer(iOther).getTeam())
+	pCapital = pHuman.getCapitalCity()
+	yield 1
+	pCapital.changeExtraTradeRoutes(1 - pCapital.getTradeRoutes())
+	for (pOther, iPopulation) in ((pCapital, 10), (pIndia.getCapitalCity(), 10), (pCity, 1)):
+		pOther.setPopulation(iPopulation)
+	def values():
+		'After a new choice: the partner of the human, and the gold of England with the % of the commerce it should be'
+		for szLeader in ('LEADER_VICTORIA', 'LEADER_CROMWELL'):
+			changeLeader(szLeader)
+			pTrade = pCapital.getTradeCity(0)
+			iCommerce = 0
+			if pTrade.getOwner() == NEW:
+				iCommerce = pCapital.calculateTradeYield(YieldTypes.YIELD_COMMERCE, pCapital.calculateTradeProfit(pTrade))
+			aValues.append((szLeader, pTrade.getOwner(), pPlayer.getIncomingTradeGold() == iCommerce * 25 / 100))
+	aValues = []
+	values()
+	t.check('the trade route of the human with Victoria, with Cromwell', aValues, [('LEADER_VICTORIA', INDIA, True), ('LEADER_CROMWELL', NEW, True)])
+	pCity.setPopulation(20)
+	t.check('the % of his trait', [gc.getTraitInfo(findType('TRAIT_NAVIGATION_ACTS')).getIncomingTradeRoutePercent(), gc.getTraitInfo(findType('TRAIT_NAVIGATION_ACTS')).getIncomingTradeMaxGold()], [25, -1])
 
 
 def greatExhibition(t):
@@ -1892,7 +1927,7 @@ def cityOfFlowers(t):
 
 
 CIVS = [secretOfIron, bushidoAndKokudaka, astronomicalDiaries, hydraulicCity, ranks, themata, fiveEmperors, imperialEstates, countingCoup, treatyOfKadesh, hallOfWorthies,
-	lakeCapital, greenIsland, corvee, sunKing, emancipation, godKingWorks, bloodAndIron, bankOfEngland, greatExhibition, newModelArmy, periplus, ibrahim, personalUnion, worldNotEnough, shoreOfDilmun, divineWind,
+	lakeCapital, greenIsland, corvee, sunKing, emancipation, godKingWorks, bloodAndIron, bankOfEngland, greatExhibition, newModelArmy, navigationActs, periplus, ibrahim, personalUnion, worldNotEnough, shoreOfDilmun, divineWind,
 	lawOfWarAndPeace, goldenDonkey, newPairs, twelveLabors, cityOfFlowers, blackHills, steppeUnity, finestHour, cosmopolitanism, palaceStores, uniqueUnits,
 	tributeShip, uniqueBuildings]
 CASES = CASES + CIVS
