@@ -732,6 +732,45 @@ def bankOfEngland(t):
 	yield 0
 
 
+def newModelArmy(t):
+	"""Cromwell: +25 % against a civilization with Hereditary Rule, not while England has it too. The AI dislikes those who have it and does not
+	want it for itself"""
+	pCity = join('LEADER_CROMWELL', 'CIVILIZATION_ENGLAND', 18, 2)
+	pPlayer = gc.getPlayer(NEW)
+	checkTraits(t, 'CHARISMATIC EQUESTRIAN NEW_MODEL_ARMY SUN_NEVER_SETS')
+	(eKings, eDespots) = (findType('CIVIC_HEREDITARY_RULE'), findType('CIVIC_DESPOTISM'))
+	ePromotion = findType('PROMOTION_NEW_MODEL_ARMY')
+	aUnits = [addUnit(NEW, szUnit, 18, 2) for szUnit in ('UNIT_WARRIOR', 'UNIT_HORSE_ARCHER', 'UNIT_CATAPULT', 'UNIT_WORKER')]
+	t.check('the promotion of a warrior, a horse archer, a catapult, a worker', [bool(pUnit.isHasPromotion(ePromotion)) for pUnit in aUnits], [True, True, True, False])
+	t.check('Flanking I of the horse archer', bool(aUnits[1].isHasPromotion(findType('PROMOTION_FLANKING1'))), True)
+	for iPlayer in (NEW, INDIA):
+		t.adopt(iPlayer, 'CIVIC_DESPOTISM')
+	def values():
+		return [pUnit.getCivicCombatModifier(INDIA) for pUnit in aUnits]
+	t.check('India has Despotism', values(), [0, 0, 0, 0])
+	szLine = CyTranslator().getText('TXT_KEY_MISC_ATTITUDE_DISLIKED_CIVIC', (-3, gc.getCivicInfo(eKings).getDescription()))
+	def dislikes():
+		return CyGameTextMgr().getAttitudeString(NEW, INDIA).find(szLine) >= 0
+	bBefore = dislikes()
+	t.adopt(INDIA, 'CIVIC_HEREDITARY_RULE')
+	t.check('India has Hereditary Rule', values(), [25, 25, 25, 0])
+	t.check('-3 in the attitude toward India, with Despotism and with Hereditary Rule', (bBefore, dislikes()), (False, True))
+	pEnemy = addUnit(INDIA, 'UNIT_WARRIOR', 10, 2)
+	iWith = aUnits[0].maxCombatStr(aUnits[0].plot(), pEnemy)
+	t.adopt(NEW, 'CIVIC_HEREDITARY_RULE')
+	t.check('England has it too', values(), [0, 0, 0, 0])
+	t.check('the strength of the warrior with the bonus and without it', iWith - aUnits[0].maxCombatStr(aUnits[0].plot(), pEnemy), gc.getUnitInfo(aUnits[0].getUnitType()).getCombat() * 25)
+	t.adopt(NEW, 'CIVIC_DESPOTISM')
+	def worth():
+		return (pPlayer.AI_civicValue(eKings), pPlayer.AI_civicValue(eDespots))
+	(aCromwell, bWorse) = (worth(), worth()[0] < worth()[1])
+	changeLeader('LEADER_VICTORIA')
+	aVictoria = worth()
+	t.note('value of Hereditary Rule and Despotism: Cromwell %s, Victoria %s' % (aCromwell, aVictoria))
+	t.check('the AI prefers Despotism with Cromwell, Hereditary Rule is worth more to Victoria', (bWorse, aVictoria[0] > aCromwell[0]), (True, True))
+	yield 0
+
+
 def greatExhibition(t):
 	"""Victoria: a world wonder gives great person points, no research. Her project needs Steam Power; finished, she gets what 3 civilizations
 	know, at once and later, and the city gains culture for each of the great people born in the world"""
@@ -1681,7 +1720,7 @@ def newPairs(t):
 					dPairs.setdefault(' '.join(aTraits), []).append(gc.getLeaderHeadInfo(eLeader).getType()[7:])
 	for (szPair, szLeader) in (('AGGRESSIVE EQUESTRIAN', 'ATTILA'), ('EQUESTRIAN FINANCIAL', 'PHILIP_MACEDON'), ('EQUESTRIAN PROTECTIVE', 'LAUTARO'), ('EQUESTRIAN SPIRITUAL', 'HATTUSILI'),
 			('EQUESTRIAN IMPERIALIST', 'TIGLATH_PILESER'), ('EQUESTRIAN PHILOSOPHICAL', 'ASHURBANIPAL'), ('AGRICULTURAL IMPERIALIST', 'ITZCOATL'),
-			('AGRICULTURAL SPIRITUAL', 'ZIUSUDRA'), ('AGRICULTURAL CREATIVE', 'SEJONG'), ('AGRICULTURAL ORGANIZED', 'DUKE_OF_ZHOU'), ('AGRICULTURAL PROTECTIVE', 'HIAWATHA'), ('AGRICULTURAL EXPANSIVE', 'SURYAVARMAN'), ('CREATIVE EXPANSIVE', 'COSIMO')):
+			('AGRICULTURAL SPIRITUAL', 'ZIUSUDRA'), ('AGRICULTURAL CREATIVE', 'SEJONG'), ('AGRICULTURAL ORGANIZED', 'DUKE_OF_ZHOU'), ('AGRICULTURAL PROTECTIVE', 'HIAWATHA'), ('AGRICULTURAL EXPANSIVE', 'SURYAVARMAN'), ('CREATIVE EXPANSIVE', 'COSIMO'), ('CHARISMATIC EQUESTRIAN', 'CROMWELL')):
 		t.check(szPair, dPairs.get(szPair), [szLeader])
 	yield 0
 
@@ -1853,7 +1892,7 @@ def cityOfFlowers(t):
 
 
 CIVS = [secretOfIron, bushidoAndKokudaka, astronomicalDiaries, hydraulicCity, ranks, themata, fiveEmperors, imperialEstates, countingCoup, treatyOfKadesh, hallOfWorthies,
-	lakeCapital, greenIsland, corvee, sunKing, emancipation, godKingWorks, bloodAndIron, bankOfEngland, greatExhibition, periplus, ibrahim, personalUnion, worldNotEnough, shoreOfDilmun, divineWind,
+	lakeCapital, greenIsland, corvee, sunKing, emancipation, godKingWorks, bloodAndIron, bankOfEngland, greatExhibition, newModelArmy, periplus, ibrahim, personalUnion, worldNotEnough, shoreOfDilmun, divineWind,
 	lawOfWarAndPeace, goldenDonkey, newPairs, twelveLabors, cityOfFlowers, blackHills, steppeUnity, finestHour, cosmopolitanism, palaceStores, uniqueUnits,
 	tributeShip, uniqueBuildings]
 CASES = CASES + CIVS

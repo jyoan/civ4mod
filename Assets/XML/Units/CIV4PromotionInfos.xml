@@ -5908,5 +5908,20 @@
 			</Presences>
 			<Button>,Art/Interface/Buttons/Promotions/Combat5.dds,Art/Interface/Buttons/Warlords_Atlas_1.dds,5,16</Button>
 		</PromotionInfo>
+		<PromotionInfo>
+			<Type>PROMOTION_NEW_MODEL_ARMY</Type>
+			<Description>TXT_KEY_PROMOTION_NEW_MODEL_ARMY</Description>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<ConditionalCombat>
+				<CivicCombatPercents>
+					<CivicCombatPercent>
+						<CivicType>CIVIC_HEREDITARY_RULE</CivicType>
+						<iCombatPercent>25</iCombatPercent>
+						<bNotOwnCivic>1</bNotOwnCivic>
+					</CivicCombatPercent>
+				</CivicCombatPercents>
+			</ConditionalCombat>
+			<Button>,Art/Interface/Buttons/Promotions/Combat5.dds,Art/Interface/Buttons/Promotions_Atlas.dds,4,6</Button>
+		</PromotionInfo>
 	</PromotionInfos>
 </Civ4PromotionInfos>

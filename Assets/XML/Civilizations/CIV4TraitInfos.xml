@@ -8049,5 +8049,22 @@
 				<iMaxBonuses>1</iMaxBonuses>
 			</TransitTrade>
 		</TraitInfo>
+		<!-- (added by Trait Workshop) Cromwell: stronger against the kings -->
+		<TraitInfo>
+			<Type>TRAIT_NEW_MODEL_ARMY</Type>
+			<Description>TXT_KEY_TRAIT_NEW_MODEL_ARMY</Description>
+			<ShortDescription>TXT_KEY_TRAIT_NEW_MODEL_ARMY_SHORT</ShortDescription>
+			<FreePromotionSets>
+				<FreePromotionSet>
+					<FreePromotions>
+						<FreePromotion>
+							<PromotionType>PROMOTION_NEW_MODEL_ARMY</PromotionType>
+							<bFreePromotion>1</bFreePromotion>
+						</FreePromotion>
+					</FreePromotions>
+					<bFreePromotionAllUnitCombats>1</bFreePromotionAllUnitCombats>
+				</FreePromotionSet>
+			</FreePromotionSets>
+		</TraitInfo>
 	</TraitInfos>
 </Civ4TraitInfos>

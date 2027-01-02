@@ -46,6 +46,7 @@
 | CHURCHILL | →最も輝ける時（戦時） `FINEST_HOUR_WAR` | YieldModifiers [0,15,0] |
 | CHURCHILL | →我らは海岸で戦う（侵攻時） `FINEST_HOUR_INVADED` | YieldModifiers [0,15,0] |
 | WILLIAM_III | イングランド銀行 `BANK_OF_ENGLAND` | iDebtTurns 20 |
+| CROMWELL | ニューモデル軍 `NEW_MODEL_ARMY` | FreePromotionSets {{{PROMOTION_NEW_MODEL_ARMY bFreePromotion=1}} bFreePromotionAllUnitCombats=1}<br>昇進 NEW_MODEL_ARMY: CivicCombatPercents {CIVIC_HEREDITARY_RULE iCombatPercent=25 bNotOwnCivic=1}（2027-01-02 に追加） |
 | **ETHIOPIA** | 高地の王国 `HIGHLAND_KINGDOM` | PyOnCityFounded makeCityPlotHills(pCity, 'TERRAIN_PLAINS') |
 | **ETHIOPIA** | エリュトゥラー海案内記 `PERIPLUS` | TransitTrade iTradeRoutePercent=10 bSupplyBonuses=1 iMaxBonuses=1 |
 | ZARA_YAQOB | 信仰の王 `KING_OF_FAITH` | bNewCityStateReligion 1<br>bOtherReligionsToCapital 1 |

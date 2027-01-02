@@ -1286,3 +1286,21 @@ v3 で足した文明・指導者の画像をまとめて Codex に依頼する�
 | PROMOTION_IBRAHIM_GATEKEEPER | a tall palace gate with a pointed arch, half open, warm light behind it, flat bright shapes | 門を中央に描く |
 | PROMOTION_IBRAHIM_CHAMBERLAIN | a gold key on a red cushion, flat bright shapes | 鍵を大きく描く |
 | PROMOTION_IBRAHIM_GRAND_VIZIER | a large white turban with a jeweled plume above a sealed scroll, flat bright shapes | 顔は描かない |
+
+## AZ. クロムウェル（2027-01-02）
+
+`civ-design` のイギリスの新しい指導者の分。仕様と作り方は J・K と同じ。画像は `art-src/cromwell/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/cromwell/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Cromwell_Happy.dds / Cromwell_Angry.dds（指導者の一枚絵、2 枚） | `art-src/cromwell/handoff/Art/LeaderHeads/Cromwell/` | オラニエ公ヴィレム1世（3D） | G の国王と同じ形式と手順 |
+| LEADER_CROMWELL（ボタン） | `Buttons/LeaderHeads/` | オラニエ公ヴィレム1世 | 縦に縮める前の一枚絵から作る |
+| PROMOTION_NEW_MODEL_ARMY（ニューモデル軍） | `Buttons/Promotions/` | 戦闘術Ⅴ | 共通（昇進のボタン） |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of Oliver Cromwell around 1650, English general in his early fifties, strong plain face with a large nose, heavy brow and a wart below the lower lip, thinning shoulder length brown hair, small moustache, black steel plate armour with a plain wide white linen collar, stern steady eyes, half body, background of a grey field with lines of cavalry under a cloudy sky | ウィリアム3世（巻き毛のかつらと鎧）と見分けられるように、かつらを描かず、薄い地毛にする。王冠と飾りは描かない |
+| Cromwell_Angry | 同じ絵で、眉を寄せ、口を固く結び、正面をにらむ目にする | 構図は変えない |
+| PROMOTION_NEW_MODEL_ARMY | a lobster-tailed steel cavalry helmet with a face guard of three bars above a broken golden crown, flat bright shapes | 兜を大きく、割れた王冠を下に小さく描く |
