@@ -481,6 +481,30 @@
 </TransitTrade>
 ```
 
+### TraitInfo/IncomingTradeRoutes（v4）
+
+ほかの文明の都市から、自分の都市への交易路に効く。本体では、交易路の収入は相手を選んだ側の都市だけに入る。
+
+| タグ | 値 | 意味 |
+|---|---|---|
+| `bPreferred` | 真偽 | 自分と交易できる（国境開放があり、どちらも重商主義でない）文明の都市は、外国との交易路を、ほかの文明の都市より先に自分の都市に向ける。相手の国内の交易路は変わらない。 |
+| `iTradeRoutePercent` | 整数（%） | ほかの文明が、自分の都市への交易路から毎ターン得る商業のこの % を、金銭で得る。相手は何も失わない。 |
+| `iMaxGold` | 整数 | その金銭の 1 ターンの上限。省略か -1 なら上限なし。 |
+
+- 1 つの都市は、同じ相手の交易路に 1 回しか入らない。自分の都市が足りなければ、残りの交易路はほかの文明に向いたままになる。
+- `bPreferred` だけでは自分の収入は増えない。`iTradeRoutePercent` と組にするとよい。
+- 交易路は、相手が選び直すとき（相手のターンの始めや国境開放のとき）に変わる。金銭は、自分のターンの始めと、取引が始まったとき・終わったときに計算し直す。
+- 複数の志向が持つときは、金銭を足す。`bPreferred` を持つ文明が 2 つあれば、その間では収入の大きい順になる。
+- 相手の都市画面の交易路の説明に、理由が出る。財務担当相の収入には「外国からの交易路」と出る。
+- Python: `CyPlayer.getIncomingTradeGold()`、`CvTraitInfo` の `isIncomingTradeRoutesPreferred()`・`getIncomingTradeRoutePercent()`・`getIncomingTradeMaxGold()`。
+
+```xml
+<IncomingTradeRoutes>
+	<bPreferred>1</bPreferred>
+	<iTradeRoutePercent>25</iTradeRoutePercent>
+</IncomingTradeRoutes>
+```
+
 ### TraitInfo/iDebtTurns
 
 - 値: 整数（ターン数）（v3）。省略すると 0（元のゲームのまま）。

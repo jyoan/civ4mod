@@ -20,6 +20,13 @@
 // (getNumTradeableBonuses), so two players with the trait do not add to each other. Both are counted at the start of the turn of
 // the player and when a deal begins or ends (open borders, a vassal and peace are deals, a war ends the deals), and kept
 // (m_iTransitTradeGold, m_paiTransitBonus, saved), as the game asks for the gold of a turn very often.
+//
+// IncomingTradeRoutes of the traits: the trade routes of the cities of other teams to the cities of the player. bPreferred: a
+// city that can trade with the player gives its routes with other foreign cities to cities of the player instead, as long as one is
+// free (a foreign city is on one route of each player at most), the route that earns least first. The routes inside its own team
+// stay, and so do those with another player who has bPreferred. iTradeRoutePercent: this % of the commerce that these routes make for
+// the others, as gold, at most iMaxGold; they lose nothing. The gold is counted together with that of TransitTrade
+// (m_iIncomingTradeGold, saved).
 
 #include "CvGameCoreDLL.h"
 #include "CvGlobals.h"
@@ -270,6 +277,112 @@ bool CvCity::isTradeRoutePossible(const CvCity* pCity) const
 }
 
 
+// --- IncomingTradeRoutes/bPreferred
+
+// Another team that the player can trade with, and whose cities come before those of the other foreign players
+bool CvPlayer::isPreferredTradePartner(PlayerTypes ePlayer) const
+{
+	return (GET_PLAYER(ePlayer).getTeam() != getTeam() && canHaveTradeRoutesWith(ePlayer) && GET_PLAYER(ePlayer).hasTraitFlag(&CvTraitInfo::isIncomingTradeRoutesPreferred));
+}
+
+// From updateTradeRoutes, after the choice by the income, before the cities are marked (setTradeRoute)
+void CvCity::preferTradeCities()
+{
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	bool abPreferred[MAX_PLAYERS];
+	bool bForeign = false;
+	bool bPreferred = false;
+	int iMaxRoutes = GC.getDefineINT("MAX_TRADE_ROUTES");
+	int iI;
+
+	for (iI = 0; iI < iMaxRoutes; iI++)
+	{
+		CvCity* pTradeCity = getTradeCity(iI);
+		bForeign = bForeign || (pTradeCity != NULL && pTradeCity->getTeam() != getTeam());
+	}
+	if (!bForeign)
+	{
+		return;
+	}
+
+	for (iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		abPreferred[iI] = kOwner.isPreferredTradePartner((PlayerTypes)iI);
+		bPreferred = bPreferred || abPreferred[iI];
+	}
+	if (!bPreferred)
+	{
+		return;
+	}
+
+	while (true)
+	{
+		CvCity* pBestCity = NULL;
+		CvCity* pLoopCity;
+		int iWorstRoute = -1;
+		int iWorstProfit = MAX_INT;
+		int iBestProfit = 0;
+		int iProfit;
+		int iLoop;
+		int iJ;
+
+		// The route with another foreign city that earns least
+		for (iI = 0; iI < iMaxRoutes; iI++)
+		{
+			CvCity* pTradeCity = getTradeCity(iI);
+
+			if (pTradeCity != NULL && pTradeCity->getTeam() != getTeam() && !abPreferred[pTradeCity->getOwnerINLINE()])
+			{
+				iProfit = calculateTradeProfit(pTradeCity);
+				if (iProfit < iWorstProfit)
+				{
+					iWorstProfit = iProfit;
+					iWorstRoute = iI;
+				}
+			}
+		}
+		if (iWorstRoute == -1)
+		{
+			return;
+		}
+
+		// The best city of the preferred players that is on no route of this player yet
+		for (iI = 0; iI < MAX_PLAYERS; iI++)
+		{
+			if (!abPreferred[iI])
+			{
+				continue;
+			}
+
+			for (pLoopCity = GET_PLAYER((PlayerTypes)iI).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iI).nextCity(&iLoop))
+			{
+				bool bFree = (!pLoopCity->isTradeRoute(getOwnerINLINE()) && isTradeRoutePossible(pLoopCity));
+
+				for (iJ = 0; iJ < iMaxRoutes && bFree; iJ++)
+				{
+					bFree = (getTradeCity(iJ) != pLoopCity);
+				}
+				if (bFree)
+				{
+					iProfit = calculateTradeProfit(pLoopCity);
+					if (iProfit > iBestProfit)
+					{
+						iBestProfit = iProfit;
+						pBestCity = pLoopCity;
+					}
+				}
+			}
+		}
+		if (pBestCity == NULL)
+		{
+			return;
+		}
+
+		m_paTradeCities[iWorstRoute] = pBestCity->getIDInfo();
+	}
+}
+
+
 // --- TransitTrade
 
 // Another team that the player can trade with. Not the barbarians of Barbarian/bTrade
@@ -278,45 +391,65 @@ bool CvPlayer::isTransitTradePartner(PlayerTypes ePlayer) const
 	return (GET_PLAYER(ePlayer).isAlive() && !GET_PLAYER(ePlayer).isBarbarian() && GET_PLAYER(ePlayer).getTeam() != getTeam() && canHaveTradeRoutesWith(ePlayer));
 }
 
-// The commerce of a turn that the trade routes between the partners make, in both directions
-int CvPlayer::countTransitCommerce() const
+// The commerce of a turn that the cities of ePlayer make from their trade routes with the cities of other teams whose owner is in abOwner
+static int countRouteCommerce(PlayerTypes ePlayer, const bool* abOwner)
 {
 	CvCity* pLoopCity;
 	CvCity* pTradeCity;
-	bool abPartner[MAX_PLAYERS];
 	int iCommerce = 0;
 	int iProfit;
 	int iLoop;
-	int iI, iJ;
+	int iI;
+
+	for (pLoopCity = GET_PLAYER(ePlayer).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(ePlayer).nextCity(&iLoop))
+	{
+		iProfit = 0;
+		for (iI = 0; iI < GC.getDefineINT("MAX_TRADE_ROUTES"); iI++)
+		{
+			pTradeCity = pLoopCity->getTradeCity(iI);
+			if (pTradeCity != NULL && abOwner[pTradeCity->getOwnerINLINE()] && pTradeCity->getTeam() != pLoopCity->getTeam())
+			{
+				iProfit += pLoopCity->calculateTradeProfit(pTradeCity);
+			}
+		}
+		iCommerce += pLoopCity->calculateTradeYield(YIELD_COMMERCE, iProfit);
+	}
+
+	return iCommerce;
+}
+
+// The commerce of a turn that the trade routes between the partners make, in both directions. With bIncoming instead that of their
+// routes to the cities of this player (IncomingTradeRoutes)
+int CvPlayer::countTransitCommerce(bool bIncoming) const
+{
+	bool abPartner[MAX_PLAYERS];
+	bool abOwner[MAX_PLAYERS];
+	int iCommerce = 0;
+	int iI;
 
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
 		abPartner[iI] = isTransitTradePartner((PlayerTypes)iI);
+		abOwner[iI] = (bIncoming ? (iI == getID()) : abPartner[iI]);
 	}
 
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
-		if (!abPartner[iI])
+		if (abPartner[iI])
 		{
-			continue;
-		}
-
-		for (pLoopCity = GET_PLAYER((PlayerTypes)iI).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER((PlayerTypes)iI).nextCity(&iLoop))
-		{
-			iProfit = 0;
-			for (iJ = 0; iJ < GC.getDefineINT("MAX_TRADE_ROUTES"); iJ++)
-			{
-				pTradeCity = pLoopCity->getTradeCity(iJ);
-				if (pTradeCity != NULL && abPartner[pTradeCity->getOwnerINLINE()] && pTradeCity->getTeam() != pLoopCity->getTeam())
-				{
-					iProfit += pLoopCity->calculateTradeProfit(pTradeCity);
-				}
-			}
-			iCommerce += pLoopCity->calculateTradeYield(YIELD_COMMERCE, iProfit);
+			iCommerce += countRouteCommerce((PlayerTypes)iI, abOwner);
 		}
 	}
 
 	return iCommerce;
+}
+
+// A % of the commerce, at most iMaxGold (-1: no limit)
+static int getTradeGold(int iCommerce, int iPercent, int iMaxGold)
+{
+	int iGold = iCommerce * std::max(0, iPercent) / 100;
+
+	return ((iMaxGold >= 0) ? std::min(iGold, iMaxGold) : iGold);
 }
 
 // The resources in aiBonuses for each deal where one partner gives them to another one
@@ -352,15 +485,29 @@ static void countTransitBonuses(const CvPlayer& kPlayer, std::vector<int>& aiBon
 	}
 }
 
-// Each trait gives its % of the commerce, at most its iMaxGold. For the resources the largest iMaxBonuses counts
+// TransitTrade and IncomingTradeRoutes. Each trait gives its % of the commerce, at most its iMaxGold. For the resources the largest
+// iMaxBonuses counts
 void CvPlayer::updateTransitTrade()
 {
 	std::vector<int> aiBonuses(GC.getNumBonusInfos(), 0);
 	int iCommerce = 0;
 	int iGold = 0;
-	int iTraitGold;
 	int iMaxBonuses = 0;
 	int iI;
+
+	m_iIncomingTradeGold = 0;
+	if (isAlive() && sumTraitValues(&CvTraitInfo::getIncomingTradeRoutePercent) > 0)
+	{
+		const std::vector<TraitTypes>& aeTraits = getHeldTraits();
+
+		iCommerce = countTransitCommerce(true);
+		for (iI = 0; iI < (int)aeTraits.size(); iI++)
+		{
+			CvTraitInfo& kTrait = GC.getTraitInfo(aeTraits[iI]);
+			m_iIncomingTradeGold += getTradeGold(iCommerce, kTrait.getIncomingTradeRoutePercent(), kTrait.getIncomingTradeMaxGold());
+		}
+		iCommerce = 0;
+	}
 
 	if (isAlive() && hasTraitFlag(&CvTraitInfo::isTransitTrade))
 	{
@@ -368,7 +515,7 @@ void CvPlayer::updateTransitTrade()
 
 		if (sumTraitValues(&CvTraitInfo::getTransitTradeRoutePercent) > 0)
 		{
-			iCommerce = countTransitCommerce();
+			iCommerce = countTransitCommerce(false);
 		}
 
 		for (iI = 0; iI < (int)aeTraits.size(); iI++)
@@ -380,12 +527,7 @@ void CvPlayer::updateTransitTrade()
 				continue;
 			}
 
-			iTraitGold = iCommerce * std::max(0, kTrait.getTransitTradeRoutePercent()) / 100;
-			if (kTrait.getTransitTradeMaxGold() >= 0)
-			{
-				iTraitGold = std::min(iTraitGold, kTrait.getTransitTradeMaxGold());
-			}
-			iGold += iTraitGold;
+			iGold += getTradeGold(iCommerce, kTrait.getTransitTradeRoutePercent(), kTrait.getTransitTradeMaxGold());
 
 			if (kTrait.isTransitTradeSupplyBonuses())
 			{
@@ -410,6 +552,11 @@ void CvPlayer::updateTransitTrade()
 int CvPlayer::getTransitTradeGold() const
 {
 	return m_iTransitTradeGold;
+}
+
+int CvPlayer::getIncomingTradeGold() const
+{
+	return m_iIncomingTradeGold;
 }
 
 int CvPlayer::getTransitBonus(BonusTypes eBonus) const

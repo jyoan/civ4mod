@@ -720,6 +720,12 @@
 		<element type="bSupplyBonuses" minOccurs="0"/>
 		<element type="iMaxBonuses" minOccurs="0"/>
 	</ElementType>
+	<ElementType name="bPreferred" content="textOnly" dt:type="boolean"/>
+	<ElementType name="IncomingTradeRoutes" content="eltOnly">
+		<element type="bPreferred" minOccurs="0"/>
+		<element type="iTradeRoutePercent" minOccurs="0"/>
+		<element type="iMaxGold" minOccurs="0"/>
+	</ElementType>
 	<ElementType name="TradeYieldModifiers" content="eltOnly">
 		<element type="iYield" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
@@ -2385,6 +2391,7 @@
 		<element type="iTradeRouteCultureToCapitalPercent" minOccurs="0"/>
 		<element type="bKeepTradeRoutesDuringWar" minOccurs="0"/>
 		<element type="TransitTrade" minOccurs="0"/>
+		<element type="IncomingTradeRoutes" minOccurs="0"/>
 		<element type="TradeYieldModifiers" minOccurs="0"/>
 		<!-- Specialists and great people -->
 		<element type="iFreeSpecialist" minOccurs="0"/>

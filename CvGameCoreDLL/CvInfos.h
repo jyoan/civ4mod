@@ -6236,6 +6236,9 @@ public:
 	int getTransitTradeMaxGold() const;	// Exposed to Python: TransitTrade/iMaxGold, -1 for no limit
 	bool isTransitTradeSupplyBonuses() const;	// Exposed to Python: TransitTrade/bSupplyBonuses
 	int getTransitTradeMaxBonuses() const;	// Exposed to Python: TransitTrade/iMaxBonuses, -1 for no limit
+	bool isIncomingTradeRoutesPreferred() const;	// Exposed to Python: IncomingTradeRoutes/bPreferred (added by Trait Workshop)
+	int getIncomingTradeRoutePercent() const;	// Exposed to Python: IncomingTradeRoutes/iTradeRoutePercent
+	int getIncomingTradeMaxGold() const;	// Exposed to Python: IncomingTradeRoutes/iMaxGold, -1 for no limit
 	int getAllCityDefense() const;	// Exposed to Python (added by Trait Workshop)
 	int getBombardDefense() const;	// Exposed to Python (added by Trait Workshop)
 	int getEspionageDefense() const;	// Exposed to Python (added by Trait Workshop)
@@ -6879,6 +6882,9 @@ protected:
 	int m_iTransitTradeMaxGold;
 	bool m_bTransitTradeSupplyBonuses;
 	int m_iTransitTradeMaxBonuses;
+	bool m_bIncomingTradeRoutesPreferred;	// IncomingTradeRoutes (added by Trait Workshop)
+	int m_iIncomingTradeRoutePercent;
+	int m_iIncomingTradeMaxGold;
 	int m_iAllCityDefense;	// added by Trait Workshop
 	int m_iBombardDefense;	// added by Trait Workshop
 	int m_iEspionageDefense;	// added by Trait Workshop

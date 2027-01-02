@@ -770,6 +770,7 @@ public:
 	int getCultureIncomeTimes100() const;													// Exposed to Python: the culture a turn, with it (added by Trait Workshop)
 	void receiveTradeCulture(PlayerTypes ePlayer, int iCultureTimes100);					// added by Trait Workshop
 	bool isTradeRoutePossible(const CvCity* pCity) const;									// added by Trait Workshop
+	void preferTradeCities();															// added by Trait Workshop: IncomingTradeRoutes/bPreferred of the traits
 	int calculateReligionSpread(ReligionTypes eReligion);							// added by Trait Workshop (out of doReligion)
 	void doNaturalSpread();																// added by Trait Workshop: Religion/NaturalSpread of the traits
 	int getCultureThreshold() const;																	// Exposed to Python

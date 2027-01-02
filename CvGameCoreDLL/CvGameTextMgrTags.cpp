@@ -3933,6 +3933,20 @@ void appendTradeRouteCultureToCapital(CvWStringBuffer& szBuffer, const CvCity* p
 	}
 }
 
+// IncomingTradeRoutes/bPreferred of the traits of the owner of the other city of a trade route
+void appendPreferredTradeRoute(CvWStringBuffer& szBuffer, const CvCity* pCity, const CvCity* pOtherCity)
+{
+	const CvPlayer& kOther = GET_PLAYER(pOtherCity->getOwnerINLINE());
+	TraitTypes eTrait;
+
+	if (GET_PLAYER(pCity->getOwnerINLINE()).isPreferredTradePartner(pOtherCity->getOwnerINLINE()))
+	{
+		eTrait = kOther.findTraitWithFlag(&CvTraitInfo::isIncomingTradeRoutesPreferred);
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ROUTE_PREFERRED", GC.getTraitInfo(eTrait).getTextKeyWide(), kOther.getCivilizationShortDescriptionKey()));
+	}
+}
+
 // The sum of these, in the help of the culture of the capital
 void appendTradeRouteCultureIncome(CvWStringBuffer& szBuffer, const CvCity* pCity)
 {

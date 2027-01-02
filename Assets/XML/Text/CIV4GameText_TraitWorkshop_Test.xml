@@ -4953,4 +4953,49 @@
 		<Spanish>Against a Civic (Test)</Spanish>
 		<Japanese>&#31038;&#20250;&#21046;&#24230;&#12398;&#25973;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_INCOMING_TRADE</Tag>
+		<English>Trade with Us First (Test)</English>
+		<French>Trade with Us First (Test)</French>
+		<German>Trade with Us First (Test)</German>
+		<Italian>Trade with Us First (Test)</Italian>
+		<Spanish>Trade with Us First (Test)</Spanish>
+		<Japanese>&#20132;&#26131;&#12398;&#20778;&#20808;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_INCOMING_TRADE_SHORT</Tag>
+		<English>InT</English>
+		<French>InT</French>
+		<German>InT</German>
+		<Italian>InT</Italian>
+		<Spanish>InT</Spanish>
+		<Japanese>&#20778;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_INCOMING_TRADE_LIMIT</Tag>
+		<English>Trade with Us, with a Limit (Test)</English>
+		<French>Trade with Us, with a Limit (Test)</French>
+		<German>Trade with Us, with a Limit (Test)</German>
+		<Italian>Trade with Us, with a Limit (Test)</Italian>
+		<Spanish>Trade with Us, with a Limit (Test)</Spanish>
+		<Japanese>&#22806;&#22269;&#12363;&#12425;&#12398;&#20132;&#26131;&#36335;&#12398;&#19978;&#38480;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_INCOMING_TRADE_LIMIT_SHORT</Tag>
+		<English>InL</English>
+		<French>InL</French>
+		<German>InL</German>
+		<Italian>InL</Italian>
+		<Spanish>InL</Spanish>
+		<Japanese>&#36939;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_INCOMING_TRADE</Tag>
+		<English>Trade with Us First (Test)</English>
+		<French>Trade with Us First (Test)</French>
+		<German>Trade with Us First (Test)</German>
+		<Italian>Trade with Us First (Test)</Italian>
+		<Spanish>Trade with Us First (Test)</Spanish>
+		<Japanese>&#20132;&#26131;&#12398;&#20778;&#20808;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

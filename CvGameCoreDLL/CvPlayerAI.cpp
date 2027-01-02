@@ -9630,6 +9630,7 @@ int CvPlayerAI::AI_civicValue(CivicTypes eCivic) const
 	iValue += (kCivic.getFreeSpecialist() * getNumCities() * 12);
 	iValue += ((kCivic.getTradeRoutes() * std::max(0, iConnectedForeignCities - getNumCities() * 3) * 6) + (getNumCities() * 2)); 
 	iValue += -((kCivic.isNoForeignTrade()) ? (iConnectedForeignCities * 3) : 0);
+	iValue -= (kCivic.isNoForeignTrade() ? 2 * (getIncomingTradeGold() + getTransitTradeGold()) : 0);	// IncomingTradeRoutes and TransitTrade of the traits (added by Trait Workshop)
 	if (kCivic.isNoCorporations())
 	{
 		iValue -= countHeadquarters() * (40 + 3 * getNumCities());

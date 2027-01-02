@@ -307,6 +307,11 @@ int CyPlayer::getTransitTradeGold()
 	return (m_pPlayer ? m_pPlayer->getTransitTradeGold() : 0);
 }
 
+int CyPlayer::getIncomingTradeGold()
+{
+	return (m_pPlayer ? m_pPlayer->getIncomingTradeGold() : 0);
+}
+
 int CyPlayer::getTransitBonus(int /*BonusTypes*/ eBonus)
 {
 	return (m_pPlayer ? m_pPlayer->getTransitBonus((BonusTypes)eBonus) : 0);
