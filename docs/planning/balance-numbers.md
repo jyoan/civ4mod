@@ -172,3 +172,5 @@
 | SHO_SHIN | 首里に集う按司 `AJI_OF_SHURI` | CapitalBuildingEffects {BUILDINGCLASS_CASTLE iFreeSpecialist=1 iHappiness=1 iHealth=1} |
 | **FLORENCE** | 花の都 `CITY_OF_FLOWERS` | CultureVictory iNumCities=1 iCulturePercent=200<br>ExtraCultureLevels {iCulturePercent=140} {iCulturePercent=170} |
 | COSIMO | メディチ銀行 `MEDICI_BANK` | iTradeRouteCultureToCapitalPercent 20 |
+| **SCYTHIA** | 義兄弟の杯 `BLOOD_BROTHERS` | ExtraTrainedUnits {{UNITCOMBAT_MOUNTED} iExperiencePercent=50}（1 体・毎回・追加の費用なし。2027-01-02 に追加） |
+| TOMYRIS | 血の革袋 `SKIN_OF_BLOOD` | Actions OnCombatWon iHeal=30（2027-01-02 に追加） |

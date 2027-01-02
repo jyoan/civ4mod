@@ -1304,3 +1304,25 @@ v3 で足した文明・指導者の画像をまとめて Codex に依頼する�
 | 指導者の一枚絵 | oil painting portrait of Oliver Cromwell around 1650, English general in his early fifties, strong plain face with a large nose, heavy brow and a wart below the lower lip, thinning shoulder length brown hair, small moustache, black steel plate armour with a plain wide white linen collar, stern steady eyes, half body, background of a grey field with lines of cavalry under a cloudy sky | ウィリアム3世（巻き毛のかつらと鎧）と見分けられるように、かつらを描かず、薄い地毛にする。王冠と飾りは描かない |
 | Cromwell_Angry | 同じ絵で、眉を寄せ、口を固く結び、正面をにらむ目にする | 構図は変えない |
 | PROMOTION_NEW_MODEL_ARMY | a lobster-tailed steel cavalry helmet with a face guard of three bars above a broken golden crown, flat bright shapes | 兜を大きく、割れた王冠を下に小さく描く |
+
+## BA. スキタイとトミュリス（2027-01-02）
+
+`civ-design` の新しい文明の分。仕様と作り方は J・K と同じ。画像は `art-src/scythia/handoff/` の下に `Assets/` と同じ構成で置く（Claude がコピーする）。元の PNG は `art-src/scythia/` に置く。
+
+| Type（ファイル名） | 置き場所 | 今の流用 | 作り方 |
+|---|---|---|---|
+| Tomyris_Happy.dds / Tomyris_Angry.dds（指導者の一枚絵、2 枚） | `art-src/scythia/handoff/Art/LeaderHeads/Tomyris/` | ブーディカ（3D） | G の国王と同じ形式と手順 |
+| LEADER_TOMYRIS（ボタン） | `Buttons/LeaderHeads/` | ブーディカ | 縦に縮める前の一枚絵から作る |
+| FlagDECAL_Scythia（旗）・CIVILIZATION_SCYTHIA（ボタン） | `Art/Interface/TeamColor/`・`Buttons/Civilizations/` | モンゴル | ヴェネツィアの旗と同じ形式 |
+| UNIT_SCYTHIA_SAKA_HORSE_ARCHER | `Buttons/Units/` | 弓騎兵 | 共通（肖像のボタン）。3D は弓騎兵のまま |
+| BUILDING_SCYTHIA_KURGAN | `Buttons/Buildings/` | モニュメント | 共通（建造物のボタン）。3D はモニュメントのまま |
+
+### プロンプト（{subject}）
+
+| Type | {subject} | 注意 |
+|---|---|---|
+| 指導者の一枚絵 | oil painting portrait of Tomyris, queen of the Massagetae around 530 BC, woman of about fifty with a weathered proud face and dark braided hair with grey strands, tall pointed felt cap with golden plaques of running deer, dark red wool coat edged with gold, a composite bow on her back, half body, background of an evening steppe with wagons and horses | ブーディカ（赤毛の若い女王）と見分けられるように、黒髪と高い帽子にする |
+| Tomyris_Angry | 同じ絵で、眉を寄せ、片手に黒い革袋を握っている | 血は描かない。構図は変えない |
+| 旗・文明のボタン | the golden stag of Kostromskaya, a recumbent Scythian deer with its legs folded and a long row of curled antlers over its back, simple flat emblem in one color | 枝角の渦を大きく描く。モンゴルの旗の馬と見分けられるようにする |
+| UNIT_SCYTHIA_SAKA_HORSE_ARCHER | a Saka rider in a tall pointed cap and patterned trousers, turning in the saddle to shoot a short curved bow backwards | 弓騎兵と見分けられるように、高い帽子と後ろ向きの射撃を描く |
+| BUILDING_SCYTHIA_KURGAN | a tall round grassy burial mound on the steppe with a stone figure on its top and a ring of horsemen around it | 塚を画面いっぱいに描く。騎手は小さく |

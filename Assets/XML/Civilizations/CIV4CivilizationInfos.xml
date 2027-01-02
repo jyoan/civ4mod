@@ -4166,7 +4166,6 @@
 				<City>TXT_KEY_CITY_NAME_LIGURIAN</City>
 				<City>TXT_KEY_CITY_NAME_NUMIDIAN</City>
 				<City>TXT_KEY_CITY_NAME_SARMATIAN</City>
-				<City>TXT_KEY_CITY_NAME_SCYTHIAN</City>
 				<City>TXT_KEY_CITY_NAME_VISIGOTH</City>
 				<City>TXT_KEY_CITY_NAME_HARAPPAN</City>
 				<City>TXT_KEY_CITY_NAME_MAURYAN</City>
@@ -4300,7 +4299,6 @@
 				<City>TXT_KEY_CITY_NAME_LIGURIAN</City>
 				<City>TXT_KEY_CITY_NAME_NUMIDIAN</City>
 				<City>TXT_KEY_CITY_NAME_SARMATIAN</City>
-				<City>TXT_KEY_CITY_NAME_SCYTHIAN</City>
 				<City>TXT_KEY_CITY_NAME_VISIGOTH</City>
 				<City>TXT_KEY_CITY_NAME_HARAPPAN</City>
 				<City>TXT_KEY_CITY_NAME_MAURYAN</City>
@@ -7572,6 +7570,102 @@
 			<DerivativeCiv>NONE</DerivativeCiv>
 			<CivilizationSelectionSound>AS3D_ROME_SELECT</CivilizationSelectionSound>
 			<CivilizationActionSound>AS3D_ROME_ORDER</CivilizationActionSound>
+		</CivilizationInfo>
+		<CivilizationInfo>
+			<Type>CIVILIZATION_SCYTHIA</Type>
+			<Description>TXT_KEY_CIV_SCYTHIA_DESC</Description>
+			<ShortDescription>TXT_KEY_CIV_SCYTHIA_SHORT_DESC</ShortDescription>
+			<Adjective>TXT_KEY_CIV_SCYTHIA_ADJECTIVE</Adjective>
+			<Civilopedia>TXT_KEY_CIV_SCYTHIA_PEDIA</Civilopedia>
+			<DefaultPlayerColor>PLAYERCOLOR_DARK_YELLOW</DefaultPlayerColor>
+			<ArtDefineTag>ART_DEF_CIVILIZATION_MONGOL</ArtDefineTag>
+			<ArtStyleType>ARTSTYLE_ASIAN</ArtStyleType>
+			<UnitArtStyleType>UNIT_ARTSTYLE_ASIAN</UnitArtStyleType>
+			<bPlayable>1</bPlayable>
+			<bAIPlayable>1</bAIPlayable>
+			<Cities>
+				<City>TXT_KEY_CITY_NAME_GELONUS</City>
+				<City>TXT_KEY_CITY_NAME_KAMIANKA</City>
+				<City>TXT_KEY_CITY_NAME_SCYTHIAN_NEAPOLIS</City>
+				<City>TXT_KEY_CITY_NAME_PAZYRYK</City>
+				<City>TXT_KEY_CITY_NAME_ARZHAN</City>
+				<City>TXT_KEY_CITY_NAME_KUL_OBA</City>
+				<City>TXT_KEY_CITY_NAME_ISSYK</City>
+				<City>TXT_KEY_CITY_NAME_CHERTOMLYK</City>
+				<City>TXT_KEY_CITY_NAME_SOLOKHA</City>
+				<City>TXT_KEY_CITY_NAME_TOLSTAYA_MOGILA</City>
+				<City>TXT_KEY_CITY_NAME_KELERMES</City>
+				<City>TXT_KEY_CITY_NAME_EXAMPAEUS</City>
+				<City>TXT_KEY_CITY_NAME_GERRHUS</City>
+				<City>TXT_KEY_CITY_NAME_HYLAEA</City>
+				<City>TXT_KEY_CITY_NAME_KOSTROMSKAYA</City>
+				<City>TXT_KEY_CITY_NAME_FILIPPOVKA</City>
+				<City>TXT_KEY_CITY_NAME_BEREL</City>
+				<City>TXT_KEY_CITY_NAME_AK_ALAKHA</City>
+				<City>TXT_KEY_CITY_NAME_TUEKTA</City>
+				<City>TXT_KEY_CITY_NAME_BASHADAR</City>
+				<City>TXT_KEY_CITY_NAME_ULSKY_AUL</City>
+				<City>TXT_KEY_CITY_NAME_CHIRIK_RABAT</City>
+				<City>TXT_KEY_CITY_NAME_TAGISKEN</City>
+				<City>TXT_KEY_CITY_NAME_BESSHATYR</City>
+			</Cities>
+			<Buildings>
+				<Building>
+					<BuildingClassType>BUILDINGCLASS_OBELISK</BuildingClassType>
+					<BuildingType>BUILDING_SCYTHIA_KURGAN</BuildingType>
+				</Building>
+			</Buildings>
+			<Units>
+				<Unit>
+					<UnitClassType>UNITCLASS_HORSE_ARCHER</UnitClassType>
+					<UnitType>UNIT_SCYTHIA_SAKA_HORSE_ARCHER</UnitType>
+				</Unit>
+			</Units>
+			<FreeUnitClasses>
+				<FreeUnitClass>
+					<UnitClassType>UNITCLASS_SETTLER</UnitClassType>
+					<iFreeUnits>1</iFreeUnits>
+				</FreeUnitClass>
+			</FreeUnitClasses>
+			<FreeBuildingClasses>
+				<FreeBuildingClass>
+					<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
+					<bFreeBuildingClass>1</bFreeBuildingClass>
+				</FreeBuildingClass>
+			</FreeBuildingClasses>
+			<FreeTechs>
+				<FreeTech>
+					<TechType>TECH_HUNTING</TechType>
+					<bFreeTech>1</bFreeTech>
+				</FreeTech>
+				<FreeTech>
+					<TechType>TECH_THE_WHEEL</TechType>
+					<bFreeTech>1</bFreeTech>
+				</FreeTech>
+			</FreeTechs>
+			<DisableTechs/>
+			<InitialCivics>
+				<CivicType>CIVIC_DESPOTISM</CivicType>
+				<CivicType>CIVIC_BARBARISM</CivicType>
+				<CivicType>CIVIC_TRIBALISM</CivicType>
+				<CivicType>CIVIC_DECENTRALIZATION</CivicType>
+				<CivicType>CIVIC_PAGANISM</CivicType>
+			</InitialCivics>
+			<Leaders>
+				<Leader>
+					<LeaderName>LEADER_TOMYRIS</LeaderName>
+					<bLeaderAvailability>1</bLeaderAvailability>
+				</Leader>
+			</Leaders>
+			<Traits>
+				<Trait>
+					<TraitType>TRAIT_BLOOD_BROTHERS</TraitType>
+					<bTrait>1</bTrait>
+				</Trait>
+			</Traits>
+			<DerivativeCiv>NONE</DerivativeCiv>
+			<CivilizationSelectionSound>AS3D_MONGOL_SELECT</CivilizationSelectionSound>
+			<CivilizationActionSound>AS3D_MONGOL_ORDER</CivilizationActionSound>
 		</CivilizationInfo>
 	</CivilizationInfos>
 </Civ4CivilizationInfos>

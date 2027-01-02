@@ -1,6 +1,6 @@
 # Civilizations and leaders
 
-Trait Workshop: Civilizations adds **15 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia, Assyria and Ryukyu, and in v4 Florence) and 41 leaders to the 34 civilizations of BtS. It gives each of the 49 civilizations a **civilization trait** (two for Germany, Japan and Byzantium) and each of the 93 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime, Agricultural and Equestrian traits, see `misc.md`) and the unique trait. There are five exceptions: Hannibal has two unique traits, Charles I and Charles V have no basic trait but play two civilizations, Nerva starts with one basic trait and gains another with each emperor who follows him, and Heracles starts with none and gains one with each labor. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
+Trait Workshop: Civilizations adds **16 new civilizations** (Vatican, Huns, Hawaii and the Vandals, and in v3 the Mapuche, the Iroquois, Brazil, Venice, Austria, the Minoans, the Hittites, Indonesia, Assyria and Ryukyu, and in v4 Florence and Scythia) and 42 leaders to the 34 civilizations of BtS. It gives each of the 50 civilizations a **civilization trait** (two for Germany, Japan and Byzantium) and each of the 94 leaders you can choose a **unique trait**. A leader has two basic traits (the traits of BtS keep the effects of BtS; new leaders can also have this mod's Maritime, Agricultural and Equestrian traits, see `misc.md`) and the unique trait. There are five exceptions: Hannibal has two unique traits, Charles I and Charles V have no basic trait but play two civilizations, Nerva starts with one basic trait and gains another with each emperor who follows him, and Heracles starts with none and gains one with each labor. This chapter sums up the effect of each trait, and what makes it attractive and different from the others, in a few words.
 
 - The help texts in the game (the screen where you choose the civilization and the leader, the Civilopedia, the text of the flag) have the exact numbers. Here are only the main points. The numbers may change with balance updates.
 - The game options No Civilization Traits and No Leader Traits turn off the civilization traits or the unique traits of the leaders (`misc.md`).
@@ -63,6 +63,7 @@ Each civilization has a civilization trait (Germany, Japan and Byzantium have tw
 | [Assyria](#assyria-new-civilization) *(new, v3)* | **Spoils of Clay**<br>The civilization that brings technologies home from the cities it conquers. Its wars are its research. | Tiglath-Pileser III: Provinces of the Empire<br>Ashurbanipal: Siege of Babylon |
 | [Ryukyu](#ryukyu-new-civilization) *(new, v3)* | **Bridge of Nations**<br>The civilization that is the vassal of several masters at once. Each new master makes it safer and richer. | Sho Shin: The Aji of Shuri |
 | [Florence](#florence) | **City of Flowers**<br>A civilization that stakes everything on one city. One city with 100,000 culture is a Cultural Victory. | Cosimo de' Medici (v4): Medici Bank |
+| [Scythia](#scythia) | **Blood Brothers**<br>Riders who win by their number. Mounted units come in pairs, two for the production of one. | Tomyris (v4): Skin of Blood |
 
 <!-- glance:end -->
 
@@ -844,3 +845,15 @@ A new civilization of v3.
 - In short: a banker who adorns his city with the art of others. Open borders with cultured nations, and trade routes that stay open, are the short way to victory.
 
 The unique unit, the **Condottiere** (replaces the Knight), needs neither horses nor iron, gains gold equal to twice the strength of each unit it beats, and is upgraded for half the price. The unique building, the **Bottega** (replaces the Forge), has room for 2 artists and gives +2 culture for each world wonder in its city.
+
+## Scythia
+
+**Civilization trait: Blood Brothers** (`TRAIT_BLOOD_BROTHERS`, v4)
+- Effect: when a city trains a mounted unit (from the chariot and the war elephant to the cavalry), a second unit of the same type comes with it at no cost. The second one gets 50% of the experience that the city gives. Hurried production brings two as well. There are more horses and plains near the start.
+- In short: a civilization that wins by the number of its riders. They do cost upkeep for two, so keep an army like this fed with plunder, or build Kurgans for it. When the age of the horse is over, so is this advantage.
+
+**Tomyris** (Creative, Equestrian; v4): **Skin of Blood** (`TRAIT_SKIN_OF_BLOOD`)
+- Effect: each time one of your units wins a fight, it heals 30% of its full health (in attack and in defense, ships too).
+- In short: a queen who does not stop as long as she wins. Let the first rider of a pair wear the enemy down and the second one finish him off: the second moves on almost unhurt.
+
+The unique unit, the **Saka Horse Archer** (replaces the Horse Archer), needs no horses and has 2 first strikes, but a strength of 5 (Horse Archer: 6). The unique building, the **Kurgan** (replaces the Monument), lets you keep 2 more units without upkeep and never becomes obsolete.

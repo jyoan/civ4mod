@@ -156,7 +156,7 @@
 | 育つ建物 | `TechChanges`（技術で効果が増える）、`iHappinessPercentPerPopulation`、`iHealthPercentPerPopulation`（人口で増える）、`GlobalBuildingExtraCommerces`（ほかの建物の商業が増える） |
 | 産出 | `BonusCommerceChanges`、`BonusYieldChanges`、`WorldWonderYieldChanges`、`GlobalWorldWonderYieldChanges`、`GlobalWorldWonderCommerceChanges`、`AngryYieldChanges`、`AngryCommerceChanges`、`UnhealthyYieldChanges`、`UnhealthyCommerceChanges` |
 | 都市 | `iPlotRadius`、`PlotRadiusCultureLevel`（都市圏の半径）、`iNewCityPopulation`、`bNewCityStateReligion`、`NewCityCultureLevel`、`iOccupationTimeModifier` |
-| そのほか | `UpgradeAnywhereUnitCombats`、`Actions`、`PyOnBuilt`、`PyOnBeginTurn`、`PyOnCityAcquired`、`PyOnCityLost` |
+| そのほか | `UpgradeAnywhereUnitCombats`、`ExtraTrainedUnits`（2027-01-02 に追加。志向のほうはスキタイが使っている）、`Actions`、`PyOnBuilt`、`PyOnBeginTurn`、`PyOnCityAcquired`、`PyOnCityLost` |
 
 ## 社会制度（`CivicInfo`）
 

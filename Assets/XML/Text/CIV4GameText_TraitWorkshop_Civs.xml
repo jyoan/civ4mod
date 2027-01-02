@@ -13790,4 +13790,373 @@
 		<Spanish>Navigation</Spanish>
 		<Japanese>&#33322;&#28023;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SCYTHIA_DESC</Tag>
+		<English>Scythian Kingdom</English>
+		<French>Scythian Kingdom</French>
+		<German>Scythian Kingdom</German>
+		<Italian>Scythian Kingdom</Italian>
+		<Spanish>Scythian Kingdom</Spanish>
+		<Japanese>&#12473;&#12461;&#12479;&#12452;&#29579;&#22269;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SCYTHIA_SHORT_DESC</Tag>
+		<English>Scythia</English>
+		<French>Scythia</French>
+		<German>Scythia</German>
+		<Italian>Scythia</Italian>
+		<Spanish>Scythia</Spanish>
+		<Japanese>&#12473;&#12461;&#12479;&#12452;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SCYTHIA_ADJECTIVE</Tag>
+		<English>Scythian</English>
+		<French>Scythian</French>
+		<German>Scythian</German>
+		<Italian>Scythian</Italian>
+		<Spanish>Scythian</Spanish>
+		<Japanese>&#12473;&#12461;&#12479;&#12452;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIV_SCYTHIA_PEDIA</Tag>
+		<English>The Scythians left few towns and hardly a word of writing, and yet no people of the steppe was better known to the ancient world. From the ninth century BC on, riders with the same bows, the same harness and the same animals in gold lived all the way from the Black Sea to the Altai. In the seventh century they rode through Assyria and Media to the border of Egypt. Herodotus says that they ruled Asia for twenty-eight years, until the Medes asked their chiefs to a feast and killed them when they were drunk. When Darius of Persia marched against them around 513 BC, they would not fight. They burned the grass, filled in the wells and rode ahead of him, always one day away, until his army was hungry and tired. Darius sent to ask the king, Idanthyrsus, why he kept running. This is how we live in peace as well, he answered. We have no towns to lose, but we have the graves of our fathers: find them and try to harm them, and you will see whether we fight. The Scythians grew rich on trade with the Greek towns of the coast, and Greek goldsmiths made combs and collars for them, with Scythians stringing their bows and milking their ewes. In 339 BC their old king Ateas fell in battle against Philip of Macedon. The Sarmatians took the steppe, and a last Scythian kingdom lived on in the Crimea until the third century AD.</English>
+		<French>The Scythians left few towns and hardly a word of writing, and yet no people of the steppe was better known to the ancient world. From the ninth century BC on, riders with the same bows, the same harness and the same animals in gold lived all the way from the Black Sea to the Altai. In the seventh century they rode through Assyria and Media to the border of Egypt. Herodotus says that they ruled Asia for twenty-eight years, until the Medes asked their chiefs to a feast and killed them when they were drunk. When Darius of Persia marched against them around 513 BC, they would not fight. They burned the grass, filled in the wells and rode ahead of him, always one day away, until his army was hungry and tired. Darius sent to ask the king, Idanthyrsus, why he kept running. This is how we live in peace as well, he answered. We have no towns to lose, but we have the graves of our fathers: find them and try to harm them, and you will see whether we fight. The Scythians grew rich on trade with the Greek towns of the coast, and Greek goldsmiths made combs and collars for them, with Scythians stringing their bows and milking their ewes. In 339 BC their old king Ateas fell in battle against Philip of Macedon. The Sarmatians took the steppe, and a last Scythian kingdom lived on in the Crimea until the third century AD.</French>
+		<German>The Scythians left few towns and hardly a word of writing, and yet no people of the steppe was better known to the ancient world. From the ninth century BC on, riders with the same bows, the same harness and the same animals in gold lived all the way from the Black Sea to the Altai. In the seventh century they rode through Assyria and Media to the border of Egypt. Herodotus says that they ruled Asia for twenty-eight years, until the Medes asked their chiefs to a feast and killed them when they were drunk. When Darius of Persia marched against them around 513 BC, they would not fight. They burned the grass, filled in the wells and rode ahead of him, always one day away, until his army was hungry and tired. Darius sent to ask the king, Idanthyrsus, why he kept running. This is how we live in peace as well, he answered. We have no towns to lose, but we have the graves of our fathers: find them and try to harm them, and you will see whether we fight. The Scythians grew rich on trade with the Greek towns of the coast, and Greek goldsmiths made combs and collars for them, with Scythians stringing their bows and milking their ewes. In 339 BC their old king Ateas fell in battle against Philip of Macedon. The Sarmatians took the steppe, and a last Scythian kingdom lived on in the Crimea until the third century AD.</German>
+		<Italian>The Scythians left few towns and hardly a word of writing, and yet no people of the steppe was better known to the ancient world. From the ninth century BC on, riders with the same bows, the same harness and the same animals in gold lived all the way from the Black Sea to the Altai. In the seventh century they rode through Assyria and Media to the border of Egypt. Herodotus says that they ruled Asia for twenty-eight years, until the Medes asked their chiefs to a feast and killed them when they were drunk. When Darius of Persia marched against them around 513 BC, they would not fight. They burned the grass, filled in the wells and rode ahead of him, always one day away, until his army was hungry and tired. Darius sent to ask the king, Idanthyrsus, why he kept running. This is how we live in peace as well, he answered. We have no towns to lose, but we have the graves of our fathers: find them and try to harm them, and you will see whether we fight. The Scythians grew rich on trade with the Greek towns of the coast, and Greek goldsmiths made combs and collars for them, with Scythians stringing their bows and milking their ewes. In 339 BC their old king Ateas fell in battle against Philip of Macedon. The Sarmatians took the steppe, and a last Scythian kingdom lived on in the Crimea until the third century AD.</Italian>
+		<Spanish>The Scythians left few towns and hardly a word of writing, and yet no people of the steppe was better known to the ancient world. From the ninth century BC on, riders with the same bows, the same harness and the same animals in gold lived all the way from the Black Sea to the Altai. In the seventh century they rode through Assyria and Media to the border of Egypt. Herodotus says that they ruled Asia for twenty-eight years, until the Medes asked their chiefs to a feast and killed them when they were drunk. When Darius of Persia marched against them around 513 BC, they would not fight. They burned the grass, filled in the wells and rode ahead of him, always one day away, until his army was hungry and tired. Darius sent to ask the king, Idanthyrsus, why he kept running. This is how we live in peace as well, he answered. We have no towns to lose, but we have the graves of our fathers: find them and try to harm them, and you will see whether we fight. The Scythians grew rich on trade with the Greek towns of the coast, and Greek goldsmiths made combs and collars for them, with Scythians stringing their bows and milking their ewes. In 339 BC their old king Ateas fell in battle against Philip of Macedon. The Sarmatians took the steppe, and a last Scythian kingdom lived on in the Crimea until the third century AD.</Spanish>
+		<Japanese>&#12473;&#12461;&#12479;&#12452;&#12399;&#12289;&#30010;&#12418;&#25991;&#23383;&#12418;&#12289;&#12411;&#12392;&#12435;&#12393;&#27531;&#12373;&#12394;&#12363;&#12387;&#12383;&#12290;&#12381;&#12428;&#12391;&#12418;&#12289;&#21476;&#20195;&#12398;&#19990;&#30028;&#12391;&#12371;&#12428;&#12411;&#12393;&#12424;&#12367;&#30693;&#12425;&#12428;&#12383;&#33609;&#21407;&#12398;&#27665;&#12399;&#12356;&#12394;&#12356;&#12290;&#32000;&#20803;&#21069;9&#19990;&#32000;&#12363;&#12425;&#12289;&#21516;&#12376;&#24339;&#12392;&#12289;&#21516;&#12376;&#39340;&#20855;&#12392;&#12289;&#21516;&#12376;&#40644;&#37329;&#12398;&#21205;&#29289;&#12434;&#25345;&#12388;&#39438;&#39340;&#12398;&#27665;&#12364;&#12289;&#40658;&#28023;&#12363;&#12425;&#12450;&#12523;&#12479;&#12452;&#23665;&#33032;&#12414;&#12391;&#26286;&#12425;&#12375;&#12390;&#12356;&#12383;&#12290;&#32000;&#20803;&#21069;7&#19990;&#32000;&#12395;&#12399;&#12450;&#12483;&#12471;&#12522;&#12450;&#12392;&#12513;&#12487;&#12451;&#12450;&#12434;&#39366;&#12369;&#25244;&#12369;&#12289;&#12456;&#12472;&#12503;&#12488;&#12398;&#22269;&#22659;&#12395;&#12414;&#12391;&#36948;&#12375;&#12383;&#12290;&#12504;&#12525;&#12489;&#12488;&#12473;&#12395;&#12424;&#12428;&#12400;&#12289;&#24444;&#12425;&#12399;28&#24180;&#12398;&#38291;&#12450;&#12472;&#12450;&#12434;&#25903;&#37197;&#12375;&#12289;&#12420;&#12364;&#12390;&#12513;&#12487;&#12451;&#12450;&#20154;&#12395;&#23476;&#12395;&#25307;&#12363;&#12428;&#12289;&#37204;&#12387;&#12383;&#12392;&#12371;&#12429;&#12434;&#39318;&#38263;&#12383;&#12385;&#12364;&#27578;&#12373;&#12428;&#12383;&#12392;&#12356;&#12358;&#12290;&#32000;&#20803;&#21069;513&#24180;&#12372;&#12429;&#12289;&#12506;&#12523;&#12471;&#12515;&#12398;&#12480;&#12524;&#12452;&#12458;&#12473;&#12364;&#25915;&#12417;&#12390;&#12365;&#12383;&#12392;&#12365;&#12289;&#24444;&#12425;&#12399;&#25126;&#12362;&#12358;&#12392;&#12375;&#12394;&#12363;&#12387;&#12383;&#12290;&#33609;&#12434;&#28988;&#12365;&#12289;&#20117;&#25144;&#12434;&#22475;&#12417;&#12289;&#12356;&#12388;&#12418;1&#26085;&#12398;&#36947;&#12398;&#12426;&#12384;&#12369;&#20808;&#12434;&#36208;&#12426;&#32154;&#12369;&#12289;&#12480;&#12524;&#12452;&#12458;&#12473;&#12398;&#36557;&#12399;&#39138;&#12360;&#12390;&#30130;&#12428;&#26524;&#12390;&#12383;&#12290;&#12394;&#12380;&#36867;&#12370;&#12390;&#12400;&#12363;&#12426;&#12356;&#12427;&#12398;&#12363;&#12392;&#20351;&#32773;&#12395;&#21839;&#12431;&#12379;&#12427;&#12392;&#12289;&#29579;&#12452;&#12480;&#12531;&#12486;&#12517;&#12523;&#12477;&#12473;&#12399;&#31572;&#12360;&#12383;&#12290;&#12300;&#24179;&#21644;&#12394;&#12392;&#12365;&#12418;&#12289;&#25105;&#12425;&#12399;&#12371;&#12358;&#12375;&#12390;&#26286;&#12425;&#12375;&#12390;&#12356;&#12427;&#12290;&#22833;&#12387;&#12390;&#22256;&#12427;&#30010;&#12399;&#12394;&#12356;&#12364;&#12289;&#29238;&#31062;&#12398;&#22675;&#12394;&#12425;&#12354;&#12427;&#12290;&#12381;&#12428;&#12434;&#35211;&#12388;&#12369;&#20986;&#12375;&#12390;&#33618;&#12425;&#12375;&#12390;&#12415;&#12424;&#12290;&#25105;&#12425;&#12364;&#25126;&#12358;&#12363;&#12393;&#12358;&#12363;&#12289;&#12381;&#12398;&#12392;&#12365;&#12395;&#20998;&#12363;&#12427;&#12301;&#12290;&#12473;&#12461;&#12479;&#12452;&#12399;&#28023;&#36794;&#12398;&#12462;&#12522;&#12471;&#12515;&#20154;&#12398;&#30010;&#12392;&#12398;&#20132;&#26131;&#12391;&#35914;&#12363;&#12395;&#12394;&#12426;&#12289;&#12462;&#12522;&#12471;&#12515;&#12398;&#37329;&#32048;&#24037;&#24107;&#12399;&#12289;&#24339;&#12395;&#24358;&#12434;&#24373;&#12426;&#12289;&#32650;&#12398;&#20083;&#12434;&#25662;&#12427;&#12473;&#12461;&#12479;&#12452;&#20154;&#12398;&#23039;&#12434;&#12289;&#27355;&#12420;&#33016;&#39166;&#12426;&#12395;&#21051;&#12435;&#12384;&#12290;&#32000;&#20803;&#21069;339&#24180;&#12289;&#32769;&#29579;&#12450;&#12486;&#12450;&#12473;&#12399;&#12510;&#12465;&#12489;&#12491;&#12450;&#12398;&#12501;&#12451;&#12522;&#12483;&#12509;&#12473;&#12392;&#12398;&#25126;&#12356;&#12395;&#20498;&#12428;&#12383;&#12290;&#33609;&#21407;&#12399;&#12469;&#12523;&#12510;&#12479;&#12452;&#12398;&#25163;&#12395;&#28193;&#12426;&#12289;&#26368;&#24460;&#12398;&#12473;&#12461;&#12479;&#12452;&#12398;&#29579;&#22269;&#12399;&#12289;&#32000;&#20803;&#24460;3&#19990;&#32000;&#12414;&#12391;&#12463;&#12522;&#12511;&#12450;&#12391;&#29983;&#12365;&#24310;&#12403;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TOMYRIS</Tag>
+		<English>Tomyris</English>
+		<French>Tomyris</French>
+		<German>Tomyris</German>
+		<Italian>Tomyris</Italian>
+		<Spanish>Tomyris</Spanish>
+		<Japanese>&#12488;&#12511;&#12517;&#12522;&#12473;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_LEADER_TOMYRIS_PEDIA</Tag>
+		<English>All that is known of Tomyris comes from the Greeks, and most of it from one story of Herodotus. She was the widow of a king and ruled the Massagetae, who lived beyond the Araxes and, he says, dressed and fought like the Scythians. Cyrus the Great, who had taken Babylon and Lydia, asked for her hand. She saw that he was courting her kingdom, and refused. When he began to build bridges over the river, she sent him word to rule his own people and bear to see her rule hers; if he had to fight, one of them should draw back three days from the river and let the other cross. Cyrus crossed, left a camp full of food and wine behind him and withdrew. Her son Spargapises took the camp with a third of her army. The Massagetae did not know wine, and the Persians came back and found them asleep. Give me back my son and go, she wrote, or I swear by the sun that, thirsty as you are for blood, I will give you your fill of it. Cyrus paid no heed, and Spargapises, when he was sober and his hands had been untied, killed himself. The battle that followed in 530 BC was the hardest that any barbarians ever fought, writes Herodotus: first with arrows, then hand to hand with spears and daggers, until most of the Persians lay dead, and Cyrus with them. Tomyris had a wineskin filled with blood, looked for his body and pushed his head into it. Herodotus knew other stories of the death of Cyrus, and told this one because he found it the most believable.</English>
+		<French>All that is known of Tomyris comes from the Greeks, and most of it from one story of Herodotus. She was the widow of a king and ruled the Massagetae, who lived beyond the Araxes and, he says, dressed and fought like the Scythians. Cyrus the Great, who had taken Babylon and Lydia, asked for her hand. She saw that he was courting her kingdom, and refused. When he began to build bridges over the river, she sent him word to rule his own people and bear to see her rule hers; if he had to fight, one of them should draw back three days from the river and let the other cross. Cyrus crossed, left a camp full of food and wine behind him and withdrew. Her son Spargapises took the camp with a third of her army. The Massagetae did not know wine, and the Persians came back and found them asleep. Give me back my son and go, she wrote, or I swear by the sun that, thirsty as you are for blood, I will give you your fill of it. Cyrus paid no heed, and Spargapises, when he was sober and his hands had been untied, killed himself. The battle that followed in 530 BC was the hardest that any barbarians ever fought, writes Herodotus: first with arrows, then hand to hand with spears and daggers, until most of the Persians lay dead, and Cyrus with them. Tomyris had a wineskin filled with blood, looked for his body and pushed his head into it. Herodotus knew other stories of the death of Cyrus, and told this one because he found it the most believable.</French>
+		<German>All that is known of Tomyris comes from the Greeks, and most of it from one story of Herodotus. She was the widow of a king and ruled the Massagetae, who lived beyond the Araxes and, he says, dressed and fought like the Scythians. Cyrus the Great, who had taken Babylon and Lydia, asked for her hand. She saw that he was courting her kingdom, and refused. When he began to build bridges over the river, she sent him word to rule his own people and bear to see her rule hers; if he had to fight, one of them should draw back three days from the river and let the other cross. Cyrus crossed, left a camp full of food and wine behind him and withdrew. Her son Spargapises took the camp with a third of her army. The Massagetae did not know wine, and the Persians came back and found them asleep. Give me back my son and go, she wrote, or I swear by the sun that, thirsty as you are for blood, I will give you your fill of it. Cyrus paid no heed, and Spargapises, when he was sober and his hands had been untied, killed himself. The battle that followed in 530 BC was the hardest that any barbarians ever fought, writes Herodotus: first with arrows, then hand to hand with spears and daggers, until most of the Persians lay dead, and Cyrus with them. Tomyris had a wineskin filled with blood, looked for his body and pushed his head into it. Herodotus knew other stories of the death of Cyrus, and told this one because he found it the most believable.</German>
+		<Italian>All that is known of Tomyris comes from the Greeks, and most of it from one story of Herodotus. She was the widow of a king and ruled the Massagetae, who lived beyond the Araxes and, he says, dressed and fought like the Scythians. Cyrus the Great, who had taken Babylon and Lydia, asked for her hand. She saw that he was courting her kingdom, and refused. When he began to build bridges over the river, she sent him word to rule his own people and bear to see her rule hers; if he had to fight, one of them should draw back three days from the river and let the other cross. Cyrus crossed, left a camp full of food and wine behind him and withdrew. Her son Spargapises took the camp with a third of her army. The Massagetae did not know wine, and the Persians came back and found them asleep. Give me back my son and go, she wrote, or I swear by the sun that, thirsty as you are for blood, I will give you your fill of it. Cyrus paid no heed, and Spargapises, when he was sober and his hands had been untied, killed himself. The battle that followed in 530 BC was the hardest that any barbarians ever fought, writes Herodotus: first with arrows, then hand to hand with spears and daggers, until most of the Persians lay dead, and Cyrus with them. Tomyris had a wineskin filled with blood, looked for his body and pushed his head into it. Herodotus knew other stories of the death of Cyrus, and told this one because he found it the most believable.</Italian>
+		<Spanish>All that is known of Tomyris comes from the Greeks, and most of it from one story of Herodotus. She was the widow of a king and ruled the Massagetae, who lived beyond the Araxes and, he says, dressed and fought like the Scythians. Cyrus the Great, who had taken Babylon and Lydia, asked for her hand. She saw that he was courting her kingdom, and refused. When he began to build bridges over the river, she sent him word to rule his own people and bear to see her rule hers; if he had to fight, one of them should draw back three days from the river and let the other cross. Cyrus crossed, left a camp full of food and wine behind him and withdrew. Her son Spargapises took the camp with a third of her army. The Massagetae did not know wine, and the Persians came back and found them asleep. Give me back my son and go, she wrote, or I swear by the sun that, thirsty as you are for blood, I will give you your fill of it. Cyrus paid no heed, and Spargapises, when he was sober and his hands had been untied, killed himself. The battle that followed in 530 BC was the hardest that any barbarians ever fought, writes Herodotus: first with arrows, then hand to hand with spears and daggers, until most of the Persians lay dead, and Cyrus with them. Tomyris had a wineskin filled with blood, looked for his body and pushed his head into it. Herodotus knew other stories of the death of Cyrus, and told this one because he found it the most believable.</Spanish>
+		<Japanese>&#12488;&#12511;&#12517;&#12522;&#12473;&#12395;&#12388;&#12356;&#12390;&#20998;&#12363;&#12387;&#12390;&#12356;&#12427;&#12371;&#12392;&#12399;&#12289;&#12377;&#12409;&#12390;&#12462;&#12522;&#12471;&#12515;&#20154;&#12364;&#20253;&#12360;&#12383;&#12418;&#12398;&#12391;&#12289;&#12381;&#12398;&#22823;&#21322;&#12399;&#12504;&#12525;&#12489;&#12488;&#12473;&#12398;&#19968;&#12388;&#12398;&#29289;&#35486;&#12395;&#12424;&#12427;&#12290;&#24444;&#22899;&#12399;&#20129;&#12365;&#29579;&#12398;&#22971;&#12391;&#12289;&#12450;&#12521;&#12463;&#12475;&#12473;&#24029;&#12398;&#21521;&#12371;&#12358;&#12395;&#20303;&#12416;&#12510;&#12483;&#12469;&#12466;&#12479;&#12452;&#12398;&#27665;&#12434;&#27835;&#12417;&#12390;&#12356;&#12383;&#12290;&#36523;&#12394;&#12426;&#12418;&#25126;&#12356;&#26041;&#12418;&#12473;&#12461;&#12479;&#12452;&#12395;&#20284;&#12383;&#27665;&#12391;&#12354;&#12387;&#12383;&#12392;&#12356;&#12358;&#12290;&#12496;&#12499;&#12525;&#12531;&#12392;&#12522;&#12517;&#12487;&#12451;&#12450;&#12434;&#24467;&#12360;&#12383;&#12461;&#12517;&#12525;&#12473;&#22823;&#29579;&#12364;&#12289;&#24444;&#22899;&#12395;&#32080;&#23130;&#12434;&#30003;&#12375;&#36796;&#12435;&#12384;&#12290;&#27442;&#12375;&#12356;&#12398;&#12399;&#33258;&#20998;&#12391;&#12399;&#12394;&#12367;&#22269;&#12384;&#12392;&#35211;&#25244;&#12356;&#12390;&#12289;&#24444;&#22899;&#12399;&#26029;&#12387;&#12383;&#12290;&#29579;&#12364;&#24029;&#12395;&#27211;&#12434;&#26550;&#12369;&#22987;&#12417;&#12427;&#12392;&#12289;&#12371;&#12358;&#35328;&#12356;&#36865;&#12387;&#12383;&#12290;&#12354;&#12394;&#12383;&#12399;&#12354;&#12394;&#12383;&#12398;&#27665;&#12434;&#27835;&#12417;&#12289;&#31169;&#12364;&#31169;&#12398;&#27665;&#12434;&#27835;&#12417;&#12427;&#12398;&#12434;&#40665;&#12387;&#12390;&#35211;&#12390;&#12356;&#12427;&#12364;&#12424;&#12356;&#12290;&#12393;&#12358;&#12375;&#12390;&#12418;&#25126;&#12358;&#12392;&#12356;&#12358;&#12398;&#12394;&#12425;&#12289;&#12393;&#12385;&#12425;&#12363;&#12364;&#24029;&#12363;&#12425;3&#26085;&#12398;&#36947;&#12398;&#12426;&#12384;&#12369;&#36864;&#12365;&#12289;&#30456;&#25163;&#12434;&#28193;&#12425;&#12379;&#12424;&#12358;&#12391;&#12399;&#12394;&#12356;&#12363;&#12290;&#12461;&#12517;&#12525;&#12473;&#12399;&#24029;&#12434;&#28193;&#12426;&#12289;&#39135;&#12409;&#29289;&#12392;&#33889;&#33796;&#37202;&#12391;&#28288;&#12385;&#12383;&#38499;&#12434;&#27531;&#12375;&#12390;&#36864;&#12356;&#12383;&#12290;&#24687;&#23376;&#12398;&#12473;&#12497;&#12523;&#12460;&#12500;&#12475;&#12473;&#12364;&#12289;&#36557;&#12398;3&#20998;&#12398;1&#12434;&#29575;&#12356;&#12390;&#12381;&#12398;&#38499;&#12434;&#22890;&#12387;&#12383;&#12290;&#12510;&#12483;&#12469;&#12466;&#12479;&#12452;&#12398;&#27665;&#12399;&#33889;&#33796;&#37202;&#12434;&#30693;&#12425;&#12378;&#12289;&#25147;&#12387;&#12390;&#12365;&#12383;&#12506;&#12523;&#12471;&#12515;&#36557;&#12399;&#12289;&#30496;&#12426;&#36796;&#12435;&#12384;&#24444;&#12425;&#12434;&#35211;&#12388;&#12369;&#12383;&#12290;&#12300;&#24687;&#23376;&#12434;&#36820;&#12375;&#12390;&#21435;&#12428;&#12290;&#12373;&#12418;&#12394;&#12367;&#12400;&#12289;&#22826;&#38525;&#12395;&#12363;&#12369;&#12390;&#35475;&#12358;&#12290;&#34880;&#12395;&#28167;&#12356;&#12383;&#12362;&#21069;&#12434;&#12289;&#34880;&#12391;&#39165;&#12363;&#12379;&#12390;&#12420;&#12427;&#12301;&#12392;&#24444;&#22899;&#12399;&#26360;&#12365;&#36865;&#12387;&#12383;&#12364;&#12289;&#12461;&#12517;&#12525;&#12473;&#12399;&#21462;&#12426;&#21512;&#12431;&#12394;&#12363;&#12387;&#12383;&#12290;&#37204;&#12356;&#12363;&#12425;&#35226;&#12417;&#12383;&#12473;&#12497;&#12523;&#12460;&#12500;&#12475;&#12473;&#12399;&#12289;&#32260;&#12434;&#35299;&#12363;&#12379;&#12427;&#12392;&#12289;&#12415;&#12378;&#12363;&#12425;&#21629;&#12434;&#32118;&#12387;&#12383;&#12290;&#32000;&#20803;&#21069;530&#24180;&#12289;&#20001;&#36557;&#12399;&#25126;&#12387;&#12383;&#12290;&#30064;&#27665;&#26063;&#12393;&#12358;&#12375;&#12398;&#25126;&#12356;&#12398;&#20013;&#12391;&#26368;&#12418;&#28608;&#12375;&#12356;&#12418;&#12398;&#12391;&#12354;&#12387;&#12383;&#12392;&#12289;&#12504;&#12525;&#12489;&#12488;&#12473;&#12399;&#26360;&#12356;&#12390;&#12356;&#12427;&#12290;&#21021;&#12417;&#12399;&#30690;&#12391;&#12289;&#30690;&#12364;&#23613;&#12365;&#12427;&#12392;&#27085;&#12392;&#30701;&#21091;&#12391;&#25126;&#12356;&#12289;&#12388;&#12356;&#12395;&#12506;&#12523;&#12471;&#12515;&#36557;&#12398;&#22823;&#21322;&#12364;&#20498;&#12428;&#12289;&#12461;&#12517;&#12525;&#12473;&#12418;&#27515;&#12435;&#12384;&#12290;&#12488;&#12511;&#12517;&#12522;&#12473;&#12399;&#38761;&#34955;&#12434;&#34880;&#12391;&#28288;&#12383;&#12375;&#12289;&#29579;&#12398;&#20129;&#39608;&#12434;&#25506;&#12375;&#20986;&#12375;&#12390;&#12289;&#12381;&#12398;&#39318;&#12434;&#34955;&#12395;&#27784;&#12417;&#12383;&#12290;&#12461;&#12517;&#12525;&#12473;&#12398;&#26368;&#26399;&#12395;&#12388;&#12356;&#12390;&#12399;&#12411;&#12363;&#12395;&#12418;&#22810;&#12367;&#12398;&#35441;&#12364;&#12354;&#12387;&#12383;&#12364;&#12289;&#12504;&#12525;&#12489;&#12488;&#12473;&#12399;&#12289;&#26368;&#12418;&#20449;&#12376;&#12425;&#12428;&#12427;&#12418;&#12398;&#12392;&#12375;&#12390;&#12371;&#12398;&#35441;&#12434;&#20253;&#12360;&#12390;&#12356;&#12427;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>AI_DIPLO_FIRST_CONTACT_LEADER_TOMYRIS_1</Tag>
+		<English>I am [OUR_NAME], queen of the riders. Rule your own people, [CT_NAME], and bear to see me rule mine. But if it is blood you are thirsty for, I can give you your fill.</English>
+		<French>I am [OUR_NAME], queen of the riders. Rule your own people, [CT_NAME], and bear to see me rule mine. But if it is blood you are thirsty for, I can give you your fill.</French>
+		<German>I am [OUR_NAME], queen of the riders. Rule your own people, [CT_NAME], and bear to see me rule mine. But if it is blood you are thirsty for, I can give you your fill.</German>
+		<Italian>I am [OUR_NAME], queen of the riders. Rule your own people, [CT_NAME], and bear to see me rule mine. But if it is blood you are thirsty for, I can give you your fill.</Italian>
+		<Spanish>I am [OUR_NAME], queen of the riders. Rule your own people, [CT_NAME], and bear to see me rule mine. But if it is blood you are thirsty for, I can give you your fill.</Spanish>
+		<Japanese>&#31169;&#12399;[OUR_NAME]&#12289;&#39340;&#12395;&#20055;&#12427;&#27665;&#12398;&#22899;&#29579;&#12384;&#12290;[CT_NAME]&#12424;&#12289;&#12381;&#12394;&#12383;&#12399;&#12381;&#12394;&#12383;&#12398;&#27665;&#12434;&#27835;&#12417;&#12289;&#31169;&#12364;&#31169;&#12398;&#27665;&#12434;&#27835;&#12417;&#12427;&#12398;&#12434;&#12289;&#40665;&#12387;&#12390;&#35211;&#12390;&#12356;&#12427;&#12364;&#12424;&#12356;&#12290;&#12381;&#12428;&#12391;&#12418;&#34880;&#12395;&#28167;&#12356;&#12390;&#12356;&#12427;&#12392;&#12356;&#12358;&#12398;&#12394;&#12425;&#12289;&#39165;&#12365;&#12427;&#12414;&#12391;&#39154;&#12414;&#12379;&#12390;&#12420;&#12429;&#12358;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BLOOD_BROTHERS</Tag>
+		<English>Blood Brothers</English>
+		<French>Blood Brothers</French>
+		<German>Blood Brothers</German>
+		<Italian>Blood Brothers</Italian>
+		<Spanish>Blood Brothers</Spanish>
+		<Japanese>&#32681;&#20804;&#24351;&#12398;&#26479;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_BLOOD_BROTHERS_SHORT</Tag>
+		<English>Brothers</English>
+		<French>Brothers</French>
+		<German>Brothers</German>
+		<Italian>Brothers</Italian>
+		<Spanish>Brothers</Spanish>
+		<Japanese>&#32681;&#20804;&#24351;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SKIN_OF_BLOOD</Tag>
+		<English>Skin of Blood</English>
+		<French>Skin of Blood</French>
+		<German>Skin of Blood</German>
+		<Italian>Skin of Blood</Italian>
+		<Spanish>Skin of Blood</Spanish>
+		<Japanese>&#34880;&#12398;&#38761;&#34955;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_SKIN_OF_BLOOD_SHORT</Tag>
+		<English>Blood</English>
+		<French>Blood</French>
+		<German>Blood</German>
+		<Italian>Blood</Italian>
+		<Spanish>Blood</Spanish>
+		<Japanese>&#38761;&#34955;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SCYTHIA_SAKA_HORSE_ARCHER</Tag>
+		<English>Saka Horse Archer</English>
+		<French>Saka Horse Archer</French>
+		<German>Saka Horse Archer</German>
+		<Italian>Saka Horse Archer</Italian>
+		<Spanish>Saka Horse Archer</Spanish>
+		<Japanese>&#12469;&#12459;&#12398;&#24339;&#39438;&#20853;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SCYTHIA_SAKA_HORSE_ARCHER_PEDIA</Tag>
+		<English>To the Persians every Scythian was a Saka. On the rock of Behistun, Darius had one of their chiefs carved behind his other prisoners, in a tall pointed cap. The Saka rode without stirrups, on a soft saddle, and could shoot to both sides and back over the tail of the horse. Their bow was short and bent twice, and made of layers of wood, horn and sinew. They carried it at the hip, strung, in one case with the arrows, whose small bronze heads have been found by the thousand from the Danube to Mongolia. Two men who wanted to be brothers let their blood drip into a cup of wine, dipped the points of their swords in it, and drank together, and Lucian has one of them say that no Scythian may have more than three such friends, as a man with many is like a woman with many lovers. Nor were all of them men. A Greek physician wrote that the girls of the Sauromatae rode and shot and did not marry until they had killed three enemies, and in the graves of the steppe many of the dead who lie with bows and spears are women.</English>
+		<French>To the Persians every Scythian was a Saka. On the rock of Behistun, Darius had one of their chiefs carved behind his other prisoners, in a tall pointed cap. The Saka rode without stirrups, on a soft saddle, and could shoot to both sides and back over the tail of the horse. Their bow was short and bent twice, and made of layers of wood, horn and sinew. They carried it at the hip, strung, in one case with the arrows, whose small bronze heads have been found by the thousand from the Danube to Mongolia. Two men who wanted to be brothers let their blood drip into a cup of wine, dipped the points of their swords in it, and drank together, and Lucian has one of them say that no Scythian may have more than three such friends, as a man with many is like a woman with many lovers. Nor were all of them men. A Greek physician wrote that the girls of the Sauromatae rode and shot and did not marry until they had killed three enemies, and in the graves of the steppe many of the dead who lie with bows and spears are women.</French>
+		<German>To the Persians every Scythian was a Saka. On the rock of Behistun, Darius had one of their chiefs carved behind his other prisoners, in a tall pointed cap. The Saka rode without stirrups, on a soft saddle, and could shoot to both sides and back over the tail of the horse. Their bow was short and bent twice, and made of layers of wood, horn and sinew. They carried it at the hip, strung, in one case with the arrows, whose small bronze heads have been found by the thousand from the Danube to Mongolia. Two men who wanted to be brothers let their blood drip into a cup of wine, dipped the points of their swords in it, and drank together, and Lucian has one of them say that no Scythian may have more than three such friends, as a man with many is like a woman with many lovers. Nor were all of them men. A Greek physician wrote that the girls of the Sauromatae rode and shot and did not marry until they had killed three enemies, and in the graves of the steppe many of the dead who lie with bows and spears are women.</German>
+		<Italian>To the Persians every Scythian was a Saka. On the rock of Behistun, Darius had one of their chiefs carved behind his other prisoners, in a tall pointed cap. The Saka rode without stirrups, on a soft saddle, and could shoot to both sides and back over the tail of the horse. Their bow was short and bent twice, and made of layers of wood, horn and sinew. They carried it at the hip, strung, in one case with the arrows, whose small bronze heads have been found by the thousand from the Danube to Mongolia. Two men who wanted to be brothers let their blood drip into a cup of wine, dipped the points of their swords in it, and drank together, and Lucian has one of them say that no Scythian may have more than three such friends, as a man with many is like a woman with many lovers. Nor were all of them men. A Greek physician wrote that the girls of the Sauromatae rode and shot and did not marry until they had killed three enemies, and in the graves of the steppe many of the dead who lie with bows and spears are women.</Italian>
+		<Spanish>To the Persians every Scythian was a Saka. On the rock of Behistun, Darius had one of their chiefs carved behind his other prisoners, in a tall pointed cap. The Saka rode without stirrups, on a soft saddle, and could shoot to both sides and back over the tail of the horse. Their bow was short and bent twice, and made of layers of wood, horn and sinew. They carried it at the hip, strung, in one case with the arrows, whose small bronze heads have been found by the thousand from the Danube to Mongolia. Two men who wanted to be brothers let their blood drip into a cup of wine, dipped the points of their swords in it, and drank together, and Lucian has one of them say that no Scythian may have more than three such friends, as a man with many is like a woman with many lovers. Nor were all of them men. A Greek physician wrote that the girls of the Sauromatae rode and shot and did not marry until they had killed three enemies, and in the graves of the steppe many of the dead who lie with bows and spears are women.</Spanish>
+		<Japanese>&#12506;&#12523;&#12471;&#12515;&#20154;&#12399;&#12289;&#12473;&#12461;&#12479;&#12452;&#12398;&#27665;&#12434;&#12415;&#12394;&#12300;&#12469;&#12459;&#12301;&#12392;&#21628;&#12435;&#12384;&#12290;&#12480;&#12524;&#12452;&#12458;&#12473;&#12364;&#12505;&#12498;&#12473;&#12488;&#12453;&#12531;&#12398;&#23721;&#22721;&#12395;&#21051;&#12414;&#12379;&#12383;&#25429;&#34396;&#12398;&#21015;&#12391;&#12399;&#12289;&#39640;&#12367;&#12392;&#12364;&#12387;&#12383;&#24125;&#23376;&#12434;&#12363;&#12406;&#12387;&#12383;&#12469;&#12459;&#12398;&#39318;&#38263;&#12364;&#26368;&#24460;&#23614;&#12395;&#31435;&#12387;&#12390;&#12356;&#12427;&#12290;&#12469;&#12459;&#12398;&#39438;&#20853;&#12399;&#37913;&#12434;&#30693;&#12425;&#12378;&#12289;&#26580;&#12425;&#12363;&#12394;&#38797;&#12395;&#12414;&#12383;&#12364;&#12387;&#12390;&#12289;&#24038;&#21491;&#12395;&#12418;&#12289;&#39340;&#12398;&#23614;&#36234;&#12375;&#12398;&#24460;&#12429;&#12395;&#12418;&#30690;&#12434;&#23556;&#12427;&#12371;&#12392;&#12364;&#12391;&#12365;&#12383;&#12290;&#24339;&#12399;&#30701;&#12367;&#12289;&#20108;&#37325;&#12395;&#21453;&#12426;&#12289;&#26408;&#12392;&#35282;&#12392;&#33137;&#12434;&#36028;&#12426;&#21512;&#12431;&#12379;&#12390;&#20316;&#12425;&#12428;&#12390;&#12356;&#12383;&#12290;&#24358;&#12434;&#24373;&#12387;&#12383;&#12414;&#12414;&#30690;&#12392;&#19968;&#32210;&#12395;&#19968;&#12388;&#12398;&#34955;&#12395;&#21454;&#12417;&#12289;&#33136;&#12395;&#19979;&#12370;&#12383;&#12290;&#12381;&#12398;&#23567;&#12373;&#12394;&#38738;&#37509;&#12398;&#30690;&#12376;&#12426;&#12399;&#12289;&#12489;&#12490;&#12454;&#24029;&#12363;&#12425;&#12514;&#12531;&#12468;&#12523;&#12414;&#12391;&#12289;&#20309;&#21315;&#12392;&#12394;&#12367;&#35211;&#12388;&#12363;&#12387;&#12390;&#12356;&#12427;&#12290;&#32681;&#20804;&#24351;&#12395;&#12394;&#12429;&#12358;&#12392;&#12377;&#12427;&#20108;&#20154;&#12399;&#12289;&#33889;&#33796;&#37202;&#12398;&#26479;&#12395;&#20114;&#12356;&#12398;&#34880;&#12434;&#22402;&#12425;&#12375;&#12289;&#21091;&#12398;&#20808;&#12434;&#28024;&#12375;&#12390;&#12363;&#12425;&#12289;&#19968;&#32210;&#12395;&#39154;&#12435;&#12384;&#12290;&#12523;&#12461;&#12450;&#12494;&#12473;&#12398;&#26412;&#12395;&#20986;&#12390;&#12367;&#12427;&#12473;&#12461;&#12479;&#12452;&#20154;&#12395;&#12424;&#12428;&#12400;&#12289;&#32681;&#20804;&#24351;&#12399;3&#20154;&#12414;&#12391;&#12392;&#27770;&#12414;&#12387;&#12390;&#12356;&#12383;&#12290;&#22823;&#21218;&#12392;&#22865;&#12426;&#12434;&#32080;&#12406;&#32773;&#12399;&#12289;&#22823;&#21218;&#12398;&#30007;&#12434;&#25345;&#12388;&#22899;&#12392;&#21516;&#12376;&#12384;&#12363;&#12425;&#12384;&#12392;&#12356;&#12358;&#12290;&#25126;&#12387;&#12383;&#12398;&#12399;&#30007;&#12384;&#12369;&#12391;&#12399;&#12394;&#12356;&#12290;&#12462;&#12522;&#12471;&#12515;&#12398;&#12354;&#12427;&#21307;&#24107;&#12399;&#12289;&#12469;&#12454;&#12525;&#12510;&#12479;&#12452;&#12398;&#23064;&#12399;&#39340;&#12395;&#20055;&#12387;&#12390;&#24339;&#12434;&#24341;&#12365;&#12289;&#25973;&#12434;3&#20154;&#20498;&#12377;&#12414;&#12391;&#23233;&#12364;&#12394;&#12356;&#12289;&#12392;&#26360;&#12356;&#12390;&#12356;&#12427;&#12290;&#33609;&#21407;&#12398;&#22675;&#12391;&#12399;&#12289;&#24339;&#12420;&#27085;&#12392;&#12392;&#12418;&#12395;&#33900;&#12425;&#12428;&#12383;&#32773;&#12398;&#20013;&#12395;&#12289;&#22899;&#24615;&#12364;&#20309;&#20154;&#12418;&#35211;&#12388;&#12363;&#12387;&#12390;&#12356;&#12427;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_UNIT_SCYTHIA_SAKA_HORSE_ARCHER_STRATEGY</Tag>
+		<English>The [COLOR_UNIT_TEXT]Saka Horse Archer[COLOR_REVERT], the Scythian replacement for the [COLOR_UNIT_TEXT]Horse Archer[COLOR_REVERT], needs no horses. It is not as strong as other Horse Archers, but shoots before the enemy can strike, and like all mounted units of Scythia it comes in pairs. Attack one target with both of them.</English>
+		<French>The [COLOR_UNIT_TEXT]Saka Horse Archer[COLOR_REVERT], the Scythian replacement for the [COLOR_UNIT_TEXT]Horse Archer[COLOR_REVERT], needs no horses. It is not as strong as other Horse Archers, but shoots before the enemy can strike, and like all mounted units of Scythia it comes in pairs. Attack one target with both of them.</French>
+		<German>The [COLOR_UNIT_TEXT]Saka Horse Archer[COLOR_REVERT], the Scythian replacement for the [COLOR_UNIT_TEXT]Horse Archer[COLOR_REVERT], needs no horses. It is not as strong as other Horse Archers, but shoots before the enemy can strike, and like all mounted units of Scythia it comes in pairs. Attack one target with both of them.</German>
+		<Italian>The [COLOR_UNIT_TEXT]Saka Horse Archer[COLOR_REVERT], the Scythian replacement for the [COLOR_UNIT_TEXT]Horse Archer[COLOR_REVERT], needs no horses. It is not as strong as other Horse Archers, but shoots before the enemy can strike, and like all mounted units of Scythia it comes in pairs. Attack one target with both of them.</Italian>
+		<Spanish>The [COLOR_UNIT_TEXT]Saka Horse Archer[COLOR_REVERT], the Scythian replacement for the [COLOR_UNIT_TEXT]Horse Archer[COLOR_REVERT], needs no horses. It is not as strong as other Horse Archers, but shoots before the enemy can strike, and like all mounted units of Scythia it comes in pairs. Attack one target with both of them.</Spanish>
+		<Japanese>[COLOR_UNIT_TEXT]&#12469;&#12459;&#12398;&#24339;&#39438;&#20853;[COLOR_REVERT]&#12399;&#12289;[COLOR_UNIT_TEXT]&#24339;&#39438;&#20853;[COLOR_REVERT]&#12398;&#20195;&#12431;&#12426;&#12395;&#12473;&#12461;&#12479;&#12452;&#12364;&#29983;&#29987;&#12377;&#12427;&#12518;&#12491;&#12483;&#12488;&#12391;&#12377;&#12290;&#39340;&#12398;&#36039;&#28304;&#12399;&#35201;&#12426;&#12414;&#12379;&#12435;&#12290;&#12411;&#12363;&#12398;&#25991;&#26126;&#12398;&#24339;&#39438;&#20853;&#12424;&#12426;&#21147;&#12399;&#21155;&#12426;&#12414;&#12377;&#12364;&#12289;&#25973;&#12364;&#26028;&#12426;&#12388;&#12369;&#12427;&#21069;&#12395;&#30690;&#12434;&#25918;&#12385;&#12289;&#12473;&#12461;&#12479;&#12452;&#12398;&#12411;&#12363;&#12398;&#39438;&#20055;&#12518;&#12491;&#12483;&#12488;&#12392;&#21516;&#12376;&#12424;&#12358;&#12395;2&#20307;&#12378;&#12388;&#29694;&#12428;&#12414;&#12377;&#12290;1&#12388;&#12398;&#25973;&#12434;2&#20307;&#12391;&#25915;&#12417;&#12414;&#12375;&#12423;&#12358;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SCYTHIA_KURGAN</Tag>
+		<English>Kurgan</English>
+		<French>Kurgan</French>
+		<German>Kurgan</German>
+		<Italian>Kurgan</Italian>
+		<Spanish>Kurgan</Spanish>
+		<Japanese>&#12463;&#12523;&#12460;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SCYTHIA_KURGAN_PEDIA</Tag>
+		<English>When a king of the Scythians died, writes Herodotus, his body was covered with wax and driven on a wagon through all the tribes that he had ruled. Then it was laid in a pit with one of his women, his cupbearer, his groom, his horses and his golden cups, and everybody helped to heap up the earth and tried to make the mound as high as could be. A year later fifty young men and fifty of the best horses were killed and set up in a ring around it, dead riders on dead horses, to guard him. Such a mound is called a kurgan, and thousands of them stand on the steppe from the Danube to the Altai, the highest of them as tall as a house of six floors. Under that of Solokha lay a golden comb with three fighting warriors, and under that of Issyk a young prince in clothes with some four thousand pieces of gold on them. At Pazyryk in the Altai, water had run into the graves and frozen, and the ice kept the horses, the tattoos on the skin of the dead and the oldest carpet in the world.</English>
+		<French>When a king of the Scythians died, writes Herodotus, his body was covered with wax and driven on a wagon through all the tribes that he had ruled. Then it was laid in a pit with one of his women, his cupbearer, his groom, his horses and his golden cups, and everybody helped to heap up the earth and tried to make the mound as high as could be. A year later fifty young men and fifty of the best horses were killed and set up in a ring around it, dead riders on dead horses, to guard him. Such a mound is called a kurgan, and thousands of them stand on the steppe from the Danube to the Altai, the highest of them as tall as a house of six floors. Under that of Solokha lay a golden comb with three fighting warriors, and under that of Issyk a young prince in clothes with some four thousand pieces of gold on them. At Pazyryk in the Altai, water had run into the graves and frozen, and the ice kept the horses, the tattoos on the skin of the dead and the oldest carpet in the world.</French>
+		<German>When a king of the Scythians died, writes Herodotus, his body was covered with wax and driven on a wagon through all the tribes that he had ruled. Then it was laid in a pit with one of his women, his cupbearer, his groom, his horses and his golden cups, and everybody helped to heap up the earth and tried to make the mound as high as could be. A year later fifty young men and fifty of the best horses were killed and set up in a ring around it, dead riders on dead horses, to guard him. Such a mound is called a kurgan, and thousands of them stand on the steppe from the Danube to the Altai, the highest of them as tall as a house of six floors. Under that of Solokha lay a golden comb with three fighting warriors, and under that of Issyk a young prince in clothes with some four thousand pieces of gold on them. At Pazyryk in the Altai, water had run into the graves and frozen, and the ice kept the horses, the tattoos on the skin of the dead and the oldest carpet in the world.</German>
+		<Italian>When a king of the Scythians died, writes Herodotus, his body was covered with wax and driven on a wagon through all the tribes that he had ruled. Then it was laid in a pit with one of his women, his cupbearer, his groom, his horses and his golden cups, and everybody helped to heap up the earth and tried to make the mound as high as could be. A year later fifty young men and fifty of the best horses were killed and set up in a ring around it, dead riders on dead horses, to guard him. Such a mound is called a kurgan, and thousands of them stand on the steppe from the Danube to the Altai, the highest of them as tall as a house of six floors. Under that of Solokha lay a golden comb with three fighting warriors, and under that of Issyk a young prince in clothes with some four thousand pieces of gold on them. At Pazyryk in the Altai, water had run into the graves and frozen, and the ice kept the horses, the tattoos on the skin of the dead and the oldest carpet in the world.</Italian>
+		<Spanish>When a king of the Scythians died, writes Herodotus, his body was covered with wax and driven on a wagon through all the tribes that he had ruled. Then it was laid in a pit with one of his women, his cupbearer, his groom, his horses and his golden cups, and everybody helped to heap up the earth and tried to make the mound as high as could be. A year later fifty young men and fifty of the best horses were killed and set up in a ring around it, dead riders on dead horses, to guard him. Such a mound is called a kurgan, and thousands of them stand on the steppe from the Danube to the Altai, the highest of them as tall as a house of six floors. Under that of Solokha lay a golden comb with three fighting warriors, and under that of Issyk a young prince in clothes with some four thousand pieces of gold on them. At Pazyryk in the Altai, water had run into the graves and frozen, and the ice kept the horses, the tattoos on the skin of the dead and the oldest carpet in the world.</Spanish>
+		<Japanese>&#12504;&#12525;&#12489;&#12488;&#12473;&#12395;&#12424;&#12428;&#12400;&#12289;&#12473;&#12461;&#12479;&#12452;&#12398;&#29579;&#12364;&#27515;&#12396;&#12392;&#12289;&#36986;&#20307;&#12399;&#34635;&#12391;&#35206;&#12431;&#12428;&#12289;&#36554;&#12395;&#36617;&#12379;&#12425;&#12428;&#12390;&#12289;&#27835;&#12417;&#12390;&#12356;&#12383;&#12377;&#12409;&#12390;&#12398;&#37096;&#26063;&#12398;&#38291;&#12434;&#36939;&#12400;&#12428;&#12383;&#12290;&#12381;&#12428;&#12363;&#12425;&#12289;&#20596;&#22899;&#12398;&#19968;&#20154;&#12289;&#37196;&#12434;&#12377;&#12427;&#32773;&#12289;&#39340;&#19969;&#12289;&#39340;&#12289;&#40644;&#37329;&#12398;&#26479;&#12392;&#12392;&#12418;&#12395;&#31348;&#12395;&#32013;&#12417;&#12425;&#12428;&#12289;&#30342;&#12391;&#22303;&#12434;&#30427;&#12426;&#12289;&#31478;&#12358;&#12424;&#12358;&#12395;&#12375;&#12390;&#12289;&#12391;&#12365;&#12427;&#12384;&#12369;&#39640;&#12356;&#22618;&#12434;&#31689;&#12356;&#12383;&#12290;1&#24180;&#24460;&#12395;&#12399;&#12289;50&#20154;&#12398;&#33509;&#32773;&#12392;50&#38957;&#12398;&#26368;&#12418;&#33391;&#12356;&#39340;&#12364;&#27578;&#12373;&#12428;&#12289;&#22618;&#12398;&#21608;&#12426;&#12395;&#36650;&#12395;&#12394;&#12387;&#12390;&#31435;&#12390;&#12425;&#12428;&#12383;&#12290;&#27515;&#12435;&#12384;&#39340;&#12395;&#20055;&#12387;&#12383;&#27515;&#12435;&#12384;&#39438;&#25163;&#12383;&#12385;&#12364;&#12289;&#29579;&#12434;&#23432;&#12427;&#12398;&#12391;&#12354;&#12427;&#12290;&#12371;&#12398;&#12424;&#12358;&#12394;&#22618;&#12434;&#12463;&#12523;&#12460;&#12531;&#12392;&#12356;&#12358;&#12290;&#12489;&#12490;&#12454;&#24029;&#12363;&#12425;&#12450;&#12523;&#12479;&#12452;&#23665;&#33032;&#12414;&#12391;&#12289;&#33609;&#21407;&#12395;&#12399;&#20309;&#21315;&#12418;&#12398;&#12463;&#12523;&#12460;&#12531;&#12364;&#12354;&#12426;&#12289;&#39640;&#12356;&#12418;&#12398;&#12399;6&#38542;&#24314;&#12390;&#12398;&#23478;&#12411;&#12393;&#12418;&#12354;&#12427;&#12290;&#12477;&#12525;&#12495;&#12398;&#22618;&#12363;&#12425;&#12399;&#12289;3&#20154;&#12398;&#25126;&#22763;&#12364;&#25126;&#12358;&#23039;&#12434;&#21051;&#12435;&#12384;&#40644;&#37329;&#12398;&#27355;&#12364;&#12289;&#12452;&#12471;&#12463;&#12398;&#22618;&#12363;&#12425;&#12399;&#12289;&#12362;&#12424;&#12381;4&#21315;&#26522;&#12398;&#40644;&#37329;&#12398;&#39166;&#12426;&#12434;&#20184;&#12369;&#12383;&#26381;&#12398;&#33509;&#12356;&#36020;&#20154;&#12364;&#35211;&#12388;&#12363;&#12387;&#12383;&#12290;&#12450;&#12523;&#12479;&#12452;&#12398;&#12497;&#12472;&#12522;&#12463;&#12391;&#12399;&#12289;&#22675;&#12395;&#27969;&#12428;&#36796;&#12435;&#12384;&#27700;&#12364;&#20941;&#12426;&#12289;&#12381;&#12398;&#27703;&#12364;&#12289;&#39340;&#12392;&#12289;&#27515;&#32773;&#12398;&#32908;&#12398;&#20837;&#12428;&#22696;&#12392;&#12289;&#19990;&#30028;&#12391;&#26368;&#12418;&#21476;&#12356;&#32104;&#27631;&#12434;&#20170;&#12395;&#27531;&#12375;&#12383;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_SCYTHIA_KURGAN_STRATEGY</Tag>
+		<English>The [COLOR_BUILDING_TEXT]Kurgan[COLOR_REVERT], the Scythian replacement for the [COLOR_BUILDING_TEXT]Monument[COLOR_REVERT], also lets you keep two more units without upkeep, and never becomes obsolete. Build one in each city, so that the riders who come in pairs do not eat up your treasury.</English>
+		<French>The [COLOR_BUILDING_TEXT]Kurgan[COLOR_REVERT], the Scythian replacement for the [COLOR_BUILDING_TEXT]Monument[COLOR_REVERT], also lets you keep two more units without upkeep, and never becomes obsolete. Build one in each city, so that the riders who come in pairs do not eat up your treasury.</French>
+		<German>The [COLOR_BUILDING_TEXT]Kurgan[COLOR_REVERT], the Scythian replacement for the [COLOR_BUILDING_TEXT]Monument[COLOR_REVERT], also lets you keep two more units without upkeep, and never becomes obsolete. Build one in each city, so that the riders who come in pairs do not eat up your treasury.</German>
+		<Italian>The [COLOR_BUILDING_TEXT]Kurgan[COLOR_REVERT], the Scythian replacement for the [COLOR_BUILDING_TEXT]Monument[COLOR_REVERT], also lets you keep two more units without upkeep, and never becomes obsolete. Build one in each city, so that the riders who come in pairs do not eat up your treasury.</Italian>
+		<Spanish>The [COLOR_BUILDING_TEXT]Kurgan[COLOR_REVERT], the Scythian replacement for the [COLOR_BUILDING_TEXT]Monument[COLOR_REVERT], also lets you keep two more units without upkeep, and never becomes obsolete. Build one in each city, so that the riders who come in pairs do not eat up your treasury.</Spanish>
+		<Japanese>[COLOR_BUILDING_TEXT]&#12463;&#12523;&#12460;&#12531;[COLOR_REVERT]&#12399;&#12289;[COLOR_BUILDING_TEXT]&#12514;&#12491;&#12517;&#12513;&#12531;&#12488;[COLOR_REVERT]&#12398;&#20195;&#12431;&#12426;&#12395;&#12473;&#12461;&#12479;&#12452;&#12364;&#20316;&#12427;&#24314;&#36896;&#29289;&#12391;&#12377;&#12290;1&#12388;&#24314;&#12390;&#12427;&#12372;&#12392;&#12395;&#12289;&#32173;&#25345;&#36027;&#12398;&#12363;&#12363;&#12425;&#12394;&#12356;&#12518;&#12491;&#12483;&#12488;&#12364;2&#20307;&#22679;&#12360;&#12289;&#12356;&#12388;&#12414;&#12391;&#12418;&#38515;&#33104;&#21270;&#12375;&#12414;&#12379;&#12435;&#12290;2&#20307;&#12378;&#12388;&#22679;&#12360;&#12390;&#12356;&#12367;&#39438;&#20853;&#12395;&#22269;&#24235;&#12434;&#39135;&#12356;&#12388;&#12406;&#12373;&#12428;&#12394;&#12356;&#12424;&#12358;&#12395;&#12289;&#12377;&#12409;&#12390;&#12398;&#37117;&#24066;&#12395;&#24314;&#12390;&#12414;&#12375;&#12423;&#12358;&#12290;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_GELONUS</Tag>
+		<English>Gelonus</English>
+		<French>Gelonus</French>
+		<German>Gelonus</German>
+		<Italian>Gelonus</Italian>
+		<Spanish>Gelonus</Spanish>
+		<Japanese>&#12466;&#12525;&#12494;&#12473;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KAMIANKA</Tag>
+		<English>Kamianka</English>
+		<French>Kamianka</French>
+		<German>Kamianka</German>
+		<Italian>Kamianka</Italian>
+		<Spanish>Kamianka</Spanish>
+		<Japanese>&#12459;&#12511;&#12515;&#12531;&#12459;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_SCYTHIAN_NEAPOLIS</Tag>
+		<English>Scythian Neapolis</English>
+		<French>Scythian Neapolis</French>
+		<German>Scythian Neapolis</German>
+		<Italian>Scythian Neapolis</Italian>
+		<Spanish>Scythian Neapolis</Spanish>
+		<Japanese>&#12473;&#12461;&#12479;&#12452;&#12539;&#12493;&#12450;&#12509;&#12522;&#12473;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_PAZYRYK</Tag>
+		<English>Pazyryk</English>
+		<French>Pazyryk</French>
+		<German>Pazyryk</German>
+		<Italian>Pazyryk</Italian>
+		<Spanish>Pazyryk</Spanish>
+		<Japanese>&#12497;&#12472;&#12522;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_ARZHAN</Tag>
+		<English>Arzhan</English>
+		<French>Arzhan</French>
+		<German>Arzhan</German>
+		<Italian>Arzhan</Italian>
+		<Spanish>Arzhan</Spanish>
+		<Japanese>&#12450;&#12523;&#12472;&#12515;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KUL_OBA</Tag>
+		<English>Kul-Oba</English>
+		<French>Kul-Oba</French>
+		<German>Kul-Oba</German>
+		<Italian>Kul-Oba</Italian>
+		<Spanish>Kul-Oba</Spanish>
+		<Japanese>&#12463;&#12522;&#12539;&#12458;&#12496;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_ISSYK</Tag>
+		<English>Issyk</English>
+		<French>Issyk</French>
+		<German>Issyk</German>
+		<Italian>Issyk</Italian>
+		<Spanish>Issyk</Spanish>
+		<Japanese>&#12452;&#12471;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_CHERTOMLYK</Tag>
+		<English>Chertomlyk</English>
+		<French>Chertomlyk</French>
+		<German>Chertomlyk</German>
+		<Italian>Chertomlyk</Italian>
+		<Spanish>Chertomlyk</Spanish>
+		<Japanese>&#12481;&#12455;&#12523;&#12488;&#12512;&#12522;&#12463;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_SOLOKHA</Tag>
+		<English>Solokha</English>
+		<French>Solokha</French>
+		<German>Solokha</German>
+		<Italian>Solokha</Italian>
+		<Spanish>Solokha</Spanish>
+		<Japanese>&#12477;&#12525;&#12495;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TOLSTAYA_MOGILA</Tag>
+		<English>Tolstaya Mogila</English>
+		<French>Tolstaya Mogila</French>
+		<German>Tolstaya Mogila</German>
+		<Italian>Tolstaya Mogila</Italian>
+		<Spanish>Tolstaya Mogila</Spanish>
+		<Japanese>&#12488;&#12523;&#12473;&#12479;&#12516;&#12539;&#12514;&#12462;&#12540;&#12521;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KELERMES</Tag>
+		<English>Kelermes</English>
+		<French>Kelermes</French>
+		<German>Kelermes</German>
+		<Italian>Kelermes</Italian>
+		<Spanish>Kelermes</Spanish>
+		<Japanese>&#12465;&#12524;&#12523;&#12513;&#12473;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_EXAMPAEUS</Tag>
+		<English>Exampaeus</English>
+		<French>Exampaeus</French>
+		<German>Exampaeus</German>
+		<Italian>Exampaeus</Italian>
+		<Spanish>Exampaeus</Spanish>
+		<Japanese>&#12456;&#12463;&#12469;&#12531;&#12497;&#12452;&#12458;&#12473;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_GERRHUS</Tag>
+		<English>Gerrhus</English>
+		<French>Gerrhus</French>
+		<German>Gerrhus</German>
+		<Italian>Gerrhus</Italian>
+		<Spanish>Gerrhus</Spanish>
+		<Japanese>&#12466;&#12525;&#12473;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_HYLAEA</Tag>
+		<English>Hylaea</English>
+		<French>Hylaea</French>
+		<German>Hylaea</German>
+		<Italian>Hylaea</Italian>
+		<Spanish>Hylaea</Spanish>
+		<Japanese>&#12498;&#12517;&#12521;&#12452;&#12450;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_KOSTROMSKAYA</Tag>
+		<English>Kostromskaya</English>
+		<French>Kostromskaya</French>
+		<German>Kostromskaya</German>
+		<Italian>Kostromskaya</Italian>
+		<Spanish>Kostromskaya</Spanish>
+		<Japanese>&#12467;&#12473;&#12488;&#12525;&#12512;&#12473;&#12459;&#12516;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_FILIPPOVKA</Tag>
+		<English>Filippovka</English>
+		<French>Filippovka</French>
+		<German>Filippovka</German>
+		<Italian>Filippovka</Italian>
+		<Spanish>Filippovka</Spanish>
+		<Japanese>&#12501;&#12451;&#12522;&#12483;&#12509;&#12501;&#12459;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_BEREL</Tag>
+		<English>Berel</English>
+		<French>Berel</French>
+		<German>Berel</German>
+		<Italian>Berel</Italian>
+		<Spanish>Berel</Spanish>
+		<Japanese>&#12505;&#12524;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_AK_ALAKHA</Tag>
+		<English>Ak-Alakha</English>
+		<French>Ak-Alakha</French>
+		<German>Ak-Alakha</German>
+		<Italian>Ak-Alakha</Italian>
+		<Spanish>Ak-Alakha</Spanish>
+		<Japanese>&#12450;&#12463;&#12539;&#12450;&#12521;&#12495;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TUEKTA</Tag>
+		<English>Tuekta</English>
+		<French>Tuekta</French>
+		<German>Tuekta</German>
+		<Italian>Tuekta</Italian>
+		<Spanish>Tuekta</Spanish>
+		<Japanese>&#12488;&#12453;&#12456;&#12463;&#12479;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_BASHADAR</Tag>
+		<English>Bashadar</English>
+		<French>Bashadar</French>
+		<German>Bashadar</German>
+		<Italian>Bashadar</Italian>
+		<Spanish>Bashadar</Spanish>
+		<Japanese>&#12496;&#12471;&#12515;&#12480;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_ULSKY_AUL</Tag>
+		<English>Ulsky Aul</English>
+		<French>Ulsky Aul</French>
+		<German>Ulsky Aul</German>
+		<Italian>Ulsky Aul</Italian>
+		<Spanish>Ulsky Aul</Spanish>
+		<Japanese>&#12454;&#12523;&#12473;&#12461;&#12540;&#12539;&#12450;&#12454;&#12523;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_CHIRIK_RABAT</Tag>
+		<English>Chirik-Rabat</English>
+		<French>Chirik-Rabat</French>
+		<German>Chirik-Rabat</German>
+		<Italian>Chirik-Rabat</Italian>
+		<Spanish>Chirik-Rabat</Spanish>
+		<Japanese>&#12481;&#12522;&#12463;&#12539;&#12521;&#12496;&#12488;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_TAGISKEN</Tag>
+		<English>Tagisken</English>
+		<French>Tagisken</French>
+		<German>Tagisken</German>
+		<Italian>Tagisken</Italian>
+		<Spanish>Tagisken</Spanish>
+		<Japanese>&#12479;&#12462;&#12473;&#12465;&#12531;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CITY_NAME_BESSHATYR</Tag>
+		<English>Besshatyr</English>
+		<French>Besshatyr</French>
+		<German>Besshatyr</German>
+		<Italian>Besshatyr</Italian>
+		<Spanish>Besshatyr</Spanish>
+		<Japanese>&#12505;&#12473;&#12471;&#12515;&#12486;&#12451;&#12523;</Japanese>
+	</TEXT>
 </Civ4GameText>

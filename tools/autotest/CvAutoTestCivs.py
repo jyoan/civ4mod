@@ -1756,7 +1756,7 @@ def newPairs(t):
 					dPairs.setdefault(' '.join(aTraits), []).append(gc.getLeaderHeadInfo(eLeader).getType()[7:])
 	for (szPair, szLeader) in (('AGGRESSIVE EQUESTRIAN', 'ATTILA'), ('EQUESTRIAN FINANCIAL', 'PHILIP_MACEDON'), ('EQUESTRIAN PROTECTIVE', 'LAUTARO'), ('EQUESTRIAN SPIRITUAL', 'HATTUSILI'),
 			('EQUESTRIAN IMPERIALIST', 'TIGLATH_PILESER'), ('EQUESTRIAN PHILOSOPHICAL', 'ASHURBANIPAL'), ('AGRICULTURAL IMPERIALIST', 'ITZCOATL'),
-			('AGRICULTURAL SPIRITUAL', 'ZIUSUDRA'), ('AGRICULTURAL CREATIVE', 'SEJONG'), ('AGRICULTURAL ORGANIZED', 'DUKE_OF_ZHOU'), ('AGRICULTURAL PROTECTIVE', 'HIAWATHA'), ('AGRICULTURAL EXPANSIVE', 'SURYAVARMAN'), ('CREATIVE EXPANSIVE', 'COSIMO'), ('CHARISMATIC EQUESTRIAN', 'CROMWELL')):
+			('AGRICULTURAL SPIRITUAL', 'ZIUSUDRA'), ('AGRICULTURAL CREATIVE', 'SEJONG'), ('AGRICULTURAL ORGANIZED', 'DUKE_OF_ZHOU'), ('AGRICULTURAL PROTECTIVE', 'HIAWATHA'), ('AGRICULTURAL EXPANSIVE', 'SURYAVARMAN'), ('CREATIVE EXPANSIVE', 'COSIMO'), ('CHARISMATIC EQUESTRIAN', 'CROMWELL'), ('CREATIVE EQUESTRIAN', 'TOMYRIS')):
 		t.check(szPair, dPairs.get(szPair), [szLeader])
 	yield 0
 
@@ -1878,6 +1878,56 @@ def twelveLabors(t):
 	szDone = CyTranslator().getText('TXT_KEY_ACTION_VOYAGE_DONE', ())
 	t.check('"done" once in each line, but not for the two other ways to the bull', [szLine.count(szDone) for szLine in szHelp.split('\n')[2:]], [1] * 6 + [0, 0] + [1] * 7)
 	t.note(szHelp)
+
+
+def bloodBrothers(t):
+	"""Scythia: a mounted unit brings a second one at no cost, with half of the experience. Tomyris: a won fight heals the unit. The Saka horse archer needs no
+	horses, the kurgan keeps units without upkeep"""
+	quickFights()
+	pCity = join('LEADER_TOMYRIS', 'CIVILIZATION_SCYTHIA', 18, 2)
+	pPlayer = gc.getPlayer(NEW)
+	pOther = gc.getPlayer(HUMAN).getCapitalCity()
+	checkTraits(t, 'CREATIVE EQUESTRIAN SKIN_OF_BLOOD BLOOD_BROTHERS')
+	for iPlayer in (HUMAN, NEW):
+		for szTech in ('TECH_ARCHERY', 'TECH_HORSEBACK_RIDING'):
+			giveTech(iPlayer, szTech)
+	(eSaka, eHorseArcher) = (findType('UNIT_SCYTHIA_SAKA_HORSE_ARCHER'), findType('UNIT_HORSE_ARCHER'))
+	t.check('without horses: the Saka, a horse archer of somebody else', (bool(pCity.canTrain(eSaka, False, False)), bool(pOther.canTrain(eHorseArcher, False, False))), (True, False))
+	def values(eUnit):
+		pInfo = gc.getUnitInfo(eUnit)
+		return (pInfo.getCombat(), pInfo.getFirstStrikes(), pInfo.getProductionCost(), pInfo.getMoves(), pInfo.getWithdrawalProbability())
+	t.check('strength, first strikes, cost, moves, withdrawal', (values(eSaka), values(eHorseArcher)), ((5, 2, 50, 2, 20), (6, 0, 50, 2, 20)))
+	for pLoopCity in (pCity, pOther):
+		for szBuilding in ('BUILDING_BARRACKS', 'BUILDING_STABLE'):
+			pLoopCity.setNumRealBuilding(findType(szBuilding), 1)
+	iExperience = pCity.getProductionExperience(eSaka)
+	apUnits = trainUnit(pCity, 'UNIT_SCYTHIA_SAKA_HORSE_ARCHER')
+	t.check('two Saka, all of the experience (%d) and half of it' % iExperience, ([(pUnit.getUnitType(), pUnit.getExperience()) for pUnit in apUnits], iExperience > 3), ([(eSaka, iExperience), (eSaka, iExperience / 2)], True))
+	t.check('the free promotion of Equestrian for both', [bool(pUnit.isHasPromotion(findType('PROMOTION_FLANKING1'))) for pUnit in apUnits], [True, True])
+	t.check('war elephants, cavalry, archers', [len(trainUnit(pCity, szUnit)) for szUnit in ('UNIT_WAR_ELEPHANT', 'UNIT_CAVALRY', 'UNIT_ARCHER')], [2, 2, 1])
+	t.check('somebody else', len(trainUnit(pOther, 'UNIT_HORSE_ARCHER')), 1)
+	t.check('the same cost', unitCost(pCity, 'UNIT_WAR_ELEPHANT'), unitCost(pOther, 'UNIT_WAR_ELEPHANT'))
+	# The kurgan
+	def kurgan():
+		return [pPlayer.getBaseFreeUnits(), pCity.getBuildingCommerce(CommerceTypes.COMMERCE_CULTURE)]
+	aiBefore = kurgan()
+	pCity.setNumRealBuilding(findType('BUILDING_SCYTHIA_KURGAN'), 1)
+	t.check('the kurgan: free units, culture', difference(kurgan(), aiBefore), [2, 1])
+	giveTech(NEW, 'TECH_ASTRONOMY')
+	t.check('with Astronomy', difference(kurgan(), aiBefore), [2, 1])
+	# The skin of blood, with the same fights
+	eBarbarians = gc.getBARBARIAN_PLAYER()
+	aiDamage = []
+	szOldLeader = gc.getLeaderHeadInfo(gc.getPlayer(HUMAN).getLeaderType()).getType()
+	for szLeader in (szOldLeader, 'LEADER_TOMYRIS'):
+		changeLeader(szLeader, HUMAN)
+		addUnit(eBarbarians, 'UNIT_WARRIOR', 10, 2).setDamage(95, HUMAN)
+		pUnit = addUnit(HUMAN, 'UNIT_HORSE_ARCHER', 9, 2)
+		pUnit.setDamage(50, eBarbarians)
+		attack(pUnit, CyMap().plot(10, 2))
+		aiDamage.append(pUnit.getDamage())
+	t.check('the damage after a won attack, 50 before: %s and Tomyris' % szOldLeader, aiDamage, [50, 20])
+	yield 0
 
 
 def cityOfFlowers(t):
@@ -2054,6 +2104,6 @@ def storyChain(t):
 
 CIVS = [storyFinds, secretOfIron, bushidoAndKokudaka, astronomicalDiaries, hydraulicCity, ranks, themata, fiveEmperors, imperialEstates, countingCoup, treatyOfKadesh, hallOfWorthies,
 	lakeCapital, greenIsland, corvee, sunKing, emancipation, godKingWorks, bloodAndIron, bankOfEngland, greatExhibition, newModelArmy, navigationActs, periplus, ibrahim, personalUnion, worldNotEnough, shoreOfDilmun, divineWind,
-	lawOfWarAndPeace, goldenDonkey, newPairs, twelveLabors, cityOfFlowers, blackHills, steppeUnity, finestHour, cosmopolitanism, palaceStores, uniqueUnits,
+	lawOfWarAndPeace, goldenDonkey, newPairs, twelveLabors, cityOfFlowers, bloodBrothers, blackHills, steppeUnity, finestHour, cosmopolitanism, palaceStores, uniqueUnits,
 	tributeShip, uniqueBuildings]
 CASES = CASES + CIVS
