@@ -147,6 +147,42 @@ Several nodes are shared with other chapters: `Conquest` and `Borders` have more
 </UnitCombatProductionModifiers>
 ```
 
+### TraitInfo/ExtraTrainedUnits (v4)
+
+A unit that a city trains comes with more units of the same type. The same tag exists in `BuildingInfo` (`CIV4BuildingInfos.xml`), where it works only in the city with the building.
+
+The value is a list of `<ExtraTrainedUnit>` with these tags:
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `UnitCombats` | list of `<UnitCombatType>` | The unit combat types it works for |
+| `UnitClasses` | list of `<UnitClassType>` | The unit classes it works for, with the unique units of the class |
+| `UnitTypes` | list of `<UnitType>` | The units themselves: this can name a unique unit alone |
+| `Domains` | list of `<DomainType>` | Besides, only units of these domains |
+| `iExtraUnits` | int | How many units come along. 1 when left out |
+| `iEveryTimes` | int | Only with every N-th trained unit. Every time when left out |
+| `iCostPercent` | int (%) | Change of the production cost of these units |
+| `iExperiencePercent` | int (%) | The share of the experience from the city that the extra units get. 0 when left out |
+
+- A unit counts when it is in any of the three lists `UnitCombats`, `UnitClasses` and `UnitTypes`. Without the three, every unit counts.
+- Units of a limited class (world and national units, also missionaries) bring nothing, and neither do units that are drafted or come from events or `Actions`.
+- `iEveryTimes` counts the units of all the cities of the player for a trait, and those of the city for a building. `iCostPercent` also raises the cost of the units that bring nothing.
+- The extra units can move from the next turn on. They get the free promotions of the city whatever `iExperiencePercent` is. The events of trained units (`OnUnitBuilt`, `PyOnUnitBuilt`) happen for the trained unit only.
+- For a unit of another type, use `OnUnitBuilt` of the `Actions` ([actions.md](actions.md)).
+- The AI values the units and the building more for what comes along.
+- Python: `CyCity.getNextExtraTrainedUnits(eUnit)` (how many come with the next one) and `getExtraTrainedUnitsPercent(eUnit)` (how many for 100 trained units).
+
+```xml
+<ExtraTrainedUnits>
+	<ExtraTrainedUnit>
+		<UnitCombats>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</UnitCombats>
+		<iExperiencePercent>50</iExperiencePercent>
+	</ExtraTrainedUnit>
+</ExtraTrainedUnits>
+```
+
 ### TraitInfo/DomainFreeExperiences, DomainProductionModifiers, iHealRateChange
 
 The trait versions of the building tags with the same names. They work in all the cities.

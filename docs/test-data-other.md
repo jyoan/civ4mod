@@ -881,6 +881,12 @@
 - 説明文は自動。
 - 確かめ方: 建てる（+51 と `PyOnBuilt`）→ ターンを進める（3 ターンごとに +52、最初の 2 回だけ +53）。都市を手に入れる・失う: ワールドビルダーでほかの文明の都市にこの建造物を足し、占領する（+54。占領で建造物が残ったときだけ起こる。この建造物は必ず残る）／自分の都市（この建造物がある）を外交で AI に渡すか、AI に占領される（+56）
 
+## `BUILDING_TEST_EXTRA_TRAINED` / `BUILDINGCLASS_TEST_EXTRA_TRAINED`（検証用建造物（追加のユニット））
+
+- 2027-01-02。`BuildingInfo/ExtraTrainedUnits` の確認用（複製元は `BUILDING_TEST_EVENTS`。費用 10）。`TRAIT_TEST_EXTRA_TRAINED` を持つ間だけ建てられる。
+- 値: `UnitCombats` の弓兵と `UnitTypes` の槍兵（どちらも `Domains` の陸）。2 体ごとに 1 体付き、コスト +20%、経験値は 100%。
+- 自動テスト: `extraTrainedUnits`、説明文は `textsExtraTrainedUnits`。
+
 ## `TECH_TEST_EVENTS`（検証用技術（Actions））
 
 - 2026-12-20。V3 のトリガーの段階 C1 の、`TechInfo/Actions` の確認用（複製元は検証用技術 `TECH_TEST`。技術ツリーの `iGridX` 1・`iGridY` 19。研究できる（`bDisable` 0。ワールドビルダーで与えても `OnDiscovered` は起きないため）が、費用 10・AI 評価 -10000・交換できない・小屋から出ない。`FreeTraits` なし）。

@@ -29,6 +29,26 @@
 - 経験値は都市で生産したユニットだけ。
 - 生産の内訳では、志向の分は既存の志向の行に含め、社会制度の分は `TXT_KEY_MISC_HELP_PROD_CIVIC_UNITCOMBAT` の行で表示
 
+## `ExtraTrainedUnits`（`ExtraTrainedUnit`）（`TraitInfo`・`BuildingInfo`）
+
+- ファイル: `CIV4TraitInfos.xml`、`CIV4BuildingInfos.xml`。コードは `CvExtraTrainedUnits.cpp`
+- 2027-01-02（スキタイの「義兄弟の杯」のため。元は Civ6 のスキタイと、FFH2 の Warrens の `iDuplicateUnit`）。都市がユニットを生産で完成させると、同じ型のユニットがさらに付いてくる。志向なら持ち主の全都市、建物ならその都市（陳腐化していない間）で効く。
+- 対象の絞り込み（どれも省略できる）:
+  - `UnitCombats`（兵科）・`UnitClasses`（ユニットの種類）・`UnitTypes`（ユニットそのもの。固有ユニットだけを指せる）: **どれか 1 つに当てはまれば対象**。3 つとも省略すれば全ユニット
+  - `Domains`: 上に加えて、この領域のユニットだけに絞る
+  - 世界・チーム・国家ユニット（`isLimitedUnitClass`。宣教師も）は、書いてあっても対象にならない
+- 値:
+  - `iExtraUnits`: 付いてくる数（**省略すると 1**）
+  - `iEveryTimes`: N 体生産するごとに 1 回（0・1・省略は毎回）。回数は志向ならプレイヤー全体、建物なら都市ごとに数える。`Actions` の回数の控え（`CvActionRecordList`）に、`Actions` が使わない負の番号（-1 から）で入れるので、セーブの形式は変わらない
+  - `iCostPercent`: 対象のユニットの生産コスト ○%（`iEveryTimes` で付いてこない回も同じ）。志向の分は `iUnitCostModifier` と足し算（`CvPlayer::getProductionNeeded`）、建物の分はそのあとに掛ける（`CvCity::getProductionNeeded`）
+  - `iExperiencePercent`: 付いてくるユニットが受け取る、都市の経験値の割合 %（省略すると 0）。緊急生産の経験値（`Hurrys/iExperience`）は入らない。都市の無償の昇進は割合に関係なく付く
+- 付いてくるユニットは、生産したユニットと同じ役割（`UnitAI`）で、集合地点に向かい、次のターンから動ける。生産の出来事（`PyOnUnitBuilt`・`OnUnitBuilt`）と `iCostGrowthPercent` の数には入らない。徴兵・イベント・`Actions` で作ったユニットには付かない。
+- **別の型**のユニットを付けたいときは、`Actions` の `OnUnitBuilt` と `Do/UnitClasses` を使う（経験値は付かない）。
+- AI: ユニットを選ぶとき、コストあたりの数が増える分の半分だけ価値を上げる（2 倍なら ×1.5。`AI_extraTrainedUnitsValue`）。建物は、その都市で作れる軍事ユニットのうち対象になる割合（すべて 2 倍なら +100）を足す（`AI_extraTrainedUnitsBuildingValue`）。
+- 説明文: `TXT_KEY_EXTRA_TRAINED_UNITS`（`_EVERY`・`_ANY`・`_EXPERIENCE`・`_COST`）。都市画面のユニットの説明に「完成すると、同じユニットをもう○体得る」（`TXT_KEY_UNIT_EXTRA_TRAINED_UNITS`。次の 1 体で付いてくるときだけ）、完成したときに人間へのメッセージ（`TXT_KEY_MISC_EXTRA_TRAINED_UNITS`）。
+- `UnitTypes` はユニットが志向・建物より後に読み込まれるので、文字列で持ち、`resolveTraitWorkshopTypes` で番号に変える（知らない名前はエラーの窓が出る）。キャッシュの形式: `CvBuildingInfo` `uiFlag=30`
+- Python: `CvTraitInfo`・`CvBuildingInfo` の `getExtraTrainedUnitsPercent(eUnit)`（100 体につき何体付くか）・`getExtraTrainedUnitsCostPercent(eUnit)`、`CyCity.getExtraTrainedUnitsPercent(eUnit)`・`getNextExtraTrainedUnits(eUnit)`
+
 ## `TraitInfo/UnitCombatUpgradeDiscounts`（`CivicInfo` にも同名タグ）
 
 - ファイル: `CIV4TraitInfos.xml`、`CIV4CivicInfos.xml`

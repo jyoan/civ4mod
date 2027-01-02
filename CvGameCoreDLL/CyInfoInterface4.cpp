@@ -222,6 +222,8 @@ void CyInfoPythonInterfaceTrait2(python::class_<CvTraitInfo, python::bases<CvInf
 		.def("isIncomingTradeRoutesPreferred", &CvTraitInfo::isIncomingTradeRoutesPreferred, "bool () - IncomingTradeRoutes (added by Trait Workshop)")
 		.def("getIncomingTradeRoutePercent", &CvTraitInfo::getIncomingTradeRoutePercent, "int ()")
 		.def("getIncomingTradeMaxGold", &CvTraitInfo::getIncomingTradeMaxGold, "int () - -1 for no limit")
+		.def("getExtraTrainedUnitsPercent", &CvTraitInfo::getExtraTrainedUnitsPercent, "int (int eUnit) - ExtraTrainedUnits: how many for 100 trained units of the type (added by Trait Workshop)")
+		.def("getExtraTrainedUnitsCostPercent", &CvTraitInfo::getExtraTrainedUnitsCostPercent, "int (int eUnit) - % to the cost of the unit")
 		.def("isActionProgressScreen", &CvTraitInfo::isActionProgressScreen, "bool () (added by Trait Workshop)")
 		.def("getAllCityDefense", &CvTraitInfo::getAllCityDefense, "int ()")
 		.def("getBombardDefense", &CvTraitInfo::getBombardDefense, "int ()")

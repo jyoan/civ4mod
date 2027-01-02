@@ -6368,6 +6368,8 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 		}
 	}
 
+	appendNextExtraTrainedUnits(szBuffer, pCity, eUnit);	// ExtraTrainedUnits (added by Trait Workshop)
+
 	if (bStrategyText)
 	{
 		if (!CvWString(GC.getUnitInfo(eUnit).getStrategy()).empty())
@@ -6870,6 +6872,8 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 		szBuffer.append(NEWLINE);
 		szBuffer.append(gDLL->getText("TXT_KEY_BUILDING_FREE_XP_UNITS", kBuilding.getFreeExperience()));
 	}
+
+	appendExtraTrainedUnitsHelp(szBuffer, kBuilding.getExtraTrainedUnits(), NEWLINE);	// ExtraTrainedUnits (added by Trait Workshop)
 
 	// iBaseFreeUnits (added by Trait Workshop): the line of the civics
 	if (kBuilding.getBaseFreeUnits() != 0)

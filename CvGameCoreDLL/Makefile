@@ -133,6 +133,7 @@ OBJS = \
 	$(INTDIR)\CvLiberation.obj \
 	$(INTDIR)\CvPersonalUnion.obj \
 	$(INTDIR)\CvPresences.obj \
+	$(INTDIR)\CvExtraTrainedUnits.obj \
 	$(INTDIR)\CvSeaCities.obj \
 	$(INTDIR)\CvSpeed.obj \
 	$(INTDIR)\CvSplitEmpire.obj \
@@ -218,6 +219,7 @@ OBJS = \
 	$(INTDIR)\CyInfoInterface2.obj \
 	$(INTDIR)\CyInfoInterface3.obj \
 	$(INTDIR)\CyInfoInterface4.obj \
+	$(INTDIR)\CyInfoInterface5.obj \
 	$(INTDIR)\CyMap.obj \
 	$(INTDIR)\CyMapGenerator.obj \
 	$(INTDIR)\CyMapGeneratorInterface.obj \

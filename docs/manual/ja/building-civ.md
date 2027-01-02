@@ -264,6 +264,10 @@
 <bPrereqMetAllCivs>1</bPrereqMetAllCivs>
 ```
 
+### BuildingInfo/ExtraTrainedUnits（v4）
+
+この建物がある都市がユニットを生産すると、同じユニットがさらに付いてきます。書き方は志向の同名のタグと同じです（[trait-military.md](trait-military.md)）。`iEveryTimes` は都市ごとに数えます。
+
 ### BuildingInfo/PyOnBuilt, PyOnBeginTurn, PyOnCityAcquired, PyOnCityLost（v3）
 
 - 値: Python の式（フック）。同じ出来事を、Python なしの `Actions` でも書けます（[actions.md](actions.md#建造物技術社会制度の出来事)）。

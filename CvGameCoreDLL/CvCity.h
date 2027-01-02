@@ -116,7 +116,7 @@ public:
 
 	bool canContinueProduction(OrderData order);														// Exposed to Python
 	int getProductionExperience(UnitTypes eUnit = NO_UNIT);									// Exposed to Python
-	void addProductionExperience(CvUnit* pUnit, bool bConscript = false);		// Exposed to Python
+	void addProductionExperience(CvUnit* pUnit, bool bConscript = false, int iPercent = 100);		// Exposed to Python (iPercent added by Trait Workshop)
 
 	UnitTypes getProductionUnit() const;																// Exposed to Python
 	UnitAITypes getProductionUnitAI() const;																			// Exposed to Python
@@ -163,6 +163,11 @@ public:
 	int getTraitWorkshopGoodHealth() const;
 	int getTraitBadHealth() const;
 	void applyHurryExperience(CvUnit* pUnit, UnitTypes eTrainUnit);
+	// ExtraTrainedUnits of the traits and the buildings (added by Trait Workshop, CvExtraTrainedUnits.cpp)
+	void createExtraTrainedUnits(const CvUnit* pUnit);
+	int getNextExtraTrainedUnits(UnitTypes eUnit) const;	// Exposed to Python
+	int getExtraTrainedUnitsPercent(UnitTypes eUnit) const;	// Exposed to Python
+	int getExtraTrainedUnitsCostPercent(UnitTypes eUnit) const;	// of the buildings only
 	void doBuildingBuiltTraits(BuildingTypes eConstructBuilding, int iProductionNeeded);
 
 	int getCityEffectBuildingProductionModifier(BuildingTypes eBuilding) const;	// added by Trait Workshop: CityEffects of the traits. Exposed to Python

@@ -4998,4 +4998,58 @@
 		<Spanish>Trade with Us First (Test)</Spanish>
 		<Japanese>&#20132;&#26131;&#12398;&#20778;&#20808;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_EXTRA_TRAINED</Tag>
+		<English>Extra Trained Units (Test)</English>
+		<French>Extra Trained Units (Test)</French>
+		<German>Extra Trained Units (Test)</German>
+		<Italian>Extra Trained Units (Test)</Italian>
+		<Spanish>Extra Trained Units (Test)</Spanish>
+		<Japanese>&#36861;&#21152;&#12398;&#12518;&#12491;&#12483;&#12488;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_EXTRA_TRAINED_SHORT</Tag>
+		<English>ExT</English>
+		<French>ExT</French>
+		<German>ExT</German>
+		<Italian>ExT</Italian>
+		<Spanish>ExT</Spanish>
+		<Japanese>&#36861;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_EXTRA_TRAINED_ALL</Tag>
+		<English>Extra Trained Units of Any Kind (Test)</English>
+		<French>Extra Trained Units of Any Kind (Test)</French>
+		<German>Extra Trained Units of Any Kind (Test)</German>
+		<Italian>Extra Trained Units of Any Kind (Test)</Italian>
+		<Spanish>Extra Trained Units of Any Kind (Test)</Spanish>
+		<Japanese>&#36861;&#21152;&#12398;&#12518;&#12491;&#12483;&#12488;&#12539;&#20840;&#31278;&#39006;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_TRAIT_TEST_EXTRA_TRAINED_ALL_SHORT</Tag>
+		<English>ExA</English>
+		<French>ExA</French>
+		<German>ExA</German>
+		<Italian>ExA</Italian>
+		<Spanish>ExA</Spanish>
+		<Japanese>&#21152;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CIVIC_TEST_EXTRA_TRAINED</Tag>
+		<English>Extra Trained Units (Test)</English>
+		<French>Extra Trained Units (Test)</French>
+		<German>Extra Trained Units (Test)</German>
+		<Italian>Extra Trained Units (Test)</Italian>
+		<Spanish>Extra Trained Units (Test)</Spanish>
+		<Japanese>&#36861;&#21152;&#12398;&#12518;&#12491;&#12483;&#12488;&#65288;&#26908;&#35388;&#29992;&#65289;</Japanese>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_BUILDING_TEST_EXTRA_TRAINED</Tag>
+		<English>Test Building (ExtraTrainedUnits)</English>
+		<French>Test Building (ExtraTrainedUnits)</French>
+		<German>Test Building (ExtraTrainedUnits)</German>
+		<Italian>Test Building (ExtraTrainedUnits)</Italian>
+		<Spanish>Test Building (ExtraTrainedUnits)</Spanish>
+		<Japanese>&#26908;&#35388;&#29992;&#24314;&#36896;&#29289;&#65288;&#36861;&#21152;&#12398;&#12518;&#12491;&#12483;&#12488;&#65289;</Japanese>
+	</TEXT>
 </Civ4GameText>

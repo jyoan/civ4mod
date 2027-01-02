@@ -6589,6 +6589,7 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iIncomingTradeMaxGold, "iMaxGold", -1);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
+	m_kExtraTrainedUnits.read(pXML);	// ExtraTrainedUnits (added by Trait Workshop, CvExtraTrainedUnits.cpp)
 	pXML->GetChildXmlValByName(&m_iAllCityDefense, "iAllCityDefense");
 	pXML->GetChildXmlValByName(&m_iBombardDefense, "iBombardDefense");
 	pXML->GetChildXmlValByName(&m_iEspionageDefense, "iEspionageDefense");

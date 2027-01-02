@@ -112,6 +112,7 @@ When you write the parent node and leave out only one of these tags, it has this
 | `Borders/Occupation/iTurnsAfterPeace` | 10 (`PEACE_TREATY_LENGTH`) |
 | `Borders/EnemyAttrition/iLimit` | 100 |
 | `Siege/iMaxOpenPlots`, `iSurrenderTurns`, `iGarrisonDamage`, `iGarrisonDamageLimit` | 1, 5, 10, 90 |
+| `ExtraTrainedUnits/ExtraTrainedUnit/iExtraUnits` (also in buildings) | 1 |
 
 ## Tags with a new name
 

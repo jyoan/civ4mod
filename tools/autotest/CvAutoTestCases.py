@@ -3036,6 +3036,87 @@ def incomingTradeRoutes(t):
 	t.check('at war with India', (routeCities(pCapital), pHuman.getIncomingTradeGold()), (places(pMansa.getCapitalCity(), pInland), 1 + commerce() * 50 / 100))
 
 
+def trainUnit(pCity, szUnit):
+	'The city completes a unit of the type: the new units of its owner, the trained one first'
+	def unitsOf(iPlayer):
+		apUnits = []
+		(pUnit, iIter) = gc.getPlayer(iPlayer).firstUnit(False)
+		while pUnit:
+			apUnits.append(pUnit)
+			(pUnit, iIter) = gc.getPlayer(iPlayer).nextUnit(iIter, False)
+		return apUnits
+	aiOld = [pUnit.getID() for pUnit in unitsOf(pCity.getOwner())]
+	pCity.clearOrderQueue()
+	pCity.pushOrder(OrderTypes.ORDER_TRAIN, findType(szUnit), -1, False, False, False, True)
+	pCity.popOrder(0, True, False)
+	return [pUnit for pUnit in unitsOf(pCity.getOwner()) if not pUnit.getID() in aiOld]
+
+
+def unitCost(pCity, szUnit):
+	'The production that the city needs for the unit'
+	pCity.clearOrderQueue()
+	pCity.pushOrder(OrderTypes.ORDER_TRAIN, findType(szUnit), -1, False, False, False, True)
+	iCost = pCity.getProductionNeeded()
+	pCity.clearOrderQueue()
+	return iCost
+
+
+def extraTrainedUnits(t):
+	"""ExtraTrainedUnits of a trait and of a building: how many units come, which of them, the counts of iEveryTimes, the cost and the
+	experience"""
+	pHuman = gc.getPlayer(HUMAN)
+	(pCapital, pSecond) = (pHuman.getCapitalCity(), pHuman.initCity(9, 3))
+	for pCity in (pCapital, pSecond):
+		for szBuilding in ('BUILDING_BARRACKS', 'BUILDING_STABLE'):
+			pCity.setNumRealBuilding(findType(szBuilding), 1)
+	yield 1
+	def numbers(pCity, szUnit, iTimes=1):
+		return [len(trainUnit(pCity, szUnit)) for iI in range(iTimes)]
+	t.check('without the trait', (numbers(pCapital, 'UNIT_HORSE_ARCHER'), numbers(pCapital, 'UNIT_WARRIOR', 3)), ([1], [1, 1, 1]))
+	(iWarrior, iHorse) = (unitCost(pCapital, 'UNIT_WARRIOR'), unitCost(pCapital, 'UNIT_HORSE_ARCHER'))
+	iExperience = pCapital.getProductionExperience(findType('UNIT_HORSE_ARCHER'))
+
+	giveTrait(HUMAN, 'TRAIT_TEST_EXTRA_TRAINED')
+	t.check('how many for 100', [pCapital.getExtraTrainedUnitsPercent(findType(szUnit)) for szUnit in ('UNIT_HORSE_ARCHER', 'UNIT_WAR_ELEPHANT', 'UNIT_WARRIOR', 'UNIT_JAPAN_SAMURAI', 'UNIT_MACEMAN')], [100, 100, 66, 100, 0])
+	apUnits = trainUnit(pCapital, 'UNIT_HORSE_ARCHER')
+	t.check('UnitCombats: two horse archers', [pUnit.getUnitType() for pUnit in apUnits], [findType('UNIT_HORSE_ARCHER')] * 2)
+	t.check('their experience: all of it (%d) and half of it' % iExperience, ([pUnit.getExperience() for pUnit in apUnits], iExperience > 3), ([iExperience, iExperience / 2], True))
+	t.check('in the city, without moves, with the same role', [(pUnit.getX(), pUnit.getY(), pUnit.movesLeft(), pUnit.getUnitAIType()) for pUnit in apUnits], [(5, 7, 0, apUnits[0].getUnitAIType())] * 2)
+	t.check('the second city too', numbers(pSecond, 'UNIT_WAR_ELEPHANT'), [2])
+	t.check('no extra cost of horse archers, +50% of warriors', (unitCost(pCapital, 'UNIT_HORSE_ARCHER'), unitCost(pCapital, 'UNIT_WARRIOR')), (iHorse, iWarrior * 150 / 100))
+	t.check('UnitTypes: samurai, but no other macemen', (numbers(pCapital, 'UNIT_JAPAN_SAMURAI'), numbers(pCapital, 'UNIT_MACEMAN')), ([2], [1]))
+	t.check('the samurai have the same experience', [pUnit.getExperience() for pUnit in trainUnit(pCapital, 'UNIT_JAPAN_SAMURAI')], [pCapital.getProductionExperience(findType('UNIT_JAPAN_SAMURAI'))] * 2)
+	eWarrior = findType('UNIT_WARRIOR')
+	t.check('UnitClasses, iEveryTimes 3: the first two warriors, counted in all cities', (numbers(pCapital, 'UNIT_WARRIOR'), pCapital.getNextExtraTrainedUnits(eWarrior), numbers(pSecond, 'UNIT_WARRIOR')), ([1], 0, [1]))
+	t.check('before the third', pCapital.getNextExtraTrainedUnits(eWarrior), 2)
+	yield RELOAD
+	pHuman = gc.getPlayer(HUMAN)
+	(pCapital, pSecond) = (pHuman.getCapitalCity(), CyMap().plot(9, 3).getPlotCity())
+	t.check('the count after a load', pCapital.getNextExtraTrainedUnits(eWarrior), 2)
+	apUnits = trainUnit(pCapital, 'UNIT_WARRIOR')
+	t.check('the third: two more, without experience', ([pUnit.getExperience() for pUnit in apUnits][1:], apUnits[0].getExperience() > 0), ([0, 0], True))
+	t.check('then from the beginning', numbers(pCapital, 'UNIT_WARRIOR', 3), [1, 1, 3])
+
+	(eArcher, iArcher) = (findType('UNIT_ARCHER'), unitCost(pCapital, 'UNIT_ARCHER'))
+	pCapital.setNumRealBuilding(findType('BUILDING_TEST_EXTRA_TRAINED'), 1)
+	t.check('the building: +20% for archers in its city only', (unitCost(pCapital, 'UNIT_ARCHER'), unitCost(pSecond, 'UNIT_ARCHER')), (iArcher * 120 / 100, iArcher))
+	t.check('every second archer or spearman of the city', (numbers(pCapital, 'UNIT_ARCHER'), numbers(pSecond, 'UNIT_ARCHER', 2), numbers(pCapital, 'UNIT_SPEARMAN'), numbers(pCapital, 'UNIT_ARCHER')), ([1], [1, 1], [2], [1]))
+	yield RELOAD
+	pHuman = gc.getPlayer(HUMAN)
+	pCapital = pHuman.getCapitalCity()
+	t.check('the count of the city after a load', (pCapital.getNextExtraTrainedUnits(eArcher), pCapital.getNextExtraTrainedUnits(findType('UNIT_AXEMAN'))), (1, 0))
+	pCapital.setNumRealBuilding(findType('BUILDING_TEST_EXTRA_TRAINED'), 0)
+	t.check('without the building', numbers(pCapital, 'UNIT_ARCHER', 2), [1, 1])
+
+	kAll = gc.getTraitInfo(findType('TRAIT_TEST_EXTRA_TRAINED_ALL'))
+	t.check('without lists: settlers and ships (with Domains), no unit of a limited class', [kAll.getExtraTrainedUnitsPercent(findType(szUnit)) for szUnit in ('UNIT_SETTLER', 'UNIT_GALLEY', 'UNIT_CHRISTIAN_MISSIONARY')], [50, 150, 0])
+	giveTrait(HUMAN, 'TRAIT_TEST_EXTRA_TRAINED_ALL')
+	t.check('both traits: the second horse archer brings two', numbers(pCapital, 'UNIT_HORSE_ARCHER', 2), [2, 3])
+	pHuman.changeFreeTraitCount(findType('TRAIT_TEST_EXTRA_TRAINED'), -1)
+	pHuman.changeFreeTraitCount(findType('TRAIT_TEST_EXTRA_TRAINED_ALL'), -1)
+	t.check('without the traits', (numbers(pCapital, 'UNIT_HORSE_ARCHER', 2), unitCost(pCapital, 'UNIT_WARRIOR')), ([1, 1], iWarrior))
+
+
 def envoy(iPlayer, x, y, szPresence):
 	'A great spy (invisible, cannot fight) with the test promotion for a stay in a city'
 	pUnit = addUnit(iPlayer, 'UNIT_GREAT_SPY', x, y)
@@ -3539,4 +3620,4 @@ CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProdu
 	pythonApi, coastalCombat, civicCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
 	settlerShip, followBorders, commander,
 	combatLevel, combatLevelActions, oldNames, escort, startBiasLatitude, outpost, claimsPlot, outpostAI, attractImmigrants, warEffort, liberateAI, agenda,
-	tradeCulture, keepTradeRoutes, transitTrade, incomingTradeRoutes, presence, presenceAI, noGrantedExperience, naturalSpread, cultureVictory, cultureBank, labors, newBasicTraits, wasdCamera, cameraTurn]
+	tradeCulture, keepTradeRoutes, transitTrade, incomingTradeRoutes, presence, presenceAI, noGrantedExperience, naturalSpread, cultureVictory, cultureBank, labors, newBasicTraits, wasdCamera, cameraTurn, extraTrainedUnits]

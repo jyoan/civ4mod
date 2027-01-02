@@ -189,6 +189,8 @@ protected:
 	int AI_buildingEraCommerceValue(BuildingTypes eBuilding, CommerceTypes eCommerce) const;	// added by Trait Workshop: BuildingEraChanges of the traits
 	int AI_buildingEraYieldValue(BuildingTypes eBuilding, YieldTypes eYield) const;	// added by Trait Workshop
 	int AI_capitalBuildingValue(BuildingTypes eBuilding) const;	// added by Trait Workshop: CapitalBuildingEffects of the traits (CvMultipleMasters.cpp)
+	int AI_extraTrainedUnitsValue(int iValue, UnitTypes eUnit) const;	// added by Trait Workshop: ExtraTrainedUnits of the traits and the buildings (CvExtraTrainedUnits.cpp)
+	int AI_extraTrainedUnitsBuildingValue(BuildingTypes eBuilding) const;	// added by Trait Workshop
 	bool AI_chooseProcess(CommerceTypes eCommerceType = NO_COMMERCE);
 
 	bool AI_bestSpreadUnit(bool bMissionary, bool bExecutive, int iBaseChance, UnitTypes* eBestSpreadUnit, int* iBestSpreadUnitValue);

@@ -1699,6 +1699,8 @@ void CvGameTextMgr::parseTraitUnitCombatEffects(CvWStringBuffer& szHelpString, T
 	CvTraitInfo& kTrait = GC.getTraitInfo(eTrait);
 	int iI;
 
+	appendExtraTrainedUnitsHelp(szHelpString, kTrait.getExtraTrainedUnits(), L"\n  ");	// ExtraTrainedUnits (added by Trait Workshop)
+
 	// UnitCombatFreeExperiences / UnitCombatProductionModifiers (building text keys)
 	for (iI = 0; iI < GC.getNumUnitCombatInfos(); ++iI)
 	{

@@ -1365,6 +1365,26 @@
 	<ElementType name="UnitCombatProductionModifiers" content="eltOnly">
 		<element type="UnitCombatProductionModifier" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
+	<!-- ExtraTrainedUnits: units that come with a trained unit -->
+	<ElementType name="UnitTypes" content="eltOnly">
+		<element type="UnitType" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
+	<ElementType name="iExtraUnits" content="textOnly" dt:type="int"/>
+	<ElementType name="iCostPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="iExperiencePercent" content="textOnly" dt:type="int"/>
+	<ElementType name="ExtraTrainedUnit" content="eltOnly">
+		<element type="UnitCombats" minOccurs="0"/>
+		<element type="UnitClasses" minOccurs="0"/>
+		<element type="UnitTypes" minOccurs="0"/>
+		<element type="Domains" minOccurs="0"/>
+		<element type="iExtraUnits" minOccurs="0"/>
+		<element type="iEveryTimes" minOccurs="0"/>
+		<element type="iCostPercent" minOccurs="0"/>
+		<element type="iExperiencePercent" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="ExtraTrainedUnits" content="eltOnly">
+		<element type="ExtraTrainedUnit" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="UniqueUnit" content="eltOnly">
 		<element type="UnitClassType"/>
 		<element type="UnitType"/>
@@ -2521,6 +2541,7 @@
 		<element type="iNonMilitaryProductionModifier" minOccurs="0"/>
 		<element type="DomainProductionModifiers" minOccurs="0"/>
 		<element type="UnitCombatProductionModifiers" minOccurs="0"/>
+		<element type="ExtraTrainedUnits" minOccurs="0"/>
 		<element type="UniqueUnits" minOccurs="0"/>
 		<element type="Conscription" minOccurs="0"/>
 		<element type="bMilitaryFoodProduction" minOccurs="0"/>

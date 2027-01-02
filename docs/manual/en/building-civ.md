@@ -264,6 +264,10 @@ For a condition that is checked during production: if the city stops meeting it 
 <bPrereqMetAllCivs>1</bPrereqMetAllCivs>
 ```
 
+### BuildingInfo/ExtraTrainedUnits (v4)
+
+A unit that the city with this building trains comes with more units of the same type. It is written like the tag of the traits with the same name ([trait-military.md](trait-military.md)). `iEveryTimes` counts for each city.
+
 ### BuildingInfo/PyOnBuilt, PyOnBeginTurn, PyOnCityAcquired, PyOnCityLost (v3)
 
 - Value: a Python expression (a hook). The same events can be written without Python as `Actions` ([actions.md](actions.md#the-events-of-buildings-techs-and-civics)).

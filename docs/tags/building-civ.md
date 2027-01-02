@@ -219,6 +219,10 @@
 - 説明文は社会制度の行（`TXT_KEY_CIVIC_FREE_UNITS`）。
 - キャッシュの形式: `CvBuildingInfo` `uiFlag=19`
 
+### `BuildingInfo/ExtraTrainedUnits`
+
+- 志向の同名のタグと同じ（`docs/tags/trait-military.md`）。その建物がある都市だけで効き、`iEveryTimes` は都市ごとに数える。
+
 ## 文明
 
 ### `CivilizationInfo/Traits`
