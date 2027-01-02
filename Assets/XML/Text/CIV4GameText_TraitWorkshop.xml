@@ -5555,12 +5555,12 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SOUTH_UP</Tag>
-		<English>You are in the Southern Hemisphere: the map turns upside down. (Ctrl+Left/Right turns it back.)</English>
-		<French>You are in the Southern Hemisphere: the map turns upside down. (Ctrl+Left/Right turns it back.)</French>
-		<German>You are in the Southern Hemisphere: the map turns upside down. (Ctrl+Left/Right turns it back.)</German>
-		<Italian>You are in the Southern Hemisphere: the map turns upside down. (Ctrl+Left/Right turns it back.)</Italian>
-		<Spanish>You are in the Southern Hemisphere: the map turns upside down. (Ctrl+Left/Right turns it back.)</Spanish>
-		<Japanese>&#12371;&#12371;&#12399;&#21335;&#21322;&#29699;&#12391;&#12377;&#12290;&#22320;&#22259;&#12364;&#36870;&#36578;&#12375;&#12414;&#12377;&#65288;Ctrl&#65291;&#8592;&#8594;&#12391;&#25147;&#12426;&#12414;&#12377;&#65289;</Japanese>
+		<English>You are in the Southern Hemisphere: the map turns upside down. (Ctrl+Left/Right turns it by 45 degrees.)</English>
+		<French>You are in the Southern Hemisphere: the map turns upside down. (Ctrl+Left/Right turns it by 45 degrees.)</French>
+		<German>You are in the Southern Hemisphere: the map turns upside down. (Ctrl+Left/Right turns it by 45 degrees.)</German>
+		<Italian>You are in the Southern Hemisphere: the map turns upside down. (Ctrl+Left/Right turns it by 45 degrees.)</Italian>
+		<Spanish>You are in the Southern Hemisphere: the map turns upside down. (Ctrl+Left/Right turns it by 45 degrees.)</Spanish>
+		<Japanese>&#12371;&#12371;&#12399;&#21335;&#21322;&#29699;&#12391;&#12377;&#12290;&#22320;&#22259;&#12364;&#36870;&#36578;&#12375;&#12414;&#12377;&#65288;Ctrl&#65291;&#8592;&#8594;&#12391;45&#24230;&#12378;&#12388;&#22238;&#12379;&#12414;&#12377;&#65289;</Japanese>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_OUTPOST_OUTSIDE_RADIUS</Tag>

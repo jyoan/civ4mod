@@ -77,6 +77,8 @@ public:
 	void setExtraWrap(bool bWrapX, bool bWrapY, bool bMeltIce);	// added by Trait Workshop
 	bool isExtraWrapX();	// added by Trait Workshop
 	bool isExtraWrapY();	// added by Trait Workshop
+	void setYieldIconTurn(float fTurn);	// added by Trait Workshop
+	float getYieldIconTurn();	// added by Trait Workshop
 	bool isExtraMeltIce();	// added by Trait Workshop
 	int getNumLandAreas();
 	CyArea* getArea(int iID);

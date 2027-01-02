@@ -281,7 +281,7 @@ void CvPlot::erase()
 
 float CvPlot::getPointX() const
 {
-	return GC.getMapINLINE().plotXToPointX(getX_INLINE());
+	return GC.getMapINLINE().plotXToPointX(getX_INLINE()) + getSymbolShiftX();	// 0 but in updateSymbolPosition (added by Trait Workshop)
 }
 
 
@@ -340,7 +340,7 @@ float CvPlot::getSymbolOffsetX(int iOffset) const
 
 float CvPlot::getSymbolOffsetY(int iOffset) const
 {
-	return (-(GC.getPLOT_SIZE() / 2.0f) + 50.0f);
+	return getTurnedSymbolOffset().y;	// the offset of BtS, turned with the camera (added by Trait Workshop)
 }
 
 
@@ -620,7 +620,7 @@ void CvPlot::updateSymbolDisplay()
 				gDLL->getSymbolIFace()->setAlpha(pLoopSymbol, (isVisibleWorked()) ? 0.8f : 0.6f);
 			}
 			gDLL->getSymbolIFace()->setScale(pLoopSymbol, getSymbolSize());
-			gDLL->getSymbolIFace()->updatePosition(pLoopSymbol);
+			updateSymbolPosition(pLoopSymbol);	// updatePosition on a turned map (added by Trait Workshop)
 		}
 	}
 }

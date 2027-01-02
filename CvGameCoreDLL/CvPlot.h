@@ -49,6 +49,10 @@ public:
 	float getSymbolSize() const;
 	DllExport float getSymbolOffsetX(int iID) const;
 	DllExport float getSymbolOffsetY(int iID) const;
+	// The yield icons on a turned map (added by Trait Workshop, CvPlotTags.cpp)
+	static NiPoint2 getTurnedSymbolOffset();
+	static float getSymbolShiftX();
+	static void updateSymbolPosition(CvSymbol* pSymbol);
 
 	TeamTypes getTeam() const;																																	// Exposed to Python
 
