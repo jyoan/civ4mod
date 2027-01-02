@@ -48,6 +48,7 @@ CLAUDE.md の「XML」の補足。タグを足すとき、キャッシュを疑�
 - 後に読み込まれる Info を参照するタグは、種類を文字列のまま持っておき、`readPass3()` で番号に変える（`CvTraitInfo::readPass3` が例）
 - 志向の `readPass3()` は指導者・文明より**前**に呼ばれる（`CvXMLLoadUtility::LoadPreMenuGlobals`）。指導者・文明を参照する志向のタグは、文明の読み込みの直後に呼ぶ `CvTraitInfo::readFoundingVassalTypes()` で番号に変える（2026-11-23。`readPass3()` で引くと「Tag: ... was incorrect」のエラーが出た）
 - 生産の種類（`ProcessInfo`）は `readPass3()` より後に読み込まれるので、`CvTraitInfo::readPass4()` で番号に変える
+- 昇進の `readPass3()` は社会制度より**前**に呼ばれる（建物の種類の読み込みの直後）。社会制度を参照する昇進のタグは、社会制度の読み込みの直後に呼ぶ `CvPromotionInfo::readCivicCombatTypes()` で番号に変える（2027-01-02）
 - `LoadPostMenuGlobals`（ゲームを始めるとき）で読み込まれる Info（決議・イベントなど）は、メインメニューのシヴィロペディアや文明選択の画面ではまだ無い（数が 0）。志向の説明文に出す Info は `LoadPreMenuGlobals` で読み込む。生産の種類と諜報任務は、そのために BtS の `LoadPostMenuGlobals` から移した（2026-12-10）
 
 ## 元ファイル
@@ -86,7 +87,7 @@ CLAUDE.md の「XML」の補足。タグを足すとき、キャッシュを疑�
 
 - `CvCivilizationInfo` などストリーム版 `read` / `write` を持つ Info クラスは、exe が XML キャッシュ（`%LOCALAPPDATA%\My Games\Beyond the Sword(J)\cache`）経由でも読み込む。exe は `CvGlobals::read/write*InfoArray` を呼び、そこから各 Info の `read` / `write` が使われる
 - v3 から、これらのクラスの `write` は BtS のデータを BtS と同じ形で書き、クラスの `uiFlag` を `SAVE_FLAG_TRAIT_WORKSHOP_BLOCK` にして、最後に Mod のデータを 1 つのブロックとして書く（`CvInfoBlocks.cpp` の `writeTraitWorkshop`。ブロックは自分の `uiFlag` を持つ）。BtS のキャッシュ（クラスの `uiFlag` が 0）や 3.0 より前のキャッシュでは、Mod のデータがフラグなしで BtS のデータの直後にあるので、`readTraitWorkshop(stream, uiFlag)` はクラスの `uiFlag` をブロックの `uiFlag` の代わりに使って読む
-- これらのクラスに項目を足したら、ブロックの `uiFlag` を上げ、`readTraitWorkshop` では `uiFlag` を見て古いキャッシュも読めるようにする。ブロックの `uiFlag` は 3.0 より前のクラスの `uiFlag` の続きの番号。現在の値: `CvCivilizationInfo`=6、`CvCivicInfo`=19、`CvBuildingInfo`=29、`CvUnitInfo`=17、`CvPromotionInfo`=49、`CvTechInfo`=10、`CvImprovementInfo`=22、`CvEventTriggerInfo`=2、`CvBonusInfo`=3、`CvLeaderHeadInfo`=3（上げたらここも直す）
+- これらのクラスに項目を足したら、ブロックの `uiFlag` を上げ、`readTraitWorkshop` では `uiFlag` を見て古いキャッシュも読めるようにする。ブロックの `uiFlag` は 3.0 より前のクラスの `uiFlag` の続きの番号。現在の値: `CvCivilizationInfo`=6、`CvCivicInfo`=19、`CvBuildingInfo`=29、`CvUnitInfo`=17、`CvPromotionInfo`=50、`CvTechInfo`=10、`CvImprovementInfo`=22、`CvEventTriggerInfo`=2、`CvBonusInfo`=3、`CvLeaderHeadInfo`=3（上げたらここも直す）
 - Info の数が変わるとキャッシュを消す理由: ユニット・建物・指導者・文明などのキャッシュは「志向の数」などの数だけ配列を読むため、XML を変えていないファイルの古いキャッシュがずれて読まれ、データ破損や強制終了の原因になる
 - キャッシュを消すときは、Civ4 が起動していないことを確認してから、cache フォルダ内の `*.dat` だけを消す（フォルダは残す。次回起動時に作り直される。BtS 本体や他の Mod も次回の起動が少し遅くなるだけ）
 - 観察（2026-10-31）: cache フォルダにあるのは `catalogCiv4BeyondSword*.dat`（ファイル一覧のキャッシュ）だけで、XML の Info ごとのキャッシュは見当たらなかった。Mod 実行時は XML キャッシュが使われていない可能性が高い。ただし確証はないので、`uiFlag` による形式の区別とキャッシュ削除のルールは守る。2026-12-31 も、何も変えずに起動し直して `xml.log` は `Wrote ... to cache` だけで、`Read ... from cache` は出なかった（`DisableCaching = 0`、`DisableFileCaching = 1`）。キャッシュを読む側は、この環境のゲームでは確かめられない

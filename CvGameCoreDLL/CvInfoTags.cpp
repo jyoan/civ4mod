@@ -660,6 +660,94 @@ bool CvPromotionInfo::isBonusCombat() const
 	return !m_aiBonusCombatPercent.empty();
 }
 
+// ConditionalCombat/CivicCombatPercents (added by Trait Workshop): see CvUnit::getCivicCombatModifier. The civics are loaded after the
+// promotions (and after their readPass3()), so their names wait for readCivicCombatTypes()
+void CvPromotionInfo::readCivicCombats(CvXMLLoadUtility* pXML)
+{
+	if (!gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CivicCombatPercents"))
+	{
+		return;
+	}
+
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "CivicCombatPercent"))
+	{
+		do
+		{
+			CvString szCivic = "";
+			int iPercent = 0;
+			bool bNotOwnCivic = false;
+
+			pXML->GetChildXmlValByName(szCivic, "CivicType");
+			pXML->GetChildXmlValByName(&iPercent, "iCombatPercent");
+			pXML->GetChildXmlValByName(&bNotOwnCivic, "bNotOwnCivic");
+
+			if (iPercent != 0 && !szCivic.empty() && szCivic != "NONE")
+			{
+				m_aszCivicCombatCivics.push_back(szCivic);
+				m_aiCivicCombatPercent.push_back(iPercent);
+				m_aiCivicCombatNotOwnCivic.push_back(bNotOwnCivic ? 1 : 0);
+			}
+		}
+		while (gDLL->getXMLIFace()->LocateNextSiblingNodeByTagName(pXML->GetXML(), "CivicCombatPercent"));
+
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+
+	gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+}
+
+// An item with a civic that is not found is dropped
+void CvPromotionInfo::readCivicCombatTypes()
+{
+	char szMessage[1024];
+	int iCivic;
+	int i = 0;
+
+	m_aiCivicCombatCivic.clear();
+
+	while (i < (int)m_aszCivicCombatCivics.size())
+	{
+		iCivic = GC.getInfoTypeForString(m_aszCivicCombatCivics[i].GetCString(), true);
+		if (iCivic < 0)
+		{
+			sprintf(szMessage, "Tag: %s in CivicCombatPercents of CIV4PromotionInfos.xml was incorrect", m_aszCivicCombatCivics[i].GetCString());
+			gDLL->MessageBox(szMessage, "XML Error");
+			m_aszCivicCombatCivics.erase(m_aszCivicCombatCivics.begin() + i);
+			m_aiCivicCombatPercent.erase(m_aiCivicCombatPercent.begin() + i);
+			m_aiCivicCombatNotOwnCivic.erase(m_aiCivicCombatNotOwnCivic.begin() + i);
+			continue;
+		}
+
+		m_aiCivicCombatCivic.push_back(iCivic);
+		i++;
+	}
+}
+
+int CvPromotionInfo::getNumCivicCombats() const
+{
+	return (int)m_aiCivicCombatCivic.size();
+}
+
+int CvPromotionInfo::getCivicCombatCivic(int iIndex) const
+{
+	return (iIndex >= 0 && iIndex < getNumCivicCombats()) ? m_aiCivicCombatCivic[iIndex] : NO_CIVIC;
+}
+
+int CvPromotionInfo::getCivicCombatPercent(int iIndex) const
+{
+	return (iIndex >= 0 && iIndex < getNumCivicCombats()) ? m_aiCivicCombatPercent[iIndex] : 0;
+}
+
+bool CvPromotionInfo::isCivicCombatNotOwnCivic(int iIndex) const
+{
+	return (iIndex >= 0 && iIndex < getNumCivicCombats()) ? (m_aiCivicCombatNotOwnCivic[iIndex] != 0) : false;
+}
+
+bool CvPromotionInfo::isCivicCombat() const
+{
+	return !m_aiCivicCombatCivic.empty();
+}
+
 // iWarWearinessCombatPercent (added by Trait Workshop): see CvUnit::getWarWearinessCombatModifier
 int CvPromotionInfo::getWarWearinessCombatPercent() const
 {

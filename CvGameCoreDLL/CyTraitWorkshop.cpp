@@ -1948,6 +1948,11 @@ int CyUnit::getRevengeCombatModifier(int ePlayer)
 }
 
 // added by Trait Workshop
+int CyUnit::getCivicCombatModifier(int ePlayer)
+{
+	return m_pUnit ? m_pUnit->getCivicCombatModifier((PlayerTypes)ePlayer) : 0;
+}
+
 int CyUnit::getJustWarCombatModifier(int ePlayer)
 {
 	return m_pUnit ? m_pUnit->getJustWarCombatModifier((PlayerTypes)ePlayer) : 0;

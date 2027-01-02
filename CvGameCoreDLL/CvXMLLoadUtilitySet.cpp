@@ -641,6 +641,11 @@ bool CvXMLLoadUtility::LoadPreMenuGlobals()
 	LoadGlobalClassInfo(GC.getSpecialUnitInfo(), "CIV4SpecialUnitInfos", "Units", "Civ4SpecialUnitInfos/SpecialUnitInfos/SpecialUnitInfo", false);
 	LoadGlobalClassInfo(GC.getProjectInfo(), "CIV4ProjectInfo", "GameInfo", "Civ4ProjectInfo/ProjectInfos/ProjectInfo", true);
 	LoadGlobalClassInfo(GC.getCivicInfo(), "CIV4CivicInfos", "GameInfo", "Civ4CivicInfos/CivicInfos/CivicInfo", false, &CvDLLUtilityIFaceBase::createCivicInfoCacheObject);
+	// CivicCombatPercents of the promotions (added by Trait Workshop)
+	for (int iCivicPromotion = 0; iCivicPromotion < GC.getNumPromotionInfos(); ++iCivicPromotion)
+	{
+		GC.getPromotionInfo((PromotionTypes)iCivicPromotion).readCivicCombatTypes();
+	}
 	for (int i=0; i < GC.getNumTraitInfos(); ++i)
 	{
 		// Trait ImprovementYieldChanges, NoObsolescence/BuildingClasses and ConditionalFreeTraits (added by Trait Workshop):

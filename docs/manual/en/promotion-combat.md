@@ -173,6 +173,27 @@ All of these are percent (int). The war weariness against the opponent is in the
 
 For a flat change of the base strength by a resource, see `BonusAffinities` in `promotion.md`.
 
+### ConditionalCombat/CivicCombatPercents (v4)
+
+- Value: a list of `<CivicCombatPercent>`, each with `<CivicType>`, `<iCombatPercent>` and an optional `<bNotOwnCivic>`.
+- The combat strength changes by `iCombatPercent` percent in a fight with a unit of a civilization that has adopted the civic, both in attack and in defense.
+- With `bNotOwnCivic` 1, it does not work while you have adopted the same civic too (0 when left out).
+- All the entries that fit the opponent are added, and so are several promotions.
+- A civic that replaces another one (`ReplacedCivic`) counts as the civic it replaces.
+- It does not work against barbarians and units that hide their nationality.
+- To make an AI leader dislike the civic, write `DislikedCivics` of the leader as well.
+- Python: `CvPromotionInfo.getNumCivicCombats()`, `getCivicCombatCivic(i)`, `getCivicCombatPercent(i)`, `isCivicCombatNotOwnCivic(i)`, `CyUnit.getCivicCombatModifier(ePlayer)`.
+
+```xml
+<CivicCombatPercents>
+	<CivicCombatPercent>
+		<CivicType>CIVIC_HEREDITARY_RULE</CivicType>
+		<iCombatPercent>25</iCombatPercent>
+		<bNotOwnCivic>1</bNotOwnCivic>
+	</CivicCombatPercent>
+</CivicCombatPercents>
+```
+
 ## ConditionalCombat/Encirclement
 
 - Value: a node with `iSidePercent`, `iRearPercent` and `iMaxUnitsPerPlot` (all ints, optional).

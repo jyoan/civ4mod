@@ -470,6 +470,7 @@ public:
 	int getRevengeCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/iRevenge of the promotions. Exposed to Python
 	int getJustWarCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/iJustWar of the promotions (CvJustWar.cpp). Exposed to Python
 	int getTechGapCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/TechGap of the promotions. Exposed to Python
+	int getCivicCombatModifier(PlayerTypes ePlayer) const;	// added by Trait Workshop: ConditionalCombat/CivicCombatPercents of the promotions. Exposed to Python
 	int getRuleValue(TraitRuleTypes eRule) const;	// added by Trait Workshop: RuleChanges of the traits of the owner (CvRuleChanges.cpp)
 	bool isTacticLearned(TraitTypes eTactic) const;	// added by Trait Workshop: Commander of the traits (CvCommander.cpp)
 	void doStackSourcePromotion(bool bNewValue);	// added by Trait Workshop: bStackHeldOnly and Commander
@@ -999,6 +1000,7 @@ protected:
 	int m_iFacingSidePercent;
 	int m_iFacingRearPercent;
 	int m_iBonusCombatCount;	// added by Trait Workshop: promotions with BonusCombatPercents (not saved)
+	int m_iCivicCombatCount;	// added by Trait Workshop: promotions with CivicCombatPercents (not saved)
 	int m_iAttackFromPlotCount;	// added by Trait Workshop: promotions with AttackFromTerrains or AttackFromFeatures (not saved)
 	int m_iWarWearinessCombatPercent;		// added by Trait Workshop: sum over the promotions (not saved)
 	int m_iWarWearinessCombatMaxPercent;	// added by Trait Workshop: sum over the promotions (not saved)

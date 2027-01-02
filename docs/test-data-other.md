@@ -724,6 +724,11 @@
 - `PROMOTION_TEST_JUST_WAR`: 正戦の大義 1 つごとに戦闘力 +7%（`ConditionalCombat/iJustWar`）。社会制度「検証用社会制度（正戦）」の間、全戦闘ユニットに付く。
 - `PROMOTION_TEST_FACING`: 正面 +53%、真横 +7%、背後 −47%（`ConditionalCombat/Facing`）。社会制度「検証用社会制度（正面戦士）」の間、全戦闘ユニットに付く。名前は「不思議のダンジョン 風来のシレン」の敵から。
 
+## `PROMOTION_TEST_CIVIC_COMBAT`（社会制度の敵（検証用））
+
+- 2027-01-02。複製元なし。ボタンは戦闘術Ⅰ。兵科がないので、ゲームの中では取れない（自動テスト `civicCombat`・`textsCivicCombat` が直接与える）。
+- 世襲統治の文明との戦闘力 +20%（`bNotOwnCivic` 1）、神権政治の文明との戦闘力 +5%（`ConditionalCombat/CivicCombatPercents`）。
+
 ## `UNIT_TEST_STORM`（検証用の嵐）・`PROMOTION_TEST_AI_CONTROL`（検証用昇進（自動行動））・`SPELL_TEST_STORM`（検証用呪文（嵐））
 
 - 2026-12-24。`UNIT_GALLEY` を元に、戦闘力 100、移動力 4、`bOnlyDefensive`、`bRivalTerritory`、生産不可。絵とボタンは潜水艦。初期昇進は `PROMOTION_TEST_AI_CONTROL`（`bAIControl`）。

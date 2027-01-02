@@ -2800,6 +2800,15 @@
 		<Japanese>[ICON_BULLET]&#25216;&#34899;&#12398;&#24046;: %D1%%</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_COMBAT_PLOT_CIVIC_MOD</Tag>
+		<English>[ICON_BULLET]%D1%% vs. Civic of the Enemy</English>
+		<French>[ICON_BULLET]%D1%% vs. Civic of the Enemy</French>
+		<German>[ICON_BULLET]%D1%% vs. Civic of the Enemy</German>
+		<Italian>[ICON_BULLET]%D1%% vs. Civic of the Enemy</Italian>
+		<Spanish>[ICON_BULLET]%D1%% vs. Civic of the Enemy</Spanish>
+		<Japanese>[ICON_BULLET]&#30456;&#25163;&#12398;&#31038;&#20250;&#21046;&#24230;: %D1%%</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_COMBAT_PLOT_FLATLAND_MOD</Tag>
 		<English>[ICON_BULLET]%D1%% from Flat Land</English>
 		<French>[ICON_BULLET]%D1%% from Flat Land</French>

@@ -1258,6 +1258,58 @@ def coastalCombat(t):
 	yield 0
 
 
+def civicCombat(t):
+	"""ConditionalCombat/CivicCombatPercents of a promotion: +20 % against Hereditary Rule, not while the owner has it too, and +5 % against
+	Theocracy"""
+	ePromotion = findType('PROMOTION_TEST_CIVIC_COMBAT')
+	pField = CyMap().plot(10, 2)
+	pUnit = addUnit(MANSA, 'UNIT_AXEMAN', 10, 2)
+	pEnemy = addUnit(INDIA, 'UNIT_AXEMAN', 11, 2)
+	iBase = gc.getUnitInfo(pUnit.getUnitType()).getCombat() * 100
+	for iPlayer in (MANSA, INDIA):
+		t.adopt(iPlayer, 'CIVIC_DESPOTISM')
+		t.adopt(iPlayer, 'CIVIC_PAGANISM')
+	(iPlain, iEnemyPlain) = (pUnit.maxCombatStr(pField, pEnemy), pEnemy.maxCombatStr(pEnemy.plot(), pUnit))
+	def values():
+		return (pUnit.getCivicCombatModifier(INDIA), pEnemy.getCivicCombatModifier(MANSA))
+	t.adopt(INDIA, 'CIVIC_HEREDITARY_RULE')
+	t.check('without the promotion', values(), (0, 0))
+	pUnit.setHasPromotion(ePromotion, True)
+	t.check('against Hereditary Rule', values(), (20, 0))
+	t.check('the strength of a defender with it and without it', (pUnit.maxCombatStr(pField, pEnemy), iPlain), (iPlain + iBase / 5, iPlain))
+	t.check('the strength of a defender attacked by it', pEnemy.maxCombatStr(pEnemy.plot(), pUnit) < iEnemyPlain, True)
+	t.adopt(MANSA, 'CIVIC_HEREDITARY_RULE')
+	t.check('the owner has Hereditary Rule too', values(), (0, 0))
+	t.check('the strength of the defender now', pUnit.maxCombatStr(pField, pEnemy), iPlain)
+	t.adopt(MANSA, 'CIVIC_DESPOTISM')
+	t.adopt(INDIA, 'CIVIC_THEOCRACY')
+	t.check('against Hereditary Rule and Theocracy', values(), (25, 0))
+	t.adopt(MANSA, 'CIVIC_THEOCRACY')
+	t.check('the owner has Theocracy too, without bNotOwnCivic', values(), (25, 0))
+	t.adopt(INDIA, 'CIVIC_TEST_HEREDITARY_RULE')
+	eReplaced = gc.getCivicInfo(findType('CIVIC_TEST_HEREDITARY_RULE')).getReplacedCivic()
+	t.check('against a civic that replaces Hereditary Rule', (eReplaced, values()), (findType('CIVIC_HEREDITARY_RULE'), (25, 0)))
+	t.adopt(INDIA, 'CIVIC_DESPOTISM')
+	t.check('India has left it', values(), (5, 0))
+	t.adopt(INDIA, 'CIVIC_HEREDITARY_RULE')
+	t.adopt(gc.getBARBARIAN_PLAYER(), 'CIVIC_HEREDITARY_RULE')
+	t.check('the barbarians have no government', pUnit.getCivicCombatModifier(gc.getBARBARIAN_PLAYER()), 0)
+	# A ship under no flag
+	makeSea()
+	pShip = addUnit(MANSA, 'UNIT_FRIGATE', 5, 12)
+	aEnemies = [addUnit(INDIA, szUnit, x, 12) for (szUnit, x) in (('UNIT_FRIGATE', 4), ('UNIT_PRIVATEER', 6))]
+	aiPlain = [pShip.maxCombatStr(pShip.plot(), pOther) for pOther in aEnemies]
+	pShip.setHasPromotion(ePromotion, True)
+	t.check('a ship against a frigate and against a privateer, in % of its strength',
+		[(pShip.maxCombatStr(pShip.plot(), pOther) - iOther) / gc.getUnitInfo(pShip.getUnitType()).getCombat() for (pOther, iOther) in zip(aEnemies, aiPlain)], [25, 0])
+	(iUnit, iEnemy) = (pUnit.getID(), pEnemy.getID())
+	yield RELOAD
+	(pUnit, pEnemy) = (gc.getPlayer(MANSA).getUnit(iUnit), gc.getPlayer(INDIA).getUnit(iEnemy))
+	t.check('after a load', values(), (25, 0))
+	pUnit.setHasPromotion(ePromotion, False)
+	t.check('the promotion is gone', values(), (0, 0))
+
+
 def shipwreck(t):
 	"""Shipwreck of a promotion: the cargo of a lost ship washes ashore within 2 tiles with half of its health and no moves left, and dies on the
 	ocean. Without the promotion it dies everywhere"""
@@ -3333,7 +3385,7 @@ CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProdu
 	settledScientist, improvementWeight, ruleChanges, foodProduction, techShare, techShareFriends, freshWater, freeCitizens,
 	greatPeoplePool, timeZones, seaZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
 	provokeWar, nonAggression, submission, buyCity, submissionDemand, learnUniques, stackUniques, stackBuildings, vassalState,
-	pythonApi, coastalCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
+	pythonApi, coastalCombat, civicCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
 	settlerShip, followBorders, commander,
 	combatLevel, combatLevelActions, oldNames, escort, startBiasLatitude, outpost, claimsPlot, outpostAI, attractImmigrants, warEffort, liberateAI, agenda,
 	tradeCulture, keepTradeRoutes, transitTrade, presence, presenceAI, noGrantedExperience, naturalSpread, cultureVictory, cultureBank, labors, newBasicTraits, wasdCamera]

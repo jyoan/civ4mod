@@ -537,6 +537,7 @@ void CvPromotionInfo::readTraitWorkshop(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iBuildingCombatMaxPercent, "iBuildingCombatMaxPercent", -1);
 		readTypeStringValueList(pXML, "BonusCombatPercents", "BonusCombatPercent", "BonusType", "iCombatPercent", m_aszBonusCombatTypes, m_aiBonusCombatValues);
 		pXML->GetChildXmlValByName(&m_iBonusCombatMaxPercent, "iBonusCombatMaxPercent");
+		readCivicCombats(pXML);
 		pXML->GetChildXmlValByName(&m_iWarWearinessCombatPercent, "iWarWeariness");
 		pXML->GetChildXmlValByName(&m_iWarWearinessCombatMaxPercent, "iWarWearinessMax");
 		m_iWarWearinessCombatMaxPercent = std::max(0, m_iWarWearinessCombatMaxPercent);	// -1: no limit, as 0. The limits are added up
@@ -1147,11 +1148,29 @@ void CvPromotionInfo::readTraitWorkshop(FDataStreamBase* stream, uint uiClassFla
 		stream->Read(&m_iFreeXPTurns);
 		readPresences(stream);
 	}
+
+	// uiFlag < 50: cache written before ConditionalCombat/CivicCombatPercents existed. The types are strings: readCivicCombatTypes() finds them
+	m_aszCivicCombatCivics.clear();
+	m_aiCivicCombatPercent.clear();
+	m_aiCivicCombatNotOwnCivic.clear();
+	if (uiFlag > 49)
+	{
+		CvString szCivic;
+		int iCivicCombat;
+
+		readPrereqOrTraits(stream, m_aiCivicCombatPercent);
+		readPrereqOrTraits(stream, m_aiCivicCombatNotOwnCivic);
+		for (iCivicCombat = 0; iCivicCombat < (int)m_aiCivicCombatPercent.size(); iCivicCombat++)
+		{
+			stream->ReadString(szCivic);
+			m_aszCivicCombatCivics.push_back(szCivic);
+		}
+	}
 }
 
 void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 {
-	uint uiFlag=49;	// 49: FreeXP/iTurns and Presences, 48: Description, Bonuses, iMinPlots, iMinReligions and PrereqAndTraits in the Actions, 47: iCombatLevel in the Actions, 46: bDefensivePact in the Actions, 45: BarbarianExperience, 44: ConditionalCombat/Facing, 43:ConditionalCombat/iJustWar, 42: ConditionalCombat/iCoastal and bAIControl, 41: LeaderType and iMaxPopulation in the Actions, 40: iFlatlandWithdrawal, 39: iBarbarianCombatPercent, iBarbarianCapturePercent and CapturePrereqTech, bOutmatched and bInvaded in the Actions, 38: iFlatlandCombatPercent, 37: iAIValue of the Actions, 36: iAIWeight, 35: CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser, 34: iCombatPercentForeignTerritory, 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
+	uint uiFlag=50;	// 50: ConditionalCombat/CivicCombatPercents, 49: FreeXP/iTurns and Presences, 48: Description, Bonuses, iMinPlots, iMinReligions and PrereqAndTraits in the Actions, 47: iCombatLevel in the Actions, 46: bDefensivePact in the Actions, 45: BarbarianExperience, 44: ConditionalCombat/Facing, 43:ConditionalCombat/iJustWar, 42: ConditionalCombat/iCoastal and bAIControl, 41: LeaderType and iMaxPopulation in the Actions, 40: iFlatlandWithdrawal, 39: iBarbarianCombatPercent, iBarbarianCapturePercent and CapturePrereqTech, bOutmatched and bInvaded in the Actions, 38: iFlatlandCombatPercent, 37: iAIValue of the Actions, 36: iAIWeight, 35: CostCommercePercents, iExperiencePercent, iStealCount, bUpgradeToLoser, 34: iCombatPercentForeignTerritory, 33: CvUnitEvents (the Python hooks and the Actions), 32: Shipwreck, 31: ConditionalCombat/TechGap, 30: Construction, 29: iConqueredCityAttack, 12: BonusAffinities, 13: iCombatPercentOverseas, 14: iOtherReligionCombatPercent, iStateReligionCityAttack, 15: bRivalTerritory, 16: Python hooks, 17: bRiverNavigation, bFreeEmbark, bPillageNoMoveCost, iPillageHealPercent, 18: iPillageExperience, 19: BuildingCombatPercents, iBuildingCombatMaxPercent, 20: Encirclement, 21: iGoldenAgeAdvantageCombatPercent, 22: AttackFromTerrains, AttackFromFeatures, BonusCombatPercents, iBonusCombatMaxPercent, iWarWearinessCombatPercent, iWarWearinessCombatMaxPercent, iStrongerEnemyCombatPercent, 23: iCombatGoldPerStrength, bRiverAttack, 24: iFormerMasterCombatPercent, 25: bForcedLabor, 26: iRevengeCombatPercent, iDefenseCombatPercent, 27: AttitudeCombatPercents, 28: iAnarchyCombatPercent, iGoldenAgeCombatPercent (added by Trait Workshop)
 	stream->Write(uiFlag);		// flag of the block
 
 	stream->Write(m_iExpireChance);
@@ -1287,6 +1306,12 @@ void CvPromotionInfo::writeTraitWorkshop(FDataStreamBase* stream)
 	stream->Write(m_bBarbarianGreatGeneral);
 	stream->Write(m_iFreeXPTurns);
 	writePresences(stream);
+	writePrereqOrTraits(stream, m_aiCivicCombatPercent);
+	writePrereqOrTraits(stream, m_aiCivicCombatNotOwnCivic);
+	for (int iCivicCombat = 0; iCivicCombat < (int)m_aszCivicCombatCivics.size(); iCivicCombat++)
+	{
+		stream->WriteString(m_aszCivicCombatCivics[iCivicCombat]);
+	}
 }
 
 // --- CvUnitInfo

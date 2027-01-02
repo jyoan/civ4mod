@@ -260,6 +260,22 @@
 - キャッシュの形式: `CvPromotionInfo` `uiFlag=43`
 - 検証: `PROMOTION_TEST_JUST_WAR`
 
+### `PromotionInfo/ConditionalCombat/CivicCombatPercents`（`CivicType`・`iCombatPercent`・`bNotOwnCivic`）
+
+- ファイル: `CIV4PromotionInfos.xml`（`iBonusCombatMaxPercent` の次）
+- 2027-01-02（クロムウェル。v4）。その社会制度を採用しているプレイヤーのユニットとの戦闘力 %。攻撃・防御のどちらでも効く。
+- `<CivicCombatPercent>` を何個でも書ける。当てはまる項目（区分が違う社会制度、複数の昇進）は足す。上限はない。
+- `bNotOwnCivic`（省略時 0）: 1 なら、持ち主も同じ社会制度を採用している間は効かない。
+- `ReplacedCivic` で置き換えた社会制度も、元の社会制度と同じに数える（相手も持ち主も。`CvPlayer::isCivicOrReplacing`）。
+- 戦闘のたびに調べる（`CvUnit::getCivicCombatModifier`）ので、革命のとたんに変わる。AI の勝率の計算も同じ関数を通る。
+- 蛮族には効かない。国籍を隠したユニットは蛮族として扱われるので、その相手にも効かない（`getCombatOwner`）。
+- 指導者の `DislikedCivics`（AI の態度と採用のしやすさ。`building-civ.md`）とは別。両方ほしければ両方に書く。
+- 社会制度は昇進の `readPass3()` より後に読み込まれるので、名前は文字列のまま持ち（キャッシュにも文字列で書く）、`readCivicCombatTypes()` で番号に変える。見つからない社会制度の項目は捨てる。
+- 勝率の内訳に `TXT_KEY_COMBAT_PLOT_CIVIC_MOD`（「相手の社会制度: +20%」）、昇進の説明に `TXT_KEY_PROMOTION_CIVIC_COMBAT`・`TXT_KEY_PROMOTION_CIVIC_COMBAT_NOT_OWN`。
+- Python は `CvPromotionInfo.getNumCivicCombats()`・`getCivicCombatCivic(i)`・`getCivicCombatPercent(i)`・`isCivicCombatNotOwnCivic(i)`、`CyUnit.getCivicCombatModifier(ePlayer)`。
+- キャッシュの形式: `CvPromotionInfo` `uiFlag=50`
+- 検証: `PROMOTION_TEST_CIVIC_COMBAT`（自動テスト `civicCombat`・`textsCivicCombat`）
+
 ### `PromotionInfo/ConditionalCombat/TechGap`（`iPerTech`・`iPerTechCost`・`iMax`）
 
 - ファイル: `CIV4PromotionInfos.xml`

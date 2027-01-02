@@ -701,6 +701,14 @@ public:
 	int getBonusCombatPercent(int iBonus) const;			// Exposed to Python
 	int getBonusCombatMaxPercent() const;					// Exposed to Python
 	bool isBonusCombat() const;								// has BonusCombatPercents
+	// ConditionalCombat/CivicCombatPercents (added by Trait Workshop): combat % against the players with the civic (or one that replaces
+	// it). bNotOwnCivic: not while the owner of the unit has the civic too
+	int getNumCivicCombats() const;							// Exposed to Python
+	int getCivicCombatCivic(int iIndex) const;				// Exposed to Python
+	int getCivicCombatPercent(int iIndex) const;			// Exposed to Python
+	bool isCivicCombatNotOwnCivic(int iIndex) const;		// Exposed to Python
+	bool isCivicCombat() const;								// has CivicCombatPercents
+	void readCivicCombatTypes();							// after the civics are loaded
 	// iWarWearinessCombatPercent (added by Trait Workshop): combat % against a player, as a % of the percent of unhappiness the war
 	// weariness against it would cause; iWarWearinessCombatMaxPercent caps it (0: no cap)
 	int getWarWearinessCombatPercent() const;				// Exposed to Python
@@ -909,6 +917,11 @@ protected:
 	std::vector<CvString> m_aszBonusCombatTypes;	// as strings until readPass3()
 	std::vector<int> m_aiBonusCombatValues;
 	int m_iBonusCombatMaxPercent;
+	void readCivicCombats(CvXMLLoadUtility* pXML);	// added by Trait Workshop
+	std::vector<CvString> m_aszCivicCombatCivics;	// CivicCombatPercents (added by Trait Workshop): kept as strings, also in the cache
+	std::vector<int> m_aiCivicCombatCivic;	// from readCivicCombatTypes()
+	std::vector<int> m_aiCivicCombatPercent;
+	std::vector<int> m_aiCivicCombatNotOwnCivic;
 	int m_iWarWearinessCombatPercent;		// added by Trait Workshop
 	int m_iWarWearinessCombatMaxPercent;	// added by Trait Workshop
 	int m_iStrongerEnemyCombatPercent;		// added by Trait Workshop

@@ -1077,6 +1077,7 @@ void CvUnit::resetTraitWorkshop()
 	m_iFacingSidePercent = 0;
 	m_iFacingRearPercent = 0;
 	m_iBonusCombatCount = 0;
+	m_iCivicCombatCount = 0;
 	m_iAttackFromPlotCount = 0;
 	m_iWarWearinessCombatPercent = 0;
 	m_iWarWearinessCombatMaxPercent = 0;

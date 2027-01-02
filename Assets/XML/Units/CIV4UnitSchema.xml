@@ -594,6 +594,15 @@
 		<element type="BonusCombatPercent" minOccurs="0" maxOccurs="*"/>
 	</ElementType>
 	<ElementType name="iBonusCombatMaxPercent" content="textOnly" dt:type="int"/>
+	<ElementType name="bNotOwnCivic" content="textOnly" dt:type="boolean"/>
+	<ElementType name="CivicCombatPercent" content="eltOnly">
+		<element type="CivicType"/>
+		<element type="iCombatPercent"/>
+		<element type="bNotOwnCivic" minOccurs="0"/>
+	</ElementType>
+	<ElementType name="CivicCombatPercents" content="eltOnly">
+		<element type="CivicCombatPercent" minOccurs="0" maxOccurs="*"/>
+	</ElementType>
 	<ElementType name="iWarWeariness" content="textOnly" dt:type="int"/>
 	<ElementType name="iWarWearinessMax" content="textOnly" dt:type="int"/>
 	<ElementType name="iStrongerEnemy" content="textOnly" dt:type="int"/>
@@ -1511,6 +1520,7 @@
 		<element type="iBuildingCombatMaxPercent" minOccurs="0"/>
 		<element type="BonusCombatPercents" minOccurs="0"/>
 		<element type="iBonusCombatMaxPercent" minOccurs="0"/>
+		<element type="CivicCombatPercents" minOccurs="0"/>
 		<element type="iWarWeariness" minOccurs="0"/>
 		<element type="iWarWearinessMax" minOccurs="0"/>
 	</ElementType>
