@@ -7012,7 +7012,9 @@ bool CvUnitAI::AI_groupMergeRange(UnitAITypes eUnitAI, int iMaxRange, bool bBigg
 		{
 			CvPlot* pLoopPlot = plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iDX, iDY);
 			
-			if (pLoopPlot != NULL && pLoopPlot->getArea() == pPlot->getArea())
+			// No friend on another plot with a visible enemy, as in AI_group (added by Trait Workshop): the unit cannot move there without an attack,
+			// and tried it again in every slice, so the turn did not end
+			if (pLoopPlot != NULL && pLoopPlot->getArea() == pPlot->getArea() && (pLoopPlot == pPlot || !(pLoopPlot->isVisibleEnemyUnit(this))))
 			{
 				CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
 				while (pUnitNode != NULL)

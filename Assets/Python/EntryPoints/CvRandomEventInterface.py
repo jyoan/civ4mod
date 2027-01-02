@@ -3967,6 +3967,8 @@ def canTriggerImmigrantCity(argsList):
 	if (city.getCommerceRateTimes100(CommerceTypes.COMMERCE_CULTURE) < 5500):
 		return false
 
+	return true	# added by Trait Workshop: BtS returned nothing, and the DLL read an undefined value
+
 ####### Controversial Philosopher ######
 
 def canTriggerControversialPhilosopherCity(argsList):

@@ -7,6 +7,7 @@
 
 import math
 import re
+import time
 import CvCameraTurn
 from CvPythonExtensions import *
 from CvAutoTest import findType, RELOAD, RESTART
@@ -3613,6 +3614,61 @@ def cameraTurn(t):
 	t.check('the icons follow another script', state(), (0, 0))
 
 
+def mergeWithEnemy(t):
+	"""A turn of the AI ends although a friend it could join shares its plot with a visible enemy (CvUnitAI::AI_groupMergeRange). In BtS the
+	unit tried to go there without end. A unit that cannot fight does not push the enemies off the plot when it is put there, as others do"""
+	noOtherWars((INDIA, MANSA))
+	declareWar(MANSA, INDIA)
+	pMansa = gc.getPlayer(MANSA)
+	pCapital = pMansa.getCapitalCity()
+	def free(pPlot):
+		return (not pPlot.isNone() and not pPlot.isWater() and not pPlot.isPeak() and not pPlot.isHills() and not pPlot.isOwned()
+			and pPlot.getNumUnits() == 0 and pPlot.getFeatureType() == -1 and not pPlot.isGoody() and pPlot.getArea() == pCapital.plot().getArea())
+	aPairs = []
+	for i in range(CyMap().numPlots()):
+		pPlot = CyMap().plotByIndex(i)
+		iDistance = plotDistance(pPlot.getX(), pPlot.getY(), pCapital.getX(), pCapital.getY())
+		if iDistance >= 3 and free(pPlot):
+			aPairs += [(iDistance, pPlot.getX(), pPlot.getY(), p.getX(), p.getY()) for p in aroundPlots(pPlot) if free(p)]
+	(iDistance, iX, iY, iFriendX, iFriendY) = min(aPairs)
+	iUnit = pMansa.initUnit(findType('UNIT_AXEMAN'), iX, iY, UnitAITypes.UNITAI_ATTACK_CITY, DirectionTypes.DIRECTION_SOUTH).getID()
+	pEnemy = addUnit(INDIA, 'UNIT_WARRIOR', iFriendX, iFriendY)
+	pFriend = pMansa.initUnit(findType('UNIT_WORKER'), iFriendX, iFriendY, UnitAITypes.UNITAI_ATTACK_CITY, DirectionTypes.DIRECTION_SOUTH)
+	for pUnit in (pEnemy, pFriend):
+		pUnit.setImmobileTimer(5)
+	iEnemy = pEnemy.getID()
+	pPlot = CyMap().plot(iFriendX, iFriendY)
+	t.check('owners of the units on the plot', [pPlot.getUnit(i).getOwner() for i in range(pPlot.getNumUnits())], [INDIA, MANSA])
+	iTurn = gc.getGame().getGameTurn() + 1
+	runner = t.runner
+	runner.keepBusy()
+	CyMessageControl().sendTurnComplete()
+	fEnd = time.clock() + 10.0
+	while not runner.isHumanTurn(iTurn) and time.clock() < fEnd:
+		yield 0
+	t.check('the turn of the AI has ended within 10 seconds', runner.isHumanTurn(iTurn), True)
+	if not runner.isHumanTurn(iTurn):
+		gc.getPlayer(INDIA).getUnit(iEnemy).kill(False, -1)		# the game goes on for the next case
+		for iSlices in runner.waitFor('turn %d' % iTurn, lambda: runner.isHumanTurn(iTurn)):
+			yield iSlices
+
+
+def immigrantsEvent(t):
+	'The condition of the event EVENTTRIGGER_IMMIGRANTS says yes: in BtS its function ended without a value, and the DLL read an undefined one'
+	import CvRandomEventInterface
+	pCity = gc.getPlayer(HUMAN).getCapitalCity()
+	def state():
+		return CvRandomEventInterface.canTriggerImmigrantCity((findType('EVENTTRIGGER_IMMIGRANTS'), HUMAN, pCity.getID()))
+	t.check('little culture', bool(state()), False)
+	pCity.changeExtraHappiness(20)
+	pCity.changeExtraHealth(20)
+	pCity.setBuildingCommerceChange(findType('BUILDINGCLASS_PALACE'), CommerceTypes.COMMERCE_CULTURE, 60)
+	yield 0
+	t.check('happy, healthy, 55 culture or more', (pCity.happyLevel() - pCity.unhappyLevel(0) >= 1, pCity.goodHealth() - pCity.badHealth(True) >= 1,
+		pCity.getCommerceRateTimes100(CommerceTypes.COMMERCE_CULTURE) >= 5500), (True, True, True))
+	t.check('the event can come', state(), True)
+
+
 CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProduction, improvementSpecialists,
 	settledScientist, improvementWeight, ruleChanges, foodProduction, techShare, techShareFriends, freshWater, freeCitizens,
 	greatPeoplePool, timeZones, seaZones, buildingEras, facing, withdrawal, lastStand, barbarianFights, justWar, justWarAttitude,
@@ -3620,4 +3676,5 @@ CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProdu
 	pythonApi, coastalCombat, civicCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
 	settlerShip, followBorders, commander,
 	combatLevel, combatLevelActions, oldNames, escort, startBiasLatitude, outpost, claimsPlot, outpostAI, attractImmigrants, warEffort, liberateAI, agenda,
-	tradeCulture, keepTradeRoutes, transitTrade, incomingTradeRoutes, presence, presenceAI, noGrantedExperience, naturalSpread, cultureVictory, cultureBank, labors, newBasicTraits, wasdCamera, cameraTurn, extraTrainedUnits]
+	tradeCulture, keepTradeRoutes, transitTrade, incomingTradeRoutes, presence, presenceAI, noGrantedExperience, naturalSpread, cultureVictory, cultureBank, labors, newBasicTraits, wasdCamera, cameraTurn, extraTrainedUnits, mergeWithEnemy,
+	immigrantsEvent]
