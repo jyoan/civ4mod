@@ -181,6 +181,21 @@ static void appendTransitTradeLines(CvWStringBuffer& szHelpString, const CvTrait
 	}
 }
 
+// IncomingTradeRoutes (added by Trait Workshop): which cities the others choose first, and the gold of their trade routes to ours with its limit
+static void appendIncomingTradeRoutesLines(CvWStringBuffer& szHelpString, const CvTraitInfo& kTrait)
+{
+	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_INCOMING_TRADE_ROUTES_PREFERRED", kTrait.isIncomingTradeRoutesPreferred());
+
+	if (kTrait.getIncomingTradeRoutePercent() > 0)
+	{
+		appendTraitLine(szHelpString, gDLL->getText("TXT_KEY_TRAIT_INCOMING_TRADE_ROUTES_GOLD", kTrait.getIncomingTradeRoutePercent()));
+		if (kTrait.getIncomingTradeMaxGold() >= 0)
+		{
+			appendTraitLine(szHelpString, CvWString(L"  ") + gDLL->getText("TXT_KEY_TRAIT_TRANSIT_TRADE_MAX_GOLD", kTrait.getIncomingTradeMaxGold()));
+		}
+	}
+}
+
 // TechShare (added by Trait Workshop): the text of the Internet, or the attitude the leaders need, then the limit per turn
 static void appendTechShareLines(CvWStringBuffer& szHelpString, const CvTraitInfo& kTrait)
 {
@@ -2358,6 +2373,7 @@ void CvGameTextMgr::parseTraitCounterpartEffects(CvWStringBuffer& szHelpString, 
 	appendTraitValueLine(szHelpString, "TXT_KEY_TRAIT_TRADE_ROUTE_CULTURE_TO_CAPITAL", kTrait.getTradeRouteCultureToCapitalPercent());
 	appendTraitFlagLine(szHelpString, "TXT_KEY_TRAIT_KEEP_TRADE_ROUTES_DURING_WAR", kTrait.isKeepTradeRoutesDuringWar());
 	appendTransitTradeLines(szHelpString, kTrait);	// TransitTrade
+	appendIncomingTradeRoutesLines(szHelpString, kTrait);	// IncomingTradeRoutes
 	appendTraitValueLine(szHelpString, "TXT_KEY_BUILDING_DEFENSE_MOD_ALL_CITIES", kTrait.getAllCityDefense());
 
 	if (kTrait.getBombardDefense() != 0)

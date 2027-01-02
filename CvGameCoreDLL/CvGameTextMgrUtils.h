@@ -29,6 +29,8 @@ CvWString formatHundredths(int iValue);
 // trade route of the city, and that of the culture of the capital
 void appendTradeRouteCultureToCapital(CvWStringBuffer& szBuffer, const CvCity* pCity, const CvCity* pOtherCity);
 void appendTradeRouteCultureIncome(CvWStringBuffer& szBuffer, const CvCity* pCity);
+// IncomingTradeRoutes/bPreferred of the traits (added by Trait Workshop): why the city chose that other city for a trade route
+void appendPreferredTradeRoute(CvWStringBuffer& szBuffer, const CvCity* pCity, const CvCity* pOtherCity);
 // The line of FoodProduction of a trait or a civic: "Surplus food also goes into World Wonders" (added by Trait Workshop); empty without it
 CvWString getFoodProductionText(const FoodProductionItems& kItems);
 

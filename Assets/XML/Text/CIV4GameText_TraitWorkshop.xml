@@ -310,6 +310,15 @@
 		<Japanese>&#20013;&#32153;&#20132;&#26131;</Japanese>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_FINANCIAL_ADVISOR_INCOMING_TRADE</Tag>
+		<English>Trade Routes of Others</English>
+		<French>Trade Routes of Others</French>
+		<German>Trade Routes of Others</German>
+		<Italian>Trade Routes of Others</Italian>
+		<Spanish>Trade Routes of Others</Spanish>
+		<Japanese>&#22806;&#22269;&#12363;&#12425;&#12398;&#20132;&#26131;&#36335;</Japanese>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_BUILDING_PER_CITY_WORLD_WONDER</Tag>
 		<English>Per World Wonder in the city</English>
 		<French>Per World Wonder in the city</French>

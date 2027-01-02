@@ -482,6 +482,20 @@
 - 財務担当相の収入に「中継交易」の行（`TXT_KEY_FINANCIAL_ADVISOR_TRANSIT_TRADE`）。説明文 `TXT_KEY_TRAIT_TRANSIT_TRADE_GOLD`・`_MAX_GOLD`・`_BONUSES`・`_MAX_BONUSES`。
 - Python: `CvTraitInfo.isTransitTrade()`・`getTransitTradeRoutePercent()`・`getTransitTradeMaxGold()`・`isTransitTradeSupplyBonuses()`・`getTransitTradeMaxBonuses()`、`CyPlayer.getTransitTradeGold()`・`getTransitBonus(eBonus)`
 
+## `TraitInfo/IncomingTradeRoutes`（`bPreferred`・`iTradeRoutePercent`・`iMaxGold`）
+
+- ファイル: `CIV4TraitInfos.xml`。コードは `CvTradeRoutes.cpp`
+- 2027-01-02（クロムウェルの「航海法」のため）。ほかのチームの都市から自分の都市への交易路に効く。BtS では交易路の収入は選んだ側の都市だけに入るので、`bPreferred` だけでは持ち主の得にならない。2 つの働きは別々に使える。
+  - `bPreferred`: 自分と交易できる文明の都市は、ほかの外国の都市に向けた交易路を、空いている自分の都市に向け直す（`CvCity::preferTradeCities`。`updateTradeRoutes` が収入の順に選んだあと）。収入の少ない交易路から替える。国内（同じチーム）の交易路と、ほかの `bPreferred` の持ち主との交易路はそのまま
+  - `iTradeRoutePercent`: ほかの文明が、自分の都市への交易路から毎ターン得る商業のこの % を、金銭で得る。相手は失わない。`iMaxGold`: 1 ターンの上限（省略か -1 で上限なし）
+- 1 つの都市が、同じ相手プレイヤーの交易路に 2 回入ることはない（BtS）ので、1 人の相手から向く交易路は自分の都市の数まで。
+- 交易できる（`canHaveTradeRoutesWith`）のは、国境開放か自由貿易の決議があり、どちらも `bNoForeignTrade` でない間。蛮族は数えない。
+- 志向を得たとき・失ったときに、全プレイヤーの交易路を選び直す（`changeFreeTraitCount`）。金銭は `TransitTrade` と同じときに数え直す（`updateTransitTrade`）。値は `CvPlayer` のブロックに保存する（`uiFlag` 23）。
+- 複数の志向: 志向ごとに上限をかけて足す。
+- AI: 外国との交易路が作れない社会制度（`bNoForeignTrade`。重商主義）の価値から、今の金銭の 2 倍を引く（`AI_civicValue`。`TransitTrade` の金銭も同じ）。国境開放の判断は変えないので、AI の指導者に持たせるときは `OpenBordersRefuseAttitudeThreshold` も見る。
+- 選ぶ側の都市画面の交易路の説明に、理由の行（`TXT_KEY_TRADE_ROUTE_PREFERRED`）。財務担当相の収入に「外国からの交易路」の行（`TXT_KEY_FINANCIAL_ADVISOR_INCOMING_TRADE`）。説明文 `TXT_KEY_TRAIT_INCOMING_TRADE_ROUTES_PREFERRED`・`_GOLD`、上限は `TXT_KEY_TRAIT_TRANSIT_TRADE_MAX_GOLD`。
+- Python: `CvTraitInfo.isIncomingTradeRoutesPreferred()`・`getIncomingTradeRoutePercent()`・`getIncomingTradeMaxGold()`、`CyPlayer.getIncomingTradeGold()`
+
 ## `TraitInfo/iLargestCityHappiness`、`iHappyPerMilitaryUnit`、`bNoUnhealthyPopulation`、`bBuildingOnlyHealthy`、`iFoodKept`
 
 - ファイル: `CIV4TraitInfos.xml`

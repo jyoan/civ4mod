@@ -13904,6 +13904,7 @@ void CvGameTextMgr::setTradeRouteHelp(CvWStringBuffer &szBuffer, int iRoute, CvC
 				szBuffer.append(gDLL->getText("TXT_KEY_TRADE_ROUTE_CULTURE", szCulture.GetCString()));
 			}
 			appendTradeRouteCultureToCapital(szBuffer, pCity, pOtherCity);	// iTradeRouteCultureToCapitalPercent of the traits (added by Trait Workshop)
+			appendPreferredTradeRoute(szBuffer, pCity, pOtherCity);	// IncomingTradeRoutes of the traits (added by Trait Workshop)
 		}
 	}
 }

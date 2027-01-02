@@ -230,7 +230,10 @@ def textsTradeAndReligion(t):
 			('TRAIT_TEST_TRANSIT_TRADE', 'TXT_KEY_TRAIT_TRANSIT_TRADE_GOLD', (50, )),
 			('TRAIT_TEST_TRANSIT_TRADE', 'TXT_KEY_TRAIT_TRANSIT_TRADE_BONUSES', ()),
 			('TRAIT_TEST_TRANSIT_TRADE', 'TXT_KEY_TRAIT_TRANSIT_TRADE_MAX_BONUSES', (1, )),
-			('TRAIT_TEST_TRANSIT_TRADE_LIMITS', 'TXT_KEY_TRAIT_TRANSIT_TRADE_MAX_GOLD', (1, ))):
+			('TRAIT_TEST_TRANSIT_TRADE_LIMITS', 'TXT_KEY_TRAIT_TRANSIT_TRADE_MAX_GOLD', (1, )),
+			('TRAIT_TEST_INCOMING_TRADE', 'TXT_KEY_TRAIT_INCOMING_TRADE_ROUTES_PREFERRED', ()),
+			('TRAIT_TEST_INCOMING_TRADE', 'TXT_KEY_TRAIT_INCOMING_TRADE_ROUTES_GOLD', (50, )),
+			('TRAIT_TEST_INCOMING_TRADE_LIMIT', 'TXT_KEY_TRAIT_TRANSIT_TRADE_MAX_GOLD', (1, ))):
 		szHelp = re.sub(u'<[^>]*>', u'', texts.parseTraits(findType(szTrait), -1, False))
 		says(t, 'the help of ' + szTrait, szHelp, szKey, tArgs)
 	roadToIndia()
@@ -245,6 +248,10 @@ def textsTradeAndReligion(t):
 	says(t, 'the trade route without the trait', overWidget(WidgetTypes.WIDGET_HELP_TRADE_ROUTE_CITY, 0), 'TXT_KEY_TRADE_ROUTE_CULTURE', tCulture, False)
 	giveTrait(HUMAN, 'TRAIT_TEST_TRADE_CULTURE')
 	says(t, 'the trade route', overWidget(WidgetTypes.WIDGET_HELP_TRADE_ROUTE_CITY, 0), 'TXT_KEY_TRADE_ROUTE_CULTURE', tCulture)
+	tPreferred = (gc.getTraitInfo(findType('TRAIT_TEST_INCOMING_TRADE')).getDescription(), gc.getPlayer(INDIA).getCivilizationShortDescription(0))
+	says(t, 'the trade route to India', overWidget(WidgetTypes.WIDGET_HELP_TRADE_ROUTE_CITY, 0), 'TXT_KEY_TRADE_ROUTE_PREFERRED', tPreferred, False)
+	giveTrait(INDIA, 'TRAIT_TEST_INCOMING_TRADE')
+	says(t, 'the trade route to India, which has IncomingTradeRoutes', overWidget(WidgetTypes.WIDGET_HELP_TRADE_ROUTE_CITY, 0), 'TXT_KEY_TRADE_ROUTE_PREFERRED', tPreferred)
 	yield closeCity(t)
 
 

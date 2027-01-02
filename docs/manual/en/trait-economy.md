@@ -481,6 +481,30 @@ The player gains from the trade between two other civilizations when it can trad
 </TransitTrade>
 ```
 
+### TraitInfo/IncomingTradeRoutes (v4)
+
+The trade routes of the cities of other civilizations to the cities of the player. In the base game only the city that chooses a partner gets the income of the route.
+
+| Tag | Value | Meaning |
+|---|---|---|
+| `bPreferred` | boolean | The cities of a civilization that can trade with you (open borders, and nobody has Mercantilism) give their foreign trade routes to your cities before those of anyone else. Their routes inside their own country do not change. |
+| `iTradeRoutePercent` | int (%) | This share of the commerce that other civilizations make each turn from their trade routes to your cities comes as gold. They lose nothing. |
+| `iMaxGold` | int | The most gold of this kind in one turn. No limit when left out or -1. |
+
+- A city is on one trade route of each other civilization at most. When you have too few cities, the other routes stay with other civilizations.
+- `bPreferred` alone does not bring you any income: use it together with `iTradeRoutePercent`.
+- The routes change when the other civilization chooses them again (at the start of its turn, with open borders and so on). The gold is counted at the start of your turn and when a deal begins or ends.
+- With several traits the gold is added. Between two civilizations with `bPreferred` the income decides, as always.
+- The help of the trade route in the city screen of the other civilization gives the reason. The Financial Advisor shows the gold as "Trade Routes of Others".
+- Python: `CyPlayer.getIncomingTradeGold()`, and in `CvTraitInfo` `isIncomingTradeRoutesPreferred()`, `getIncomingTradeRoutePercent()`, `getIncomingTradeMaxGold()`.
+
+```xml
+<IncomingTradeRoutes>
+	<bPreferred>1</bPreferred>
+	<iTradeRoutePercent>25</iTradeRoutePercent>
+</IncomingTradeRoutes>
+```
+
 ### TraitInfo/iDebtTurns
 
 - Value: int (turns) (v3). Without it 0, which is the rule of the base game.

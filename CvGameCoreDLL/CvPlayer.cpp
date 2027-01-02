@@ -6661,6 +6661,7 @@ int CvPlayer::calculateGoldRate() const
 	// Interest of the traits (added by Trait Workshop)
 	iRate += getGoldInterest();
 	iRate += getTransitTradeGold();
+	iRate += getIncomingTradeGold();
 
 	return iRate;
 }
@@ -10007,7 +10008,7 @@ void CvPlayer::setTurnActive(bool bNewValue, bool bDoTurn)
 			}
 
 			startPersonalUnionTurn(bDoTurn);	// PersonalUnion of the traits (added by Trait Workshop)
-			updateTransitTrade();	// TransitTrade of the traits (added by Trait Workshop)
+			updateTransitTrade();	// TransitTrade and IncomingTradeRoutes of the traits (added by Trait Workshop)
 
 			GC.getGameINLINE().changeNumGameTurnActive(1);
 

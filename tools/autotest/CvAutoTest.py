@@ -134,6 +134,7 @@ class Case:
 		self.iPictures = 0
 		self.aOldCivics = []
 		self.aOldOptions = []
+		self.aOldDefines = []
 		self.aBuilt = []		# (improvement, x, y) of every improvement built since the start of the case
 		self.aAcquired = []		# (old owner, new owner, conquest, trade) of every city that has changed hands since then
 
@@ -174,6 +175,16 @@ class Case:
 		for eOption, bValue in self.aOldOptions:
 			CyMessageControl().sendPlayerOption(eOption, bValue)
 		self.aOldOptions = []
+
+	def setDefine(self, szName, iValue):
+		'The value of GlobalDefines until the end of the case, also of one with an error'
+		self.aOldDefines.insert(0, (szName, gc.getDefineINT(szName)))
+		gc.setDefineINT(szName, iValue)
+
+	def restoreDefines(self):
+		for szName, iValue in self.aOldDefines:
+			gc.setDefineINT(szName, iValue)
+		self.aOldDefines = []
 
 	def getMessages(self, szText):
 		'The messages of the hooks since the start of the case that have the text in them'
@@ -523,6 +534,7 @@ class Runner:
 			szPictures = ', %d pictures' % self.case.iPictures
 		self.write('RESULT %s %s (%d ok, %d failed%s)' % (szResult, self.case.szName, self.case.iPassed, self.case.iFailed, szPictures))
 		self.case.restoreOptions()
+		self.case.restoreDefines()
 		if not self.bDirty:
 			self.case.restore()
 		self.case = None

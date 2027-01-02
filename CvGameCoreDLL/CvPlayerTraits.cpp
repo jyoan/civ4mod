@@ -242,6 +242,13 @@ void CvPlayer::changeFreeTraitCount(TraitTypes eTrait, int iChange)
 			updateTraitDependents(abOldObsoleteBuilding);
 		}
 
+		// IncomingTradeRoutes/bPreferred (added by Trait Workshop): the other players choose their trade routes again
+		if (GC.getTraitInfo(eTrait).isIncomingTradeRoutesPreferred())
+		{
+			GC.getGameINLINE().updateTradeRoutes();
+			GC.getGameINLINE().updateTransitTrade();
+		}
+
 		// MapWrap (added by Trait Workshop): the edges of the map follow the traits of the living players
 		if (GC.getTraitInfo(eTrait).isAnyMapWrap())
 		{
@@ -911,7 +918,7 @@ void CvPlayer::updateTraitDependents(std::vector<bool>& abObsoleteBuilding)
 	// (iDistantTradeRouteModifier) and the number of trade routes (iTradeRoutes of the CityEffects)
 	updateMaintenance();
 	updateTradeRoutes();
-	updateTransitTrade();	// TransitTrade
+	updateTransitTrade();	// TransitTrade, IncomingTradeRoutes
 
 	// YieldModifiers of the CityEffects: counted in CvCity::getBaseYieldRateModifier, which the yield ranks cache
 	invalidateYieldRankCache();

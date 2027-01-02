@@ -389,6 +389,9 @@ m_iTransitTradeRoutePercent(0),
 m_iTransitTradeMaxGold(-1),
 m_bTransitTradeSupplyBonuses(false),
 m_iTransitTradeMaxBonuses(-1),
+m_bIncomingTradeRoutesPreferred(false),
+m_iIncomingTradeRoutePercent(0),
+m_iIncomingTradeMaxGold(-1),
 m_bActionProgressScreen(false),
 m_iAllCityDefense(0),
 m_iBombardDefense(0),
@@ -3960,6 +3963,23 @@ int CvTraitInfo::getTransitTradeMaxBonuses() const
 	return m_iTransitTradeMaxBonuses;
 }
 
+// IncomingTradeRoutes (added by Trait Workshop): the trade routes of the cities of other teams to the cities of the player
+// (CvCity::preferTradeCities and CvPlayer::updateTransitTrade, CvTradeRoutes.cpp)
+bool CvTraitInfo::isIncomingTradeRoutesPreferred() const
+{
+	return m_bIncomingTradeRoutesPreferred;
+}
+
+int CvTraitInfo::getIncomingTradeRoutePercent() const
+{
+	return m_iIncomingTradeRoutePercent;
+}
+
+int CvTraitInfo::getIncomingTradeMaxGold() const
+{
+	return m_iIncomingTradeMaxGold;
+}
+
 // iAllCityDefense (added by Trait Workshop): as the buildings, defense % of every city (CvPlayer::processTrait)
 int CvTraitInfo::getAllCityDefense() const
 {
@@ -6556,6 +6576,17 @@ void CvTraitInfo::readCounterpartValues(CvXMLLoadUtility* pXML)
 		pXML->GetChildXmlValByName(&m_iTransitTradeMaxGold, "iMaxGold", -1);
 		pXML->GetChildXmlValByName(&m_bTransitTradeSupplyBonuses, "bSupplyBonuses");
 		pXML->GetChildXmlValByName(&m_iTransitTradeMaxBonuses, "iMaxBonuses", -1);
+		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
+	}
+	// IncomingTradeRoutes: bPreferred, iTradeRoutePercent, iMaxGold (added by Trait Workshop)
+	m_bIncomingTradeRoutesPreferred = false;
+	m_iIncomingTradeRoutePercent = 0;
+	m_iIncomingTradeMaxGold = -1;
+	if (gDLL->getXMLIFace()->SetToChildByTagName(pXML->GetXML(), "IncomingTradeRoutes"))
+	{
+		pXML->GetChildXmlValByName(&m_bIncomingTradeRoutesPreferred, "bPreferred");
+		pXML->GetChildXmlValByName(&m_iIncomingTradeRoutePercent, "iTradeRoutePercent");
+		pXML->GetChildXmlValByName(&m_iIncomingTradeMaxGold, "iMaxGold", -1);
 		gDLL->getXMLIFace()->SetToParent(pXML->GetXML());
 	}
 	pXML->GetChildXmlValByName(&m_iAllCityDefense, "iAllCityDefense");

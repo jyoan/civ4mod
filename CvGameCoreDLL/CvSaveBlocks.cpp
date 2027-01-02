@@ -85,6 +85,7 @@ void CvPlayer::resetTraitWorkshop(bool bConstructorCall)
 
 	m_iPeaceAngerTimes100 = 0;
 	m_iTransitTradeGold = 0;
+	m_iIncomingTradeGold = 0;
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
 	{
 		m_aiPresenceAttitude[iI] = 0;
@@ -319,7 +320,7 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 {
 	int iI;
 
-	uint uiFlag = 22;
+	uint uiFlag = 23;
 	pStream->Write(uiFlag);		// flag of the block
 
 	// Traits given during the game (FreeTraits, ConditionalFreeTraits, temporary and random traits, the counters)
@@ -505,6 +506,9 @@ void CvPlayer::writeTraitWorkshop(FDataStreamBase* pStream)
 	pStream->Write(GC.getNumBonusInfos(), m_paiTransitBonus);
 	pStream->Write(MAX_PLAYERS, m_aiPresenceAttitude);	// Presences of the promotions
 	pStream->Write(MAX_PLAYERS, m_aiPresenceAttitudeDecay);
+
+	// IncomingTradeRoutes of the traits (uiFlag 23)
+	pStream->Write(m_iIncomingTradeGold);
 }
 
 void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
@@ -795,6 +799,12 @@ void CvPlayer::readTraitWorkshop(FDataStreamBase* pStream)
 		pStream->Read(GC.getNumBonusInfos(), m_paiTransitBonus);
 		pStream->Read(MAX_PLAYERS, m_aiPresenceAttitude);	// Presences of the promotions
 		pStream->Read(MAX_PLAYERS, m_aiPresenceAttitudeDecay);
+	}
+
+	// IncomingTradeRoutes of the traits
+	if (uiFlag > 22)
+	{
+		pStream->Read(&m_iIncomingTradeGold);
 	}
 
 	// Not saved: the traits held and the time zones with a city are counted again

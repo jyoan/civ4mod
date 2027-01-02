@@ -11084,6 +11084,8 @@ void CvCity::updateTradeRoutes()
 		}
 	}
 
+	preferTradeCities();	// IncomingTradeRoutes/bPreferred of the traits (added by Trait Workshop)
+
 	iTradeProfit = 0;
 
 	for (iI = 0; iI < GC.getDefineINT("MAX_TRADE_ROUTES"); iI++)

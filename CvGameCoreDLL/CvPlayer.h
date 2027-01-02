@@ -656,10 +656,13 @@ public:
 	void updatePresenceAttitudes();
 	// TransitTrade of the traits (added by Trait Workshop, CvTradeRoutes.cpp)
 	bool isTransitTradePartner(PlayerTypes ePlayer) const;
-	int countTransitCommerce() const;
+	int countTransitCommerce(bool bIncoming) const;
 	void updateTransitTrade();
 	int getTransitTradeGold() const;	// Exposed to Python
 	int getTransitBonus(BonusTypes eBonus) const;	// Exposed to Python
+	// IncomingTradeRoutes of the traits (added by Trait Workshop, CvTradeRoutes.cpp)
+	bool isPreferredTradePartner(PlayerTypes ePlayer) const;
+	int getIncomingTradeGold() const;	// Exposed to Python
 	void setCapitalBonuses(int* paiBonuses, const std::vector<int>& aiNewBonuses);
 	bool isConquestStateReligion() const;		// Exposed to Python (added by Trait Workshop)
 	bool isConquestReligionBuilding(SpecialBuildingTypes eSpecialBuilding) const;	// Exposed to Python (added by Trait Workshop)
@@ -2055,6 +2058,7 @@ protected:
 	int* m_paiUnionBonus;		// the resources of the other civilization of a personal union (PersonalUnion; added by Trait Workshop)
 	int* m_paiTransitBonus;		// the resources that two other civilizations trade with each other (TransitTrade; added by Trait Workshop)
 	int m_iTransitTradeGold;	// gold a turn from the trade routes between two other civilizations (TransitTrade; added by Trait Workshop)
+	int m_iIncomingTradeGold;	// gold a turn from the trade routes of the others to our cities (IncomingTradeRoutes; added by Trait Workshop)
 	int m_aiPresenceAttitude[MAX_PLAYERS];	// what we think of each player for its units in our cities, in parts of a point (Presences; added by Trait Workshop)
 	int m_aiPresenceAttitudeDecay[MAX_PLAYERS];	// how much of it goes away a turn when they are gone
 	int* m_paiEraYear;			// the game year in which the player entered each era, MIN_INT when not yet (added by Trait Workshop)

@@ -2922,6 +2922,118 @@ def transitTrade(t):
 	t.check('at war with India', values(), (0, 0, 0, 0))
 
 
+def routeCities(pCity):
+	'The places of the cities on the trade routes of the city'
+	aPlaces = []
+	for iI in range(gc.getDefineINT('MAX_TRADE_ROUTES')):
+		pTrade = pCity.getTradeCity(iI)
+		if pTrade and not pTrade.isNone():
+			aPlaces.append((pTrade.getX(), pTrade.getY()))
+	aPlaces.sort()
+	return aPlaces
+
+
+def chooseRoutes():
+	'The cities of all players choose their trade routes again'
+	for iChange in (1, -1):
+		gc.getGame().changeTradeRoutes(iChange)
+
+
+def incomingTradeRoutes(t):
+	"""IncomingTradeRoutes: the cities of India and Mansa give their foreign routes to those of the human first, and half of what these routes
+	bring them comes as gold"""
+	(pHuman, pIndia, pMansa) = [gc.getPlayer(iPlayer) for iPlayer in (HUMAN, INDIA, MANSA)]
+	noOtherWars()
+	for x in range(5, 22):
+		CyMap().plot(x, 7).setRouteType(findType('ROUTE_ROAD'))
+	for x in (9, 14):
+		for y in range(2, 7):
+			CyMap().plot(x, y).setRouteType(findType('ROUTE_ROAD'))
+	teamOf(INDIA).meet(pMansa.getTeam(), False)
+	for iPlayer in (HUMAN, INDIA, MANSA):
+		for szTech in ('TECH_WRITING', 'TECH_CURRENCY'):
+			giveTech(iPlayer, szTech)
+	for (iPlayer, iOther) in ((HUMAN, INDIA), (HUMAN, MANSA), (INDIA, MANSA)):
+		teamOf(iPlayer).signOpenBorders(gc.getPlayer(iOther).getTeam())
+	# A small city of the human, a city of India inside the country, and large cities far away: by the income nobody takes the small one.
+	# With the value of the game all the routes of this small map would make the least income there is
+	t.setDefine('TRADE_PROFIT_PERCENT', 200)
+	(pSmall, pInland) = (pHuman.initCity(9, 3), pIndia.initCity(14, 2))
+	def places(*apCities):
+		aPlaces = [(pCity.getX(), pCity.getY()) for pCity in apCities]
+		aPlaces.sort()
+		return aPlaces
+	def setSizes():
+		for (pCity, iPopulation) in ((pHuman.getCapitalCity(), 10), (pMansa.getCapitalCity(), 10), (pIndia.getCapitalCity(), 10), (pInland, 10), (pSmall, 1)):
+			pCity.setPopulation(iPopulation)
+	setSizes()
+	pIndia.getCapitalCity().changeExtraTradeRoutes(3 - pIndia.getCapitalCity().getTradeRoutes())
+	yield 1
+	setSizes()
+	chooseRoutes()
+	def commerce():
+		'What India and Mansa make from their routes to the human'
+		iCommerce = 0
+		for pPlayer in (pIndia, pMansa):
+			(pCity, iter) = pPlayer.firstCity(False)
+			while pCity:
+				iProfit = 0
+				for iI in range(gc.getDefineINT('MAX_TRADE_ROUTES')):
+					pTrade = pCity.getTradeCity(iI)
+					if pTrade and not pTrade.isNone() and pTrade.getOwner() == HUMAN:
+						iProfit += pCity.calculateTradeProfit(pTrade)
+				iCommerce += pCity.calculateTradeYield(YieldTypes.YIELD_COMMERCE, iProfit)
+				(pCity, iter) = pPlayer.nextCity(iter, False)
+		return iCommerce
+	pCapital = pIndia.getCapitalCity()
+	t.note('income of the capital of India: %s' % [(pCity.getName().encode('ascii', 'replace'), pCapital.calculateTradeProfit(pCity)) for pCity in (pHuman.getCapitalCity(), pMansa.getCapitalCity(), pInland, pSmall)])
+	aBefore = routeCities(pCapital)
+	t.check('the routes of India by the income', aBefore, places(pHuman.getCapitalCity(), pMansa.getCapitalCity(), pInland))
+	aMansa = routeCities(pMansa.getCapitalCity())
+	(iRate, iOld) = (pHuman.calculateGoldRate(), commerce())
+	eMercantilism = findType('CIVIC_MERCANTILISM')
+	iCivic = pHuman.AI_civicValue(eMercantilism)
+	t.check('no gold without the trait', (pHuman.getIncomingTradeGold(), iOld > 0), (0, True))
+	giveTrait(HUMAN, 'TRAIT_TEST_INCOMING_TRADE')
+	aAfter = routeCities(pCapital)
+	t.check('with it: the small city instead of Mansa, the city of India itself stays', aAfter, places(pHuman.getCapitalCity(), pSmall, pInland))
+	t.check('Mansa has both cities of the human', [place in routeCities(pMansa.getCapitalCity()) for place in places(pHuman.getCapitalCity(), pSmall)], [True, True])
+	t.check('their routes to the human bring more than before (%d, %d)' % (iOld, commerce()), commerce() > iOld, True)
+	t.check('half of it as gold', pHuman.getIncomingTradeGold(), commerce() * 50 / 100)
+	t.check('a part of the gold of a turn', pHuman.calculateGoldRate() - iRate, pHuman.getIncomingTradeGold())
+	t.check('Mercantilism, which would end it, is worth less to the AI (%d, %d)' % (iCivic, pHuman.AI_civicValue(eMercantilism)), pHuman.AI_civicValue(eMercantilism) < iCivic, True)
+	iGold = pHuman.getIncomingTradeGold()
+	(iTreasury, iPerTurn) = (pHuman.getGold(), pHuman.calculateGoldRate())
+	yield 1
+	t.check('the treasury after a turn', pHuman.getGold() - iTreasury, iPerTurn)
+	t.check('the routes after a turn', routeCities(pCapital), aAfter)
+	iGold = pHuman.getIncomingTradeGold()
+	yield RELOAD
+	(pHuman, pIndia, pMansa) = [gc.getPlayer(iPlayer) for iPlayer in (HUMAN, INDIA, MANSA)]
+	pCapital = pIndia.getCapitalCity()
+	(pSmall, pInland) = (CyMap().plot(9, 3).getPlotCity(), CyMap().plot(14, 2).getPlotCity())
+	t.check('after a load', (routeCities(pCapital), pHuman.getIncomingTradeGold()), (aAfter, iGold))
+	giveTrait(MANSA, 'TRAIT_TEST_INCOMING_TRADE')
+	setSizes()
+	chooseRoutes()
+	t.check('Mansa has the trait too: by the income again', routeCities(pCapital), aBefore)
+	pMansa.changeFreeTraitCount(findType('TRAIT_TEST_INCOMING_TRADE'), -1)
+	t.check('without it the human comes first at once', routeCities(pCapital), aAfter)
+	pHuman.changeFreeTraitCount(findType('TRAIT_TEST_INCOMING_TRADE'), -1)
+	t.check('the human loses the trait', (routeCities(pCapital), pHuman.getIncomingTradeGold()), (aBefore, 0))
+	giveTrait(HUMAN, 'TRAIT_TEST_INCOMING_TRADE_LIMIT')
+	t.check('iMaxGold 1 without bPreferred', (routeCities(pCapital), pHuman.getIncomingTradeGold()), (aBefore, 1))
+	giveTrait(HUMAN, 'TRAIT_TEST_INCOMING_TRADE')
+	t.check('both traits', (routeCities(pCapital), pHuman.getIncomingTradeGold()), (aAfter, 1 + commerce() * 50 / 100))
+	killDeals(HUMAN, INDIA)
+	t.check('no open borders with India', routeCities(pCapital), places(pMansa.getCapitalCity(), pInland))
+	t.check('gold from Mansa only', pHuman.getIncomingTradeGold(), 1 + commerce() * 50 / 100)
+	teamOf(HUMAN).signOpenBorders(pIndia.getTeam())
+	t.check('open borders again', (routeCities(pCapital), pHuman.getIncomingTradeGold()), (aAfter, 1 + commerce() * 50 / 100))
+	declareWar(HUMAN, INDIA)
+	t.check('at war with India', (routeCities(pCapital), pHuman.getIncomingTradeGold()), (places(pMansa.getCapitalCity(), pInland), 1 + commerce() * 50 / 100))
+
+
 def envoy(iPlayer, x, y, szPresence):
 	'A great spy (invisible, cannot fight) with the test promotion for a stay in a city'
 	pUnit = addUnit(iPlayer, 'UNIT_GREAT_SPY', x, y)
@@ -3388,4 +3500,4 @@ CASES = [scenario, attitude, rivalTechCosts, ignoreTechPrereqs, nonMilitaryProdu
 	pythonApi, coastalCombat, civicCombat, shipwreck, storm, congress, laws, ruleEffects, occupation, observer, movingCity, workersOnRichPlots,
 	settlerShip, followBorders, commander,
 	combatLevel, combatLevelActions, oldNames, escort, startBiasLatitude, outpost, claimsPlot, outpostAI, attractImmigrants, warEffort, liberateAI, agenda,
-	tradeCulture, keepTradeRoutes, transitTrade, presence, presenceAI, noGrantedExperience, naturalSpread, cultureVictory, cultureBank, labors, newBasicTraits, wasdCamera]
+	tradeCulture, keepTradeRoutes, transitTrade, incomingTradeRoutes, presence, presenceAI, noGrantedExperience, naturalSpread, cultureVictory, cultureBank, labors, newBasicTraits, wasdCamera]

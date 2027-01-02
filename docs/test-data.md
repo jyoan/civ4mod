@@ -1436,6 +1436,13 @@
 - `TRAIT_TEST_TRANSIT_TRADE_LIMITS`: 100%、`iMaxGold` 1、`bSupplyBonuses` なし。`iMaxCities` -1（上限なしになることの確認）。
 - 自動テスト: `transitTrade`、説明文は `textsTradeAndReligion`（取引は `CyGame.implementDeal` で作る）。
 
+## `TRAIT_TEST_INCOMING_TRADE`（検証用：交易の優先）・`TRAIT_TEST_INCOMING_TRADE_LIMIT`（検証用：外国からの交易路の上限）・`CIVIC_TEST_INCOMING_TRADE`
+
+- 2027-01-02。`CIVIC_TEST_INCOMING_TRADE`（労働の区分）が `TRAIT_TEST_INCOMING_TRADE` を与える。
+- `TRAIT_TEST_INCOMING_TRADE`: `IncomingTradeRoutes` の `bPreferred`、`iTradeRoutePercent` 50。
+- `TRAIT_TEST_INCOMING_TRADE_LIMIT`: 100%、`iMaxGold` 1、`bPreferred` なし。
+- 自動テスト: `incomingTradeRoutes`、説明文は `textsTradeAndReligion`。
+
 ## `TRAIT_TEST_CULTURE_VICTORY`（検証用：1都市の文化勝利）・`TRAIT_TEST_CULTURE_BANK`（検証用：首都に入る文化）・`TRAIT_TEST_LABORS`（検証用：功業）・`CIVIC_TEST_CULTURE_VICTORY`
 
 - 2026-12-31。`CIVIC_TEST_CULTURE_VICTORY`（労働の区分）が 3 つの志向を与える。

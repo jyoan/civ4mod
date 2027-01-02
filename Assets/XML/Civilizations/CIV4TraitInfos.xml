@@ -4026,6 +4026,24 @@
 				<iMaxGold>1</iMaxGold>
 			</TransitTrade>
 		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_INCOMING_TRADE</Type>
+			<Description>TXT_KEY_TRAIT_TEST_INCOMING_TRADE</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_INCOMING_TRADE_SHORT</ShortDescription>
+			<IncomingTradeRoutes>
+				<bPreferred>1</bPreferred>
+				<iTradeRoutePercent>50</iTradeRoutePercent>
+			</IncomingTradeRoutes>
+		</TraitInfo>
+		<TraitInfo>
+			<Type>TRAIT_TEST_INCOMING_TRADE_LIMIT</Type>
+			<Description>TXT_KEY_TRAIT_TEST_INCOMING_TRADE_LIMIT</Description>
+			<ShortDescription>TXT_KEY_TRAIT_TEST_INCOMING_TRADE_LIMIT_SHORT</ShortDescription>
+			<IncomingTradeRoutes>
+				<iTradeRoutePercent>100</iTradeRoutePercent>
+				<iMaxGold>1</iMaxGold>
+			</IncomingTradeRoutes>
+		</TraitInfo>
 	<!-- Entries of the civ-design branch go below this line, entries of master above it (CLAUDE.md, git) -->
 	</TraitInfos>
 </Civ4TraitInfos>
